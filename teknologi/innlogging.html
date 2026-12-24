@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvem er du? Innlogging – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Når du logger inn, må du bevise at du er deg. Her lærer du hvordan det kan gjøres, og hvorfor passordet alene ikke holder.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/innlogging">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Hvem er du? Innlogging</h1>
+<p class="ingress">Når du logger inn, må du bevise at du er deg. Her lærer du hvordan det kan gjøres, og hvorfor passordet alene ikke holder.</p>
+
+<h2>Tre ord som blandes</h2>
+
+<table>
+<thead><tr><th>Ord</th><th>Spør om</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Identifisering</td><td>Hvem sier du at du er?</td><td>Brukernavnet</td></tr>
+<tr><td>Autentisering</td><td>Kan du bevise det?</td><td>Passord, kode eller ansikt</td></tr>
+<tr><td>Autorisering</td><td>Hva har du lov til?</td><td>Elev ser egne karakterer, ikke andres</td></tr>
+</tbody>
+</table>
+
+<h2>Tre typer bevis</h2>
+
+<table>
+<thead><tr><th>Bevis</th><th>Eksempel</th><th>Svakhet</th></tr></thead>
+<tbody>
+<tr><td>Noe du <strong>vet</strong></td><td>Passord, PIN</td><td>Kan gjettes, lures ut eller brukes på nytt</td></tr>
+<tr><td>Noe du <strong>har</strong></td><td>Mobil, nøkkel, kort</td><td>Kan mistes eller stjeles</td></tr>
+<tr><td>Noe du <strong>er</strong></td><td>Fingeravtrykk, ansikt</td><td>Kan ikke byttes hvis det kommer på avveie</td></tr>
+</tbody>
+</table>
+
+<p><strong>Flerfaktor</strong> (MFA) betyr bevis fra <strong>to ulike</strong> rader. Passord og PIN er to ting du vet. Det er bare én faktor.</p>
+
+<h2>Fra svakest til sterkest</h2>
+
+<table>
+<thead><tr><th>Metode</th><th>Hvorfor?</th></tr></thead>
+<tbody>
+<tr><td>Bare passord</td><td>Lekker det ett sted, prøves det overalt</td></tr>
+<tr><td>Passord og kode på SMS</td><td>Mye bedre, men koden kan lures ut</td></tr>
+<tr><td>Passord og app</td><td>Koden lages på mobilen, og sendes ikke</td></tr>
+<tr><td>Passnøkkel eller sikkerhetsnøkkel</td><td>Virker bare på den ekte nettsiden, så phishing biter ikke</td></tr>
+</tbody>
+</table>
+
+<p>En <strong>passnøkkel</strong> ligger på mobilen eller PC-en. Du låser den opp med ansikt, finger eller PIN. Nettsiden får aldri noe hemmelig som kan stjeles.</p>
+
+<div class="obs"><p><strong>Fikk du et varsel du ikke ba om?</strong> Da har noen trolig passordet ditt. Trykk <strong>nei</strong>, og bytt passord. Noen angripere sender varsler igjen og igjen, og håper at du trykker ja for å få fred.</p></div>
+
+<h2>Hvordan lager appen koden?</h2>
+
+<p>Appen og nettsiden deler en hemmelighet fra den gangen du skannet QR-koden. Begge regner ut det samme tallet av hemmeligheten og klokka. Derfor virker appen uten nett.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import hashlib, hmac
+
+# Hemmeligheten kjenner bare mobilen og nettsiden (oppdiktet her)
+hemmelig = b"kaktus-trapp-fiolin"
+
+def kode(sekunder):
+    # Tida deles i biter på 30 sekunder
+    tidsrom = sekunder // 30
+    # Bland hemmeligheten og tidsrommet. Resultatet kan ikke regnes baklengs
+    blanding = hmac.new(hemmelig, str(tidsrom).encode(), hashlib.sha256)
+    # Behold bare seks siffer
+    return int(blanding.hexdigest(), 16) % 1_000_000
+
+for t in (0, 29, 30, 60):
+    # :06d fyller på med nuller foran
+    print(f"Etter {t:2} sekunder: {kode(t):06d}")
+</script>
+</div>
+
+<p>De to første er like. Hvorfor? Hva skjer hvis klokka på mobilen går feil? Ekte apper bruker samme idé, men en litt annen oppskrift.</p>
+
+<h2>Hvorfor er vi så dårlige på passord?</h2>
+
+<p>Vi velger det vi husker: navn, årstall og fotballag. Kravet om stor bokstav og tegn gir <code>Sommer2026!</code>. Det kan alle gjette.</p>
+
+<ul>
+<li><strong>Lengde</strong> slår rare tegn. Helsedirektoratet foreslår <a href="https://www.helsedirektoratet.no/normen/passord-og-passordhandtering-faktaark-31/eksempel-pa-gode-passord">gjerne minst 15 tegn</a>, for eksempel en setning.</li>
+<li><strong>Ulikt</strong> passord på hver tjeneste. En passordbehandler husker dem.</li>
+<li><strong>Ikke bytt</strong> uten grunn. Bytt når det kan ha lekket.</li>
+</ul>
+
+<h2>Ansikt og finger</h2>
+
+<p>Vanligvis forlater ikke avtrykket mobilen. Den lagrer en matematisk beskrivelse på en egen brikke, og sier bare «ja» eller «nei» til appen.</p>
+
+<p>Diskuter:</p>
+
+<ol>
+<li>Fingeren er våt, eller du har maske. Hva da? Hvorfor må det alltid finnes en reserve?</li>
+<li>Reserven er ofte en PIN på fire siffer. Hvor sterk er låsen egentlig?</li>
+<li>Hva er forskjellen på at <strong>mobilen din</strong> kjenner ansiktet ditt, og at et <strong>kamera i byen</strong> gjør det?</li>
+</ol>
+
+<h2>Oppgave: velg lås til jobben</h2>
+
+<p>Ikke skriv hvilke metoder du selv bruker. Velg for disse:</p>
+
+<table>
+<thead><tr><th>Situasjon</th><th>Din løsning</th><th>Hva kan gå galt?</th><th>Hva gjør brukeren da?</th></tr></thead>
+<tbody>
+<tr><td>En vikar på sykehuset deler PC med ti andre</td><td></td><td></td><td></td></tr>
+<tr><td>En bestemor med nettbank og gammel mobil</td><td></td><td></td><td></td></tr>
+<tr><td>Administratoren på skolens domene</td><td></td><td></td><td></td></tr>
+<tr><td>En elev på 8 år med nettbrett</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Vil du vite hvorfor myndighetene ber alle bytte kryptering? Se <a href="kvante.html">Fra tannhjul til kvantebiter</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilken innlogging har to <strong>ulike</strong> faktorer?</p>
+<ul>
+<li data-rett>Passord og kode fra en app</li>
+<li>Passord og PIN</li>
+<li>Fingeravtrykk og ansikt</li>
+<li>To passord</li>
+</ul>
+<p class="forklaring">Passord er noe du vet, og mobilen med appen er noe du har.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er passnøkler vanskelige å lure til seg?</p>
+<ul>
+<li data-rett>De virker bare på den ekte adressen</li>
+<li>De er veldig lange</li>
+<li>De sendes på e-post</li>
+<li>De byttes hver dag</li>
+</ul>
+<p class="forklaring">Nettleseren sjekker adressen. På en falsk side finnes det ingen nøkkel som passer.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

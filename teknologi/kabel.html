@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabel og switch – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Trådløst er lett, men nesten alt nett ender i en kabel. Her krymper du din egen, og finner ut hvordan switchen vet hvem som skal ha hva.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/kabel">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kabel og switch</h1>
+<p class="ingress">Trådløst er lett, men nesten alt nett ender i en kabel. Her krymper du din egen, og finner ut hvordan switchen vet hvem som skal ha hva.</p>
+
+<p>Les <a href="nettverk.html">Datanettverk</a> først.</p>
+
+<h2>Hva er inni?</h2>
+
+<p>En nettverkskabel har åtte ledninger, tvunnet to og to. Derfor heter den <strong>TP</strong>: twisted pair. Tvinningen demper støy fra andre ledninger. Pluggen heter <strong>RJ45</strong>.</p>
+
+<table>
+<thead><tr><th>Type</th><th>Vanlig fart</th><th>Lengde</th></tr></thead>
+<tbody>
+<tr><td>Cat 5e</td><td>1 Gbit/s</td><td>100 meter</td></tr>
+<tr><td>Cat 6</td><td>1 Gbit/s, og 10 Gbit/s på korte strekk</td><td>100 og omtrent 55 meter</td></tr>
+<tr><td>Cat 6a</td><td>10 Gbit/s</td><td>100 meter</td></tr>
+</tbody>
+</table>
+
+<p><strong>PoE</strong> betyr at switchen sender strøm i den samme kabelen. Da trenger kameraer og aksesspunkter ingen stikkontakt.</p>
+
+<h2>Rekkefølgen</h2>
+
+<p>Hold pluggen med låsen <strong>ned</strong> og kontaktene fra deg. Tell fra venstre. Standarden <strong>T568B</strong> er slik:</p>
+
+<table>
+<thead><tr><th>Nr.</th><th>Farge</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Hvit og oransje</td></tr>
+<tr><td>2</td><td>Oransje</td></tr>
+<tr><td>3</td><td>Hvit og grønn</td></tr>
+<tr><td>4</td><td>Blå</td></tr>
+<tr><td>5</td><td>Hvit og blå</td></tr>
+<tr><td>6</td><td>Grønn</td></tr>
+<tr><td>7</td><td>Hvit og brun</td></tr>
+<tr><td>8</td><td>Brun</td></tr>
+</tbody>
+</table>
+
+<p>I <strong>T568A</strong> har de grønne og oransje parene byttet plass. Begge virker, men begge ender må være like. En kabel med A i den ene enden og B i den andre er <strong>krysset</strong>. Før måtte man ha det mellom to PC-er. I dag ordner utstyret det selv.</p>
+
+<h2>Verksted: krymp din egen</h2>
+
+<p>Du trenger kabel, to plugger, krympetang, avisoleringsverktøy og kabeltester.</p>
+
+<ol>
+<li>Kutt kabelen rett. Fjern omtrent to centimeter av den ytre kappen. Ikke skjær i ledningene.</li>
+<li>Tvinn opp parene så <strong>lite</strong> som mulig.</li>
+<li>Legg dem i rekkefølge, rett dem ut, og kutt dem jevnt.</li>
+<li>Skyv dem helt inn. Se på enden av pluggen: Ser du kobber i alle åtte?</li>
+<li>Kappen skal gå inn i pluggen, så den holder når noen drar.</li>
+<li>Krymp hardt, én gang.</li>
+<li>Gjør det samme i den andre enden, og test.</li>
+</ol>
+
+<div class="obs"><p><strong>Pass på fingre og strøm</strong> Kniven i tangen er skarp. Kutt aldri en kabel som sitter i utstyr. Kabler som skal ligge fast i vegger, må ofte legges av en autorisert installatør.</p></div>
+
+<table>
+<thead><tr><th>Testen viser</th><th>Sannsynlig feil</th></tr></thead>
+<tbody>
+<tr><td>Lys 1, 2, 4, 5, 7 og 8, men ikke 3</td><td>Ledning 3 er ikke langt nok inn</td></tr>
+<tr><td>3 og 6 bytter plass</td><td>Feil rekkefølge i én ende</td></tr>
+<tr><td>Ingen lys</td><td>Ikke krympet, eller kabelen er kuttet</td></tr>
+</tbody>
+</table>
+
+<p>Kabelen kan virke, men gå på 100 Mbit/s i stedet for 1000. Da mangler ofte ett av parene. Sjekk farten under nettverksinnstillingene.</p>
+
+<h2>Hvordan vet switchen hvor den skal sende?</h2>
+
+<p>Switchen har en tabell med <strong>MAC-adresser</strong> og porter. Den er tom når den starter, og lærer av hver melding:</p>
+
+<ol>
+<li>Hvem <strong>sendte</strong>? Skriv avsenderen og porten i tabellen.</li>
+<li>Hvem <strong>skal ha</strong>? Står mottakeren der, sendes meldingen bare til den porten.</li>
+<li>Står den ikke der, sendes den ut på <strong>alle</strong> andre porter.</li>
+</ol>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hvilken port hver maskin er koblet til. Dette vet ikke switchen fra starten
+port_til = {"PC-A": 1, "PC-B": 2, "Skriver": 3, "PC-C": 4}
+
+# Tabellen switchen lærer seg
+tabell = {}
+
+def send(fra, til):
+    # Lær av avsenderen
+    tabell[fra] = port_til[fra]
+    if til in tabell:
+        print(f"{fra} til {til}: bare port {tabell[til]}")
+    else:
+        # Ukjent mottaker: send til alle andre enn den det kom fra
+        andre = [p for p in port_til.values() if p != port_til[fra]]
+        print(f"{fra} til {til}: ukjent, sendes til port {andre}")
+
+send("PC-A", "Skriver")
+send("Skriver", "PC-A")
+send("PC-A", "Skriver")
+print("Tabellen:", tabell)
+</script>
+</div>
+
+<ol>
+<li>Forklar hvorfor første og tredje linje er ulike.</li>
+<li>Legg til en melding fra PC-B til PC-C. Gjett først.</li>
+</ol>
+
+<p>En gammel <strong>hub</strong> har ingen tabell. Den sender alt til alle, alltid. Hvorfor er det både tregere og mindre trygt?</p>
+
+<h2>Hub, switch og ruter</h2>
+
+<table>
+<thead><tr><th></th><th>Hub</th><th>Switch</th><th>Ruter</th></tr></thead>
+<tbody>
+<tr><td>Ser på</td><td>Ingenting</td><td>MAC-adresse</td><td>IP-adresse</td></tr>
+<tr><td>Sender til</td><td>Alle</td><td>Riktig port</td><td>Riktig nettverk</td></tr>
+<tr><td>Brukes i dag</td><td>Nesten aldri</td><td>Overalt</td><td>Der nettverk møtes</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du har brukt T568A i begge ender. Virker kabelen?</p>
+<ul>
+<li data-rett>Ja, for begge ender er like</li>
+<li>Nei, det må være T568B</li>
+<li>Bare til skrivere</li>
+<li>Bare på korte strekk</li>
+</ul>
+<p class="forklaring">Det viktige er at samme ledning treffer samme nummer i begge ender.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor skal parene være tvunnet nesten helt fram til pluggen?</p>
+<ul>
+<li data-rett>Tvinningen demper støy</li>
+<li>Det gjør kabelen sterkere</li>
+<li>Ellers går strømmen feil vei</li>
+<li>Det ser penere ut</li>
+</ul>
+<p class="forklaring">Lange, rette ledninger fanger opp støy. Da kan farten gå ned.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

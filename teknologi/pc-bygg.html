@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bygg en PC – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="En kunde vil ha en PC. Du skal velge hver del, få dem til å passe sammen og forklare hvorfor ingen av dem er tilfeldig.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/pc-bygg">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Bygg en PC</h1>
+<p class="ingress">En kunde vil ha en PC. Du skal velge hver del, få dem til å passe sammen og forklare hvorfor ingen av dem er tilfeldig.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>Én fagdag</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="../drift/maskinvare.html">Datakomponenter</a>, <a href="baerekraft.html">Bærekraft og utstyr</a></dd></div>
+<div><dt>Lever</dt><dd>Deleliste med priser, begrunnelse og en presentasjon på fire minutter</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/teknologi/Bygg_en_PC.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Dere skal ikke kjøpe noe. Budsjettet er 15 000 kroner.</p>
+
+<h2>Steg 1: Velg kunde</h2>
+
+<table>
+<thead><tr><th>Kunde</th><th>Hun sier</th><th>Hun sier <strong>ikke</strong></th></tr></thead>
+<tbody>
+<tr><td>Maja (17)</td><td>«Jeg vil spille på høy kvalitet»</td><td>At hun har en skjerm på 60 bilder i sekundet</td></tr>
+<tr><td>Tor (68)</td><td>«Den må være rask»</td><td>At han bare bruker nett og bilder</td></tr>
+<tr><td>Ayla (24)</td><td>«Jeg klipper video for andre»</td><td>At hun har mistet filer før</td></tr>
+</tbody>
+</table>
+
+<p>Siste kolonne finner du bare ved å <strong>spørre</strong>. Skriv fire spørsmål dere ville stilt før dere valgte noe.</p>
+
+<h2>Steg 2: Velg deler</h2>
+
+<p>Begynn med den delen kunden trenger mest. Bruk <a href="https://www.prisguiden.no/">Prisguiden</a> til norske priser, og skriv datoen. Prisene endrer seg hver uke.</p>
+
+<table>
+<thead><tr><th>Del</th><th>Valg</th><th>Pris</th><th>Hvorfor akkurat denne?</th></tr></thead>
+<tbody>
+<tr><td>Prosessor</td><td></td><td></td><td></td></tr>
+<tr><td>Hovedkort</td><td></td><td></td><td></td></tr>
+<tr><td>Minne</td><td></td><td></td><td></td></tr>
+<tr><td>Skjermkort</td><td></td><td></td><td></td></tr>
+<tr><td>Lagring</td><td></td><td></td><td></td></tr>
+<tr><td>Strømforsyning</td><td></td><td></td><td></td></tr>
+<tr><td>Kabinett og kjøling</td><td></td><td></td><td></td></tr>
+<tr><td><strong>Sum</strong></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tester kan være kjøpt eller skjeve. Se på <strong>to</strong> kilder, og sjekk at de har testet det kunden skal bruke PC-en til.</p>
+
+<h2>Steg 3: Passer det sammen?</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Prosessor og hovedkort har samme <strong>sokkel</strong></li>
+<li>Minnet er av typen hovedkortet støtter</li>
+<li>Skjermkortet er ikke lengre enn kabinettet</li>
+<li>Kjøleren er ikke høyere enn kabinettet</li>
+<li>Strømforsyningen har minst 25 prosent å gå på</li>
+<li>Operativsystemet er med i prisen</li>
+</ul>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# pcbygg: Oppdiktede deler. Bytt ut med deres egne
+cpu   = {"navn": "Prosessor X", "sokkel": "A5", "watt": 105, "pris": 2900}
+kort  = {"navn": "Hovedkort Y", "sokkel": "A4", "minne": "DDR5", "pris": 1600}
+ram   = {"navn": "32 GB", "type": "DDR5", "pris": 1400}
+gpu   = {"navn": "Skjermkort Z", "watt": 285, "lengde": 330, "pris": 6200}
+kasse = {"navn": "Kabinett", "plass": 320, "pris": 900}
+psu   = {"navn": "Strøm", "watt": 550, "pris": 850}
+disk  = {"navn": "1 TB SSD", "pris": 1000}
+
+if cpu["sokkel"] != kort["sokkel"]:
+    print("STOPP: Prosessoren passer ikke i hovedkortet")
+if ram["type"] != kort["minne"]:
+    print("STOPP: Feil type minne")
+if gpu["lengde"] > kasse["plass"]:
+    print("STOPP: Skjermkortet får ikke plass")
+
+# 75 watt til resten, og 25 prosent ekstra å gå på
+trenger = (cpu["watt"] + gpu["watt"] + 75) * 1.25
+if psu["watt"] < trenger:
+    print(f"STOPP: Trenger omtrent {trenger:.0f} watt, men har {psu['watt']}")
+
+pris = sum(d["pris"] for d in (cpu, kort, ram, gpu, kasse, psu, disk))
+print(f"Pris: {pris} kr. Igjen av 15 000: {15000 - pris} kr")
+</script>
+</div>
+
+<p>Eksemplet har tre feil. Finn dem, og rett dem uten å gå over budsjettet.</p>
+
+<h2>Steg 4: Finn flaskehalsen</h2>
+
+<p>Den svakeste delen bestemmer farten. Et dyrt skjermkort hjelper lite hvis skjermen bare viser 60 bilder. Hva er flaskehalsen i deres PC? Hva ville dere byttet først om tre år?</p>
+
+<h2>Steg 5: Utfordre dere selv</h2>
+
+<ol>
+<li>Finn en <strong>brukt</strong> PC som gjør samme jobb. Hva koster den? Hva mister kunden?</li>
+<li>Hva hadde dere kjøpt for 8000?</li>
+<li>Hvor lenge får delene garanti og oppdateringer?</li>
+</ol>
+
+<h2>Steg 6: Selg den</h2>
+
+<p>En annen gruppe spiller kunden. Forklar valgene <strong>uten</strong> tall de ikke forstår. «16 kjerner» sier Tor ingenting.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Behov</td><td>Velger det dyreste</td><td>Delene passer kunden</td><td>Finner det kunden glemte å si</td></tr>
+<tr><td>Teknikk</td><td>Noe passer ikke</td><td>Alt passer, med strøm å gå på</td><td>Finner flaskehalsen, og viser hva som kan byttes</td></tr>
+<tr><td>Økonomi og miljø</td><td>Holder budsjettet</td><td>Sammenligner med brukt</td><td>Bruker <strong>ikke</strong> alle pengene, og kan si hvorfor</td></tr>
+<tr><td>Forklaring</td><td>Lister opp tall</td><td>Begrunner hver del</td><td>Kunden skjønner den</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Tor trenger PC til nettbank og bilder. Hva bør han <strong>ikke</strong> bruke penger på?</p>
+<ul>
+<li data-rett>Et kraftig skjermkort</li>
+<li>En SSD</li>
+<li>Nok minne</li>
+<li>En god skjerm</li>
+</ul>
+<p class="forklaring">Han merker aldri forskjellen. Pengene er bedre brukt på en skjerm som er lett å lese.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

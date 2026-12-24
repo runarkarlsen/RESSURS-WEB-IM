@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP-adresser og subnett – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Et subnett er en del av et nettverk. Ved å dele opp kan en skole holde elever, ansatte og skrivere fra hverandre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/subnett">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>IP-adresser og subnett</h1>
+<p class="ingress">Et subnett er en del av et nettverk. Ved å dele opp kan en skole holde elever, ansatte og skrivere fra hverandre.</p>
+
+<h2>IP-adressen har to deler</h2>
+
+<p>En IPv4-adresse er fire tall fra 0 til 255. Første del sier hvilket <strong>nettverk</strong> det er, og resten sier hvilken <strong>enhet</strong>. Subnettmasken forteller hvor skillet går.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Adresse:       192.168.10 .  25
+Subnettmaske:  255.255.255.  0
+               nettverk      enhet
+</script>
+
+<p>Det skrives kortere som <code>192.168.10.25/24</code>. Tallet 24 er hvor mange bit som hører til nettverket. Adressen har 32 bit totalt, så 8 bit er igjen til enheter.</p>
+
+<h2>Tallene bak: biter</h2>
+
+<p>Hvert av de fire tallene er åtte biter. En bit er 0 eller 1, og hver plass har en verdi:</p>
+
+<table>
+<thead><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+
+<p>Legg sammen der det står 1: 128 + 64 = <strong>192</strong>. Er alle åtte 1, får du 255. Derfor går tallene bare fra 0 til 255.</p>
+
+<p>Den andre veien trekker du fra det største som går. For 168: 128 (40 igjen), 32 (8 igjen), 8 (0 igjen). Det blir <code>10101000</code>.</p>
+
+<p>Programmet lager en ny oppgave hver gang. Regn på papir før du ser på svaret nederst.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import random
+
+# Lag fire tilfeldige tall fra 0 til 255
+tall = [random.randint(0, 255) for _ in range(4)]
+
+# :08b skriver tallet med åtte biter, og fyller på med nuller foran
+biter = ".".join(f"{t:08b}" for t in tall)
+print("Gjør om til vanlige tall:")
+print(biter)
+
+# Mange tomme linjer, så du ikke ser svaret med en gang
+print("\n" * 12)
+print("Svar:", ".".join(str(t) for t in tall))
+</script>
+</div>
+
+<p>Nettverksdelen er bitene lengst til <strong>venstre</strong>. <code>/26</code> betyr at de 26 første bitene hører til nettverket.</p>
+
+<h2>Hvor mange enheter får plass?</h2>
+
+<p>Med 8 bit får du 2 opphøyd i 8, altså 256 adresser. To av dem kan ikke brukes av enheter:</p>
+
+<ul>
+<li>Den <strong>første</strong> er nettverksadressen, for eksempel <code>192.168.10.0</code>.</li>
+<li>Den <strong>siste</strong> er kringkastingsadressen (broadcast), for eksempel <code>192.168.10.255</code>. Det som sendes dit, går til alle.</li>
+</ul>
+
+<table>
+<thead><tr><th>Prefiks</th><th>Subnettmaske</th><th>Adresser</th><th>Til enheter</th></tr></thead>
+<tbody>
+<tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td>256</td><td>254</td></tr>
+<tr><td><code>/25</code></td><td><code>255.255.255.128</code></td><td>128</td><td>126</td></tr>
+<tr><td><code>/26</code></td><td><code>255.255.255.192</code></td><td>64</td><td>62</td></tr>
+<tr><td><code>/27</code></td><td><code>255.255.255.224</code></td><td>32</td><td>30</td></tr>
+<tr><td><code>/28</code></td><td><code>255.255.255.240</code></td><td>16</td><td>14</td></tr>
+</tbody>
+</table>
+
+<p>Hver gang prefikset øker med én, halveres antallet.</p>
+
+<h2>Regn med Python</h2>
+
+<p>Python har en modul som regner ut subnett. Bytt adressen og kjør på nytt.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Ferdig verktøy for å regne med IP-adresser
+import ipaddress
+
+# /26 betyr at 26 av 32 biter hører til nettet
+nett = ipaddress.ip_network("192.168.10.0/26")
+
+print("Subnettmaske:   ", nett.netmask)
+# Den første adressen er navnet på selve nettet
+print("Nettverksadresse:", nett.network_address)
+# Den siste adressen når alle i nettet
+print("Kringkasting:   ", nett.broadcast_address)
+# De to kan ikke brukes av maskiner, så vi trekker fra 2
+print("Plass til:      ", nett.num_addresses - 2, "enheter")
+</script>
+</div>
+
+<h2>Del et nettverk i fire</h2>
+
+<p>Skolen har <code>192.168.10.0/24</code> og vil ha ett subnett for elever, ett for ansatte, ett for skrivere og ett for gjester. Fire like deler gir <code>/26</code>.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import ipaddress
+
+skole = ipaddress.ip_network("192.168.10.0/24")
+# Hver gruppe får sitt eget nett
+navn = ["Elever", "Ansatte", "Skrivere", "Gjester"]
+
+# Del det store nettet i fire like deler, og sett dem sammen med navnene
+for n, subnett in zip(navn, skole.subnets(new_prefix=26)):
+    # hosts() gir alle adressene som kan brukes
+    enheter = list(subnett.hosts())
+    # [0] er den første, og [-1] er den siste
+    print(f"{n}: {subnett}  fra {enheter[0]} til {enheter[-1]}")
+</script>
+</div>
+
+<h2>Deler i ulik størrelse</h2>
+
+<p>Fire like deler er lett, men sløser. Et skriverhjørne trenger ikke 62 plasser. Da deler du i ulike størrelser (VLSM):</p>
+
+<ol>
+<li>Tell enhetene, og legg til tre: nettverk, kringkasting og <strong>ruteren</strong>.</li>
+<li>Rund opp til 4, 8, 16, 32, 64 eller 128.</li>
+<li>Begynn med den største, og fortsett der den slutter.</li>
+</ol>
+
+<p>Eksempel: 25 enheter og 3 til er 28. Det rundes opp til 32, altså <code>/27</code>. Starter det på <code>.0</code>, går det til <code>.31</code>, og neste kan starte på <code>.32</code>.</p>
+
+<table>
+<thead><tr><th>Maske</th><th>Prefiks</th><th>Den siste gruppa med biter</th></tr></thead>
+<tbody>
+<tr><td><code>255.255.0.0</code></td><td><code>/16</code></td><td>Bare nuller i de to siste</td></tr>
+<tr><td><code>255.255.192.0</code></td><td><code>/18</code></td><td><code>11000000</code> i den tredje</td></tr>
+<tr><td><code>255.255.255.252</code></td><td><code>/30</code></td><td><code>11111100</code>. To plasser, nok til en linje mellom to rutere</td></tr>
+</tbody>
+</table>
+
+<p>Prøv det under press i <a href="zombie.html">Zombieangrepet</a>.</p>
+
+<h2>Hvorfor dele opp?</h2>
+
+<ul>
+<li><strong>Sikkerhet:</strong> Gjester kommer ikke til de ansattes maskiner. Blir én maskin smittet, sprer det seg ikke like lett.</li>
+<li><strong>Orden:</strong> Du ser på adressen hvor enheten hører til.</li>
+<li><strong>Fart:</strong> Kringkasting går bare til enhetene i samme subnett.</li>
+</ul>
+
+<p>Enheter i ulike subnett må gå gjennom en ruter for å snakke sammen. Der kan du bestemme hva som er lov.</p>
+
+<h2>Private adresser</h2>
+
+<p>Disse brukes bare på innsiden, og kan ikke nås direkte fra internett:</p>
+
+<ul>
+<li><code>10.0.0.0/8</code></li>
+<li><code>172.16.0.0/12</code></li>
+<li><code>192.168.0.0/16</code></li>
+</ul>
+
+<p>Ruteren oversetter til en offentlig adresse når trafikken skal ut. Det kalles NAT.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvor mange enheter får plass i et <code>/27</code>-nettverk?</p>
+<ul>
+<li data-rett>30</li>
+<li>32</li>
+<li>27</li>
+<li>62</li>
+</ul>
+<p class="forklaring">32 adresser minus nettverksadressen og kringkastingsadressen.</p>
+</div>
+
+<div class="sporsmal">
+<p>Kan <code>192.168.1.10/24</code> og <code>192.168.2.10/24</code> snakke direkte med hverandre?</p>
+<ul>
+<li data-rett>Nei, de er i ulike nettverk og trenger en ruter</li>
+<li>Ja, fordi begge starter med 192.168</li>
+<li>Ja, fordi siste tall er likt</li>
+<li>Nei, fordi 192.168 er ulovlig</li>
+</ul>
+<p class="forklaring">Med <code>/24</code> er de tre første tallene nettverket, og de er forskjellige.</p>
+</div>
+
+<div class="sporsmal">
+<p>Et klasserom trenger plass til 50 enheter. Hva er det minste nettverket som holder?</p>
+<ul>
+<li data-rett><code>/26</code></li>
+<li><code>/27</code></li>
+<li><code>/25</code></li>
+<li><code>/28</code></li>
+</ul>
+<p class="forklaring"><code>/27</code> har bare plass til 30, mens <code>/26</code> har plass til 62.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>til_tall(biter)</code> som gjør åtte biter om til et tall. <code>til_tall("11000000")</code> skal gi 192.</p>
+<script type="text/plain" class="start">
+# biter er en tekst med åtte tegn, som "11000000"
+def til_tall(biter):
+    
+
+print(til_tall("11000000"))
+</script>
+<script type="text/plain" class="fasit">
+def til_tall(biter):
+    # Verdien til hver plass, fra venstre
+    verdier = [128, 64, 32, 16, 8, 4, 2, 1]
+    summen = 0
+    # zip gir én bit og én verdi om gangen
+    for bit, verdi in zip(biter, verdier):
+        # Bare plassene med 1 skal telles med
+        if bit == "1":
+            summen = summen + verdi
+    return summen
+
+print(til_tall("11000000"))
+</script>
+<script type="text/plain" class="sjekk">
+11000000 gir 192 :: til_tall("11000000") == 192
+11111111 gir 255 :: til_tall("11111111") == 255
+00000000 gir 0 :: til_tall("00000000") == 0
+10101000 gir 168 :: til_tall("10101000") == 168
+</script>
+<p class="hint">Gå gjennom bitene og verdiene 128, 64, 32 og så videre samtidig. Legg til verdien når biten er <code>"1"</code>.</p>
+</div>
+
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>antall_enheter(prefiks)</code> som regner ut hvor mange enheter det er plass til. <code>antall_enheter(24)</code> skal gi 254.</p>
+<script type="text/plain" class="start">
+# prefiks er tallet etter skråstreken, for eksempel 24
+def antall_enheter(prefiks):
+    
+
+print(antall_enheter(24))
+</script>
+<script type="text/plain" class="fasit">
+def antall_enheter(prefiks):
+    # 32 minus prefikset er bitene som er igjen til maskiner. ** betyr «opphøyd i»
+    return 2 ** (32 - prefiks) - 2
+
+print(antall_enheter(24))
+</script>
+<script type="text/plain" class="sjekk">
+/24 gir 254 :: antall_enheter(24) == 254
+/26 gir 62 :: antall_enheter(26) == 62
+/28 gir 14 :: antall_enheter(28) == 14
+</script>
+<p class="hint">En adresse har 32 bit. Det som ikke er nettverk, er til enheter. Opphøyd i skrives <code>**</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sikkerhetstiltak – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Du kan ikke fjerne all risiko, men noen få tiltak stopper det meste.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/tiltak">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Sikkerhetstiltak</h1>
+<p class="ingress">Du kan ikke fjerne all risiko, men noen få tiltak stopper det meste.</p>
+
+<h2>De viktigste tiltakene for deg</h2>
+
+<ol>
+<li><strong>Unike, lange passord.</strong> Bruk en passordhåndterer. En setning med fire tilfeldige ord er bedre enn <code>Sommer2026!</code>.</li>
+<li><strong>Tofaktor (2FA).</strong> Da holder det ikke å kjenne passordet. En app eller passnøkkel er tryggere enn SMS.</li>
+<li><strong>Oppdater.</strong> Oppdateringer tetter hull som angripere allerede kjenner til.</li>
+<li><strong>Sikkerhetskopi.</strong> Det eneste som garantert hjelper mot løsepengevirus og ødelagte disker.</li>
+<li><strong>Lås skjermen</strong> når du går. Windows + L.</li>
+</ol>
+
+<h2>Hvorfor lengde er viktig</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+def muligheter(tegn, lengde):
+    # 26 tegn på 8 plasser gir 26 opphøyd i 8 muligheter
+    return tegn ** lengde
+
+# Et eksempel. Understrekene gjør bare tallet lettere å lese
+forsok_per_sekund = 10_000_000_000
+
+for lengde in [6, 8, 10, 12, 16]:
+    antall = muligheter(26, lengde)
+    # Del på forsøk per sekund, og så på 3600 for å få timer
+    timer = antall / forsok_per_sekund / 3600
+    # , deler opp store tall, og .4f gir fire desimaler
+    print(f"{lengde} små bokstaver: {timer:,.4f} timer")
+</script>
+</div>
+
+<p>Tallene gjelder tilfeldige bokstaver. Vanlige ord og navn gjettes mye raskere. Skriv aldri inn ditt ekte passord i slike tester.</p>
+
+<h2>Sikkerhetskopi: 3-2-1</h2>
+
+<ul>
+<li><strong>3</strong> utgaver av filene</li>
+<li>på <strong>2</strong> ulike typer lagring</li>
+<li>der <strong>1</strong> er et annet sted</li>
+</ul>
+
+<p>Synkronisering er ikke det samme som sikkerhetskopi. Sletter du en fil i OneDrive, blir den slettet overalt. Test også at du klarer å hente filene tilbake.</p>
+
+<h2>Tiltak i en virksomhet</h2>
+
+<p>NSM har samlet rådene sine i <em>Grunnprinsipper for IKT-sikkerhet</em>, i fire deler:</p>
+
+<table>
+<thead><tr><th>Del</th><th>Eksempler</th></tr></thead>
+<tbody>
+<tr><td>Identifisere og kartlegge</td><td>Hvilke enheter, brukere og data har vi?</td></tr>
+<tr><td>Beskytte og opprettholde</td><td>Tilganger, oppdateringer, kryptering, oppdelt nettverk</td></tr>
+<tr><td>Oppdage</td><td>Logger og varsler når noe er unormalt</td></tr>
+<tr><td>Håndtere og gjenopprette</td><td>Plan for hendelser, og sikkerhetskopi som er testet</td></tr>
+</tbody>
+</table>
+
+<h2>Fysisk og logisk sikring</h2>
+
+<table>
+<thead><tr><th></th><th>Fysisk</th><th>Logisk</th></tr></thead>
+<tbody>
+<tr><td>Stopper folk som</td><td>Står utenfor døra</td><td>Sitter ved et tastatur, hvor som helst</td></tr>
+<tr><td>Eksempler</td><td>Lås, adgangskort, alarm, låst rack</td><td>Passord, brannmur, kryptering</td></tr>
+<tr><td>Svikter når</td><td>Noen holder døra oppe</td><td>Noen trykker på en lenke</td></tr>
+</tbody>
+</table>
+
+<p>De må virke sammen. Verdens beste brannmur hjelper ikke hvis noen kan bære ut serveren.</p>
+
+<p><strong>Hvorfor trenger du nøkkel inn, men ikke ut?</strong> Fordi folk må komme seg ut når det brenner. Liv går foran utstyr. En angriper tenker motsatt: Er jeg først inne, er veien fri. Mange nett er også slik. Derfor bør brannmuren se på trafikken <strong>ut</strong> også.</p>
+
+<p>Sikring som plager folk, blir omgått. Må du taste kode tolv ganger om dagen, setter noen en stein i døra. Det er ikke dumme brukere. Det er et dårlig tiltak.</p>
+
+<p>Velg tre tiltak på en kafé med kasse, gjestenett og bakrom. Vurder pris, virkning og hvor plagsomt det er. Lær mer om innlogging i <a href="innlogging.html">Hvem er du? Innlogging</a>.</p>
+
+<p>Tett hullene på en ordentlig dårlig PC i <a href="sikre-pcen.html">Sikre PC-en</a>.</p>
+
+<h2>Velg riktig tiltak</h2>
+
+<p>Et tiltak skal passe til risikoen. Still disse spørsmålene:</p>
+
+<ul>
+<li>Hvilken risiko gjør det mindre?</li>
+<li>Hva koster det i penger og tid?</li>
+<li>Klarer folk å følge det? Må passordet byttes hver måned, blir det gjerne <code>Januar1</code> og <code>Februar1</code>.</li>
+<li>Hvordan vet vi at det virker?</li>
+</ul>
+
+<table>
+<thead><tr><th>Risiko</th><th>Sannsynlighet</th><th>Konsekvens</th><th>Tiltak</th><th>Kontroll</th></tr></thead>
+<tbody>
+<tr><td>Elev-PC blir stjålet</td><td>Middels</td><td>Middels</td><td>Kryptert disk</td><td>Rapport fra MDM hver måned</td></tr>
+<tr><td>Phishing mot ansatte</td><td>Høy</td><td>Høy</td><td>Tofaktor og opplæring</td><td>Øvelse to ganger i året</td></tr>
+<tr><td>Feil fil deles</td><td>Høy</td><td>Middels</td><td>Standard deling er «bare meg»</td><td>Stikkprøver</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilket passord er best?</p>
+<ul>
+<li data-rett><code>kaktus-trapp-fiolin-regn</code></li>
+<li><code>P@ssord1</code></li>
+<li><code>Leah2009</code></li>
+<li><code>Greve123!</code></li>
+</ul>
+<p class="forklaring">Lengde og tilfeldighet slår rare tegn. Lag din egen kombinasjon, og bruk den bare ett sted.</p>
+</div>
+
+<div class="sporsmal">
+<p>Et løsepengevirus krypterer alle filene, også i den synkroniserte mappa. Hva redder deg?</p>
+<ul>
+<li data-rett>En sikkerhetskopi som ikke er koblet til maskinen</li>
+<li>En kraftigere PC</li>
+<li>Tofaktor på e-posten</li>
+<li>Å slå av skjermen</li>
+</ul>
+<p class="forklaring">Er kopien frakoblet eller beskyttet mot endring, når ikke viruset fram til den.</p>
+</div>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Kryptert disk</dt><dd>Stjålet PC</dd>
+<dt>Tofaktor</dt><dd>Passord på avveie</dd>
+<dt>Sikkerhetskopi</dt><dd>Løsepengevirus</dd>
+<dt>Egne subnett</dt><dd>Smitte som sprer seg mellom maskiner</dd>
+</dl>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>er_langt_nok(passord)</code> som returnerer <code>True</code> hvis passordet har minst 14 tegn, og ellers <code>False</code>.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+def er_langt_nok(passord):
+    # len teller tegnene, og sammenligningen gir True eller False
+    return len(passord) >= 14
+
+print(er_langt_nok("kaktus-trapp-fiolin"))
+</script>
+<script type="text/plain" class="sjekk">
+19 tegn gir True :: er_langt_nok("kaktus-trapp-fiolin") is True
+Nøyaktig 14 tegn gir True :: er_langt_nok("a" * 14) is True
+13 tegn gir False :: er_langt_nok("a" * 13) is False
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

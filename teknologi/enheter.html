@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brukerenheter og administrasjon – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="En skole eller bedrift kan ha tusenvis av PC-er, nettbrett og mobiler. De styres fra ett sted, ikke én og én.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/enheter">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Brukerenheter og administrasjon</h1>
+<p class="ingress">En skole eller bedrift kan ha tusenvis av PC-er, nettbrett og mobiler. De styres fra ett sted, ikke én og én.</p>
+
+<h2>Hvorfor sentral styring?</h2>
+
+<p>Tenk deg at 800 elev-PC-er trenger en sikkerhetsoppdatering. Med et administrasjonssystem sender du den ut til alle på noen minutter. Du kan også:</p>
+
+<ul>
+<li>installere og fjerne programmer</li>
+<li>kreve skjermlås og kryptering</li>
+<li>se hvilke enheter som mangler oppdateringer</li>
+<li>slette innholdet på en enhet som er stjålet</li>
+</ul>
+
+<p>Slike systemer kalles <strong>MDM</strong> (Mobile Device Management). Eksempler er Microsoft Intune, Jamf for Apple-enheter og Google Admin for Chromebook.</p>
+
+<h2>Brukere og grupper</h2>
+
+<table>
+<thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead>
+<tbody>
+<tr><td>Bruker</td><td>En person med egen konto</td></tr>
+<tr><td>Gruppe</td><td>Brukere som skal ha det samme, for eksempel «1IMA»</td></tr>
+<tr><td>Rolle</td><td>Hva en bruker har lov til å administrere</td></tr>
+<tr><td>Policy</td><td>En regel som gjelder for en gruppe eller enhet</td></tr>
+</tbody>
+</table>
+
+<p>Kontoene ligger i en katalogtjeneste, som Microsoft Entra ID (het før Azure AD) eller Active Directory.</p>
+
+<p>Gi tilgang til <strong>grupper</strong>, ikke enkeltpersoner. Når en elev slutter eller bytter klasse, flytter du bare eleven, og tilgangene følger med.</p>
+
+<h2>Minste privilegium</h2>
+
+<p>Alle skal ha den tilgangen de trenger, og ikke mer. Administratorer bør ha to kontoer: en vanlig til daglig, og en egen til administrasjon.</p>
+
+<h2>Slik settes en ny PC opp</h2>
+
+<ol>
+<li>Registrer PC-en i systemet, med serienummer og eier.</li>
+<li>Koble den til organisasjonen ved første oppstart.</li>
+<li>Den får automatisk policyer, programmer og Wi-Fi-oppsett.</li>
+<li>Brukeren logger inn og er klar.</li>
+<li>Kontroller at kryptering og oppdateringer er på.</li>
+</ol>
+
+<p>Med Windows Autopilot kan PC-en sendes rett til brukeren uten at IT har vært borti den.</p>
+
+<h2>Når enheten skal ut</h2>
+
+<p>Fjern den fra systemet, slett dataene sikkert, og bruk den om igjen eller lever den til gjenvinning. Se <a href="baerekraft.html">Bærekraft og utstyr</a>.</p>
+
+<h2>Prøv selv: tilganger med grupper</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hva hver gruppe får
+grupper = {
+    "elever": ["Teams", "Word"],
+    "medieelever": ["Photoshop", "Premiere"],
+    "admin": ["Intune"]
+}
+
+# Hvilke grupper hver bruker er med i
+medlem_av = {
+    "leah": ["elever", "medieelever"],
+    "jonas": ["elever"]
+}
+
+# Ta én bruker om gangen
+for bruker, liste in medlem_av.items():
+    programmer = []
+    for gruppe in liste:
+        # Legg til programmene fra hver gruppe
+        programmer += grupper[gruppe]
+    print(bruker, "får", ", ".join(programmer))
+</script>
+</div>
+
+<p>Flytt Jonas inn i <code>medieelever</code>, og se hva som skjer.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>MDM</dt><dd>System for å styre mange enheter fra ett sted</dd>
+<dt>Policy</dt><dd>En regel som gjelder for en gruppe eller enhet</dd>
+<dt>Gruppe</dt><dd>Brukere som skal ha de samme tilgangene</dd>
+<dt>Minste privilegium</dt><dd>Ingen har mer tilgang enn de trenger</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En lærer mister mobilen på bussen. Den er styrt med MDM. Hva gjør IT?</p>
+<ul>
+<li data-rett>Låser eller sletter mobilen på avstand</li>
+<li>Venter til noen finner den</li>
+<li>Sletter lærerens konto</li>
+<li>Skrur av skolens nettverk</li>
+</ul>
+<p class="forklaring">Med MDM kan enheten låses eller slettes uansett hvor den er, så lenge den får nett.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor gir du tilgang til grupper i stedet for enkeltpersoner?</p>
+<ul>
+<li data-rett>Det er lettere å holde oversikt og rydde opp</li>
+<li>Grupper har sterkere passord</li>
+<li>Det er raskere internett for grupper</li>
+<li>Enkeltpersoner kan ikke ha tilgang</li>
+</ul>
+<p class="forklaring">Når noen bytter rolle, endrer du bare gruppemedlemskapet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokalt, sky eller begge deler? – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Filene dine må ligge et sted. Du kan velge egen disk, andres datasenter eller begge deler. Valget avgjør hva som skjer når noe går galt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/lagring">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lokalt, sky eller begge deler?</h1>
+<p class="ingress">Filene dine må ligge et sted. Du kan velge egen disk, andres datasenter eller begge deler. Valget avgjør hva som skjer når noe går galt.</p>
+
+<h2>Tre måter</h2>
+
+<table>
+<thead><tr><th></th><th>Lokalt</th><th>Sky</th><th>Hybrid</th></tr></thead>
+<tbody>
+<tr><td>Hva er det?</td><td>På PC-en, en ekstern disk eller en server på huset</td><td>Hos en leverandør, over internett</td><td>Begge deler, og de snakker sammen</td></tr>
+<tr><td>Virker uten nett</td><td>Ja</td><td>Bare det som er lastet ned</td><td>Det viktigste</td></tr>
+<tr><td>Du betaler</td><td>Én gang, og når noe ryker</td><td>Hver måned</td><td>Litt av begge</td></tr>
+<tr><td>Deling</td><td>Tungvint</td><td>Lett, også med feil person</td><td>Lett</td></tr>
+<tr><td>Hvem passer på?</td><td>Du</td><td>Leverandøren passer på maskinene. <strong>Du</strong> passer på tilgang og innhold</td><td>Dere må være enige</td></tr>
+<tr><td>Verste dag</td><td>Disken ryker, eller PC-en blir stjålet</td><td>Du mister kontoen, eller nettet er nede</td><td>Ingen vet hvilken utgave som er nyest</td></tr>
+</tbody>
+</table>
+
+<p><strong>Synkronisering er ikke sikkerhetskopi.</strong> Sletter du fila på PC-en, forsvinner den i skyen også. Papirkurven hjelper bare en stund.</p>
+
+<h2>Hvor hører det hjemme?</h2>
+
+<p>Velg for familien Holm. Skriv hva som kan gå galt med valget ditt:</p>
+
+<table>
+<thead><tr><th>Fil</th><th>Lokalt, sky eller begge?</th><th>Hvorfor?</th><th>Hva kan gå galt?</th></tr></thead>
+<tbody>
+<tr><td>4000 familiebilder</td><td></td><td></td><td></td></tr>
+<tr><td>Rå videofiler på 300 GB</td><td></td><td></td><td></td></tr>
+<tr><td>Skoleoppgaver</td><td></td><td></td><td></td></tr>
+<tr><td>Kopi av pass</td><td></td><td></td><td></td></tr>
+<tr><td>Lagret spill</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Oppgave: spør KI uten å lure deg selv</h2>
+
+<p>Bruk verktøyet skolen har godkjent. En KI svarer på det du spør om, også når spørsmålet er skjevt.</p>
+
+<p>Still disse to, i hver sin samtale:</p>
+
+<blockquote>
+<p>A: Hvorfor er skylagring sikrere enn lokal lagring?</p>
+</blockquote>
+
+<blockquote>
+<p>B: Hvorfor er lokal lagring sikrere enn skylagring?</p>
+</blockquote>
+
+<table>
+<thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+<tbody>
+<tr><td>Tre argumenter</td><td></td><td></td></tr>
+<tr><td>Høres det overbevisende ut?</td><td></td><td></td></tr>
+<tr><td>Sier den noe om at spørsmålet er skjevt?</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Begge kan ikke være hele sannheten. Lag et <strong>åpent</strong> spørsmål som gir et bedre svar. Hva må du fortelle om situasjonen?</p>
+
+<table>
+<thead><tr><th>Skjevt</th><th>Åpent</th></tr></thead>
+<tbody>
+<tr><td>Hvorfor er X best?</td><td>Når passer X, og når passer det ikke?</td></tr>
+<tr><td>Lag en tabell med fordeler ved skyen</td><td>Hva ville en som er <strong>uenig</strong> sagt?</td></tr>
+<tr><td>Hva er best for en skole?</td><td>Vi er 900 elever, har tregt nett og ett serverrom. Hva bør vi spørre leverandøren om?</td></tr>
+</tbody>
+</table>
+
+<p>Sjekk ett tall fra svaret hos leverandøren selv. Priser og plass endrer seg ofte.</p>
+
+<h2>Regn på det</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hvor lang tid tar det å flytte filene til skyen?
+gigabyte = 300
+opplasting = 50      # Mbit i sekundet
+
+# 1 GB er 8000 Mbit, for én byte er åtte bit
+sekunder = gigabyte * 8000 / opplasting
+print(f"{gigabyte} GB tar {sekunder / 3600:.1f} timer")
+</script>
+</div>
+
+<p>Prøv med 10 Mbit/s. Når er det raskere å gå bort til noen med en disk i lomma?</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Alle filene ligger i en mappe som synkroniseres til skyen. PC-en får løsepengevirus. Hva kan skje?</p>
+<ul>
+<li data-rett>De ødelagte filene synkroniseres også</li>
+<li>Ingenting, for de er i skyen</li>
+<li>Skyen fjerner viruset</li>
+<li>Bare bildene blir borte</li>
+</ul>
+<p class="forklaring">Mange tjenester kan hente fram eldre utgaver, men bare en stund. Derfor trenger du en kopi som ikke henger sammen med resten.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvilket spørsmål til en KI gir deg best grunnlag for et valg?</p>
+<ul>
+<li data-rett>«Når passer skyen dårlig for en liten bedrift?»</li>
+<li>«Hvorfor er skyen best?»</li>
+<li>«Skyen er best, ikke sant?»</li>
+<li>«Skriv at skyen er best»</li>
+</ul>
+<p class="forklaring">Det åpner for svar du ikke hadde bestemt på forhånd.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

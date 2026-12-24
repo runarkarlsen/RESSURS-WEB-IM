@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medier og påvirkning – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Medier former hva vi vet, hva vi snakker om, og hvordan vi ser oss selv og andre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/medier">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Medier og påvirkning</h1>
+<p class="ingress">Medier former hva vi vet, hva vi snakker om, og hvordan vi ser oss selv og andre.</p>
+
+<h2>Hvem velger hva du ser?</h2>
+
+<p>I en avis velger en redaktør. I sosiale medier velger en <strong>algoritme</strong>, og målet er vanligvis at du skal bli værende. Den lærer av det du stopper ved, liker og ser ferdig.</p>
+
+<p>Her er en forenklet utgave. Endre hva brukeren har sett, og se hvordan strømmen endrer seg.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Tittel og tema på hvert innlegg
+innlegg = [
+    ("Fotballmål", "sport"), ("Vafler på 5 min", "mat"),
+    ("Valgdebatt", "nyheter"), ("Treningstips", "sport"),
+    ("Pastaoppskrift", "mat"), ("Straffekonkurranse", "sport"),
+]
+
+# Dette har brukeren sett på før
+har_sett = ["sport", "sport", "mat"]
+
+def poeng(tema):
+    # Jo oftere temaet er sett, jo flere poeng
+    return har_sett.count(tema)
+
+# Sorter etter poeng, høyest først. Slik får du mer av det samme
+for tittel, tema in sorted(innlegg, key=lambda i: poeng(i[1]), reverse=True):
+    print(f"{poeng(tema)} poeng: {tittel}")
+</script>
+</div>
+
+<p>Hvor havnet valgdebatten? Hva skjer hvis brukeren aldri får se den?</p>
+
+<h2>Begreper du bør kunne</h2>
+
+<table>
+<thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead>
+<tbody>
+<tr><td>Ekkokammer</td><td>Du møter mest meninger som ligner dine egne</td></tr>
+<tr><td>Desinformasjon</td><td>Falsk informasjon spredt for å lure</td></tr>
+<tr><td>Feilinformasjon</td><td>Feil som spres uten vond vilje</td></tr>
+<tr><td>Deepfake</td><td>Bilde, lyd eller video der KI får noen til å si eller gjøre noe de ikke har gjort</td></tr>
+<tr><td>Clickbait</td><td>Overskrift som lover mer enn innholdet gir</td></tr>
+<tr><td>Innholdsmarkedsføring</td><td>Reklame som ligner på vanlig innhold. Skal være merket</td></tr>
+</tbody>
+</table>
+
+<h2>Sjekk før du deler</h2>
+
+<ol>
+<li><strong>Stopp.</strong> Ble du sint eller sjokkert? Det er ofte meningen.</li>
+<li><strong>Hvem står bak?</strong> Søk opp avsenderen.</li>
+<li><strong>Hva sier andre?</strong> Finn saken i minst én uavhengig kilde.</li>
+<li><strong>Hvor kommer bildet fra?</strong> Bruk omvendt bildesøk.</li>
+</ol>
+
+<p>Faktisk.no sjekker påstander i norsk offentlighet.</p>
+
+<p>Vil du undersøke din egen strøm? Gjør oppdraget <a href="algoritme.html">Undersøk algoritmen</a>.</p>
+
+<h2>Hvem er vi, og hvem viser vi?</h2>
+
+<p>Vi har mange roller i løpet av en dag. Elias (16) er sønn, keeper, storebror, vikar i butikken og «xX_Elias» i et spill. Han snakker ulikt i alle fem.</p>
+
+<table>
+<thead><tr><th></th><th>Betyr</th><th>Hos Elias</th></tr></thead>
+<tbody>
+<tr><td><strong>Personlig identitet</strong></td><td>Det som gjør deg til deg</td><td>Han tegner når ingen ser på</td></tr>
+<tr><td><strong>Felles identitet</strong></td><td>Det du deler med en gruppe</td><td>Keeperhanskene, og språket i spillet</td></tr>
+</tbody>
+</table>
+
+<p>Medier påvirker begge. Elias følger tre proffe keepere. Han kjøpte de samme hanskene, og begynte å trene på det de viser. Men tegningene legger han aldri ut, for ingen han følger, tegner.</p>
+
+<p>Diskuter Elias, ikke hverandre:</p>
+
+<ol>
+<li>Hvilken rolle blir mest påvirket av det han ser? Hvilken blir minst påvirket?</li>
+<li>Når gjør påvirkningen ham godt?</li>
+<li>Er han en annen i spillet, eller bare en annen <strong>side</strong> av seg selv?</li>
+<li>Hva skulle til for at han viste en tegning?</li>
+</ol>
+
+<h2>Medier og demokrati</h2>
+
+<p>Et demokrati trenger at folk får riktig informasjon og kan diskutere fritt. Teknologi kan hjelpe: Flere kan ytre seg og følge med på de som har makt. Den kan også skade, for eksempel med falske kontoer, målrettet påvirkning og hets som får folk til å trekke seg fra debatten.</p>
+
+<h2>Undersøk egne medievaner</h2>
+
+<p>Se på skjermtiden din for den siste uka:</p>
+
+<ul>
+<li>Hvilke tre apper brukte du mest?</li>
+<li>Hva åpnet du uten egentlig å ville det?</li>
+<li>Hvilke funksjoner i appen holder deg der? (Varsler, evig rulling, «streaks»?)</li>
+<li>Hva ville du endret hvis du laget appen?</li>
+</ul>
+
+<p>Sammenlign med en medelev. Snakk om funnene, ikke om hvem som har mest.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Ekkokammer</dt><dd>Du møter mest meninger som ligner dine egne</dd>
+<dt>Desinformasjon</dt><dd>Falsk informasjon spredt for å lure</dd>
+<dt>Feilinformasjon</dt><dd>Feil som spres uten vond vilje</dd>
+<dt>Deepfake</dt><dd>KI-laget opptak av noe som ikke har skjedd</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du ser en sjokkerende video av en kjent person. Hva gjør du først?</p>
+<ul>
+<li data-rett>Undersøker om troverdige medier omtaler det samme</li>
+<li>Deler den, så andre kan vurdere</li>
+<li>Sjekker hvor mange likerklikk den har</li>
+<li>Leser kommentarene for å se om den er ekte</li>
+</ul>
+<p class="forklaring">Likerklikk og kommentarer sier hvor populær den er, ikke om den er sann.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

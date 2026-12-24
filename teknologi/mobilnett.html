@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobilnett: fra 2G til 5G – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Mobilen din er en radio. Den snakker med en mast i nærheten, og resten av veien går i kabel. Her følger du signalet, og ser hvorfor gamle nett blir slått av.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/mobilnett">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Mobilnett: fra 2G til 5G</h1>
+<p class="ingress">Mobilen din er en radio. Den snakker med en mast i nærheten, og resten av veien går i kabel. Her følger du signalet, og ser hvorfor gamle nett blir slått av.</p>
+
+<h2>Fra lomma til bestemor</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+mobil  ~~~ radio ~~~  basestasjon --- fiber --- operatørens nett --- internett
+</script>
+
+<ol>
+<li>Mobilen finner den <strong>basestasjonen</strong> den hører best. Området rundt den heter en <strong>celle</strong>.</li>
+<li>SIM-kortet eller eSIM-et viser hvem som er kunde.</li>
+<li>Masten sender videre på fiber. Bare den siste biten er trådløs.</li>
+<li>Går du videre, tar neste mast over uten at samtalen brytes.</li>
+</ol>
+
+<p>Er det mange i samme celle, må de dele. Derfor går nettet tregt på konsert, selv om alle har full dekning.</p>
+
+<h2>Generasjonene</h2>
+
+<table>
+<thead><tr><th>Nett</th><th>I Norge</th><th>Nytt</th><th>Hva skjer nå?</th></tr></thead>
+<tbody>
+<tr><td>1G (NMT)</td><td>Fra 1981</td><td>Telefon uten ledning</td><td>Borte</td></tr>
+<tr><td>2G (GSM)</td><td>Fra 1993</td><td>SMS</td><td>Telia stengte i 2025. Telenor stenger 31. desember 2027</td></tr>
+<tr><td>3G</td><td>2000-tallet</td><td>Nett på mobilen</td><td>Stengt i 2021</td></tr>
+<tr><td>4G</td><td>Fra 2009</td><td>Film og videosamtaler</td><td>I bruk</td></tr>
+<tr><td>5G</td><td>Fra 2020</td><td>Mer plass og kortere ventetid</td><td>I bruk, og bygges ut</td></tr>
+</tbody>
+</table>
+
+<p>Datoene for 2G er fra <a href="https://nkom.no/fysiske-nett-og-infrastruktur/vaer-forberedt-til-2g-nettet-stenger">Nkom</a>, som passer på mobil og internett i Norge.</p>
+
+<h3>Når et nett blir slått av</h3>
+
+<p>Det er ikke bare gamle telefoner som bruker 2G. Det gjør også trygghetsalarmer, heiser, biler og varmestyring på hytta.</p>
+
+<p><strong>Oppgave:</strong> Et borettslag har 40 trygghetsalarmer fra 2014 og tre heiser. Styret har ikke hørt om 2027. Skriv en melding på seks setninger: Hva skjer, hva må sjekkes, hvem kan de ringe, og når må det være gjort?</p>
+
+<h2>To måter å sende på</h2>
+
+<table>
+<thead><tr><th></th><th>Linjesvitsjing</th><th>Pakkesvitsjing</th></tr></thead>
+<tbody>
+<tr><td>Som</td><td>En kø der du har reservert hele veien</td><td>Et postkontor med mange små brev</td></tr>
+<tr><td>Fordel</td><td>Jevn kvalitet hele tida</td><td>Mange deler på den samme linja</td></tr>
+<tr><td>Ulempe</td><td>Linja er opptatt også når ingen sier noe</td><td>Pakker kan bli forsinket når det er trangt</td></tr>
+<tr><td>Brukt i</td><td>Gamle telefonsamtaler</td><td>Internett, 4G og 5G</td></tr>
+</tbody>
+</table>
+
+<p>Før hadde vi ett nett for telefon, ett for TV og ett for data. Nå går nesten alt som pakker på internett. Det er billigere, men det gjør oss også sårbare: <strong>Når nettet faller ut, forsvinner alt på en gang.</strong></p>
+
+<h2>Fart, ventetid og frekvens</h2>
+
+<ul>
+<li><strong>Fart</strong> er hvor mye som kommer fram i sekundet. Viktig for film.</li>
+<li><strong>Ventetid</strong> (ping) er hvor lenge det tar før svaret kommer. Viktig for spill.</li>
+<li><strong>Lav frekvens</strong> når langt og går gjennom vegger, men har liten plass.</li>
+<li><strong>Høy frekvens</strong> har stor plass, men stopper lett. Da trengs flere master.</li>
+</ul>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Mål fart og ping tre steder på skolen, og bytt ut tallene
+steder = {"Ute ved gata": (180, 22), "Kantina": (35, 40), "Kjelleren": (3, 95)}
+
+film_gb = 2
+for sted, (mbit, ping) in steder.items():
+    # 1 GB er 8000 megabit
+    minutter = film_gb * 8000 / mbit / 60
+    # Under 50 millisekunder merkes lite i de fleste spill
+    spill = "greit" if ping < 50 else "hakkete"
+    print(f"{sted}: filmen tar {minutter:.0f} minutter, og spill er {spill}")
+</script>
+</div>
+
+<p>Hvorfor er kjelleren verst? Hva kan skolen gjøre med det?</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du har fem streker på mobilen, men på festivalen laster ingenting. Hvorfor?</p>
+<ul>
+<li data-rett>Mange deler på den samme masten</li>
+<li>Mobilen er for gammel</li>
+<li>SIM-kortet er fullt</li>
+<li>Strekene er feil</li>
+</ul>
+<p class="forklaring">Strekene viser hvor godt du hører masten, ikke hvor mange andre som snakker med den.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er en trygghetsalarm fra 2014 et problem i 2028?</p>
+<ul>
+<li data-rett>Den kan være laget for et nett som ikke finnes lenger</li>
+<li>Batteriet er alltid tomt</li>
+<li>Den har for lite minne</li>
+<li>Den er ulovlig</li>
+</ul>
+<p class="forklaring">Utstyr med innebygd mobilkort varer ofte lenger enn nettet det er laget for.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

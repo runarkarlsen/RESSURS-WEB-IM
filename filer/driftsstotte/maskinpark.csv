@@ -1,0 +1,13 @@
+Navn,Rom,LedigProsent,DagerSidenStart,MinneGB,Defender
+GRV-PC-01,Digilab,42,3,16,Running
+GRV-PC-02,Digilab,7,12,16,Running
+GRV-PC-03,Digilab,55,1,16,Running
+GRV-PC-04,Digilab,14,64,8,Running
+GRV-PC-05,Digilab,61,2,16,Stopped
+GRV-PC-06,Bibliotek,100,0,8,Running
+GRV-PC-07,Bibliotek,33,9,8,Running
+GRV-PC-08,Bibliotek,9,41,8,Running
+GRV-PC-09,Studio,2,5,32,Running
+GRV-PC-10,Studio,28,118,32,Running
+GRV-PC-11,Studio,71,4,32,Running
+GRV-PC-12,Resepsjon,15,6,8,Running

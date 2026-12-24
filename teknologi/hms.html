@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMS og dokumentasjon – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="HMS betyr helse, miljø og sikkerhet. Målet er at alle kommer like hele hjem.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/hms">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>HMS og dokumentasjon</h1>
+<p class="ingress">HMS betyr helse, miljø og sikkerhet. Målet er at alle kommer like hele hjem.</p>
+
+<h2>Farer på IM-linja</h2>
+
+<table>
+<thead><tr><th>Fare</th><th>Hva kan skje</th><th>Tiltak</th></tr></thead>
+<tbody>
+<tr><td>Kabler på gulvet</td><td>Noen snubler</td><td>Teip eller kabelbro</td></tr>
+<tr><td>Lys og stativer</td><td>Velter, blir varmt</td><td>Sandsekker, hansker, la lampene kjøle seg</td></tr>
+<tr><td>Tunge løft</td><td>Ryggskade</td><td>Løft med beina, vær to</td></tr>
+<tr><td>Strøm</td><td>Støt, brann</td><td>Trekk ut støpselet før du åpner utstyr. Ikke koble skjøteledninger i rekke</td></tr>
+<tr><td>Høy lyd</td><td>Varig hørselsskade</td><td>Hørselvern og pauser</td></tr>
+<tr><td>Mye sitting</td><td>Vond nakke og skulder</td><td>Bevegelse og riktig innstilt plass</td></tr>
+<tr><td>Arbeid i høyden</td><td>Fall</td><td>Godkjent stige, og en som holder</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Strømforsyninger og gamle bilderørsskjermer</strong> Ikke åpne dem. De kan gi farlig støt lenge etter at støpselet er trukket ut.</p></div>
+
+<h2>God arbeidsplass</h2>
+
+<ul>
+<li>Føttene i gulvet, og albuene omtrent 90 grader</li>
+<li>Toppen av skjermen rundt øyehøyde, en armlengde unna</li>
+<li>Skjermen på tvers av vinduet, så du slipper gjenskinn</li>
+<li>Se langt bort noen sekunder med jevne mellomrom, og reis deg minst én gang i timen</li>
+</ul>
+
+<h2>Risikovurdering</h2>
+
+<p>Før et opptak eller en rigg tenker dere gjennom:</p>
+
+<ol>
+<li>Hva kan gå galt?</li>
+<li>Hvor sannsynlig er det, og hvor alvorlig blir det?</li>
+<li>Hva gjør vi for å hindre det?</li>
+<li>Hva gjør vi hvis det skjer likevel?</li>
+</ol>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hva som kan skje, sannsynlighet og konsekvens
+farer = [
+    ("Snuble i kabel", 4, 2),
+    ("Lampe velter", 2, 4),
+    ("Tomt batteri", 3, 1),
+]
+
+for navn, sannsynlighet, konsekvens in farer:
+    # Risiko er sannsynlighet ganger konsekvens
+    risiko = sannsynlighet * konsekvens
+    # To spørsmål på samme linje: først høy, så middels, ellers lav
+    niva = "HØY" if risiko >= 12 else "MIDDELS" if risiko >= 6 else "LAV"
+    print(f"{navn}: {risiko} ({niva})")
+</script>
+</div>
+
+<p>Tallene går fra 1 til 5. En sjelden, men svært alvorlig fare trenger tiltak selv om summen er lav.</p>
+
+<h2>Hvem har ansvaret?</h2>
+
+<table>
+<thead><tr><th>Hvem</th><th>Ansvar</th></tr></thead>
+<tbody>
+<tr><td>Arbeidsgiver</td><td>Har <strong>hovedansvaret</strong> for at jobben er trygg, også på hjemmekontor</td></tr>
+<tr><td>Ansatte</td><td>Følger reglene, bruker utstyret og sier fra</td></tr>
+<tr><td>Verneombud</td><td>Valgt av de ansatte. Passer på at HMS blir tatt på alvor, og kan stanse arbeid som er livsfarlig</td></tr>
+</tbody>
+</table>
+
+<p>Mer om dette står hos <a href="https://www.arbeidstilsynet.no/">Arbeidstilsynet</a>.</p>
+
+<p>HMS er også det du <strong>ikke</strong> ser: stress, ensomhet og beskjeder klokka elleve om kvelden.</p>
+
+<p><strong>Oppgave:</strong> Amir jobber med IT-support hjemmefra. Han sitter ved kjøkkenbordet med bærbar PC, svarer på chat hele kvelden og har ikke snakket med en kollega på fire dager. Finn fire ting som kan gå galt. Hva kan Amir gjøre, og hva må sjefen gjøre?</p>
+
+<h2>Dokumenter</h2>
+
+<p>Skriv ned hva dere vurderte, hvilke tiltak dere valgte, og hvem som har ansvaret. Skjer det noe, eller <strong>nesten</strong> skjer noe, skriver dere en avviksmelding. Den er ikke for å fordele skyld, men for at det ikke skal skje igjen.</p>
+
+<p>En god avviksmelding forteller: Hva skjedde? Hvor og når? Hva var årsaken? Hva gjør vi for å unngå det?</p>
+
+<h2>Hvis ulykken er ute</h2>
+
+<ol>
+<li>Sikre stedet, så ingen flere blir skadet. Bryt strømmen før du rører en som har fått støt.</li>
+<li>Ring 113 ved alvorlig skade. 110 er brann og 112 er politi.</li>
+<li>Gi førstehjelp, og hent en voksen.</li>
+</ol>
+
+<p>Den som har fått strøm gjennom kroppen, skal til lege, også om alt kjennes fint.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En lampe velter, men ingen blir skadet. Hva gjør dere?</p>
+<ul>
+<li data-rett>Skriver en avviksmelding og retter årsaken</li>
+<li>Ingenting, for det gikk bra</li>
+<li>Finner ut hvem som skal få skylda</li>
+<li>Slutter å bruke lamper</li>
+</ul>
+<p class="forklaring">Nestenulykker er gratis lærdom. Neste gang står det kanskje noen der.</p>
+</div>
+
+<div class="sporsmal">
+<p>En medelev holder i en strømførende ledning og klarer ikke å slippe. Hva gjør du først?</p>
+<ul>
+<li data-rett>Bryter strømmen</li>
+<li>Drar eleven løs med hendene</li>
+<li>Heller vann på ledningen</li>
+<li>Løper etter læreren</li>
+</ul>
+<p class="forklaring">Rører du eleven, kan du få støt selv. Bryt strømmen, ring 113 og gi førstehjelp.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

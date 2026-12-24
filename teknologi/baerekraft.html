@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bærekraft og utstyr – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Digitalt er ikke det samme som miljøvennlig. Utstyr må lages, bruke strøm og til slutt bli tatt hånd om.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/baerekraft">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Bærekraft og utstyr</h1>
+<p class="ingress">Digitalt er ikke det samme som miljøvennlig. Utstyr må lages, bruke strøm og til slutt bli tatt hånd om.</p>
+
+<h2>Livsløpet til en PC</h2>
+
+<ol>
+<li><strong>Råvarer:</strong> Metaller hentes ut, ofte med store inngrep i naturen og noen ganger under dårlige arbeidsforhold.</li>
+<li><strong>Produksjon og frakt:</strong> For en bærbar PC er dette vanligvis den største delen av klimaavtrykket.</li>
+<li><strong>Bruk:</strong> Strøm til enheten, nettet og datasentrene.</li>
+<li><strong>Avhending:</strong> Ombruk, reparasjon eller gjenvinning.</li>
+</ol>
+
+<p>Fordi så mye av utslippet skjer før du åpner esken, er det viktigste du kan gjøre å <strong>bruke utstyret lenger</strong>.</p>
+
+<h2>Regn på det</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Oppdiktede, men realistiske tall for en bærbar PC
+produksjon = 250   # kg CO2
+strom_per_aar = 10 # kg CO2
+
+for aar in [2, 4, 6]:
+    per_aar = produksjon / aar + strom_per_aar
+    print(f"Brukt i {aar} år: {per_aar:.0f} kg CO2 per år")
+</script>
+</div>
+
+<h2>Når du kjøper</h2>
+
+<ul>
+<li>Trenger vi det, eller kan vi låne, reparere eller kjøpe brukt?</li>
+<li>Kan det repareres og oppgraderes? Kan batteriet byttes?</li>
+<li>Hvor lenge får det sikkerhetsoppdateringer?</li>
+<li>Har det miljømerking, som Svanemerket, TCO Certified eller EPEAT?</li>
+<li>Hva koster det over hele levetiden, ikke bare i butikken?</li>
+</ul>
+
+<h2>Når du drifter</h2>
+
+<ul>
+<li>La skjermer og PC-er gå i dvale.</li>
+<li>Slå av utstyr i studio når dere er ferdige.</li>
+<li>Rydd i lagring. Gamle videofiler i skyen bruker også strøm.</li>
+<li>Lag lette nettsider: mindre bilder og ingen video som starter av seg selv.</li>
+</ul>
+
+<h2>Når det skal ut</h2>
+
+<ol>
+<li>Ta sikkerhetskopi.</li>
+<li><strong>Slett dataene sikkert.</strong> Å legge filer i papirkurven er ikke nok.</li>
+<li>Kan noen andre bruke det?</li>
+<li>Lever resten som EE-avfall. Butikker som selger slikt utstyr, tar imot tilsvarende varer gratis.</li>
+</ol>
+
+<div class="obs"><p><strong>Litiumbatterier kan ta fyr</strong> Et bulende eller skadet batteri skal ikke lades, stikkes hull på eller kastes i restavfallet. Lever det til gjenvinningsstasjonen, og si fra om at det er skadet.</p></div>
+
+<h2>Hjelper eller skader teknologien naturen?</h2>
+
+<p>Naturen gir oss ting vi sjelden betaler for: mat og vann, vern mot flom, bier som får epler til å vokse, og et sted å gå tur. Teknologi kan virke begge veier:</p>
+
+<table>
+<thead><tr><th>Teknologi</th><th>Hjelper</th><th>Skader</th></tr></thead>
+<tbody>
+<tr><td>Vindturbiner</td><td>Strøm uten utslipp når de går</td><td>Veier og inngrep i naturen</td></tr>
+<tr><td>Droner og sensorer</td><td>Finner skogbrann og teller dyr</td><td>Må lages, lades og kastes</td></tr>
+<tr><td>Nettbutikk</td><td>Færre bilturer til butikken</td><td>Mer kjøp, flere returer</td></tr>
+</tbody>
+</table>
+
+<p>Velg én påstand, og finn det beste argumentet <strong>for</strong> og <strong>mot</strong>:</p>
+
+<ul>
+<li>Teknologi er nødvendig for å redde naturen.</li>
+<li>Teknologi skaper flere problemer for naturen enn den løser.</li>
+<li>Vi kan ikke både kjøpe stadig mer og ta vare på kloden.</li>
+</ul>
+
+<p>Bytt så side med en medelev. Hvilket argument var vanskeligst å svare på? Mål selv i <a href="stromjakt.html">Strømjakten</a>.</p>
+
+<h2>Fra linje til ring</h2>
+
+<table>
+<thead><tr><th>Lineært</th><th>Sirkulært</th></tr></thead>
+<tbody>
+<tr><td>Hente ut, lage, bruke, kaste</td><td>Bruke lenge, reparere, selge videre, og først til slutt gjenvinne</td></tr>
+<tr><td>Ny modell hvert år</td><td>Deler som kan byttes</td></tr>
+<tr><td>Du eier</td><td>Du kan leie eller dele</td></tr>
+</tbody>
+</table>
+
+<p>Sett tiltakene i riktig rekkefølge, fra best til dårligst for miljøet: <strong>gjenvinne, bruke lenger, reparere, la være å kjøpe, gi bort</strong>. Er dere enige?</p>
+
+<h3>Kan alt vokse?</h3>
+
+<p>Folk som kan mye om økonomi og miljø, er uenige om dette. Les begge før du mener noe:</p>
+
+<table>
+<thead><tr><th>De som sier ja</th><th>De som sier nei</th></tr></thead>
+<tbody>
+<tr><td>Ny teknologi gjør at vi kan lage mer med mindre. Noen land har økt verdiskapingen og kuttet utslipp samtidig</td><td>Kuttene går for sakte, og råvarer og natur har en grense</td></tr>
+<tr><td>Vekst betaler for skole, helse og omstilling</td><td>Mer kjøp gir ikke alltid bedre liv, og regningen havner andre steder</td></tr>
+</tbody>
+</table>
+
+<p>Hva slags tall ville du trengt for å avgjøre hvem som har mest rett? Hvordan ble vi så avhengige av teknologien? Se <a href="revolusjoner.html">Fire revolusjoner</a>.</p>
+
+<h2>Oppgave: vurder et innkjøp</h2>
+
+<p>Klassen skal ha ti nye PC-er. Sammenlign nye og brukte. Lag en tabell med pris, forventet levetid, oppdateringer og miljø, og skriv en anbefaling på fem setninger.</p>
+
+<p>Følg et produkt hele veien i <a href="reisen.html">Fra gruve til skuff</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva reduserer vanligvis klimaavtrykket fra en bærbar PC mest?</p>
+<ul>
+<li data-rett>Å bruke den noen år lenger</li>
+<li>Å bytte til mørk bakgrunn</li>
+<li>Å slette gamle e-poster</li>
+<li>Å kjøpe ny modell som bruker mindre strøm</li>
+</ul>
+<p class="forklaring">Produksjonen er den største delen, så flere år å fordele den på betyr mest.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva må skje før en brukt PC gis bort?</p>
+<ul>
+<li data-rett>Dataene må slettes sikkert</li>
+<li>Den må males</li>
+<li>Den må ha ny skjerm</li>
+<li>Den må være eldre enn ti år</li>
+</ul>
+<p class="forklaring">Slettede filer kan ofte hentes tilbake hvis disken ikke er kryptert eller skikkelig slettet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

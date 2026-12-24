@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra tannhjul til kvantebiter – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="«Computer» var en gang et yrke. Folk satt med papir og regnet. Følg veien derfra til maskiner som regner med naturens minste deler, og lær å avsløre skrytet underveis.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/kvante">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Fra tannhjul til kvantebiter</h1>
+<p class="ingress">«Computer» var en gang et yrke. Folk satt med papir og regnet. Følg veien derfra til maskiner som regner med naturens minste deler, og lær å avsløre skrytet underveis.</p>
+
+<h2>Veien hit</h2>
+
+<table>
+<thead><tr><th>Når</th><th>Hva</th><th>Hvorfor det betydde noe</th></tr></thead>
+<tbody>
+<tr><td>1843</td><td>Ada Lovelace beskriver hvordan Charles Babbages maskin kan regne ut en tallrekke</td><td>Hun så at en maskin kunne behandle mer enn tall, for eksempel musikk</td></tr>
+<tr><td>1936</td><td>Alan Turing beskriver en tenkt maskin som kan følge enhver oppskrift</td><td>Én maskin kan gjøre alt, hvis du bytter program</td></tr>
+<tr><td>1943–1944</td><td>Colossus knekker tyske koder. Ingeniøren Tommy Flowers bygget den med radiorør</td><td>Elektronikk var raskere enn tannhjul</td></tr>
+<tr><td>1947</td><td>Transistoren</td><td>Samme jobb som radiorøret, men liten, kald og billig</td></tr>
+<tr><td>1971</td><td>Intel 4004</td><td>En hel prosessor på én brikke</td></tr>
+<tr><td>1973</td><td>Kjeller i Norge kobles til ARPANET</td><td>Nettet krysser havet</td></tr>
+<tr><td>1991</td><td>World Wide Web blir åpnet for alle</td><td>Vanlige folk kan bruke nettet</td></tr>
+</tbody>
+</table>
+
+<p>Var Lovelace verdens første programmerer? Mange sier det. Andre peker på at Babbage hadde laget lignende oppskrifter før henne. «Den første» er nesten alltid et spørsmål om hvordan du definerer ordet.</p>
+
+<h2>Moores lov</h2>
+
+<p>I 1965 så Gordon Moore at antall transistorer på en brikke doblet seg hvert år. I 1975 justerte han det til annethvert år. Det er ingen naturlov, men et mønster som bransjen har strevd for å holde.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Intel 4004 hadde 2300 transistorer i 1971. Lag funksjonen <code>transistorer(ar)</code>, som regner ut hvor mange en brikke har når tallet dobles annethvert år.</p>
+<script type="text/plain" class="start">
+# moore: 2300 transistorer i 1971, dobbelt så mange annethvert år
+def transistorer(ar):
+    
+
+print(transistorer(1973))
+</script>
+<script type="text/plain" class="fasit">
+# moore: 2300 transistorer i 1971, dobbelt så mange annethvert år
+def transistorer(ar):
+    # Hvor mange ganger har tallet rukket å doble seg?
+    doblinger = (ar - 1971) / 2
+    # ** er «opphøyd i». 2 ** 3 er 2 · 2 · 2
+    return 2300 * 2 ** doblinger
+
+print(transistorer(1973))
+</script>
+<script type="text/plain" class="sjekk">
+1971 gir 2300 :: transistorer(1971) == 2300
+1973 gir det dobbelte :: transistorer(1973) == 4600
+1991 gir ti doblinger :: transistorer(1991) == 2300 * 1024
+</script>
+<p class="hint">Trekk 1971 fra årstallet, og del på 2. Da får du antall doblinger. Bruk <code>**</code>.</p>
+</div>
+
+<p>Prøv med 2021. Svaret blir 77 milliarder. En av de største brikkene i en bærbar PC det året hadde 57 milliarder. Ganske bra spådd over femti år!</p>
+
+<p>Nå går det saktere. Delene er blitt så små at strømmen lekker gjennom, og varmen må bort. Derfor bygger produsentene i høyden, og lager egne brikker til KI og bilde.</p>
+
+<h2>Kvantebiten</h2>
+
+<p>En vanlig <strong>bit</strong> er 0 eller 1. En <strong>kvantebit</strong> (qubit) kan være i en blanding av begge, helt til du måler den. Da får du bare ett svar. Blandingen heter <strong>superposisjon</strong>.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# kvantebit: mål den samme blandingen mange ganger
+import random
+
+# Sjansen for å få 1. Prøv 0, 0.2, 0.5 og 1
+sjanse_for_1 = 0.5
+
+def mal():
+    # Å måle ødelegger blandingen. Igjen står en vanlig 0 eller 1
+    return 1 if random.random() < sjanse_for_1 else 0
+
+svar = [mal() for _ in range(1000)]
+print("Første ti:", svar[:10])
+print("Antall 1-ere av 1000:", sum(svar))
+
+# Hvor mange tall trengs for å beskrive n kvantebiter på en vanlig PC?
+for n in (2, 10, 50, 300):
+    print(n, "kvantebiter:", f"{2 ** n:.0e}", "tall")
+</script>
+</div>
+
+<p>Dette er en <strong>etterligning</strong>. En ekte kvantebit kan mer: Blandinger kan forsterke eller slette hverandre, omtrent som bølger. Det er slik kvantedatamaskiner får riktig svar til å bli mer sannsynlig enn de gale.</p>
+
+<p>Nederst ser du hvorfor vanlige maskiner sliter med å etterligne dem. For 300 kvantebiter trengs flere tall enn det finnes atomer i det synlige universet.</p>
+
+<table>
+<thead><tr><th></th><th>Vanlig datamaskin</th><th>Kvantedatamaskin</th></tr></thead>
+<tbody>
+<tr><td>Minste del</td><td>Bit</td><td>Kvantebit</td></tr>
+<tr><td>Best til</td><td>Nesten alt du gjør</td><td>Noen få, spesielle regnestykker, som molekyler og store tall</td></tr>
+<tr><td>Temperatur</td><td>Romtemperatur</td><td>Mange må kjøles til nær det absolutte nullpunkt</td></tr>
+<tr><td>Største problem</td><td>Varme</td><td>Støy. Den minste forstyrrelse gir feil</td></tr>
+</tbody>
+</table>
+
+<p>Du får altså ikke raskere spill eller nett med en kvantedatamaskin.</p>
+
+<h2>Hvorfor bryr IT-folk seg?</h2>
+
+<p>Mye av krypteringen på nettet bygger på at det er lett å gange to store primtall, men svært vanskelig å gå baklengs:</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# primtall: finn de to tallene som ble ganget sammen
+def finn_faktor(tall):
+    forsok = 0
+    prov = 2
+    while prov * prov <= tall:
+        forsok += 1
+        # % gir resten. Er den 0, går det opp
+        if tall % prov == 0:
+            return prov, tall // prov, forsok
+        prov += 1
+    return tall, 1, forsok
+
+for tall in (15, 3233, 10007 * 10009, 1000003 * 1000033):
+    a, b, forsok = finn_faktor(tall)
+    print(f"{tall} = {a} · {b}   ({forsok} forsøk)")
+</script>
+</div>
+
+<p>Ekte nøkler har over 600 sifre. Ingen vanlig maskin klarer dem slik. En stor nok kvantedatamaskin kan, med en metode som heter <strong>Shors algoritme</strong>. En slik maskin finnes ikke i dag, så vidt noen har fortalt.</p>
+
+<p>Hvorfor haster det da? Fordi noen kan <strong>lagre kryptert trafikk nå, og åpne den senere</strong>. Helseopplysninger skal være hemmelige i flere tiår.</p>
+
+<p>Løsningen er <strong>kvantesikker kryptering</strong>, som kjører på helt vanlige maskiner. I desember 2026 la regjeringen fram <a href="https://www.regjeringen.no/no/aktuelt/vi-ma-forsterke-it-sikkerhetssystemene-vare-lanserer-veikart-for-overgang-til-kvantesikker-kryptografi/id3197178/">et veikart</a> fra NSM. Der står det at virksomheter skal ha en plan i løpet av 2027. Først må de vurdere risikoen, og lage en liste over hvor de bruker kryptering. Den lista er en jobb for driftsfolk.</p>
+
+<h2>Avslør skrytet</h2>
+
+<p>Disse påstandene er vanlige i presentasjoner, særlig når en KI har laget dem. Tre er riktige. Finn dem, og rett resten:</p>
+
+<table>
+<thead><tr><th>Påstand</th><th>Riktig, feil eller halvveis?</th><th>Kilde og rettelse</th></tr></thead>
+<tbody>
+<tr><td>1. Alan Turing bygget Colossus</td><td></td><td></td></tr>
+<tr><td>2. En kvantebit blir til en vanlig 0 eller 1 når du måler den</td><td></td><td></td></tr>
+<tr><td>3. Kvantedatamaskiner knekker all kryptering på sekunder</td><td></td><td></td></tr>
+<tr><td>4. I 2019 løste Google på 200 sekunder noe som ville tatt en superdatamaskin 10 000 år</td><td></td><td></td></tr>
+<tr><td>5. World Wide Web og internett er to forskjellige ting</td><td></td><td></td></tr>
+<tr><td>6. Kvantedatamaskiner prøver alle svar samtidig, og velger det riktige</td><td></td><td></td></tr>
+<tr><td>7. Med sammenfiltrede partikler kan vi sende meldinger raskere enn lyset</td><td></td><td></td></tr>
+<tr><td>8. «Computer» var først en stillingstittel for mennesker</td><td></td><td></td></tr>
+<tr><td>9. Moore sa i 1965 at tallet dobles annethvert år</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p><strong>Hint til nummer 4:</strong> Hva svarte konkurrenten IBM bare noen dager senere? Hvem tjener på hvert av tallene?</p>
+
+<p>Skriv til slutt tre setninger: Hvordan kan en tekst være godt skrevet, ha fine bilder og likevel ta feil?</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Bit</dt><dd>Er enten 0 eller 1</dd>
+<dt>Superposisjon</dt><dd>En blanding av 0 og 1, før måling</dd>
+<dt>Shors algoritme</dt><dd>Finner primtallene i et stort tall</dd>
+<dt>Kvantesikker kryptering</dt><dd>Kjører på vanlige maskiner, og skal tåle framtidens</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor må sykehus tenke på kvantedatamaskiner allerede nå?</p>
+<ul>
+<li data-rett>Noen kan lagre kryptert trafikk i dag, og åpne den senere</li>
+<li>Sykehusene skal kjøpe kvantedatamaskiner til sengepostene</li>
+<li>Dagens kryptering er allerede knekt</li>
+<li>Kvantebiter er farlige for pasienter</li>
+</ul>
+<p class="forklaring">Spørsmålet er hvor lenge noe må være hemmelig, ikke bare om det er trygt i dag.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

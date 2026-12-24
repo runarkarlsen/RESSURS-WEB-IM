@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Ditt første nettverk – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Tre PC-er, én switch og én ruter. Du bygger ditt første nettverk i Packet Tracer, og så finner du feilene en annen har lagt inn.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/lab-nett">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Ditt første nettverk</h1>
+<p class="ingress">Tre PC-er, én switch og én ruter. Du bygger ditt første nettverk i Packet Tracer, og så finner du feilene en annen har lagt inn.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, og to og to i del 5</dd></div>
+<div><dt>Les først</dt><dd><a href="nettverk.html">Datanettverk</a>, <a href="subnett.html">IP-adresser og subnett</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer. Det er gratis, men krever en konto. Spør læreren først</dd></div>
+<div><dt>Lever</dt><dd><code>.pkt</code>-fil, tabellen og feilloggen</dd></div>
+</dl>
+
+<h2>Del 1: Tegn og planlegg</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+PC0 --- Fa0/1 \
+PC1 --- Fa0/2  [switch] Fa0/24 --- G0/0 [ruter]
+PC2 --- Fa0/3 /
+</script>
+
+<table>
+<thead><tr><th>Enhet</th><th>IP-adresse</th><th>Maske</th><th>Gateway</th></tr></thead>
+<tbody>
+<tr><td>Ruter</td><td><code>192.168.1.1</code></td><td><code>255.255.255.0</code></td><td>Ingen</td></tr>
+<tr><td>PC0</td><td><code>192.168.1.10</code></td><td></td><td></td></tr>
+<tr><td>PC1</td><td><code>192.168.1.11</code></td><td></td><td></td></tr>
+<tr><td>PC2</td><td><code>192.168.1.12</code></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Fyll ut resten før du åpner programmet.</p>
+
+<h2>Del 2: Bygg</h2>
+
+<ol>
+<li>Dra inn en ruter (1941), en switch (2960) og tre PC-er.</li>
+<li>Velg <strong>Copper Straight-Through</strong>, og koble etter tegningen.</li>
+<li>Vent til prikkene ved switchen blir grønne. Mellom switch og ruter er de røde. Hvorfor?</li>
+</ol>
+
+<h2>Del 3: Sett opp</h2>
+
+<p>På hver PC: Desktop, IP Configuration. Skriv inn tabellen din.</p>
+
+<p>På ruteren, fanen CLI. Svar <code>no</code> hvis den spør om oppsett. Skriv én linje om gangen:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+enable
+configure terminal
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+end
+copy running-config startup-config
+</script>
+
+<table>
+<thead><tr><th>Linje</th><th>Hva gjør den?</th></tr></thead>
+<tbody>
+<tr><td><code>enable</code></td><td>Gir deg lov til å gjøre mer enn å se</td></tr>
+<tr><td><code>configure terminal</code></td><td>Åpner for endringer</td></tr>
+<tr><td><code>interface …</code></td><td>Velger hvilken port du skal stille inn</td></tr>
+<tr><td><code>no shutdown</code></td><td>Slår porten <strong>på</strong>. På rutere er den av fra starten</td></tr>
+<tr><td><code>end</code></td><td>Tar deg helt ut igjen</td></tr>
+<tr><td><code>copy …</code></td><td>Lagrer, så oppsettet overlever en omstart</td></tr>
+</tbody>
+</table>
+
+<p>Se på tegnet foran markøren. <code>&gt;</code> betyr bare se, <code>#</code> betyr administrator, og <code>(config)#</code> betyr at du endrer.</p>
+
+<h2>Del 4: Test</h2>
+
+<p>Fra PC0, Command Prompt:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Når du naboen, og når du ruteren?
+ping 192.168.1.11
+ping 192.168.1.1
+# Hvem har PC-en snakket med? Se på MAC-adressene
+arp -a
+</script>
+
+<p>Den første pingen mister gjerne én pakke. Bytt til <strong>Simulation</strong> nederst til høyre, og send en ping til. Hva må PC0 spørre om før den kan sende?</p>
+
+<p><strong>Gjett først:</strong> Slå av ruteren. Når PC0 fortsatt PC1? Prøv. Hva sier det om hvem som trenger ruteren?</p>
+
+<h2>Del 5: Lag feil for hverandre</h2>
+
+<p>Lagre en kopi. Legg inn <strong>to</strong> feil, og bytt med en annen. Forslag: feil maske, feil gateway, to like adresser, kabel i feil port, <code>shutdown</code> på ruteren.</p>
+
+<table>
+<thead><tr><th>Hva virker ikke?</th><th>Hva testet jeg?</th><th>Hva var feilen?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>En feil gateway merkes ikke når du pinger naboen. Hvorfor ikke? Når merkes den?</p>
+
+<p>Hva skjer når det er <strong>flere</strong> rutere, og en kabel ryker? Prøv <a href="../drift/lab-reservevei.html">Lab: Reserveveien</a>.</p>
+
+<p>Klar for mer? Fortsett med <a href="../drift/segmentering.html">VLAN og segmenterte nettverk</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>PC0 når PC1, men ingen når ruteren. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Om porten på ruteren er slått på</li>
+<li>Om PC0 har strøm</li>
+<li>Om skjermen er riktig stilt</li>
+<li>Om PC1 har riktig navn</li>
+</ul>
+<p class="forklaring">Porten på en ruter er av til du skriver <code>no shutdown</code>.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skriver <code>copy running-config startup-config</code>, og får feilmelding. Foran markøren står det <code>(config)#</code>. Hva nå?</p>
+<ul>
+<li data-rett>Skriver <code>end</code> først</li>
+<li>Skriver kommandoen med store bokstaver</li>
+<li>Slår av ruteren</li>
+<li>Bytter kabel</li>
+</ul>
+<p class="forklaring">Kommandoen hører til i <code>#</code>, ikke inne i oppsettet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

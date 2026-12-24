@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ny teknologi og nye uttrykk – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Ny teknologi gir nye måter å fortelle og oppleve på. Spørsmålet er alltid: Hva tilfører den?">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/opplevelser">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Ny teknologi og nye uttrykk</h1>
+<p class="ingress">Ny teknologi gir nye måter å fortelle og oppleve på. Spørsmålet er alltid: Hva tilfører den?</p>
+
+<h2>Oversikt</h2>
+
+<table>
+<thead><tr><th>Teknologi</th><th>Hva det er</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>VR</td><td>Du er helt inne i en digital verden</td><td>Gå rundt i en vikingby</td></tr>
+<tr><td>AR</td><td>Digitale ting legges oppå virkeligheten</td><td>Se sofaen i stua før du kjøper den</td></tr>
+<tr><td>360-video</td><td>Du ser deg rundt, men kan ikke gå</td><td>Stå på scenen under en konsert</td></tr>
+<tr><td>Interaktiv film</td><td>Publikum velger hva som skjer</td><td>Historie med flere slutter</td></tr>
+<tr><td>Projeksjon</td><td>Bilder tilpasses en bygning eller scene</td><td>Lysshow på en fasade</td></tr>
+<tr><td>Generativ KI</td><td>Lager tekst, bilde, lyd og video ut fra beskrivelser</td><td>Konseptskisser</td></tr>
+<tr><td>Sensorer</td><td>Omgivelsene reagerer på deg</td><td>Lyd som endrer seg når du beveger deg</td></tr>
+</tbody>
+</table>
+
+<h2>Teknologi skal ha en grunn</h2>
+
+<p>Spør deg selv:</p>
+
+<ul>
+<li>Hva kan publikum føle, forstå eller gjøre her som de ikke kan i en vanlig video?</li>
+<li>Hvem blir utestengt? VR kan gi kvalme, og ikke alle kan bruke hendene eller se.</li>
+<li>Hva koster det, og hvor lenge varer det?</li>
+</ul>
+
+<h2>Prøv: en liten interaktiv opplevelse</h2>
+
+<p>Flytt musa eller fingeren over flaten. Dette er 15 linjer kode.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- Utseendet: en mørk flate, og runde lys som kan vokse og blekne -->
+<style>
+    body { margin: 0; }
+    #flate { height: 260px; background: #15233b; position: relative; overflow: hidden; touch-action: none; }
+    .lys { position: absolute; width: 40px; height: 40px; border-radius: 50%; transition: transform 1s, opacity 1s; }
+</style>
+<div id="flate"></div>
+<!-- Alt her handler om å lage lys der pekeren er -->
+<script>
+    const flate = document.querySelector("#flate");
+    // Kjøres hver gang musa eller fingeren flytter seg
+    flate.addEventListener("pointermove", (h) => {
+        // Lag et nytt lys
+        const lys = document.createElement("div");
+        lys.className = "lys";
+        // Plasser det midt under pekeren. Halve bredden trekkes fra
+        lys.style.left = h.clientX - 20 + "px";
+        lys.style.top = h.clientY - 20 + "px";
+        // Fargen avhenger av hvor langt til høyre du er
+        lys.style.background = `hsl(${h.clientX % 360} 90% 60%)`;
+        flate.append(lys);
+        // Like etter: voks og bli gjennomsiktig
+        setTimeout(() => { lys.style.transform = "scale(3)"; lys.style.opacity = 0; }, 20);
+        // Fjern lyset etter ett sekund, så siden ikke blir treg
+        setTimeout(() => lys.remove(), 1000);
+    });
+<\/script>
+</script>
+</div>
+
+<p>Hva måtte du endret for at dette skulle fortelle en historie?</p>
+
+<h2>Prosjekt: lag et konsept</h2>
+
+<ol>
+<li>Velg et sted på skolen eller i byen.</li>
+<li>Bestem hva publikum skal føle eller lære.</li>
+<li>Velg én teknologi fra tabellen, og begrunn valget.</li>
+<li>Lag en skisse og en enkel prototype.</li>
+<li>Test på to personer, og beskriv hva du endret.</li>
+</ol>
+
+<p>Se <a href="../prosjekt/konsept.html">Fra idé til konsept</a> for framgangsmåten.</p>
+
+<p>Hva skjer når noe av dette blir helt vanlig? Ta <a href="hva-hvis.html">Hva skjer hvis …?</a></p>
+
+<p>Hvordan lager en maskin et ansikt som aldri har levd? Se <a href="ki-bilder.html">Dette ansiktet finnes ikke</a>.</p>
+
+<p>Se hvordan maskinen finner reglene selv i <a href="maskinlaering.html">Slik lærer en maskin</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>VR</dt><dd>Du er helt inne i en digital verden</dd>
+<dt>AR</dt><dd>Digitale ting legges oppå virkeligheten</dd>
+<dt>360-video</dt><dd>Du kan se deg rundt, men ikke gå</dd>
+<dt>Generativ KI</dt><dd>Lager nytt innhold ut fra en beskrivelse</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Et museum vil at besøkende skal se hvordan en ruin så ut, mens de står ved den. Hva passer best?</p>
+<ul>
+<li data-rett>AR på mobil eller nettbrett</li>
+<li>VR hjemme i stua</li>
+<li>En podkast</li>
+<li>En nettside med tekst</li>
+</ul>
+<p class="forklaring">AR legger rekonstruksjonen oppå det ekte stedet, så besøkende ser begge deler.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik virker nettleseren – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Du bruker nettleseren hver dag. Her åpner du panseret, og ser hva den gjør mellom Enter og ferdig side.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/nettleser">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Slik virker nettleseren</h1>
+<p class="ingress">Du bruker nettleseren hver dag. Her åpner du panseret, og ser hva den gjør mellom Enter og ferdig side.</p>
+
+<p>Les <a href="internett.html">Slik virker internett</a> først.</p>
+
+<h2>Fra adresse til bilde</h2>
+
+<p>En adresse (URL) har flere deler:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+https://  www.eksempel.no  /sport/fotball  ?side=2
+protokoll tjener           sti             ekstra opplysninger
+</script>
+
+<ol>
+<li>Nettleseren finner IP-adressen til tjeneren med DNS.</li>
+<li>Den ber om siden, og får HTML.</li>
+<li><strong>Motoren</strong> leser HTML-en og bygger et tre av alt som er på siden. Treet heter <strong>DOM</strong>.</li>
+<li>CSS-en forteller hvordan alt skal se ut. Motoren regner ut hvor hver boks skal stå, og tegner.</li>
+<li>JavaScript kjører, og kan endre treet mens du ser på.</li>
+</ol>
+
+<table>
+<thead><tr><th>Språk</th><th>Bestemmer</th><th>På et hus</th></tr></thead>
+<tbody>
+<tr><td>HTML</td><td>Hva som finnes</td><td>Vegger og dører</td></tr>
+<tr><td>CSS</td><td>Hvordan det ser ut</td><td>Maling og møbler</td></tr>
+<tr><td>JavaScript</td><td>Hva som skjer når du gjør noe</td><td>Lys og ringeklokke</td></tr>
+</tbody>
+</table>
+
+<h2>Mange navn, få motorer</h2>
+
+<table>
+<thead><tr><th>Motor</th><th>Nettlesere</th></tr></thead>
+<tbody>
+<tr><td>Blink</td><td>Chrome, Edge, Opera, Brave</td></tr>
+<tr><td>WebKit</td><td>Safari</td></tr>
+<tr><td>Gecko</td><td>Firefox</td></tr>
+</tbody>
+</table>
+
+<p>En side kan se litt ulik ut i ulike motorer. Test derfor i minst to.</p>
+
+<h2>Det nettleseren husker</h2>
+
+<ul>
+<li><strong>Mellomlager (cache):</strong> Kopier av bilder og filer, så siden går fortere neste gang. Ser du en gammel utgave, trykker du <strong>Ctrl + F5</strong>.</li>
+<li><strong>Informasjonskapsler (cookies):</strong> Små tekster som nettsiden ber nettleseren ta vare på. Noen holder deg innlogget. Andre brukes til å følge deg fra side til side.</li>
+<li><strong>Utvidelser:</strong> Små programmer inne i nettleseren. Mange kan lese <strong>alt</strong> du ser på. Ha få, og slett dem du ikke bruker.</li>
+</ul>
+
+<div class="obs"><p><strong>Privat vindu gjør deg ikke usynlig</strong> Nettleseren glemmer hva du gjorde når du lukker vinduet. Men skolen, nettleverandøren og nettsiden kan fortsatt se trafikk fra deg.</p></div>
+
+<h2>Omveien: proxy og VPN</h2>
+
+<p>En <strong>proxy</strong> er et mellomledd som henter siden for deg. Skoler kan bruke den til å filtrere. En <strong>VPN</strong> sender all trafikken din kryptert gjennom en annen maskin. Da ser nettsiden adressen til den maskinen, ikke din. Men den som eier VPN-en, kan se hvor du går. Hvem stoler du mest på?</p>
+
+<h2>Koder fra tjeneren</h2>
+
+<table>
+<thead><tr><th>Kode</th><th>Betyr</th><th>Hvem må gjøre noe?</th></tr></thead>
+<tbody>
+<tr><td>200</td><td>Alt gikk bra</td><td>Ingen</td></tr>
+<tr><td>301</td><td>Siden har flyttet for godt</td><td>Ingen. Nettleseren følger etter</td></tr>
+<tr><td>400</td><td>Tjeneren forstod ikke spørsmålet</td><td>Du, eller den som laget siden</td></tr>
+<tr><td>401</td><td>Du må logge inn</td><td>Du</td></tr>
+<tr><td>403</td><td>Tjeneren vet hva du vil, men du får ikke</td><td>Den som styrer tilgangen</td></tr>
+<tr><td>404</td><td>Siden finnes ikke</td><td>Sjekk adressen først</td></tr>
+<tr><td>500</td><td>Noe gikk galt hos tjeneren</td><td>Den som driver siden</td></tr>
+</tbody>
+</table>
+
+<p>Huskeregel: <strong>4</strong> betyr at feilen er i forespørselen. <strong>5</strong> betyr at feilen er hos tjeneren.</p>
+
+<h2>Prøv: åpne panseret</h2>
+
+<p>Åpne en nettside du liker, og trykk <strong>F12</strong>.</p>
+
+<p><strong>Elements (Elementer):</strong></p>
+
+<ol>
+<li>Pek på en overskrift med pila øverst til venstre i vinduet.</li>
+<li>Dobbeltklikk på teksten, og skriv noe annet. Trykk F5. Hvor ble det av?</li>
+</ol>
+
+<p>Du endret bare din egen kopi. Tenk på det neste gang noen viser deg et skjermbilde som «bevis».</p>
+
+<p><strong>Network (Nettverk):</strong></p>
+
+<ol>
+<li>Last siden på nytt med fanen åpen. Hvor mange filer ble hentet?</li>
+<li>Sorter etter størrelse. Hva er den største?</li>
+<li>Se på domenene. Hvor mange av dem er ikke nettsiden selv? Hva kan de være der for?</li>
+<li>Last på nytt uten Ctrl. Hva kommer fra mellomlageret?</li>
+</ol>
+
+<table>
+<thead><tr><th></th><th>Side 1</th><th>Side 2</th></tr></thead>
+<tbody>
+<tr><td>Antall filer</td><td></td><td></td></tr>
+<tr><td>Størrelse i alt</td><td></td><td></td></tr>
+<tr><td>Tid</td><td></td><td></td></tr>
+<tr><td>Andre domener</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Sammenlign en nettavis med <a href="https://no.wikipedia.org/">Wikipedia</a>. Hva forklarer forskjellen?</p>
+
+<h2>Prøv: bygg en side på tre lag</h2>
+
+<p>Fjern CSS-en først, og så skriptet. Hva er igjen?</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- HTML: det som finnes på siden -->
+<h1>Ringeklokka</h1>
+<button id="knapp">Ring på</button>
+<p id="svar">Ingen har ringt på.</p>
+
+<!-- CSS: hvordan det ser ut -->
+<style>
+    body { font-family: sans-serif; background: #eef4ff; }
+    button { background: #1d3f8f; color: white; padding: 12px; }
+</style>
+
+<!-- JavaScript: hva som skjer når noen trykker -->
+<script>
+    // Tell hvor mange ganger det har ringt
+    let ganger = 0;
+    document.querySelector("#knapp").addEventListener("click", () => {
+        ganger = ganger + 1;
+        // Bytt ut teksten i avsnittet
+        document.querySelector("#svar").textContent = "Ding dong nummer " + ganger;
+    });
+<\/script>
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>DOM</dt><dd>Treet motoren bygger av HTML-en</dd>
+<dt>Mellomlager</dt><dd>Kopier av filer, så siden går fortere</dd>
+<dt>Informasjonskapsel</dt><dd>Liten tekst en nettside ber om å få lagre</dd>
+<dt>Utvidelse</dt><dd>Lite program inne i nettleseren</dd>
+<dt>Motor</dt><dd>Delen som gjør koden om til et bilde</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du får 403 på en side læreren kommer inn på. Hva er mest sannsynlig?</p>
+<ul>
+<li data-rett>Du har ikke tilgang</li>
+<li>Siden finnes ikke</li>
+<li>Nettet er nede</li>
+<li>Tjeneren har krasjet</li>
+</ul>
+<p class="forklaring">Tjeneren svarte, og den kjenner siden. Den sier bare nei til deg.</p>
+</div>
+
+<div class="sporsmal">
+<p>En venn sender et skjermbilde av en nettavis med en vill overskrift. Hva gjør du?</p>
+<ul>
+<li data-rett>Finner saken på nettavisen selv</li>
+<li>Stoler på det, for det er et skjermbilde</li>
+<li>Deler det videre</li>
+<li>Sjekker skrifttypen</li>
+</ul>
+<p class="forklaring">Alle kan endre teksten med F12 på noen sekunder.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

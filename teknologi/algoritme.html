@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undersøk algoritmen – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="To mobiler, samme app, helt ulik verden. Dere skal finne ut hva algoritmen har lært om dere, og hva den gjør med det dere tror og velger.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/algoritme">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Undersøk algoritmen</h1>
+<p class="ingress">To mobiler, samme app, helt ulik verden. Dere skal finne ut hva algoritmen har lært om dere, og hva den gjør med det dere tror og velger.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>5 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to, gjerne med en som har andre interesser enn deg</dd></div>
+<div><dt>Les først</dt><dd><a href="medier.html">Medier og påvirkning</a></dd></div>
+<div><dt>Lever</dt><dd>Forsøket med funn, og en konklusjon på 200 ord</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/teknologi/Undersok_algoritmen.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<div class="obs"><p><strong>Du bestemmer hva du viser</strong> Strømmen din kan røpe mer enn du tenker på. Se alene først. Vis bare det du vil. Vil du ikke bruke din egen konto, søker dere uten å være innlogget i stedet.</p></div>
+
+<h2>Steg 1: Hva er makt?</h2>
+
+<p>Du har makt når du får noen til å gjøre noe de ellers ikke ville gjort. Skriv to eksempler på hver:</p>
+
+<table>
+<thead><tr><th>Mobilen gir <strong>meg</strong> makt når …</th><th>Mobilen gir <strong>andre</strong> makt over meg når …</th></tr></thead>
+<tbody>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Sammenlign to strømmer</h2>
+
+<p>Åpne samme app samtidig. Se på de <strong>ti</strong> første innleggene og reklamene. Skriv tema, ikke innhold:</p>
+
+<table>
+<thead><tr><th>Nr.</th><th>Meg</th><th>Partneren min</th><th>Hvorfor tror du appen valgte dette?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Trykk på «Hvorfor ser jeg denne?» på en reklame. Passer forklaringen?</p>
+
+<h2>Steg 3: Søk på det samme</h2>
+
+<p>Velg tre ord, for eksempel <strong>pizza</strong>, <strong>klima</strong> og et navn på et spill. Søk begge to, både innlogget og i et privat vindu.</p>
+
+<p>Hva er likt? Hva er ulikt? Søkeresultater er ofte mer like enn folk tror. Var det slik hos dere?</p>
+
+<h2>Steg 4: Se det skje</h2>
+
+<p>Programmet starter med en strøm der alt er like sannsynlig. Personen liker sport <strong>litt</strong> bedre enn resten. Hva skjer?</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import random
+
+# Alle temaene starter med samme sjanse til å bli vist
+vekt = {"sport": 1.0, "nyheter": 1.0, "musikk": 1.0, "mat": 1.0}
+# Hvor ofte personen stopper opp ved hvert tema. 0.6 betyr 60 prosent
+liker = {"sport": 0.6, "nyheter": 0.4, "musikk": 0.4, "mat": 0.4}
+
+for dag in range(1, 31):
+    # Appen viser 50 innlegg om dagen, og trekker etter vekt
+    vist = random.choices(list(vekt), weights=vekt.values(), k=50)
+    for tema in vist:
+        if random.random() < liker[tema]:
+            # Personen stoppet opp. Da får temaet høyere vekt
+            vekt[tema] = vekt[tema] * 1.02
+    if dag in (1, 10, 20, 30):
+        sum_vekt = sum(vekt.values())
+        # Vis hvor stor del hvert tema har fått
+        print(f"Dag {dag}:", {t: f"{v / sum_vekt:.0%}" for t, v in vekt.items()})
+</script>
+</div>
+
+<p>Kjør det fem ganger. Vinner alltid sport? Endre <code>1.02</code> til <code>1.005</code>. Hvem bestemmer det tallet i en ekte app, og hva tjener de på det?</p>
+
+<h2>Steg 5: Er det farlig?</h2>
+
+<p>Påstand: <strong>«Algoritmene lager ekkokamre og gjør folk mer ekstreme.»</strong></p>
+
+<p>Forskere er ikke enige. Finn ett funn som støtter påstanden, og ett som taler mot. Skriv hvem som har undersøkt, hvordan og når. Ta så stilling, og skriv hva som ville fått dere til å skifte mening.</p>
+
+<h2>Steg 6: Ta styringen</h2>
+
+<p>Finn innstillingene i én app, og prøv minst to:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Nullstille det appen har lært</li>
+<li>Slå av tilpassede annonser</li>
+<li>Vise bare dem du følger, i tidsrekkefølge</li>
+<li>Merke innlegg med «ikke interessert»</li>
+</ul>
+
+<p>Se på strømmen igjen etter tre dager. Merket du forskjell?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Forsøket</td><td>Viser eksempler</td><td>Sammenligner systematisk</td><td>Forklarer hva som kan være tilfeldig</td></tr>
+<tr><td>Forståelse</td><td>Sier at appen husker</td><td>Forklarer hvordan strømmen formes</td><td>Forklarer hvem som bestemmer målet, og hvorfor</td></tr>
+<tr><td>Drøfting</td><td>Én side</td><td>To sider med kilder</td><td>Tar stilling, og sier hva som er usikkert</td></tr>
+</tbody>
+</table>
+
+<p>Lever vi egentlig i filterbobler? Se hva forskerne fant i <a href="../produksjon/pavirkning.html">Slik påvirker mediene oss</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>To elever ser helt ulike innlegg i samme app. Hva beviser det?</p>
+<ul>
+<li data-rett>At strømmen er tilpasset, men ikke hvorfor akkurat disse ble valgt</li>
+<li>At appen lytter på dem</li>
+<li>At den ene er manipulert</li>
+<li>At appen har en feil</li>
+</ul>
+<p class="forklaring">En forskjell er et funn. Årsaken må undersøkes for seg.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

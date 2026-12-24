@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dette ansiktet finnes ikke – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Et ansikt ser på deg. Hun har fregner, og litt lys i håret. Hun har aldri levd. Her lærer du hvordan slike bilder lages, og hva du bør se etter.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/ki-bilder">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Dette ansiktet finnes ikke</h1>
+<p class="ingress">Et ansikt ser på deg. Hun har fregner, og litt lys i håret. Hun har aldri levd. Her lærer du hvordan slike bilder lages, og hva du bør se etter.</p>
+
+<h2>Slik lager maskinen et bilde</h2>
+
+<p>De fleste bildemodeller bruker <strong>diffusjon</strong>:</p>
+
+<ol>
+<li><strong>Trening:</strong> Modellen får se millioner av bilder med tekst. Den legger på mer og mer støy, og øver på å fjerne den igjen.</li>
+<li><strong>Bruk:</strong> Den begynner med <strong>bare støy</strong>. Teksten din styrer hva den leter etter når den rydder, litt om gangen.</li>
+</ol>
+
+<p>Den henter altså ikke fram et bilde fra et arkiv. Den gjetter hva som bør være der.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import random
+
+# Et ansikt på 7 x 7 ruter. 1 er mørk, og 0 er lys
+motiv = ["0011100", "0100010", "1010101", "1000001", "1011101", "0100010", "0011100"]
+mal = [[int(t) for t in rad] for rad in motiv]
+
+# Start med ren støy
+bilde = [[random.random() for _ in range(7)] for _ in range(7)]
+
+for steg in range(5):
+    print("Steg", steg)
+    for rad in bilde:
+        # Mørke ruter blir til ##, og lyse til ..
+        print("".join("##" if r > 0.5 else ".." for r in rad))
+    # Flytt hver rute litt nærmere motivet
+    bilde = [[r + (m - r) * 0.35 for r, m in zip(rad, malrad)]
+             for rad, malrad in zip(bilde, mal)]
+</script>
+</div>
+
+<p>Dette programmet <strong>jukser</strong>: Det vet hvor det skal. En ekte modell har bare lært hva som er sannsynlig.</p>
+
+<h2>Hva bør du se etter?</h2>
+
+<p>Fingre og ører var lette å avsløre før. Nå er de ofte riktige. Se heller etter det som krever <strong>sammenheng</strong>:</p>
+
+<table>
+<thead><tr><th>Se på</th><th>Spør</th></tr></thead>
+<tbody>
+<tr><td>Lys og skygge</td><td>Kommer lyset fra samme side på alt?</td></tr>
+<tr><td>Bakgrunnen</td><td>Gir skilt, bokstaver og bygninger mening?</td></tr>
+<tr><td>Speil og briller</td><td>Passer speilbildet?</td></tr>
+<tr><td>Smykker, mønster og tråder</td><td>Fortsetter de på den andre siden?</td></tr>
+<tr><td>Konteksten</td><td>Hvem la det ut først? Finnes flere bilder fra samme øyeblikk?</td></tr>
+</tbody>
+</table>
+
+<p>Den siste er viktigst. <strong>Du kan ikke se på et bilde om det er sant.</strong> Du må finne ut hvor det kommer fra. Se <a href="../produksjon/kildesjekk.html">Sjekk kilden</a>.</p>
+
+<div class="obs"><p><strong>Detektorer tar feil</strong> Nettsider som sier «93 prosent KI», bommer begge veier. Bruk dem aldri til å anklage noen.</p></div>
+
+<p>Det samme gjelder for tekst. Regn ut hvor mange uskyldige som blir stemplet i <a href="../bruker/o-detektor.html">Kan en maskin avsløre KI?</a>.</p>
+
+<p>Noen kameraer og programmer lagrer <strong>innholdsmerking</strong> (Content Credentials), som forteller hvordan bildet ble laget. Men merket forsvinner lett når bildet lastes opp på nytt. At det mangler, beviser ingenting.</p>
+
+<h2>Prøv: stol eller tvil</h2>
+
+<ol>
+<li>Læreren viser åtte bilder. Skriv <strong>ekte</strong>, <strong>laget</strong> eller <strong>vet ikke</strong>, og hvor sikker du er fra 1 til 5.</li>
+<li>Se fasiten. Hvor ofte var du <strong>sikker og tok feil</strong>?</li>
+<li>Snakk om det: Hvorfor er det også farlig å tro at <strong>alt</strong> er falskt?</li>
+</ol>
+
+<table>
+<thead><tr><th>Bilde</th><th>Svaret mitt</th><th>Hvor sikker?</th><th>Hva så jeg etter?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Hvem eide fregnene?</h2>
+
+<p>Modellene er trent på bilder folk har lagt ut. Mange ble aldri spurt. Diskuter:</p>
+
+<ul>
+<li>En kunstner finner sin egen stil i et bilde hun ikke har laget. Hva er urettferdig, og hva er bare inspirasjon?</li>
+<li>En klesbutikk bruker KI-modeller i stedet for folk. Hvem taper, og hvem sparer?</li>
+<li>Hvem ser ut som «en lege» når du ikke sier mer? Hvorfor?</li>
+</ul>
+
+<h2>Regler for deg</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Bruk bare verktøyet skolen har godkjent</li>
+<li>Skriv at bildet er laget med KI</li>
+<li>Lag <strong>aldri</strong> bilder av ekte personer uten at de har sagt ja, heller ikke på tull</li>
+<li>Falske nakenbilder av noen er overgrep, og det kan straffes. Får du se et, ikke del det. Si fra til en voksen</li>
+</ul>
+
+<p>Er det deg det gjelder? Det er ikke din skyld. Se <a href="trusler.html">Utpressing på nett</a> for hvem du kan kontakte.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Et bilde fra en demonstrasjon mangler innholdsmerking. Hva vet du da?</p>
+<ul>
+<li data-rett>Ikke noe sikkert</li>
+<li>At det er laget med KI</li>
+<li>At det er ekte</li>
+<li>At fotografen har noe å skjule</li>
+</ul>
+<p class="forklaring">De fleste ekte bilder på nettet har heller ikke merking.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva begynner en diffusjonsmodell med når den lager et bilde?</p>
+<ul>
+<li data-rett>Støy</li>
+<li>Et bilde den finner på nettet</li>
+<li>En skisse fra en kunstner</li>
+<li>En hvit side</li>
+</ul>
+<p class="forklaring">Så rydder den, steg for steg, i den retningen teksten peker.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

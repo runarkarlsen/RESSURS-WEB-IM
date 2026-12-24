@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zombieangrepet: del opp nettet – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Tønsberg har falt. Fire trygge soner holder stand, og zombiehackerne prøver å komme inn på nettet. Dere har 30 minutter på å dele det opp.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/zombie">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Zombieangrepet: del opp nettet</h1>
+<p class="ingress">Tønsberg har falt. Fire trygge soner holder stand, og zombiehackerne prøver å komme inn på nettet. Dere har 30 minutter på å dele det opp.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>30 minutter på klokka, og 30 til etterpå</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på tre</dd></div>
+<div><dt>Les først</dt><dd><a href="subnett.html">IP-adresser og subnett</a></dd></div>
+<div><dt>Lever</dt><dd>Nettplanen, og svarene fra steg 4</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/teknologi/Zombieangrepet.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Situasjonen</h2>
+
+<p>Dere har én ruter og én adresseblokk: <code>192.168.1.0/24</code>. Hver sone må ha sitt <strong>eget</strong> subnett, ellers sprer smitten seg.</p>
+
+<table>
+<thead><tr><th>Sone</th><th>Enheter</th><th>Utstyr</th></tr></thead>
+<tbody>
+<tr><td>Sykehuset</td><td>50</td><td>Medisinsk utstyr og PC-er</td></tr>
+<tr><td>Skolen</td><td>30</td><td>PC-er og nettbrett</td></tr>
+<tr><td>Matlageret</td><td>20</td><td>Lagerstyring og kameraer</td></tr>
+<tr><td>Kommandosentralen</td><td>10</td><td>Kontroll og samband</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Ruteren teller også</strong> Sonene skal nå hverandre gjennom ruteren. Derfor trenger ruteren <strong>én adresse i hver sone</strong>. Den er ikke med i tallene over.</p></div>
+
+<h2>Steg 1: Hvor store må de være?</h2>
+
+<p>Husk nettverksadressen, kringkastingsadressen og ruteren. Rund opp til 4, 8, 16, 32, 64 eller 128.</p>
+
+<table>
+<thead><tr><th>Sone</th><th>Enheter</th><th>Trenger i alt</th><th>Størrelse</th><th>Prefiks</th></tr></thead>
+<tbody>
+<tr><td>Sykehuset</td><td>50</td><td></td><td></td><td></td></tr>
+<tr><td>Skolen</td><td>30</td><td></td><td></td><td></td></tr>
+<tr><td>Matlageret</td><td>20</td><td></td><td></td><td></td></tr>
+<tr><td>Kommandosentralen</td><td>10</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Én av sonene er en felle. Hvilken?</p>
+
+<h2>Steg 2: Del opp</h2>
+
+<p>Begynn med den <strong>største</strong>. Neste subnett starter der det forrige slutter.</p>
+
+<table>
+<thead><tr><th>Sone</th><th>Nettverk</th><th>Maske</th><th>Ruteren</th><th>Første enhet</th><th>Siste enhet</th><th>Kringkasting</th></tr></thead>
+<tbody>
+<tr><td>Sykehuset</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Skolen</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Matlageret</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Kommandosentralen</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Test før zombiene kommer</h2>
+
+<p>Skriv inn planen deres. Programmet sier hva som er galt, men ikke hvordan det rettes.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import ipaddress
+
+# zombie: Bytt ut nettene med planen deres. Tallet bakerst er antall enheter
+plan = {
+    "Sykehuset":         ("192.168.1.0/24", 50),
+    "Skolen":            ("192.168.1.0/24", 30),
+    "Matlageret":        ("192.168.1.0/24", 20),
+    "Kommandosentralen": ("192.168.1.0/24", 10),
+}
+
+blokk = ipaddress.ip_network("192.168.1.0/24")
+godkjent = []
+feil = 0
+
+for sone, (tekst, enheter) in plan.items():
+    try:
+        nett = ipaddress.ip_network(tekst)
+    except ValueError:
+        # Skjer hvis nettet ikke kan starte på akkurat dette tallet
+        print(f"{sone}: {tekst} er ikke en gyldig nettverksadresse")
+        feil += 1
+        continue
+    # Trekk fra nettverk, kringkasting og ruteren
+    plass = nett.num_addresses - 3
+    if plass < enheter:
+        print(f"{sone}: plass til {plass}, men trenger {enheter}")
+        feil += 1
+    if not nett.subnet_of(blokk):
+        print(f"{sone}: ligger utenfor blokken vår")
+        feil += 1
+    for annen, annet_nett in godkjent:
+        if nett.overlaps(annet_nett):
+            print(f"{sone} overlapper med {annen}. Smitten sprer seg!")
+            feil += 1
+    godkjent.append((sone, nett))
+
+if feil:
+    print(f"\n{feil} feil. Zombiene er inne.")
+else:
+    brukt = sum(n.num_addresses for _, n in godkjent)
+    print(f"Alle sonene holder! {256 - brukt} adresser er ledige.")
+</script>
+</div>
+
+<h2>Steg 4: Når røyken letter</h2>
+
+<ol>
+<li><strong>Zombiefella</strong> dukker opp som femte sone, med fem enheter. Får dere plass uten å endre noe? Hva er det minste subnettet som holder?</li>
+<li>Skolen tar imot 40 flyktninger med hver sin mobil. Hva nå?</li>
+<li>Hva ville gått galt hvis dere begynte med den minste sonen?</li>
+<li>Hvorfor ikke bare fire like deler på <code>/26</code>? Finn én fordel og én ulempe.</li>
+<li>Et kamera på matlageret blir hacket. Hva når zombiene? Hva stopper dem, subnettet eller <strong>reglene</strong> i ruteren?</li>
+</ol>
+
+<p>IT-sjefen Runaldo vil ha én side han kan henge på veggen. Den skal forstås av en som ikke har sovet på tre dager.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Utregning</td><td>Noen subnett er riktige</td><td>Alle er store nok, uten overlapp</td><td>Finner fella, og kan forklare den</td></tr>
+<tr><td>Plan</td><td>Tabellen er delvis fylt ut</td><td>Ryddig, med ruter og ledig plass</td><td>Tåler vekst, og valgene er begrunnet</td></tr>
+<tr><td>Sikkerhet</td><td>Sier at det er tryggere</td><td>Forklarer hva som stopper smitte</td><td>Skiller mellom subnett, VLAN og brannmurregler</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En sone har 14 enheter og en ruter. Hva er det minste subnettet som holder?</p>
+<ul>
+<li data-rett><code>/27</code></li>
+<li><code>/28</code></li>
+<li><code>/26</code></li>
+<li><code>/29</code></li>
+</ul>
+<p class="forklaring"><code>/28</code> har 16 adresser. Minus nettverk, kringkasting og ruter blir det 13 enheter.</p>
+</div>
+
+<div class="sporsmal">
+<p>Kan et <code>/26</code>-nett starte på <code>192.168.1.32</code>?</p>
+<ul>
+<li data-rett>Nei, det må starte på 0, 64, 128 eller 192</li>
+<li>Ja, det kan starte hvor som helst</li>
+<li>Ja, hvis ingen bruker adressen</li>
+<li>Bare med VLAN</li>
+</ul>
+<p class="forklaring">Et subnett må starte på et tall som går opp i størrelsen sin.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

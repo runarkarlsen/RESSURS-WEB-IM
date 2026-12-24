@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanntidsproduksjon – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="I en sanntidsproduksjon skjer alt mens publikum ser på. Det finnes ingen angreknapp, så forberedelsene avgjør.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/sanntid">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Sanntidsproduksjon</h1>
+<p class="ingress">I en sanntidsproduksjon skjer alt mens publikum ser på. Det finnes ingen angreknapp, så forberedelsene avgjør.</p>
+
+<h2>Hva er sanntidsproduksjon?</h2>
+
+<p>Direktesendt sport, konserter, strømming av skoleforestillingen, live podkast og e-sport. Felles er at opptak, miksing og sending skjer samtidig.</p>
+
+<h2>Signalveien</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+kamera  --\
+kamera  ---- mikser (bilde) --\
+PC      --/                    >-- strømmekoder --- internett --- publikum
+mikrofoner --- mikser (lyd) --/
+</script>
+
+<p>Finner du ikke feilen, følger du signalet fra start til slutt, ett ledd om gangen.</p>
+
+<h2>Roller</h2>
+
+<table>
+<thead><tr><th>Rolle</th><th>Ansvar</th></tr></thead>
+<tbody>
+<tr><td>Produsent</td><td>Planen, folkene og helheten</td></tr>
+<tr><td>Regissør</td><td>Bestemmer hva som vises, og gir beskjed til kamera</td></tr>
+<tr><td>Bildemikser</td><td>Bytter mellom kildene</td></tr>
+<tr><td>Kamera</td><td>Utsnitt og fokus</td></tr>
+<tr><td>Lyd</td><td>Nivåer, mikrofoner og musikk</td></tr>
+<tr><td>Teknisk ansvarlig</td><td>Strøm, nett og strømming</td></tr>
+<tr><td>Programleder</td><td>Møter publikum</td></tr>
+</tbody>
+</table>
+
+<p>I små produksjoner har én person flere roller. Bli enige på forhånd.</p>
+
+<h2>Kjøreplan</h2>
+
+<table>
+<thead><tr><th>Tid</th><th>Varighet</th><th>Bilde</th><th>Lyd</th><th>Hvem</th></tr></thead>
+<tbody>
+<tr><td>18:00</td><td>0:30</td><td>Intro-video</td><td>Musikk</td><td>Leah</td></tr>
+<tr><td>18:00:30</td><td>1:30</td><td>Kamera 1, programleder</td><td>Mikrofon 1</td><td>Jonas</td></tr>
+<tr><td>18:02</td><td>5:00</td><td>Kamera 2 og 3, bandet</td><td>Bandmiks</td><td>Amina</td></tr>
+</tbody>
+</table>
+
+<h2>Strømme med OBS Studio</h2>
+
+<p>OBS er gratis og mye brukt. Du lager <strong>scener</strong> (det publikum ser) av <strong>kilder</strong> (kamera, skjerm, bilde og tekst), og bytter mellom scenene underveis.</p>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Vanlig valg</th></tr></thead>
+<tbody>
+<tr><td>Oppløsning</td><td>1920 x 1080</td></tr>
+<tr><td>Bilder per sekund</td><td>25 eller 30. 50 eller 60 for sport og spill</td></tr>
+<tr><td>Bitrate</td><td>Omtrent 4500 til 6000 kbit/s for 1080p</td></tr>
+</tbody>
+</table>
+
+<p>Opplastingen på nettet bør være minst dobbelt så høy som bitraten. Bruk kabel, ikke Wi-Fi.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+bitrate = 6000        # kilobit per sekund
+minutter = 90
+
+megabyte = bitrate * 60 * minutter / 8 / 1000
+print(f"Sendingen bruker {megabyte / 1000:.1f} GB")
+print(f"Opplasting bør være minst {bitrate * 2 / 1000:.0f} Mbit/s")
+</script>
+</div>
+
+<h2>Lyd er viktigst</h2>
+
+<p>Folk tåler litt dårlig bilde, men slår av når lyden er dårlig. Ha mikrofonen nær den som snakker, lytt med hodetelefoner, og la nivået ha god klaring opp til 0 dB.</p>
+
+<h2>Sjekkliste</h2>
+
+<ul>
+<li>Generalprøve med alt utstyret</li>
+<li>Ladede batterier og ekstra kabler</li>
+<li>Plan B hvis nettet svikter: ta opp lokalt samtidig</li>
+<li>Samtykke fra dem som vises, og rettigheter til musikken</li>
+<li>Kabler er teipet, og rømningsveier er frie</li>
+</ul>
+
+<p>Etterpå tar dere en kort gjennomgang: Hva gikk bra, og hva gjør vi annerledes neste gang?</p>
+
+<p>Klar? Ta <a href="sendingen.html">Direkte om 3, 2, 1</a>.</p>
+
+<p>Vil du bygge tjenesten selv, ikke bare sende til den? Gjør <a href="../drift/lab-strom.html">Lab: Din egen strømmeserver</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Strømmen hakker for alle seerne, men opptaket på maskinen er fint. Hva er det mest sannsynlig?</p>
+<ul>
+<li data-rett>For lite opplasting på nettet</li>
+<li>Feil på kameraet</li>
+<li>For lite lys</li>
+<li>Feil på mikrofonen</li>
+</ul>
+<p class="forklaring">Bildet er greit fram til maskinen, så feilen er på vei ut. Senk bitraten eller bytt til kabel.</p>
+</div>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Regissør</dt><dd>Bestemmer hvilke bilder som skal vises</dd>
+<dt>Bildemikser</dt><dd>Bytter mellom kildene</dd>
+<dt>Kjøreplan</dt><dd>Oversikt over hva som skjer når</dd>
+<dt>Bitrate</dt><dd>Hvor mye data som sendes per sekund</dd>
+</dl>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

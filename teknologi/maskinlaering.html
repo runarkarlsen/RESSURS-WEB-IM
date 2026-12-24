@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik lærer en maskin – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Ingen har skrevet regelen for hvordan et kattebilde ser ut. Likevel kjenner mobilen din igjen katter. Hvordan går det til?">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/maskinlaering">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Slik lærer en maskin</h1>
+<p class="ingress">Ingen har skrevet regelen for hvordan et kattebilde ser ut. Likevel kjenner mobilen din igjen katter. Hvordan går det til?</p>
+
+<h2>Tre ord som blandes</h2>
+
+<ul>
+<li><strong>Kunstig intelligens (KI)</strong> er alt som får en maskin til å løse oppgaver vi vanligvis tenker krever intelligens.</li>
+<li><strong>Maskinlæring</strong> er én måte å lage KI på: Maskinen finner regelen selv, ut fra eksempler.</li>
+<li><strong>Dyp læring</strong> er maskinlæring med store nevrale nettverk i mange lag. Språkmodeller og bildegjenkjenning bruker det.</li>
+</ul>
+
+<p>I vanlig programmering skriver <strong>du</strong> regelen. I maskinlæring gir du eksempler, og maskinen <strong>leter</strong> etter en regel som passer.</p>
+
+<h2>Lær av eksempler med fasit</h2>
+
+<p>Dette heter <strong>veiledet læring</strong>. Maskinen skal skille hunder fra katter, og får vite vekt og riktig svar for ti dyr:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hvert eksempel er vekt i kilo, og hva dyret er
+trening = [(3, "katt"), (4, "katt"), (4.5, "katt"), (5, "katt"), (6, "katt"),
+           (8, "hund"), (12, "hund"), (20, "hund"), (28, "hund"), (35, "hund")]
+
+def feil(grense, data):
+    # Regelen er: tyngre enn grensen betyr hund. Tell hvor ofte den bommer
+    bom = 0
+    for vekt, svar in data:
+        gjett = "hund" if vekt > grense else "katt"
+        if gjett != svar:
+            bom += 1
+    return bom
+
+# Her skjer «læringen»: Prøv alle grenser, og behold den beste
+beste = min(range(1, 40), key=lambda g: feil(g, trening))
+print("Lærte grensen:", beste, "kilo. Feil i treningen:", feil(beste, trening))
+
+# Den virkelige prøven er dyr den aldri har sett
+nye = [(2.5, "hund"), (5.5, "katt"), (9, "katt"), (30, "hund")]
+print("Feil på nye dyr:", feil(beste, nye), "av", len(nye))
+</script>
+</div>
+
+<p>Null feil i treningen, men halvparten feil etterpå. Den har aldri sett en chihuahua eller en stor skogkatt.</p>
+
+<ol>
+<li>Legg <code>(2.5, "hund")</code> og <code>(9, "katt")</code> inn i treningen. Klarer den å få null feil nå? Hvorfor ikke?</li>
+<li>Hva annet enn vekt burde den fått vite?</li>
+<li>Hvorfor må vi teste med <strong>andre</strong> dyr enn dem den øvde på?</li>
+</ol>
+
+<h2>Finn mønster uten fasit</h2>
+
+<p>I <strong>ikke-veiledet læring</strong> får maskinen bare data, og skal finne grupper selv. En butikk kan oppdage at kundene handler på tre ulike måter, uten at noen har sagt hvilke. Maskinen gir gruppene. Mennesker må finne ut hva de betyr.</p>
+
+<h2>Lær av belønning</h2>
+
+<p>I <strong>forsterkende læring</strong> prøver maskinen seg fram, og får poeng når det går bra. Her er tre spillbokser. Den vet ikke hvilken som er best:</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import random
+random.seed(4)          # samme «tilfeldigheter» hver gang
+
+# Sjansen for å vinne i hver boks. Maskinen får IKKE se disse
+sjanse = [0.2, 0.5, 0.7]
+forsok = [0, 0, 0]
+seire = [0, 0, 0]
+
+def snitt(i):
+    # Hvor ofte har boks i gitt gevinst? 0 hvis den ikke er prøvd
+    return seire[i] / forsok[i] if forsok[i] else 0
+
+for runde in range(500):
+    if random.random() < 0.1:
+        valg = random.randrange(3)          # én av ti ganger: utforsk
+    else:
+        valg = max(range(3), key=snitt)     # ellers: ta den beste hittil
+    forsok[valg] += 1
+    if random.random() < sjanse[valg]:
+        seire[valg] += 1
+
+for i in range(3):
+    print(f"Boks {i + 1}: prøvd {forsok[i]} ganger, tror sjansen er {snitt(i):.2f}")
+</script>
+</div>
+
+<p>Endre <code>0.1</code> til <code>0</code>, så den aldri utforsker. Hva skjer? Når gjør du det samme selv?</p>
+
+<h2>Nevrale nettverk</h2>
+
+<p>Et nevralt nettverk er mange små regnestykker i lag. Hvert tall som kommer inn, ganges med en <strong>vekt</strong>. Trening er å skru på vektene, litt om gangen, til svarene blir bedre.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+piksler  →  [ kanter ]  →  [ ører, øyne ]  →  [ katt? ]
+  inn          lag 1           lag 2             svar
+</script>
+
+<ul>
+<li>Navnet kommer fra hjernen, men likheten er liten. Det er matematikk, ikke tanker.</li>
+<li>Store nettverk har milliarder av vekter. Derfor kan ingen peke på <strong>én</strong> og si at den bestemte svaret. Det kalles gjerne en <strong>svart boks</strong>.</li>
+<li>Modellen lærer vanligvis <strong>ikke</strong> av seg selv mens du bruker den. Noen må trene den på nytt.</li>
+</ul>
+
+<h2>Når eksemplene er skjeve</h2>
+
+<p>Maskinen lærer det som står i dataene, også det vi ikke ville lære den. Amazon prøvde et system som skulle sortere jobbsøknader. Det hadde lært av gamle ansettelser, der de fleste var menn, og ga derfor kvinner lavere poeng. Prosjektet ble stoppet, og saken ble kjent i 2018.</p>
+
+<table>
+<thead><tr><th>Spør alltid</th><th>Fordi</th></tr></thead>
+<tbody>
+<tr><td>Hvem laget eksemplene, og når?</td><td>Gamle vaner blir til nye regler</td></tr>
+<tr><td>Hvem mangler?</td><td>Det den ikke har sett, gjetter den på</td></tr>
+<tr><td>Hva skjer når den tar feil?</td><td>Feil film er greit. Feil diagnose er det ikke</td></tr>
+<tr><td>Kan noen klage til et menneske?</td><td>Et tall forklarer ikke seg selv</td></tr>
+</tbody>
+</table>
+
+<p>Vil du lære mer, er <a href="https://www.elementsofai.com/">Elements of AI</a> et gratis kurs på norsk. Fortsett her med <a href="../bruker/o-varselmaskin.html">Varselmaskinen</a>, <a href="../python/sprakmodell.html">Lag din egen språkmodell</a> eller <a href="ki-bilder.html">Dette ansiktet finnes ikke</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er forskjellen på vanlig programmering og maskinlæring?</p>
+<ul>
+<li data-rett>I maskinlæring finner maskinen regelen ut fra eksempler</li>
+<li>Maskinlæring trenger ikke data</li>
+<li>Maskinlæring tar aldri feil</li>
+<li>Vanlig programmering er utdatert</li>
+</ul>
+<p class="forklaring">Begge brukes hver dag. Kjenner du regelen, er det enklest å skrive den selv.</p>
+</div>
+
+<div class="sporsmal">
+<p>En modell har null feil på eksemplene den øvde på. Hva vet du?</p>
+<ul>
+<li data-rett>Lite, før den er testet på noe nytt</li>
+<li>At den er ferdig</li>
+<li>At den forstår oppgaven</li>
+<li>At den er rettferdig</li>
+</ul>
+<p class="forklaring">Den kan ha lært eksemplene utenat. Det heter overtilpasning.</p>
+</div>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Veiledet læring</dt><dd>Bilder der noen har skrevet hva de viser</dd>
+<dt>Ikke-veiledet læring</dt><dd>Finn grupper blant kundene, uten fasit</dd>
+<dt>Forsterkende læring</dt><dd>Poeng for hvert gode trekk i et spill</dd>
+</dl>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

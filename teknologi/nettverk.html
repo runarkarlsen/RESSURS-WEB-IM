@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datanettverk – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Et datanettverk er to eller flere enheter som er koblet sammen. Her lærer du hva utstyret gjør, og hvordan du finner feil.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/nettverk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Datanettverk</h1>
+<p class="ingress">Et datanettverk er to eller flere enheter som er koblet sammen. Her lærer du hva utstyret gjør, og hvordan du finner feil.</p>
+
+<h2>Utstyret</h2>
+
+<table>
+<thead><tr><th>Utstyr</th><th>Jobb</th></tr></thead>
+<tbody>
+<tr><td>Switch</td><td>Kobler sammen enheter i samme nettverk med kabel</td></tr>
+<tr><td>Trådløst aksesspunkt</td><td>Kobler enheter til nettverket med Wi-Fi</td></tr>
+<tr><td>Ruter</td><td>Kobler sammen ulike nettverk, for eksempel ditt og internett</td></tr>
+<tr><td>Brannmur</td><td>Bestemmer hvilken trafikk som slipper gjennom</td></tr>
+</tbody>
+</table>
+
+<p>Hjemme er alt dette ofte i samme boks. På en skole er det egne enheter.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+ internett
+     |
+  [ruter + brannmur]
+     |
+  [switch]-------[aksesspunkt]  ))) mobil, bærbar
+   |     |
+  PC   skriver
+</script>
+
+<h2>Adresser</h2>
+
+<ul>
+<li><strong>MAC-adressen</strong> følger nettverkskortet, for eksempel <code>3C-52-82-1A-9F-04</code>. Den brukes innenfor det lokale nettverket.</li>
+<li><strong>IP-adressen</strong> får enheten av nettverket den er på, for eksempel <code>192.168.1.25</code>. Bytter du nettverk, får du ny IP-adresse.</li>
+</ul>
+
+<p>En enhet trenger dette for å komme på internett:</p>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Forklaring</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>IP-adresse</td><td>Adressen til enheten</td><td><code>192.168.1.25</code></td></tr>
+<tr><td>Subnettmaske</td><td>Hvor stort nettverket er</td><td><code>255.255.255.0</code></td></tr>
+<tr><td>Standard gateway</td><td>Ruteren, veien ut av nettverket</td><td><code>192.168.1.1</code></td></tr>
+<tr><td>DNS-tjener</td><td>Oversetter navn til adresser</td><td><code>192.168.1.1</code></td></tr>
+</tbody>
+</table>
+
+<p><strong>DHCP</strong> deler ut alt dette automatisk. Skrivere og tjenere får ofte en fast adresse, så andre alltid finner dem.</p>
+
+<h2>IPv4 og IPv6</h2>
+
+<p>Adressene over er <strong>IPv4</strong>. De har 32 biter, og det gir omtrent 4,3 milliarder adresser. Det er for lite til alle ting på nett. Derfor finnes <strong>IPv6</strong>, med 128 biter:</p>
+
+<table>
+<thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead>
+<tbody>
+<tr><td>Eksempel</td><td><code>192.168.1.25</code></td><td><code>2001:db8::25</code></td></tr>
+<tr><td>Skrives med</td><td>Tall fra 0 til 255</td><td>Heksadesimale tall, 0 til f</td></tr>
+<tr><td>Antall</td><td>4,3 milliarder</td><td>Flere enn vi klarer å bruke opp</td></tr>
+</tbody>
+</table>
+
+<p><code>::</code> betyr «bare nuller her», og kan stå én gang i en adresse. Mange nett bruker begge deler samtidig. I mellomtiden deler alle hjemme hos deg én IPv4-adresse ut mot nettet. Det kalles <strong>NAT</strong>.</p>
+
+<h3>Slik virker NAT</h3>
+
+<p>PC-en din heter <code>192.168.1.105</code> på innsiden. Den adressen finnes i millioner av hjem, så ingen på internett kan svare til den. Ruteren ordner det:</p>
+
+<table>
+<thead><tr><th>Steg</th><th>Hva skjer?</th><th>Fra</th><th>Til</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>PC-en spør en tjener</td><td><code>192.168.1.105</code>, port 51000</td><td><code>203.0.113.22</code></td></tr>
+<tr><td>2</td><td>Ruteren bytter avsender, og noterer det i en tabell</td><td><code>198.51.100.7</code>, port 62001</td><td><code>203.0.113.22</code></td></tr>
+<tr><td>3</td><td>Tjeneren svarer ruteren</td><td><code>203.0.113.22</code></td><td><code>198.51.100.7</code>, port 62001</td></tr>
+<tr><td>4</td><td>Ruteren slår opp i tabellen, og sender videre</td><td><code>203.0.113.22</code></td><td><code>192.168.1.105</code>, port 51000</td></tr>
+</tbody>
+</table>
+
+<p>Kommer det noe inn som <strong>ingen</strong> har spurt om, står det ikke i tabellen. Da blir det kastet. Skal en spilltjener hjemme nås utenfra, må du lage en fast linje i tabellen. Det heter <strong>portviderekobling</strong>. Du åpner samtidig en dør, så vit hvem som står bak den.</p>
+
+<h2>Feilsøking</h2>
+
+<p>Start nært og jobb deg utover. Da finner du ut hvor det stopper.</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Vis adressen din, gatewayen og DNS
+ipconfig /all
+# Når du ruteren?
+ping 192.168.1.1
+# Når du internett?
+ping 1.1.1.1
+# Klarer DNS å gjøre navnet om til en adresse?
+nslookup nrk.no
+# Hvilken vei går pakkene?
+tracert nrk.no
+</script>
+
+<table>
+<thead><tr><th>Kommando i Windows</th><th>Hva den forteller</th></tr></thead>
+<tbody>
+<tr><td><code>ipconfig /all</code></td><td>Adressene maskinen har fått</td></tr>
+<tr><td><code>ping 192.168.1.1</code></td><td>Får du kontakt med ruteren?</td></tr>
+<tr><td><code>ping 1.1.1.1</code></td><td>Får du kontakt med internett?</td></tr>
+<tr><td><code>nslookup nrk.no</code></td><td>Virker DNS?</td></tr>
+<tr><td><code>tracert nrk.no</code></td><td>Hvilke rutere trafikken går gjennom</td></tr>
+</tbody>
+</table>
+
+<p>På Mac og Linux heter det <code>ip addr</code> eller <code>ifconfig</code>, og <code>traceroute</code>.</p>
+
+<div class="tips"><p><strong>En IP-adresse som starter med 169.254</strong> Da har maskinen ikke fått svar fra DHCP, og har laget en adresse selv. Sjekk kabelen, Wi-Fi-et og DHCP-tjeneren.</p></div>
+
+<div class="obs"><p><strong>Test bare nettverk du har lov til å teste</strong> Å skanne eller prøve seg fram i andres nettverk kan være straffbart. Bruk labben.</p></div>
+
+<p>Bygg et helt nettverk i <a href="lab-nett.html">Lab: Ditt første nettverk</a>.</p>
+
+<p>Krymp din egen kabel, og se hvordan en switch lærer, i <a href="kabel.html">Kabel og switch</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Switch</dt><dd>Kobler sammen enheter med kabel i samme nettverk</dd>
+<dt>Ruter</dt><dd>Kobler sammen ulike nettverk</dd>
+<dt>DHCP</dt><dd>Deler ut IP-adresser automatisk</dd>
+<dt>Gateway</dt><dd>Veien ut av det lokale nettverket</dd>
+<dt>MAC-adresse</dt><dd>Følger nettverkskortet i enheten</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>ping 192.168.1.1</code> virker, men ikke <code>ping 1.1.1.1</code>. Hvor er feilen?</p>
+<ul>
+<li data-rett>Mellom ruteren og internett</li>
+<li>I nettverkskortet på PC-en</li>
+<li>I kabelen mellom PC og switch</li>
+<li>I nettleseren</li>
+</ul>
+<p class="forklaring">Du når ruteren, så alt fram dit virker.</p>
+</div>
+
+<div class="sporsmal">
+<p>En PC har adressen <code>169.254.12.7</code>. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Om maskinen får kontakt med DHCP</li>
+<li>Om nettleseren er oppdatert</li>
+<li>Om passordet er riktig</li>
+<li>Om skjermkortet virker</li>
+</ul>
+<p class="forklaring">Adressen viser at maskinen ikke har fått svar fra DHCP.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik virker internett – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Når du åpner en nettside, skjer det mye på under et sekund. Her følger du forespørselen fra maskinen din og ut i verden.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/internett">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Slik virker internett</h1>
+<p class="ingress">Når du åpner en nettside, skjer det mye på under et sekund. Her følger du forespørselen fra maskinen din og ut i verden.</p>
+
+<h2>Klient og tjener</h2>
+
+<ul>
+<li><strong>Klienten</strong> er programmet som spør, for eksempel nettleseren din.</li>
+<li><strong>Tjeneren</strong> (serveren) er maskinen som svarer, for eksempel den som har nettsiden.</li>
+</ul>
+
+<p>En tjener er en vanlig datamaskin som alltid er på og venter på spørsmål.</p>
+
+<h2>Dette skjer når du åpner nrk.no</h2>
+
+<ol>
+<li>Maskinen spør en <strong>DNS-tjener</strong>: «Hvilken IP-adresse har nrk.no?» DNS er som en kontaktliste som oversetter navn til tall.</li>
+<li>Nettleseren kobler seg til IP-adressen og avtaler en kryptert forbindelse.</li>
+<li>Den sender en <strong>HTTP-forespørsel</strong>: «Kan jeg få forsiden?»</li>
+<li>Tjeneren svarer med HTML. Nettleseren ser at den også trenger CSS, bilder og skript, og spør etter dem.</li>
+<li>Alt settes sammen til siden du ser.</li>
+</ol>
+
+<h2>Hvor kommer det fra?</h2>
+
+<ul>
+<li><strong>1969:</strong> Fire amerikanske forskningsmiljøer kobler sammen maskinene sine. Nettet heter <strong>ARPANET</strong>, og er betalt av forsvaret.</li>
+<li><strong>1973:</strong> Norge blir første land utenfor USA på nettet, fra Kjeller ved Lillestrøm.</li>
+<li><strong>1983:</strong> Alle går over til <strong>TCP/IP</strong>, som vi fortsatt bruker.</li>
+<li><strong>Rundt 1990:</strong> Tim Berners-Lee ved CERN lager <strong>World Wide Web</strong>: nettsider med lenker.</li>
+</ul>
+
+<p>Internett og web er altså ikke det samme. Internett er veiene. Web er bare én av tingene som kjører på dem. E-post og spill er andre.</p>
+
+<h2>Pakker</h2>
+
+<p>Data sendes ikke i ett stykke. De deles opp i små <strong>pakker</strong> som kan gå ulike veier gjennom nettet. Rutere sender pakkene videre, og maskinen din setter dem sammen igjen. Mangler en pakke, blir den sendt på nytt.</p>
+
+<h2>Protokoller</h2>
+
+<p>En protokoll er en avtale om hvordan maskiner snakker sammen.</p>
+
+<table>
+<thead><tr><th>Protokoll</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td>IP</td><td>Adresser og veien gjennom nettet</td></tr>
+<tr><td>TCP</td><td>Sikrer at alt kommer fram, i riktig rekkefølge</td></tr>
+<tr><td>UDP</td><td>Raskere, men uten garanti. Brukes i spill og videosamtaler</td></tr>
+<tr><td>DNS</td><td>Oversetter navn til IP-adresser</td></tr>
+<tr><td>HTTPS</td><td>Nettsider med kryptering</td></tr>
+<tr><td>SMTP og IMAP</td><td>Sende og lese e-post</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Hengelåsen betyr ikke at siden er trygg</strong> HTTPS betyr at ingen underveis kan lese det du sender. Svindlere kan også ha HTTPS. Sjekk alltid adressen.</p></div>
+
+<p>Hva med den trådløse biten av veien? Se <a href="mobilnett.html">Mobilnett: fra 2G til 5G</a>.</p>
+
+<p>Hva gjør nettleseren med svaret? Åpne panseret i <a href="nettleser.html">Slik virker nettleseren</a>.</p>
+
+<h2>Internett og skyen</h2>
+
+<p>«Skyen» er andres datamaskiner, i store datasentre. Når du lagrer i OneDrive eller Google Disk, ligger filene på tjenere du når over internett.</p>
+
+<table>
+<thead><tr><th>Fordeler</th><th>Ulemper</th></tr></thead>
+<tbody>
+<tr><td>Du når filene fra alle enheter</td><td>Du trenger nett</td></tr>
+<tr><td>Flere kan jobbe samtidig</td><td>Du må stole på leverandøren</td></tr>
+<tr><td>Leverandøren tar seg av drift</td><td>Data kan ligge i et annet land, med andre lover</td></tr>
+</tbody>
+</table>
+
+<h2>Tjenere du bruker hver dag</h2>
+
+<table>
+<thead><tr><th>Tjener</th><th>Gjør</th><th>Merker du det når den er nede?</th></tr></thead>
+<tbody>
+<tr><td>Webtjener</td><td>Leverer nettsider</td><td>Siden åpner seg ikke</td></tr>
+<tr><td>DNS-tjener</td><td>Oversetter navn til adresser</td><td>Nesten alt ser ut til å være nede</td></tr>
+<tr><td>E-posttjener</td><td>Tar imot og sender e-post</td><td>Meldinger kommer for sent</td></tr>
+<tr><td>Filtjener</td><td>Deler filer på et nettverk</td><td>Fellesmappa er borte</td></tr>
+<tr><td>Spilltjener</td><td>Holder styr på hvor alle er i spillet</td><td>Du blir kastet ut</td></tr>
+</tbody>
+</table>
+
+<p>Tenk på en bibliotekar: Du spør i skranken, og får boka. Du trenger ikke vite hvilken hylle den sto på. Spør tusen samtidig, blir det kø. Da setter man inn flere bibliotekarer.</p>
+
+<p>Hvor bør dine egne filer ligge? Se <a href="lagring.html">Lokalt, sky eller begge deler?</a></p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>DNS</dt><dd>Oversetter navn til IP-adresser</dd>
+<dt>Klient</dt><dd>Den som spør, for eksempel nettleseren</dd>
+<dt>Tjener</dt><dd>Den som svarer og har innholdet</dd>
+<dt>Ruter</dt><dd>Sender pakker videre mellom nettverk</dd>
+<dt>HTTPS</dt><dd>Kryptert overføring av nettsider</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du kommer inn på siden med IP-adressen, men ikke med navnet. Hva er sannsynligvis feil?</p>
+<ul>
+<li data-rett>DNS</li>
+<li>Skjermen</li>
+<li>Nettkabelen</li>
+<li>Tjeneren er slått av</li>
+</ul>
+<p class="forklaring">Forbindelsen virker. Det er oversettelsen fra navn til adresse som svikter.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor brukes ofte UDP i videosamtaler?</p>
+<ul>
+<li data-rett>Det er viktigere at bildet kommer raskt enn at alt kommer fram</li>
+<li>UDP er kryptert</li>
+<li>UDP gir bedre bildekvalitet</li>
+<li>TCP kan ikke sende video</li>
+</ul>
+<p class="forklaring">Et tapt bilde merkes nesten ikke, men forsinkelse ødelegger samtalen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

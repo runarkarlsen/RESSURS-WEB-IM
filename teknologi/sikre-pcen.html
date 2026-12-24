@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sikre PC-en – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="PC-en foran deg er full av hull. Noen har vært slurvete, og i morgen kommer angriperen. Finn hullene, og tett dem.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/sikre-pcen">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Sikre PC-en</h1>
+<p class="ingress">PC-en foran deg er full av hull. Noen har vært slurvete, og i morgen kommer angriperen. Finn hullene, og tett dem.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="tiltak.html">Sikkerhetstiltak</a>, <a href="innlogging.html">Hvem er du? Innlogging</a></dd></div>
+<div><dt>Trenger</dt><dd>En virtuell Windows-maskin læreren har gjort klar i Hyper-V</dd></div>
+<div><dt>Lever</dt><dd>Funnliste, og en rapport på én side til en sjef uten IT-kunnskap</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/teknologi/Sikre_PC-en.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<div class="obs"><p><strong>Bare denne maskinen</strong> Dere tester <strong>bare</strong> den virtuelle maskinen dere har fått. Å prøve seg på andres maskiner, nett eller kontoer er straffbart, også om du bare er nysgjerrig. En etisk hacker har alltid skriftlig lov.</p></div>
+
+<h2>Steg 1: Se før dere rører</h2>
+
+<p>Ta et kontrollpunkt. Gå runden, og skriv funnene. Ikke rett noe ennå.</p>
+
+<table>
+<thead><tr><th>Hvor?</th><th>Hva ser dere etter?</th><th>Funn</th><th>Hvor farlig? 1 til 5</th></tr></thead>
+<tbody>
+<tr><td>Windows-sikkerhet</td><td>Er antivirus og brannmur på?</td><td></td><td></td></tr>
+<tr><td>Windows Update</td><td>Når ble den sist oppdatert?</td><td></td><td></td></tr>
+<tr><td>Brukere</td><td>Hvem finnes, og hvem er administrator?</td><td></td><td></td></tr>
+<tr><td>Delte mapper</td><td>Hvem har tilgang?</td><td></td><td></td></tr>
+<tr><td>Skrivebordet</td><td>Ligger det noe der som ikke burde?</td><td></td><td></td></tr>
+<tr><td>Eksternt skrivebord</td><td>Er det slått på?</td><td></td><td></td></tr>
+<tr><td>Skjermlås</td><td>Når låser den seg?</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Disse hjelper dere å se. Kjør PowerShell som administrator:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Er brannmuren på for alle tre typer nett?
+Get-NetFirewallProfile | Select-Object Name, Enabled
+# Virker antiviruset?
+Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled, AntivirusSignatureLastUpdated
+# Hvilke brukere finnes, og er de slått på?
+Get-LocalUser | Select-Object Name, Enabled, PasswordLastSet
+# Hvem er administrator? Koden er lik på alle språk
+Get-LocalGroupMember -SID "S-1-5-32-544"
+# Hvilke mapper er delt?
+Get-SmbShare
+# Hvilke dører lytter maskinen på?
+Get-NetTCPConnection -State Listen | Sort-Object LocalPort | Select-Object LocalPort, OwningProcess
+</script>
+
+<h2>Steg 2: Prioriter</h2>
+
+<p>Dere rekker kanskje ikke alt. Hvilke <strong>tre</strong> hull tetter dere først? Bruk to spørsmål: Hvor lett er det å utnytte? Hvor ille blir det?</p>
+
+<h2>Steg 3: Tett</h2>
+
+<table>
+<thead><tr><th>Hull</th><th>Hva gjorde vi?</th><th>Hvordan vet vi at det virker?</th><th>Hva kan ha sluttet å virke?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Siste kolonne er lett å glemme. Slår du av delingen, får kanskje regnskapet ikke jobbet.</p>
+
+<p>Ikke <strong>slett</strong> en bruker du ikke kjenner. Slå den av først. Hvorfor?</p>
+
+<h2>Steg 4: Bytt</h2>
+
+<p>En annen gruppe sjekker maskinen deres. Fant de noe dere overså? Fant de noe dere ødela?</p>
+
+<h2>Steg 5: Den svakeste lenka</h2>
+
+<p>Maskinen er tett. Nå får brukeren denne:</p>
+
+<blockquote>
+<p>«Hei! Vi oppgraderer alle PC-er i kveld. Svar med passordet ditt innen klokka 15, ellers mister du filene. Hilsen IT»</p>
+</blockquote>
+
+<ol>
+<li>Finn fire tegn på at den er falsk.</li>
+<li>Skriv plakaten som henger på pauserommet: høyst 20 ord.</li>
+<li>Hva skal den som <strong>har</strong> svart, gjøre nå? Skriv det så ingen blir flau.</li>
+</ol>
+
+<p>Dere skal ikke lage eller sende egne falske meldinger.</p>
+
+<h2>Steg 6: Rapporten</h2>
+
+<p>Til en sjef som ikke kan IT: Hva var det verste? Hva har dere gjort? Hva koster det å la være? Hva bør gjøres fast, og hvor ofte?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Funn</td><td>Noen få</td><td>De fleste, med farlighet</td><td>Finner også det som ikke sto på lista</td></tr>
+<tr><td>Tiltak</td><td>Slår på det de ser</td><td>Prioriterer og tester etterpå</td><td>Vet hva tiltaket kan ødelegge</td></tr>
+<tr><td>Rapport</td><td>Teknisk liste</td><td>Forståelig for sjefen</td><td>Sjefen vet hva han må bestemme</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Dere finner brukeren <code>service2</code> med administratorrettigheter. Ingen vet hva den er. Hva gjør dere?</p>
+<ul>
+<li data-rett>Slår den av, skriver det ned og undersøker</li>
+<li>Sletter den med en gang</li>
+<li>Lar den være</li>
+<li>Bytter navn på den</li>
+</ul>
+<p class="forklaring">Er den i bruk, kan dere slå den på igjen. Sletter dere den, er også sporene borte.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

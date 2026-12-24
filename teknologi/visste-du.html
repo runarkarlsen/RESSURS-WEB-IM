@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visste du at …? – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Du trekker tre temaer, og skal få klassen til å si «det visste jeg ikke». Men én ting til: Det må være sant.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/visste-du">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Visste du at …?</h1>
+<p class="ingress">Du trekker tre temaer, og skal få klassen til å si «det visste jeg ikke». Men én ting til: Det må være <strong>sant</strong>.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>5 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd>Sidene om temaene du trekker</dd></div>
+<div><dt>Lever</dt><dd>Video på to minutter eller presentasjon med notater, og en kildeliste</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/teknologi/Visste_du_at.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Trekk</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import random
+
+# visste-du: Trekk tre temaer. Kjør bare én gang!
+temaer = ["DNS", "DHCP", "TCP og UDP", "IP-adresser", "NAT", "Switch og ruter",
+          "HTTPS", "Telnet og SSH", "NTP", "Skyen", "Subnett", "MAC-adresse",
+          "Brannmur", "Ping", "Mobilnett", "Informasjonskapsler", "Passnøkler",
+          "Sikkerhetskopi", "Løsepengevirus", "Internetts historie"]
+
+# sample trekker uten å legge tilbake, så du får aldri det samme to ganger
+for nummer, tema in enumerate(random.sample(temaer, 3), start=1):
+    print(f"{nummer}. {tema}")
+</script>
+</div>
+
+<p>Du kan bytte <strong>ett</strong> tema med en medelev.</p>
+
+<h2>Steg 2: Finn det rare</h2>
+
+<p>Til hvert tema skriver du tre påstander som begynner med «Visste du at …». Velg den som får folk til å løfte på øyebrynene.</p>
+
+<table>
+<thead><tr><th>Kjedelig</th><th>Bedre</th></tr></thead>
+<tbody>
+<tr><td>Visste du at DNS oversetter navn?</td><td>Visste du at du spør en fremmed om veien hver gang du åpner en nettside?</td></tr>
+<tr><td>Visste du at klokka må stemme?</td><td>Visste du at du kan bli nektet å logge inn fordi PC-en går seks minutter feil?</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Er det sant?</h2>
+
+<p>De morsomste påstandene er ofte <strong>litt</strong> feil. Test denne:</p>
+
+<blockquote>
+<p>«Visste du at internett ble laget for å overleve en atomkrig?»</p>
+</blockquote>
+
+<p>Forløperen ARPANET ble betalt av det amerikanske forsvaret. Men målet var å la forskere ved ulike universiteter dele datamaskiner. Historien om atomkrigen lever fordi den er god.</p>
+
+<p>Dette er derimot sant: Norge var det <strong>første landet utenfor USA</strong> som ble koblet til. Det skjedde på Kjeller i juni 1973.</p>
+
+<table>
+<thead><tr><th>Påstanden min</th><th>Kilde 1</th><th>Kilde 2</th><th>Sann, delvis eller myte?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Er den bare delvis sann, sier du det. Det er ofte den beste delen.</p>
+
+<h2>Steg 4: Forklar med en sammenligning</h2>
+
+<p>Finn noe fra hverdagen som ligner: posten, en skoleklasse, en kø på butikken. Si så hvor sammenligningen <strong>slutter</strong> å stemme.</p>
+
+<h2>Steg 5: Lag den</h2>
+
+<p>Nyhetssending, dokumentar om en trist pakke, quizprogram eller en presentasjon. Følger du presentasjonen, gjelder dette:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Én ting per lysbilde</li>
+<li>Det viktigste er størst</li>
+<li>Høyst seks ting på siden, helst færre</li>
+<li>God kontrast mellom tekst og bakgrunn</li>
+<li>Stikkord i notatfeltet, ikke hele setninger</li>
+<li>Ett bilde som forklarer, ikke ett som pynter</li>
+</ul>
+
+<p>Vil du ha mer? Legg inn <strong>én feil</strong> med vilje, og se om klassen finner den. Avslør den til slutt, så ingen går hjem med den.</p>
+
+<h2>Steg 6: Vis fram</h2>
+
+<p>Publikum skriver én ting de lærte, og ett spørsmål. Svar på ett av spørsmålene med en gang. Vet du ikke? Si det, og finn det ut til neste time.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Fag</td><td>Enkel forklaring</td><td>Riktig, med fagord</td><td>Sier også hvor det blir mer innviklet</td></tr>
+<tr><td>Sannhet</td><td>Ingen kilder</td><td>To kilder</td><td>Avslører en myte eller en halvsannhet</td></tr>
+<tr><td>Vinkel</td><td>Leser opp fakta</td><td>Overrasker</td><td>Klassen husker den neste uke</td></tr>
+<tr><td>Form</td><td>Mye tekst</td><td>Følger lista</td><td>Bilde, lyd og ord drar samme vei</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du finner en utrolig fakta om internett på en side med «20 ting du ikke visste». Hva gjør du?</p>
+<ul>
+<li data-rett>Leter etter hvor de har det fra</li>
+<li>Bruker den, for den er morsom</li>
+<li>Skriver at alle vet det</li>
+<li>Spør vennene dine om de tror på den</li>
+</ul>
+<p class="forklaring">Slike lister kopierer hverandre. Ti sider med samme feil er fortsatt bare én kilde.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
