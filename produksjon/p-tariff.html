@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forhandling: partene ved bordet – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="De ansatte vil ha mer lønn. Bedriften har ikke råd til alt. Dere har én time på å bli enige, ellers blir det streik.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-tariff">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Forhandling: partene ved bordet</h1>
+<p class="ingress">De ansatte vil ha mer lønn. Bedriften har ikke råd til alt. Dere har én time på å bli enige, ellers blir det streik.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på seks: to ansatte, to fra bedriften, én mekler og én observatør</dd></div>
+<div><dt>Les først</dt><dd><a href="samarbeid.html">Samarbeid og arbeidsliv</a>, <a href="../bruker/arbeidsliv.html">Rettigheter i arbeidslivet</a></dd></div>
+<div><dt>Lever</dt><dd>Signert avtale eller streikevarsel, og et eget notat</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Forhandling.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Bedriften</h2>
+
+<p><strong>Bølgen Medier</strong> er oppdiktet. De lager film, nettsider og sosiale medier for kunder. 40 ansatte jobber der. Lønna koster 24 millioner kroner i året. Tariffavtalen går ut om to uker, og fire saker skal avtales på nytt:</p>
+
+<table>
+<thead><tr><th>Sak</th><th>I dag</th><th>Hva det koster å endre</th></tr></thead>
+<tbody>
+<tr><td><strong>Lønn</strong></td><td>24 millioner i året</td><td>240 000 kroner for hver prosent</td></tr>
+<tr><td><strong>Helg</strong></td><td>Alle jobber annenhver helg</td><td>Hver tredje helg koster 150 000. Hver fjerde helg koster 300 000</td></tr>
+<tr><td><strong>Kurs</strong></td><td>Ingen kursdager</td><td>100 000 kroner for én kursdag til alle</td></tr>
+<tr><td><strong>KI</strong></td><td>Ingen regler</td><td>Koster ikke noe å avtale, men kan binde bedriften</td></tr>
+</tbody>
+</table>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Endre tilbudet, og se hva det koster bedriften
+lonn_prosent = 3
+helg = 3        # hver andre (2), tredje (3) eller fjerde (4) helg
+kursdager = 2
+
+# Ordboka oversetter fra helgevakt til pris
+helgekostnad = {2: 0, 3: 150_000, 4: 300_000}
+
+# 1 prosent av 24 millioner er 240 000 kroner
+sum_kroner = lonn_prosent * 240_000 + helgekostnad[helg] + kursdager * 100_000
+
+# :, setter inn skilletegn for tusen. Vi bytter komma med mellomrom
+print(f"Tilbudet koster {sum_kroner:,} kroner".replace(",", " "))
+</script>
+</div>
+
+<h2>Steg 1: Les kortet ditt</h2>
+
+<p>Åpne bare kortet til din egen rolle. <strong>Ikke vis det til de andre.</strong></p>
+
+<!-- Kort som åpnes når eleven klikker på det -->
+<details class="kort"><summary>De ansatte: tillitsvalgte</summary><p><strong>Dere vil ha:</strong> 5 prosent, hver fjerde helg og fire kursdager til alle.</p><p><strong>Dere må ha:</strong> Prisene har steget med 3 prosent. Får medlemmene mindre enn det, kan de kjøpe mindre enn i fjor. Mange har små barn, så helgene er viktigst etter lønn.</p><p><strong>Dere er bekymret for:</strong> at KI skal ta over jobber uten at noen har spurt dere.</p><p><strong>Dere kan gi litt på:</strong> kurs og tidspunktet lønna økes, hvis dere får noe skriftlig om KI.</p></details>
+
+<details class="kort"><summary>Bedriften: daglig leder og økonomisjef</summary><p><strong>Dere vil ha:</strong> 2 prosent, helgene som i dag og ingen regler om KI.</p><p><strong>Dere må ha:</strong> Hele avtalen kan koste høyst 1 200 000 kroner. Mer enn det betyr at noen må slutte.</p><p><strong>Dere er bekymret for:</strong> en stor kunde som truer med å gå hvis det blir streik.</p><p><strong>Dere kan gi litt på:</strong> KI-regler, så lenge dere fortsatt kan bruke verktøyene. Dere trenger folk som kan dem, så kurs er egentlig i deres interesse også.</p></details>
+
+<details class="kort"><summary>Mekleren: hjelper partene med å bli enige</summary><p><strong>Du kommer inn</strong> i steg 4. Du bestemmer ingenting. Du kan bare foreslå.</p><p><strong>Snakk med én part om gangen.</strong> Spør: Hva er viktigst for dere? Hva kan dere leve uten? Er det noe jeg kan si til de andre?</p><p><strong>Se etter</strong> noe som er viktig for den ene og billig for den andre.</p><p><strong>Hold på hemmeligheter.</strong> Si aldri videre noe du ikke har fått lov til.</p></details>
+
+<details class="kort"><summary>Observatøren: ser og noterer</summary><p><strong>Noter:</strong> Når gikk det framover? Når låste det seg? Hvem snakket mest? Hvilket spørsmål åpnet for noe nytt?</p><p><strong>Si ingenting</strong> før steg 6.</p></details>
+
+<h2>Steg 2: Forbered dere</h2>
+
+<p>Bruk 15 minutter sammen med den du er på lag med.</p>
+
+<table>
+<thead><tr><th>Sak</th><th>Vi ber om</th><th>Vi kan godta</th><th>Vi går ikke med på</th></tr></thead>
+<tbody>
+<tr><td>Lønn</td><td></td><td></td><td></td></tr>
+<tr><td>Helg</td><td></td><td></td><td></td></tr>
+<tr><td>Kurs</td><td></td><td></td><td></td></tr>
+<tr><td>KI</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Skriv én grunn til hvert krav som den <strong>andre</strong> siden kan forstå. «Vi fortjener det» er ikke en grunn.</p>
+
+<h2>Steg 3: Forhandle</h2>
+
+<p>Første møte varer i 20 minutter.</p>
+
+<ol>
+<li>Hver part legger fram kravene sine. Den andre lytter og avbryter ikke.</li>
+<li>Still spørsmål før dere svarer: «Hvorfor er det viktig for dere?»</li>
+<li>Knytt sakene sammen: «Får vi hver tredje helg, kan vi gå ned på kurs.»</li>
+<li>Trenger dere å tenke, ber dere om en pause.</li>
+<li>Skriv ned det dere er enige om, med en gang.</li>
+</ol>
+
+<h2>Steg 4: Mekling</h2>
+
+<p>Er dere ikke enige, må dere til <strong>mekling</strong> før noen kan streike. I virkeligheten er det Riksmekleren som kaller inn. Mekleren har 15 minutter, snakker med partene hver for seg og legger fram ett forslag.</p>
+
+<p>Partene svarer ja eller nei på <strong>hele</strong> forslaget.</p>
+
+<h2>Steg 5: Skriv avtalen</h2>
+
+<table>
+<thead><tr><th>Sak</th><th>Dette er vi enige om</th><th>Kostnad</th></tr></thead>
+<tbody>
+<tr><td>Lønn</td><td></td><td></td></tr>
+<tr><td>Helg</td><td></td><td></td></tr>
+<tr><td>Kurs</td><td></td><td></td></tr>
+<tr><td>KI</td><td></td><td>0</td></tr>
+<tr><td><strong>Sum</strong></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Avtalen gjelder i to år. Så lenge den varer, har dere <strong>fredsplikt</strong>: Ingen kan streike for å endre det dere har skrevet under på.</p>
+
+<p>Ble dere ikke enige? Skriv et streikevarsel på fem linjer. Hvem blir rammet? Hva sier dere til kundene? Hva taper de ansatte og bedriften for hver dag?</p>
+
+<h2>Steg 6: Hva skjedde?</h2>
+
+<p>Observatøren forteller først. Så viser dere kortene til hverandre.</p>
+
+<ul>
+<li>Fantes det en løsning begge kunne leve med? Fant dere den?</li>
+<li>Hva visste den ene siden som den andre burde ha spurt om?</li>
+<li>Hva hadde skjedd hvis hver ansatt skulle forhandlet alene?</li>
+</ul>
+
+<p>Skriv et eget notat på en halv side:</p>
+
+<ol>
+<li>Hvem er de tre partene i trepartssamarbeidet, og hva gjorde hver av dem her?</li>
+<li>Når kan staten gripe inn i en streik? Finn et eksempel, og oppgi kilden.</li>
+<li>Nevn én fordel og én ulempe med tariffavtaler, én sett fra de ansatte og én fra bedriften.</li>
+</ol>
+
+<div class="obs"><p><strong>Meningene dine er dine egne</strong> Du kan bli satt i en rolle du er uenig i. Du skal vise at du forstår partene. Om du selv vil være medlem i en fagforening, bestemmer du, og du trenger ikke fortelle det.</p></div>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Kunnskap</td><td>Nevner de tre partene</td><td>Forklarer tariffavtale, mekling og streik</td><td>Bruker det til å forklare det som skjedde i rollespillet</td></tr>
+<tr><td>Forhandling</td><td>Sier hva dere vil ha</td><td>Begrunner, og spør om hva de andre trenger</td><td>Finner løsninger som er bra for begge</td></tr>
+<tr><td>Avtale</td><td>Noen saker er fylt ut</td><td>Alle saker er tydelige, og summen stemmer</td><td>En utenforstående ville forstått den likt som dere</td></tr>
+<tr><td>Notat</td><td>Svarer kort</td><td>Har eksempel med kilde</td><td>Ser saken rettferdig fra begge sider</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Tariffavtale</dt><dd>Avtale om lønn og arbeidsvilkår mellom partene</dd>
+<dt>Mekling</dt><dd>En nøytral person hjelper partene med å bli enige</dd>
+<dt>Streik</dt><dd>De ansatte legger ned arbeidet</dd>
+<dt>Lockout</dt><dd>Arbeidsgiveren stenger de ansatte ute</dd>
+<dt>Tvungen lønnsnemnd</dt><dd>Staten stanser konflikten, og en nemnd avgjør</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Tariffavtalen gjelder i ett år til. De ansatte vil streike for mer lønn nå. Hva gjelder?</p>
+<ul>
+<li data-rett>De har fredsplikt, og må vente til avtalen går ut</li>
+<li>De kan streike når de vil</li>
+<li>Bare tillitsvalgte kan streike</li>
+<li>De må spørre kundene først</li>
+</ul>
+<p class="forklaring">Tariffavtalen er også en avtale om arbeidsro så lenge den varer.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er jobben til mekleren?</p>
+<ul>
+<li data-rett>Å hjelpe partene med å finne en løsning selv</li>
+<li>Å bestemme hva lønna skal være</li>
+<li>Å finne ut hvem som har rett</li>
+<li>Å støtte den svakeste parten</li>
+</ul>
+<p class="forklaring">Mekleren er nøytral, og kan foreslå, men ikke bestemme.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

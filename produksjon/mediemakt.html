@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medier, makt og samfunn – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Noen bestemmer hva du får vite, hvem som får snakke, og hvilke ord som blir brukt. Det er makt, også når ingen mener noe vondt med det.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/mediemakt">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Medier, makt og samfunn</h1>
+<p class="ingress">Noen bestemmer hva du får vite, hvem som får snakke, og hvilke ord som blir brukt. Det er makt, også når ingen mener noe vondt med det.</p>
+
+<h2>Hvem har makten?</h2>
+
+<p>Makt er å få noen til å gjøre eller mene noe de ellers ikke ville gjort eller ment. I mediene finnes den i flere former:</p>
+
+<table>
+<thead><tr><th>Makt</th><th>Betyr</th><th>Eksempel fra den oppdiktede byen Nordvik</th></tr></thead>
+<tbody>
+<tr><td><strong>Dagsorden</strong></td><td>Bestemme hva folk snakker om</td><td>Avisa skriver om den stengte svømmehallen hver dag i to uker</td></tr>
+<tr><td><strong>Portvakt</strong></td><td>Bestemme hvem og hva som slipper til</td><td>Ordføreren blir intervjuet. Svømmeklubben blir ikke spurt</td></tr>
+<tr><td><strong>Definisjonsmakt</strong></td><td>Bestemme hvilke ord og bilder som blir brukt</td><td>Er det «nedlagt», «midlertidig stengt» eller «spart penger»?</td></tr>
+<tr><td><strong>Strukturmakt</strong></td><td>Eie eller styre kanalen</td><td>En plattform endrer algoritmen, og lokalavisa mister halvparten av leserne</td></tr>
+</tbody>
+</table>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>«Vi har dessverre ikke plass til innlegget ditt»</dt><dd>Portvakt</dd>
+<dt>Alle i kantina snakker om saken fra gårsdagens nyheter</dt><dd>Dagsorden</dd>
+<dt>Overskriften kaller det «kaos» i stedet for «forsinkelse»</dt><dd>Definisjonsmakt</dd>
+<dt>App-butikken fjerner en app</dt><dd>Strukturmakt</dd>
+</dl>
+
+<h2>Hvorfor blir noe en nyhet?</h2>
+
+<p>Redaksjoner bruker <strong>nyhetskriterier</strong>. Jo flere som passer, jo større sjanse for at saken kommer på forsiden.</p>
+
+<table>
+<thead><tr><th>Kriterium</th><th>Spørsmål</th></tr></thead>
+<tbody>
+<tr><td><strong>Vesentlig</strong></td><td>Betyr det noe for mange?</td></tr>
+<tr><td><strong>Identifikasjon</strong></td><td>Kan jeg kjenne meg igjen i det?</td></tr>
+<tr><td><strong>Sensasjon</strong></td><td>Er det uventet?</td></tr>
+<tr><td><strong>Aktuelt</strong></td><td>Skjer det nå?</td></tr>
+<tr><td><strong>Konflikt</strong></td><td>Er noen uenige?</td></tr>
+</tbody>
+</table>
+
+<p>Kriteriene er nyttige, men de har en bakside. Det som går bra, det som skjer sakte, og det som skjer langt unna, blir lett borte.</p>
+
+<h2>Den fjerde statsmakt</h2>
+
+<table>
+<thead><tr><th>Makt</th><th>Hvem</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td>Lovgivende</td><td>Stortinget</td><td>Vedtar lover og bevilger penger</td></tr>
+<tr><td>Utøvende</td><td>Regjeringen</td><td>Setter vedtakene ut i livet</td></tr>
+<tr><td>Dømmende</td><td>Domstolene</td><td>Dømmer etter lovene</td></tr>
+<tr><td>«Den fjerde»</td><td>Pressen</td><td>Følger med på de tre andre, og på bedrifter og organisasjoner</td></tr>
+</tbody>
+</table>
+
+<p>De tre første står i Grunnloven. «Den fjerde statsmakt» er et <strong>bilde</strong>. Ingen har valgt journalistene, og de kan ikke bestemme noe. Makten deres er å vise fram det andre helst vil skjule.</p>
+
+<p>Hvem passer på pressen? I Norge gjør pressen det mye selv. <strong>Redaktøren</strong> har ansvaret for alt som publiseres. Den som mener et medium har brutt Vær Varsom-plakaten, kan klage til <strong>PFU</strong>. Får mediet kritikk, må det publisere den selv. PFU er ikke en domstol, og kan ikke gi bøter.</p>
+
+<p>Diskuter: Hva er bra med at pressen vokter seg selv? Hva kan være et problem? Hva kunne skje hvis staten gjorde det?</p>
+
+<h2>Hvem mangler?</h2>
+
+<p>Et bilde av samfunnet blir skjevt hvis de samme folkene alltid får snakke. Du kan telle det:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Rollen til hver person som ble intervjuet i ti saker om skolen
+intervjuet = ["rektor", "politiker", "rektor", "forsker", "politiker",
+              "politiker", "lærer", "rektor", "politiker", "elev"]
+
+# set() gir hver rolle én gang. count() teller hvor ofte rollen er med
+for rolle in sorted(set(intervjuet), key=intervjuet.count, reverse=True):
+    antall = intervjuet.count(rolle)
+    # Gang en strek med antallet, så får vi et enkelt stolpediagram
+    print(f"{rolle:10} {'#' * antall} {antall}")
+</script>
+</div>
+
+<p>Sakene handlet om skolen. Hvor mange elever ble spurt? Prøv det samme med ti saker fra en ekte nettavis.</p>
+
+<h2>Ytringsfrihet</h2>
+
+<p>Grunnloven § 100 verner retten til å si hva du mener, og til å høre hva andre mener. Begrunnelsen er tredelt: Vi skal kunne finne sannheten, styre landet sammen og danne våre egne meninger. Du har lov til å si noe som er dumt, ubehagelig eller upopulært.</p>
+
+<p>Noen ytringer er likevel ulovlige:</p>
+
+<table>
+<thead><tr><th>Ulovlig</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>Trusler</td><td>Å få noen til å frykte vold eller annen alvorlig kriminalitet</td></tr>
+<tr><td>Hatefulle ytringer</td><td>Grov nedvurdering av noen på grunn av blant annet hudfarge, etnisk opprinnelse, tro, seksuell orientering, kjønnsidentitet eller funksjonsnedsettelse</td></tr>
+<tr><td>Oppfordring til kriminalitet</td><td>Å be andre begå en straffbar handling</td></tr>
+<tr><td>Brudd på privatlivets fred</td><td>For eksempel å dele private bilder av noen</td></tr>
+</tbody>
+</table>
+
+<p>Reglene gjelder på nett også. Hvor grensen går i en sak, avgjør domstolene. Det skal mye til, særlig når noen deltar i en politisk debatt.</p>
+
+<div class="obs"><p><strong>At du får motstand, er ikke sensur</strong> Ytringsfrihet betyr ikke at alle må publisere det du skriver, eller at ingen kan kritisere det. Men kommer det så mye hets at folk slutter å si noe, blir ytringsfriheten mindre i praksis.</p></div>
+
+<h2>Du har også makt</h2>
+
+<p>Når du legger ut, deler eller lar være, er du redaktør i eget liv. Spør deg selv:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Hvem får oppmerksomhet når jeg deler dette?</li>
+<li>Hvem kan bli skadet?</li>
+<li>Er ordene mine rettferdige?</li>
+<li>Har jeg sett saken fra mer enn én side?</li>
+</ul>
+
+<p>Prøv det i praksis i oppdraget <a href="p-redaksjon.html">Redaksjonen: hva kommer på forsiden?</a>. Les også om hvordan <a href="../teknologi/medier.html">algoritmer velger for deg</a>.</p>
+
+<p>Lag og avslør en plakat selv i <a href="p-propaganda.html">Propagandaplakaten</a>.</p>
+
+<p>Hvor sterkt virker mediene på oss? Se <a href="pavirkning.html">Slik påvirker mediene oss</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Ti elever demonstrerer. Én avis skriver «Elever krever bedre luft». En annen skriver «Skulket for å demonstrere». Hva er dette et eksempel på?</p>
+<ul>
+<li data-rett>Definisjonsmakt: ordene former hva vi tenker om saken</li>
+<li>Strukturmakt: avisene eier skolen</li>
+<li>Sensur: noen er nektet å demonstrere</li>
+<li>En falsk nyhet: begge kan ikke være sanne</li>
+</ul>
+<p class="forklaring">Begge kan være riktige, men de gir helt ulike bilder av elevene.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor kalles pressen «den fjerde statsmakt»?</p>
+<ul>
+<li data-rett>Fordi den følger med på dem som har makt</li>
+<li>Fordi den kan vedta lover</li>
+<li>Fordi staten eier avisene</li>
+<li>Fordi redaktøren blir valgt av folket</li>
+</ul>
+<p class="forklaring">Det er et bilde. Pressen har ingen formell makt i Grunnloven.</p>
+</div>
+
+<div class="sporsmal">
+<p>PFU mener en avis har brutt god presseskikk. Hva skjer?</p>
+<ul>
+<li data-rett>Avisa må publisere kritikken</li>
+<li>Redaktøren får bot</li>
+<li>Avisa mister retten til å gi ut nyheter</li>
+<li>Journalisten blir dømt i retten</li>
+</ul>
+<p class="forklaring">PFU er en klageordning, ikke en domstol.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport: KI i bedriften – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Bedriften Fjordtech vurderer å la de ansatte bruke KI. Du skal teste det, og skrive en rapport sjefen kan ta en beslutning ut fra.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-kirapport">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Rapport: KI i bedriften</h1>
+<p class="ingress">Bedriften Fjordtech vurderer å la de ansatte bruke KI. Du skal teste det, og skrive en rapport sjefen kan ta en beslutning ut fra.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>5 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="../bruker/ki.html">Intelligente systemer</a>, <a href="../teknologi/personvern.html">Personvern og etikk</a></dd></div>
+<div><dt>Lever</dt><dd>Rapport på 2 til 3 sider, med skjermbilder og testtabell</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Rapport_om_KI.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Forstå hva det er</h2>
+
+<p><strong>Kunstig intelligens</strong> er systemer som løser oppgaver vi ellers forbinder med menneskelig tenkning. <strong>Maskinlæring</strong> er en måte å lage dem på: I stedet for å skrive alle reglene, viser vi maskinen mange eksempler.</p>
+
+<p>Her er en bitte liten maskin som lærer å sortere supportsaker:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Eksemplene maskinen lærer av: teksten i saken, og riktig kategori
+eksempler = [
+    ("får ikke logget inn", "passord"),
+    ("glemt passordet mitt", "passord"),
+    ("skriveren er tom for blekk", "skriver"),
+    ("arket sitter fast i skriveren", "skriver"),
+    ("nettet er tregt", "nett"),
+    ("får ikke kontakt med nettet", "nett"),
+]
+
+# Læring: husk hvilke kategorier hvert ord har stått i
+husk = {}
+for tekst, kategori in eksempler:
+    for ord_ in tekst.split():
+        husk.setdefault(ord_, []).append(kategori)
+
+# Saken maskinen aldri har sett før
+ny_sak = "skriveren får ikke kontakt"
+
+# Hvert ord gir ett poeng til kategoriene det har stått i
+poeng = {}
+for ord_ in ny_sak.split():
+    for kategori in husk.get(ord_, []):
+        poeng[kategori] = poeng.get(kategori, 0) + 1
+
+# Kategorien med flest poeng blir svaret
+print("Poeng:", poeng)
+print("Maskinen gjetter:", max(poeng, key=poeng.get))
+</script>
+</div>
+
+<ol>
+<li>Hva gjetter maskinen? Er du enig?</li>
+<li>Hvilke ord lurte den?</li>
+<li>Legg til to eksempler, og prøv igjen. Hva skjer?</li>
+</ol>
+
+<p>Store språkmodeller er langt mer avanserte, men to ting er like: De er avhengige av eksemplene, og de svarer også når de tar feil.</p>
+
+<h2>Steg 2: Planlegg testen</h2>
+
+<p>Velg minst <strong>to</strong> tjenester skolen har godkjent. Lag fem oppgaver en ansatt i Fjordtech kunne hatt. Du skal <strong>vite svaret</strong> på minst to av dem.</p>
+
+<ul>
+<li>Lag en formel i Excel som teller hvor mange saker som er åpne</li>
+<li>Forklar feilen i denne koden</li>
+<li>Skriv et vennlig svar til en kunde som er sint</li>
+<li>Lag en SQL-spørring som finner alle PC-er eldre enn fire år</li>
+<li>Hva heter den nyeste versjonen av et program dere bruker?</li>
+</ul>
+
+<div class="obs"><p><strong>Dette skal aldri inn i en KI-tjeneste</strong> Navn på kunder, passord, IP-adresser, kontrakter eller kode som bedriften eier. Lag oppdiktede eksempler.</p></div>
+
+<h2>Steg 3: Test, og før tabell</h2>
+
+<p>Still samme spørsmål til begge. Ta skjermbilder. Kontroller hvert svar ved å <strong>prøve</strong> det eller slå det opp.</p>
+
+<table>
+<thead><tr><th>Oppgave</th><th>Tjeneste</th><th>Riktig?</th><th>Hvordan kontrollerte vi?</th><th>Minutter med KI, kontroll medregnet</th><th>Minutter uten</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 4: Skriv rapporten</h2>
+
+<table>
+<thead><tr><th>Kapittel</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td>Sammendrag</td><td>Fem linjer. Hva anbefaler du, og hvorfor? Skriv det til slutt</td></tr>
+<tr><td>Hva er KI?</td><td>Kort forklaring for ansatte som ikke kan data</td></tr>
+<tr><td>Slik testet vi</td><td>Tjenester, dato, versjon og oppgaver</td></tr>
+<tr><td>Resultater</td><td>Tabellen, to skjermbilder og det mest overraskende</td></tr>
+<tr><td>Muligheter</td><td>Hva kan bedriften bli bedre til?</td></tr>
+<tr><td>Farer</td><td>Feil, personvern, avhengighet og misbruk, for eksempel falske e-poster</td></tr>
+<tr><td>Anbefaling</td><td>Tre regler for bruk av KI i Fjordtech</td></tr>
+</tbody>
+</table>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Forståelse</td><td>Forklarer KI</td><td>Skiller KI og maskinlæring, med eksempel</td><td>Forklarer hvorfor modeller tar feil</td></tr>
+<tr><td>Testing</td><td>Har prøvd en tjeneste</td><td>Samme oppgaver til begge, og svar er kontrollert</td><td>Finner mønster i hva som går bra og dårlig</td></tr>
+<tr><td>Rapport</td><td>Beskriver resultatene</td><td>Muligheter og farer er vurdert</td><td>Anbefalingen følger av testen, og kan brukes av sjefen</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor skal du vite svaret på noen av oppgavene?</p>
+<ul>
+<li data-rett>Da oppdager du når tjenesten tar feil</li>
+<li>Da går det fortere</li>
+<li>Da slipper du å ta skjermbilder</li>
+<li>Da lærer tjenesten av deg</li>
+</ul>
+<p class="forklaring">Et feil svar kan være like godt formulert som et riktig.</p>
+</div>
+
+<div class="sporsmal">
+<p>Maskinen i eksemplet gjetter feil. Hva er beste måte å forbedre den på?</p>
+<ul>
+<li data-rett>Gi den flere og bedre eksempler</li>
+<li>Skru datamaskinen av og på</li>
+<li>Stille spørsmålet med store bokstaver</li>
+<li>Slette alle eksemplene</li>
+</ul>
+<p class="forklaring">I maskinlæring ligger kunnskapen i eksemplene.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

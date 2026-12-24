@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typografi og layout – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Skriften snakker før vi har lest et ord. God typografi gjør teksten lett å lese, og gir den riktig stemme.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/typografi">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Typografi og layout</h1>
+<p class="ingress">Skriften snakker før vi har lest et ord. God typografi gjør teksten lett å lese, og gir den riktig stemme.</p>
+
+<h2>Skrift har personlighet</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Kjennetegn</th><th>Føles</th></tr></thead>
+<tbody>
+<tr><td>Serif</td><td>Små føtter på bokstavene</td><td>Klassisk, troverdig</td></tr>
+<tr><td>Sans-serif</td><td>Uten føtter</td><td>Moderne, enkel</td></tr>
+<tr><td>Slab</td><td>Tykke, firkantede føtter</td><td>Solid, tydelig</td></tr>
+<tr><td>Skript</td><td>Ligner håndskrift</td><td>Personlig, festlig</td></tr>
+<tr><td>Display</td><td>Laget for store titler</td><td>Alt mulig. Bruk lite</td></tr>
+</tbody>
+</table>
+
+<p>Velg høyst <strong>to</strong> skrifter: én til titler, og én til brødtekst. De bør være tydelig forskjellige.</p>
+
+<h2>Lag et hierarki</h2>
+
+<p>Leseren skal se hva som er viktigst på et øyeblikk. Bruk størrelse, vekt, farge og luft.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Tittelen er størst, og tett i linjene */
+h1 { font-size: 3rem; margin: 0; line-height: 1; }
+/* Lett skrift, så den ikke slåss med tittelen */
+h2 { font-size: 1.2rem; font-weight: 400; margin: 8px 0 24px; }
+/* Luftige linjer, og høyst omtrent 60 tegn i bredden */
+p  { font-size: 1rem; line-height: 1.6; max-width: 60ch; }
+</script>
+<script type="text/plain" class="html">
+<h1>Kulturnatt</h1>
+<h2>Fredag 13. november, klokka 18 til 23</h2>
+<p>Konserter, kortfilm og quiz på seks steder i sentrum. Gratis for alle under 20.</p>
+</script>
+</div>
+
+<p>Sett alle tre til samme størrelse. Hvor begynner du å lese nå?</p>
+
+<h2>Lesbarhet</h2>
+
+<table>
+<thead><tr><th>Råd</th><th>Hvorfor</th></tr></thead>
+<tbody>
+<tr><td>45 til 75 tegn per linje</td><td>Øyet finner neste linje</td></tr>
+<tr><td>Linjeavstand rundt 1,5</td><td>Linjene flyter ikke sammen</td></tr>
+<tr><td>Venstrejustert brødtekst</td><td>Ujevne mellomrom forstyrrer</td></tr>
+<tr><td>Ikke lange tekster i STORE BOKSTAVER</td><td>Ordene mister formen sin</td></tr>
+<tr><td>God kontrast</td><td>Alle skal kunne lese det</td></tr>
+</tbody>
+</table>
+
+<h2>Layout</h2>
+
+<ul>
+<li><strong>Rutenett:</strong> Legg elementene etter usynlige linjer.</li>
+<li><strong>Nærhet:</strong> Det som hører sammen, står sammen.</li>
+<li><strong>Luft:</strong> Tom plass er ikke bortkastet. Den viser hva som er viktig.</li>
+<li><strong>Gjentakelse:</strong> Samme type ting ser likt ut overalt.</li>
+</ul>
+
+<h2>Rydd opp</h2>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Plakaten er et rot. Gjør tittelen minst 48 piksler, brødteksten høyst 20 piksler med linjeavstand på minst 1.4, og venstrejuster alt.</p>
+<script type="text/plain" class="start">
+/* Tittelen er liten, og står til høyre */
+h1 {
+    font-size: 20px;
+    text-align: right;
+}
+/* Brødteksten er større enn tittelen */
+p {
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+}
+</script>
+<script type="text/plain" class="html">
+<h1>Loppemarked</h1>
+<p>Lørdag klokka 11 i gymsalen. Vi selger klær, bøker og spill. Alle pengene går til klasseturen.</p>
+</script>
+<script type="text/plain" class="fasit">
+h1 {
+    /* Mye større enn brødteksten, så øyet begynner her */
+    font-size: 56px;
+    text-align: left;
+}
+p {
+    /* Vanlig lesestørrelse */
+    font-size: 18px;
+    /* Luft mellom linjene */
+    line-height: 1.5;
+    text-align: left;
+}
+</script>
+<script type="text/plain" class="sjekk">
+Tittelen er minst 48px :: parseFloat(stil("h1", "font-size")) >= 48
+Brødteksten er høyst 20px :: parseFloat(stil("p", "font-size")) <= 20
+Linjeavstanden er minst 1.4 :: parseFloat(stil("p", "line-height")) / parseFloat(stil("p", "font-size")) >= 1.4
+Alt er venstrejustert :: ["h1", "p"].every(s => ["left", "start"].includes(stil(s, "text-align")))
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Bryllupsinvitasjon</dt><dd>Skript til navnene, og en enkel serif til resten</dd>
+<dt>Nødutgang</dt><dd>Sans-serif med sterk kontrast</dd>
+<dt>Roman på papir</dt><dd>Serif med god linjeavstand</dd>
+<dt>Konsertplakat</dt><dd>Stor display til tittelen, og enkel sans-serif til detaljene</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva gjør mest for å vise hva som er viktigst på en plakat?</p>
+<ul>
+<li data-rett>Tydelig forskjell i størrelse</li>
+<li>Fem ulike skrifter</li>
+<li>Ramme rundt alt</li>
+<li>Understreking av alle ord</li>
+</ul>
+<p class="forklaring">Når alt roper, hører vi ingenting.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

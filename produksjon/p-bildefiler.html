@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undersøk bildefiler – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Et bilde er mer enn det du ser. Du skal undersøke piksler, formater og de skjulte opplysningene i fila.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-bildefiler">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Undersøk bildefiler</h1>
+<p class="ingress">Et bilde er mer enn det du ser. Du skal undersøke piksler, formater og de skjulte opplysningene i fila.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>2 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, og sammenlign to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="grafisk.html">Plakat, logo og filformater</a></dd></div>
+<div><dt>Lever</dt><dd>Ferdig utfylte tabeller og en konklusjon på fem setninger</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Undersok_bildefiler.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Del 1: Hva vet fila om deg?</h2>
+
+<ol>
+<li>Ta et bilde med mobilen, og overfør originalen til PC-en.</li>
+<li>Høyreklikk på fila i Windows, og velg <strong>Egenskaper</strong> og <strong>Detaljer</strong>.</li>
+<li>Gjør det samme med et bilde du har lastet ned fra nettet.</li>
+</ol>
+
+<table>
+<thead><tr><th>Opplysning</th><th>Mobilbildet</th><th>Nettbildet</th></tr></thead>
+<tbody>
+<tr><td>Bredde og høyde</td><td></td><td></td></tr>
+<tr><td>Filstørrelse</td><td></td><td></td></tr>
+<tr><td>Når det er tatt</td><td></td><td></td></tr>
+<tr><td>Kamera og innstillinger</td><td></td><td></td></tr>
+<tr><td>Sted (GPS)</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Hvorfor mangler noe på det ene bildet? Hva kan andre finne ut hvis du sender dem originalfila?</p>
+
+<div class="obs"><p><strong>Stedet kan ligge i bildet</strong> Har bildet GPS-opplysninger, kan det vise hvor du bor. I Windows kan du velge <strong>Fjern egenskaper og personlig informasjon</strong> under Detaljer. På mobilen kan du slå av at kameraet lagrer sted.</p></div>
+
+<h2>Del 2: Hvor stort er bildet egentlig?</h2>
+
+<p>Hver piksel trenger tre tall: rødt, grønt og blått. Hvert tall tar én byte.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>megabyte(bredde, hoyde)</code> som regner ut hvor mange megabyte et bilde er før det blir komprimert. Bruk at 1 megabyte er 1 000 000 byte.</p>
+<script type="text/plain" class="start">
+# bredde og hoyde er antall piksler
+def megabyte(bredde, hoyde):
+    
+
+print(megabyte(1920, 1080))
+</script>
+<script type="text/plain" class="fasit">
+def megabyte(bredde, hoyde):
+    # Antall piksler, ganger 3 byte for rødt, grønt og blått
+    byte = bredde * hoyde * 3
+    # Gjør om fra byte til megabyte
+    return byte / 1_000_000
+
+print(megabyte(1920, 1080))
+</script>
+<script type="text/plain" class="sjekk">
+1920 x 1080 gir 6.2208 :: abs(megabyte(1920, 1080) - 6.2208) < 1e-9
+1000 x 1000 gir 3.0 :: abs(megabyte(1000, 1000) - 3) < 1e-9
+</script>
+<p class="hint">Gang bredde, høyde og 3. Del svaret på 1 000 000.</p>
+</div>
+
+<p>Sammenlign med filstørrelsen på et ekte bilde. Hvor mye er spart?</p>
+
+<h2>Del 3: Samme bilde, fire filer</h2>
+
+<p>Åpne et foto med mange detaljer, og lagre det i fire utgaver:</p>
+
+<table>
+<thead><tr><th>Format</th><th>Filstørrelse</th><th>Hvordan ser det ut ved 200 prosent?</th><th>Passer til</th></tr></thead>
+<tbody>
+<tr><td>PNG</td><td></td><td></td><td></td></tr>
+<tr><td>JPG, høy kvalitet</td><td></td><td></td><td></td></tr>
+<tr><td>JPG, lav kvalitet</td><td></td><td></td><td></td></tr>
+<tr><td>Arbeidsfil (PSD eller lignende)</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Gjør det samme med et skjermbilde av tekst. Hvilket format vant denne gangen, og hvorfor?</p>
+
+<h2>Del 4: Hvor tett er skjermen din?</h2>
+
+<ol>
+<li>Finn oppløsningen i skjerminnstillingene, for eksempel 1920 x 1080.</li>
+<li>Mål <strong>bredden</strong> på skjermen i centimeter, og del på 2,54 for å få tommer.</li>
+<li>Del antall piksler i bredden på antall tommer. Svaret er ppi.</li>
+</ol>
+
+<p>Har Windows skalering på 125 eller 150 prosent, viser et skjermbilde fortsatt alle pikslene. Sammenlign med mobilen din. Hvorfor ser tekst skarpere ut der?</p>
+
+<h2>Ekstra: Lag en GIF</h2>
+
+<p>Ta to bilder av øynene dine, åpne og lukket. Beskjær dem likt til 500 piksler i bredden, og sett dem sammen til en GIF som blunker. Hvor mange farger kan en GIF ha?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Har fylt ut tabellene</td><td>Forklarer hvorfor filene blir ulike</td><td>Velger riktig format til ulike oppgaver, og ser hva skjulte opplysninger betyr for personvernet</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du skal legge en logo med gjennomsiktig bakgrunn på nettsiden. Hva velger du?</p>
+<ul>
+<li data-rett>PNG eller SVG</li>
+<li>JPG</li>
+<li>PSD</li>
+<li>MP4</li>
+</ul>
+<p class="forklaring">JPG kan ikke ha gjennomsiktig bakgrunn, og PSD kan ikke vises i nettleseren.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

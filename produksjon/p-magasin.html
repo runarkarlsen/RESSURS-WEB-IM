@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magasinforside – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Et magasin har omtrent tre sekunder på å bli valgt i hylla. Du skal lage forsiden til et magasin om noe du kan godt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-magasin">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Magasinforside</h1>
+<p class="ingress">Et magasin har omtrent tre sekunder på å bli valgt i hylla. Du skal lage forsiden til et magasin om noe du kan godt.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3 timer. Kortversjonen til åpen dag tar 45 minutter</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="typografi.html">Typografi og layout</a>, <a href="komposisjon.html">Komposisjon</a></dd></div>
+<div><dt>Lever</dt><dd>Forside i A4 som PDF, og en kort begrunnelse</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Magasinforside.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Se på ekte forsider</h2>
+
+<p>Finn tre magasiner i ulike sjangre. Legg dem ved siden av hverandre.</p>
+
+<table>
+<thead><tr><th></th><th>Magasin 1</th><th>Magasin 2</th><th>Magasin 3</th></tr></thead>
+<tbody>
+<tr><td>Hvem er det for?</td><td></td><td></td><td></td></tr>
+<tr><td>Hva ser du først?</td><td></td><td></td><td></td></tr>
+<tr><td>Hvor mange skrifter?</td><td></td><td></td><td></td></tr>
+<tr><td>Hvor ser personen på bildet?</td><td></td><td></td><td></td></tr>
+<tr><td>Hvilken sak ville du lest, og hvorfor?</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Bestem deg</h2>
+
+<ul>
+<li>Navn på magasinet, høyst to ord</li>
+<li>Målgruppe, beskrevet med én setning</li>
+<li>Hovedsak og to mindre saker</li>
+</ul>
+
+<p>Lag ditt eget navn og ditt eget uttrykk. Du skal ikke etterligne et magasin som finnes.</p>
+
+<h2>Steg 3: Ta bildet</h2>
+
+<p>La det være <strong>tom plass øverst</strong> til navnet og på den ene siden til tekst. Ta stående bilder. Ser personen inn i kamera, får leseren kontakt.</p>
+
+<h2>Steg 4: Sett sammen siden</h2>
+
+<p>Prøv oppsettet her først. Bytt farger, størrelser og tekst:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Navnet på magasinet: størst, og helt øverst */
+.navn {
+    font-size: 64px;
+    color: gold;
+}
+/* Hovedsaken: nest størst */
+.hovedsak {
+    font-size: 26px;
+    color: white;
+}
+/* De små sakene skal ikke konkurrere med hovedsaken */
+.smaa {
+    font-size: 14px;
+    color: white;
+}
+</script>
+<script type="text/plain" class="html">
+<style>
+    .side { width: 300px; height: 424px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column;
+        background: linear-gradient(#1d3557, #457b9d 60%, #e76f51); font-family: Georgia, serif; }
+    .side p { margin: 0 0 8px; }
+    .navn { font-weight: 900; line-height: 1; margin: 0; }
+    .hovedsak { margin: auto 0 10px !important; font-weight: 700; line-height: 1.15; }
+</style>
+<div class="side">
+    <p class="navn">BRETT</p>
+    <p class="hovedsak">Hun bygde skateparken ingen trodde på</p>
+    <p class="smaa">Ti triks for nybegynnere</p>
+    <p class="smaa">Test: hjelmer under 500 kroner</p>
+</div>
+</script>
+</div>
+
+<p>Bygg så den ferdige forsiden i InDesign, Affinity, Photoshop eller Canva. Sett margen til minst 1 cm.</p>
+
+<h2>Steg 5: Tresekunderstesten</h2>
+
+<p>Vis forsiden til noen i tre sekunder, og skjul den. Spør: Hva het magasinet? Hva handlet det om? Endre det som ikke satt.</p>
+
+<h2>Kortversjon til åpen dag</h2>
+
+<table>
+<thead><tr><th>Minutter</th><th>Hva</th></tr></thead>
+<tbody>
+<tr><td>0 til 5</td><td>Velkommen, og vis to ulike forsider</td></tr>
+<tr><td>5 til 15</td><td>Ta bildet med mobilen</td></tr>
+<tr><td>15 til 35</td><td>Sett inn bildet i en ferdig mal, og skriv navn og hovedsak</td></tr>
+<tr><td>35 til 42</td><td>Heng opp eller vis forsidene</td></tr>
+<tr><td>42 til 45</td><td>Hva la du merke til først på de andres?</td></tr>
+</tbody>
+</table>
+
+<p>Tidene går opp bare hvis malen, innloggingen og overføringen av bilder er testet på forhånd.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Har navn, bilde og tekst</td><td>Tydelig hierarki, og bildet passer til saken</td><td>Siden har sin egen stil, fanger blikket og treffer målgruppa</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Teksten er vanskelig å lese over et urolig bilde. Hva gjør du?</p>
+<ul>
+<li data-rett>Flytter teksten til et roligere område, eller gjør bakgrunnen mørkere bak den</li>
+<li>Bruker flere farger i teksten</li>
+<li>Gjør skriften tynnere</li>
+<li>Skriver med store bokstaver overalt</li>
+</ul>
+<p class="forklaring">Best er å planlegge tom plass allerede når du tar bildet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

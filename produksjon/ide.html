@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra idé til budskap – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="En god produksjon begynner med noe du vil si, til noen. Kamera og programmer kommer etterpå.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/ide">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Fra idé til budskap</h1>
+<p class="ingress">En god produksjon begynner med noe du vil si, til noen. Kamera og programmer kommer etterpå.</p>
+
+<h2>Budskap, målgruppe og kanal</h2>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td><strong>Hva</strong> vil jeg si?</td><td>Det er lov å spørre om hjelp</td></tr>
+<tr><td><strong>Hvem</strong> snakker jeg til?</td><td>Elever som er nye på skolen</td></tr>
+<tr><td><strong>Hvor</strong> møter de det?</td><td>Skjermene i kantina og Instagram</td></tr>
+<tr><td><strong>Hva</strong> skal de gjøre etterpå?</td><td>Stikke innom elevtjenesten</td></tr>
+</tbody>
+</table>
+
+<p>Kan du ikke si budskapet i én setning, er du ikke klar til å produsere.</p>
+
+<h2>Samme budskap, ulike mottakere</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Til 16-åringer på mobil</dt><dd>Kort video som starter midt i handlingen</dd>
+<dt>Til foreldre på e-post</dt><dd>Tre rolige avsnitt med dato og sted</dd>
+<dt>Til folk som går forbi en plakat</dt><dd>Fem ord og ett sterkt bilde</dd>
+<dt>Til lyttere på vei til jobb</dt><dd>En podkast med en ekte samtale</dd>
+</dl>
+
+<h2>Få mange ideer</h2>
+
+<ul>
+<li><strong>Tankekart:</strong> Skriv temaet i midten, og følg alle spor i fem minutter.</li>
+<li><strong>Crazy 8s:</strong> Åtte skisser på åtte minutter.</li>
+<li><strong>Brainwriting:</strong> Alle skriver tre ideer på hvert sitt ark, og sender det videre. Den neste bygger på ideen over. <a href="../filer/produksjon/Brainwriting.docx">Last ned skjemaet</a>. Slik får også de stille sagt noe.</li>
+<li><strong>Omvendt:</strong> «Hvordan får vi flest mulig til å <strong>ikke</strong> møte opp?» Snu svarene.</li>
+<li><strong>Tvangskobling:</strong> Trekk to tilfeldige ord, og lag en idé som bruker begge.</li>
+</ul>
+
+<p>Trenger du en dytt? Kjør til du får noe du ikke hadde kommet på selv.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# random trekker tilfeldig
+import random
+
+# Legg gjerne til dine egne forslag i listene
+hvem = ["en vaktmester", "to søsken", "en robot", "en ny elev", "en bestemor"]
+hvor = ["på siste buss", "i et tomt svømmebasseng", "under eksamen", "på en øy uten nett"]
+problem = ["har mistet stemmen", "finner en gammel telefon", "må si unnskyld", "har ti minutter igjen"]
+form = ["en film på ett minutt", "en podkast", "en fotoserie på fem bilder", "en plakat"]
+
+# choice velger én fra hver liste
+print(f"Lag {random.choice(form)} om {random.choice(hvem)}")
+print(f"{random.choice(hvor)} som {random.choice(problem)}.")
+</script>
+</div>
+
+<h2>Velg den beste</h2>
+
+<p>Gi hver idé poeng fra 1 til 3:</p>
+
+<ol>
+<li>Treffer den målgruppa?</li>
+<li>Er den overraskende?</li>
+<li>Rekker vi å lage den med det vi har?</li>
+</ol>
+
+<p>Den morsomste ideen er ikke alltid den beste. Den dere rekker å gjøre <strong>bra</strong>, er ofte bedre.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er et budskap?</p>
+<ul>
+<li data-rett>Det du vil at mottakeren skal sitte igjen med</li>
+<li>Teknikken du bruker</li>
+<li>Tittelen på filmen</li>
+<li>Stedet du publiserer</li>
+</ul>
+<p class="forklaring">Alt annet i produksjonen skal støtte budskapet.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skal få vg1-elever til å melde seg på en turnering. Hva avgjør du først?</p>
+<ul>
+<li data-rett>Hvem de er, og hva som får akkurat dem til å melde seg på</li>
+<li>Hvilken skrifttype du skal bruke</li>
+<li>Hvilket kamera du skal låne</li>
+<li>Hvor lang videoen skal være</li>
+</ul>
+<p class="forklaring">Målgruppa og målet styrer resten av valgene.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

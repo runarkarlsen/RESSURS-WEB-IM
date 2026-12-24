@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farger og virkemidler – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Farger påvirker stemningen, leder blikket og gir gjenkjennelse. Velg dem med vilje.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/farger">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Farger og virkemidler</h1>
+<p class="ingress">Farger påvirker stemningen, leder blikket og gir gjenkjennelse. Velg dem med vilje.</p>
+
+<h2>Hva farger kan bety</h2>
+
+<table>
+<thead><tr><th>Farge</th><th>Ofte forbundet med</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Rød</td><td>Fare, kjærlighet, energi</td><td>Salg, varsel</td></tr>
+<tr><td>Blå</td><td>Ro, tillit, kulde</td><td>Bank, helse</td></tr>
+<tr><td>Gul</td><td>Glede, oppmerksomhet</td><td>Skilt, barn</td></tr>
+<tr><td>Grønn</td><td>Natur, trygghet, «gå»</td><td>Miljø, bekreftelse</td></tr>
+<tr><td>Svart</td><td>Eleganse, alvor, sorg</td><td>Mote, minne</td></tr>
+</tbody>
+</table>
+
+<p>Betydningen avhenger av kultur og sammenheng. Rødt på en brannbil og rødt på en rose sier ikke det samme.</p>
+
+<h2>Fargesirkelen</h2>
+
+<table>
+<thead><tr><th>Oppsett</th><th>Slik</th><th>Virkning</th></tr></thead>
+<tbody>
+<tr><td>Tone i tone</td><td>Én farge, lys til mørk</td><td>Rolig og trygt</td></tr>
+<tr><td>Naboer</td><td>To eller tre ved siden av hverandre</td><td>Harmonisk</td></tr>
+<tr><td>Motsatte</td><td>Rett overfor hverandre</td><td>Energi og kontrast</td></tr>
+</tbody>
+</table>
+
+<p>I CSS er <code>hsl</code> praktisk. Det første tallet er plassen på sirkelen, og motsatt farge er 180 grader unna.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Plassen på fargesirkelen, fra 0 til 360 */
+:root { --tone: 210; }
+
+/* hsl er fargetone, metning og lyshet */
+.a { background: hsl(var(--tone) 70% 45%); }
+/* 30 grader bortenfor er en nabofarge */
+.b { background: hsl(calc(var(--tone) + 30) 70% 45%); }
+/* 180 grader bortenfor er rett overfor på sirkelen */
+.c { background: hsl(calc(var(--tone) + 180) 80% 55%); }
+</script>
+<script type="text/plain" class="html">
+<style>.rad { display: flex; } .rad div { flex: 1; padding: 40px 10px; color: white; font-weight: bold; text-align: center; }</style>
+<div class="rad"><div class="a">Hovedfarge</div><div class="b">Nabo</div><div class="c">Motsatt</div></div>
+</script>
+</div>
+
+<p>Endre <code>--tone</code> fra 0 til 360, og se hvordan alle tre følger med.</p>
+
+<h2>60-30-10</h2>
+
+<p>Bruk en rolig farge på omtrent 60 prosent av flaten, en støttefarge på 30, og en sterk farge på 10. Den sterke bruker du bare på det viktigste.</p>
+
+<p>Vil du vite mer om kontraster, paletter og trykk? Gå videre til <a href="fargelaere.html">Fargelære</a>.</p>
+
+<h2>Kontrast og fargeblindhet</h2>
+
+<p>Omtrent én av tolv menn har nedsatt fargesyn. Bruk derfor aldri <strong>bare</strong> farge for å si noe. Legg til tekst, ikon eller mønster.</p>
+
+<h2>Andre virkemidler</h2>
+
+<table>
+<thead><tr><th>Virkemiddel</th><th>Kan gi</th></tr></thead>
+<tbody>
+<tr><td>Runde former</td><td>Vennlig, mykt</td></tr>
+<tr><td>Skarpe kanter</td><td>Fart, fare</td></tr>
+<tr><td>Vinkel nedenfra</td><td>Personen virker mektig</td></tr>
+<tr><td>Vinkel ovenfra</td><td>Personen virker liten</td></tr>
+<tr><td>Overdrivelse</td><td>Humor</td></tr>
+<tr><td>Symbol</td><td>Mye sagt med lite</td></tr>
+</tbody>
+</table>
+
+<p>Bytt ut ett virkemiddel, så kan budskapet snu. Prøv å sette lystig musikk til et trist bilde.</p>
+
+<h2>Analyser en reklame</h2>
+
+<ol>
+<li>Hva ser du først, og hvorfor?</li>
+<li>Hvem er den laget for?</li>
+<li>Hvilke virkemidler bruker den?</li>
+<li>Hva vil den at du skal føle, og gjøre?</li>
+<li>Hva forteller den <strong>ikke</strong>?</li>
+</ol>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du skal vise hvilke felt som mangler i et skjema. Hva er best?</p>
+<ul>
+<li data-rett>Rød kant, ikon og teksten «Må fylles ut»</li>
+<li>Bare rød kant</li>
+<li>Grønn kant</li>
+<li>Blinkende bakgrunn</li>
+</ul>
+<p class="forklaring">Da forstår alle det, også de som ikke ser forskjell på rødt og grønt.</p>
+</div>
+
+<div class="sporsmal">
+<p>Personen i bildet er filmet nedenfra. Hvordan virker hen?</p>
+<ul>
+<li data-rett>Mektig eller truende</li>
+<li>Liten og sårbar</li>
+<li>Usynlig</li>
+<li>Sovende</li>
+</ul>
+<p class="forklaring">Vi ser opp på personen, akkurat som et barn ser opp på en voksen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

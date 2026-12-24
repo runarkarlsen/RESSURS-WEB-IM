@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foto og lys – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Kameraet samler lys. Når du kan styre lyset, slipper du å la automatikken bestemme.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/foto">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Foto og lys</h1>
+<p class="ingress">Kameraet samler lys. Når du kan styre lyset, slipper du å la automatikken bestemme.</p>
+
+<h2>Eksponering: tre ting henger sammen</h2>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Styrer</th><th>Bivirkning</th></tr></thead>
+<tbody>
+<tr><td>Blender (f/2 til f/16)</td><td>Hvor stor åpningen er</td><td>Lavt tall gir uskarp bakgrunn</td></tr>
+<tr><td>Lukkertid (1/1000 til 1 s)</td><td>Hvor lenge lyset slipper inn</td><td>Lang tid gir bevegelsesuskarphet</td></tr>
+<tr><td>ISO (100 til 6400)</td><td>Hvor mye signalet forsterkes</td><td>Høyt tall gir korn</td></tr>
+</tbody>
+</table>
+
+<p>Endrer du én, må du justere en annen for å få like mye lys.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Ett trinn mindre lys er en halvering av lukkertiden. Lag funksjonen <code>trinn(tid, antall)</code> som halverer lukkertiden <code>antall</code> ganger. <code>trinn(0.02, 1)</code> skal gi <code>0.01</code>.</p>
+<script type="text/plain" class="start">
+# tid er i sekunder, og antall er hvor mange ganger den skal halveres
+def trinn(tid, antall):
+    
+
+print(trinn(0.02, 1))
+</script>
+<script type="text/plain" class="fasit">
+def trinn(tid, antall):
+    # ** betyr «opphøyd i». Regnes ut før vi deler
+    return tid / 2 ** antall
+
+print(trinn(0.02, 1))
+</script>
+<script type="text/plain" class="sjekk">
+0.02 halvert én gang gir 0.01 :: abs(trinn(0.02, 1) - 0.01) < 1e-9
+1 sekund halvert tre ganger gir 0.125 :: abs(trinn(1, 3) - 0.125) < 1e-9
+Null trinn gir samme tid :: trinn(0.5, 0) == 0.5
+</script>
+<p class="hint">Å halvere tre ganger er det samme som å dele på 2 opphøyd i 3.</p>
+</div>
+
+<h2>Hva vil du oppnå?</h2>
+
+<table>
+<thead><tr><th>Motiv</th><th>Start med</th></tr></thead>
+<tbody>
+<tr><td>Portrett med uskarp bakgrunn</td><td>f/2 til f/2.8</td></tr>
+<tr><td>Landskap der alt er skarpt</td><td>f/8 til f/11</td></tr>
+<tr><td>Sport</td><td>1/500 s eller kortere</td></tr>
+<tr><td>Silkemykt vann</td><td>1 s eller lengre, på stativ</td></tr>
+<tr><td>Mørkt rom uten stativ</td><td>Lav blender først, så høyere ISO</td></tr>
+</tbody>
+</table>
+
+<p>Holder du kameraet i hånda, bør lukkertiden sjelden være lengre enn 1/60 s.</p>
+
+<h2>Lys</h2>
+
+<figure><img src="../assets/bilder/lys.svg" alt="Skisse sett ovenfra: hovedlys skrått foran, svakere fyllys på andre siden, og baklys bak personen" width="600"><figcaption>Trepunktslys sett ovenfra.</figcaption></figure>
+
+<ul>
+<li><strong>Hovedlys</strong> gir form. <strong>Fyllys</strong> gjør skyggene mykere. <strong>Baklys</strong> løfter personen fra bakgrunnen.</li>
+<li><strong>Mykt lys</strong> (overskyet, stor lampe, vindu) er snilt mot ansikter. <strong>Hardt lys</strong> (sol, liten lampe) gir drama.</li>
+<li><strong>Hvitbalanse:</strong> Lamper er gule og skygge er blå. Still den inn etter lyset du har.</li>
+</ul>
+
+<p>Har du bare et vindu og et hvitt ark? Det holder. La vinduet være hovedlys, og bruk arket som reflektor.</p>
+
+<h2>Med mobilen</h2>
+
+<ol>
+<li>Tørk av linsen.</li>
+<li>Trykk på motivet for å stille skarphet, og dra for å justere lyset.</li>
+<li>Gå nærmere i stedet for å zoome.</li>
+<li>Slå på rutenettet.</li>
+<li>Se på bakgrunnen. Vokser det en lyktestolpe ut av hodet?</li>
+</ol>
+
+<h2>Etterarbeid</h2>
+
+<p>Juster i denne rekkefølgen: beskjæring, eksponering, hvitbalanse, kontrast, farger, skarphet. Ta vare på originalen, og jobb på en kopi.</p>
+
+<div class="obs"><p><strong>Retusjert reklame skal merkes</strong> I reklame skal bilder der kroppen er endret i form, størrelse eller hud, merkes. I nyhetsbilder skal du aldri endre innholdet.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Lavt blendertall</dt><dd>Uskarp bakgrunn</dd>
+<dt>Kort lukkertid</dt><dd>Fryser bevegelse</dd>
+<dt>Høy ISO</dt><dd>Mer korn i bildet</dd>
+<dt>Hvitbalanse</dt><dd>Fargene blir riktige i lyset du har</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Håndballbildene i den mørke hallen er uskarpe fordi spillerne beveger seg. Hva gjør du?</p>
+<ul>
+<li data-rett>Kortere lukkertid, og høyere ISO for å få nok lys</li>
+<li>Lengre lukkertid</li>
+<li>Lavere ISO</li>
+<li>Høyere blendertall</li>
+</ul>
+<p class="forklaring">Litt korn er bedre enn uskarpe spillere.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

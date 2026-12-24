@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videoformater – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Hvorfor er noen filmer små og andre enorme? Her får du orden på MP4, H.264, 1080p og alt det andre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/videoformat">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Videoformater</h1>
+<p class="ingress">Hvorfor er noen filmer små og andre enorme? Her får du orden på MP4, H.264, 1080p og alt det andre.</p>
+
+<h2>Eske og oversettelse</h2>
+
+<p>En videofil har to deler som ofte blandes sammen:</p>
+
+<table>
+<thead><tr><th></th><th>Hva er det?</th><th>Eksempler</th></tr></thead>
+<tbody>
+<tr><td><strong>Beholder</strong></td><td>Esken som holder bilde, lyd og tekst sammen. Du ser den på filnavnet</td><td>MP4, MOV, MKV</td></tr>
+<tr><td><strong>Kodek</strong></td><td>Måten bildet er pakket sammen på inni esken</td><td>H.264, H.265, AV1, ProRes</td></tr>
+</tbody>
+</table>
+
+<p>To MP4-filer kan altså ha ulik kodek. Derfor kan den ene virke og den andre ikke.</p>
+
+<table>
+<thead><tr><th>Skal til</th><th>Velg</th><th>Fordi</th></tr></thead>
+<tbody>
+<tr><td>Nett, Teams og de fleste</td><td>MP4 med H.264</td><td>Virker nesten overalt</td></tr>
+<tr><td>Videre redigering</td><td>ProRes eller DNxHR</td><td>Stor fil, men lett å redigere og lite tap</td></tr>
+<tr><td>Mindre fil, nyere utstyr</td><td>H.265 eller AV1</td><td>Halvparten så stor, men ikke alle kan spille den</td></tr>
+</tbody>
+</table>
+
+<h2>Form</h2>
+
+<p>Bildeformatet er forholdet mellom bredde og høyde.</p>
+
+<table>
+<thead><tr><th>Format</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td>16:9</td><td>TV, PC og YouTube</td></tr>
+<tr><td>9:16</td><td>TikTok, Reels og historier</td></tr>
+<tr><td>4:5 og 1:1</td><td>Innlegg i strømmen</td></tr>
+<tr><td>1,85:1 og 2,39:1</td><td>Kino</td></tr>
+<tr><td>4:3</td><td>Gammel TV, og noen som vil ha den stemningen</td></tr>
+</tbody>
+</table>
+
+<h2>Oppløsning</h2>
+
+<table>
+<thead><tr><th>Navn</th><th>Piksler</th><th>Kjent som</th></tr></thead>
+<tbody>
+<tr><td>HD</td><td>1280 x 720</td><td>720p</td></tr>
+<tr><td>Full HD</td><td>1920 x 1080</td><td>1080p</td></tr>
+<tr><td>UHD</td><td>3840 x 2160</td><td>4K på TV og YouTube</td></tr>
+<tr><td>DCI 4K</td><td>4096 x 2160</td><td>4K på kino</td></tr>
+</tbody>
+</table>
+
+<p>4K har <strong>fire</strong> ganger så mange piksler som Full HD, ikke dobbelt så mange. Både bredden og høyden er doblet.</p>
+
+<p>Bokstaven <strong>p</strong> betyr at hele bildet tegnes hver gang. Bokstaven <strong>i</strong> er gammel TV-teknikk der annenhver linje tegnes. Velg p.</p>
+
+<h2>Bilder i sekundet</h2>
+
+<table>
+<thead><tr><th>Antall</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td>24</td><td>Kino</td></tr>
+<tr><td>25</td><td>TV i Europa. Passer med lys som går på 50 hertz</td></tr>
+<tr><td>30</td><td>TV i USA, og standard på mange mobiler</td></tr>
+<tr><td>50 og 60</td><td>Sport, spill og opptak som skal vises i sakte film</td></tr>
+</tbody>
+</table>
+
+<p>Bruk det samme på alle kameraene og i prosjektet. Blander du 25 og 30, kan bevegelsene bli hakkete.</p>
+
+<h2>Hvor stor blir fila?</h2>
+
+<p><strong>Bitraten</strong> sier hvor mye data hvert sekund får. Det er den som bestemmer størrelsen, ikke oppløsningen alene.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hvor lang filmen er, i sekunder
+sekunder = 180
+
+# Vanlig bitrate i megabit per sekund for hver oppløsning
+bitrater = {"720p": 5, "1080p": 10, "4K": 45}
+
+for navn, megabit in bitrater.items():
+    # 8 bit er 1 byte, så vi deler på 8 for å få megabyte
+    megabyte = megabit * sekunder / 8
+    print(f"{navn}: omtrent {megabyte:.0f} MB")
+</script>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>bitrate(megabyte, sekunder)</code>. Den skal si hvor høy bitraten kan være, i megabit per sekund, når fila ikke får bli større enn <code>megabyte</code>.</p>
+<script type="text/plain" class="start">
+# Fila kan være 100 MB, og filmen varer i 80 sekunder
+def bitrate(megabyte, sekunder):
+    
+
+print(bitrate(100, 80))
+</script>
+<script type="text/plain" class="fasit">
+def bitrate(megabyte, sekunder):
+    # 1 byte er 8 bit, så vi ganger for å få megabit
+    megabit = megabyte * 8
+    # Del på alle sekundene i filmen
+    return megabit / sekunder
+
+print(bitrate(100, 80))
+</script>
+<script type="text/plain" class="sjekk">
+100 MB på 80 sekunder gir 10 :: abs(bitrate(100, 80) - 10) < 0.001
+50 MB på 100 sekunder gir 4 :: abs(bitrate(50, 100) - 4) < 0.001
+</script>
+</div>
+
+<h2>Trygt valg når du er usikker</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>MP4 med H.264</li>
+<li>Samme oppløsning og bilder i sekundet som prosjektet</li>
+<li>1080p og omtrent 10 megabit i sekundet</li>
+<li>Lyd: AAC, 48 kHz</li>
+<li>Jeg har spilt av hele filmen etter eksport</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En venn får ikke spilt av MP4-fila di. Hva er mest sannsynlig?</p>
+<ul>
+<li data-rett>Maskinen mangler støtte for kodeken inni fila</li>
+<li>Filnavnet er for langt</li>
+<li>MP4 virker bare på Mac</li>
+<li>Filmen er for kort</li>
+</ul>
+<p class="forklaring">Prøv å eksportere med H.264. Den støttes nesten overalt.</p>
+</div>
+
+<div class="sporsmal">
+<p>Fila er for stor til å leveres. Hva hjelper mest?</p>
+<ul>
+<li data-rett>Å senke bitraten</li>
+<li>Å bytte filnavn</li>
+<li>Å gå fra MP4 til MOV</li>
+<li>Å ta bort rulleteksten</li>
+</ul>
+<p class="forklaring">Beholderen har nesten ingenting å si for størrelsen.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du filmer til TikTok. Hvilket format velger du før opptak?</p>
+<ul>
+<li data-rett>9:16</li>
+<li>16:9</li>
+<li>4:3</li>
+<li>2,39:1</li>
+</ul>
+<p class="forklaring">Det er vanskelig å beskjære en bred film til en høy uten å miste det viktige.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

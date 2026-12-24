@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lydredigering og sjangre – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Et godt lydbilde er mange små lyder som ligger riktig. Her lærer du å bygge det, lag for lag.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/lydredigering">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lydredigering og sjangre</h1>
+<p class="ingress">Et godt lydbilde er mange små lyder som ligger riktig. Her lærer du å bygge det, lag for lag.</p>
+
+<h2>Hører personene det?</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Betyr</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td><strong>Diegetisk</strong></td><td>Lyden finnes i verdenen til filmen. Personene kan høre den</td><td>Radioen på kjøkkenet</td></tr>
+<tr><td><strong>Ikke-diegetisk</strong></td><td>Lyden er lagt på for publikum</td><td>Musikken når noen dør</td></tr>
+</tbody>
+</table>
+
+<p>Leken mellom dem er et sterkt grep: Musikken fyller hele filmen, så tar en av personene ut øreproppene, og det blir stille.</p>
+
+<h2>Velg riktig mikrofon</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Tåler</th><th>Trenger strøm?</th><th>Passer til</th></tr></thead>
+<tbody>
+<tr><td><strong>Dynamisk</strong></td><td>Håndtering og høye lyder</td><td>Nei</td><td>Intervju på gata, sang, bråkete steder</td></tr>
+<tr><td><strong>Kondensator</strong></td><td>Lite, men hører alt</td><td>Ja</td><td>Studio, myggmikrofon, film</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>Karakteristikk</th><th>Hører</th><th>Bruk</th></tr></thead>
+<tbody>
+<tr><td><strong>Kule</strong></td><td>Rundt hele seg</td><td>Stemning, eller flere rundt et bord</td></tr>
+<tr><td><strong>Nyre</strong></td><td>Mest forfra</td><td>Podkast og tale</td></tr>
+<tr><td><strong>Halvkanon</strong></td><td>Et smalt område rett fram</td><td>Film, der mikrofonen må være utenfor bildet</td></tr>
+</tbody>
+</table>
+
+<p>Vind er fienden. Sett på vindhette ute, også når du ikke kjenner vind selv.</p>
+
+<h2>Bygg opp prosjektet</h2>
+
+<p>Én type lyd på hvert spor:</p>
+
+<table>
+<thead><tr><th>Spor</th><th>Innhold</th><th>Omtrent nivå</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Fortellerstemme</td><td>-12 til -6 dB</td></tr>
+<tr><td>2</td><td>Intervju eller replikker</td><td>-12 til -6 dB</td></tr>
+<tr><td>3</td><td>Effekter</td><td>Så de merkes, men ikke skremmer</td></tr>
+<tr><td>4</td><td>Stedet (atmosfære)</td><td>-30 til -20 dB</td></tr>
+<tr><td>5</td><td>Musikk under tale</td><td>-30 til -20 dB</td></tr>
+</tbody>
+</table>
+
+<p>Nivåene er et sted å begynne. Ørene dine avgjør.</p>
+
+<ol>
+<li><strong>Rydd:</strong> Samle alle filer i én mappe før du importerer dem. Programmet husker hvor de ligger.</li>
+<li><strong>Velg:</strong> Hør gjennom, og noter tidspunktene til det beste.</li>
+<li><strong>Grovklipp:</strong> Bare tale, i riktig rekkefølge.</li>
+<li><strong>Fyll på:</strong> Sted, effekter og så musikk.</li>
+<li><strong>Juster:</strong> Jevnt volum. Ingen skal måtte skru opp og ned.</li>
+<li><strong>Rens:</strong> Kutt de dypeste lydene under stemmen (under 80 hertz). Der bor vind og romling.</li>
+<li><strong>Hør på nytt i morgen.</strong> Trøtte ører hører ikke feil.</li>
+</ol>
+
+<h2>Hør forskjellen</h2>
+
+<p>Trykk <strong>Kjør</strong>, og så på knappene. Bruk hodetelefoner, og begynn med lavt volum.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Lydmotoren i nettleseren. Den lages først når noen trykker
+let lyd;
+
+function spill(fade, fraSide) {
+    lyd ??= new AudioContext();
+    const na = lyd.currentTime;
+
+    // En tone på 220 svingninger i sekundet
+    const tone = lyd.createOscillator();
+    tone.type = "triangle";
+    tone.frequency.value = 220;
+
+    // Volumet. Med fade glir det opp og ned, uten fade hopper det
+    const volum = lyd.createGain();
+    volum.gain.setValueAtTime(fade ? 0 : 0.2, na);
+    if (fade) {
+        volum.gain.linearRampToValueAtTime(0.2, na + 0.6);
+        volum.gain.setValueAtTime(0.2, na + 1.4);
+        volum.gain.linearRampToValueAtTime(0, na + 2);
+    }
+
+    // Plasseringen: -1 er venstre, 0 er midten og 1 er høyre
+    const plass = lyd.createStereoPanner();
+    if (fraSide) {
+        plass.pan.setValueAtTime(-1, na);
+        plass.pan.linearRampToValueAtTime(1, na + 2);
+    }
+
+    // Koble delene sammen, som ledninger: tone, volum, plassering, høyttaler
+    tone.connect(volum).connect(plass).connect(lyd.destination);
+    tone.start(na);
+    tone.stop(na + 2);
+}
+
+document.querySelector("#hopp").onclick = () => spill(false, false);
+document.querySelector("#fade").onclick = () => spill(true, false);
+document.querySelector("#side").onclick = () => spill(true, true);
+</script>
+<script type="text/plain" class="html">
+<button id="hopp">Uten fade</button>
+<button id="fade">Med fade</button>
+<button id="side">Fra venstre til høyre</button>
+</script>
+</div>
+
+<p>Hører du smellet når lyden starter brått? Det er derfor du legger en kort fade på hvert klipp.</p>
+
+<h2>Eksporter</h2>
+
+<table>
+<thead><tr><th>Format</th><th>Komprimert?</th><th>Bruk</th></tr></thead>
+<tbody>
+<tr><td>WAV</td><td>Nei</td><td>Arkiv og videre redigering</td></tr>
+<tr><td>FLAC</td><td>Ja, uten tap</td><td>Arkiv når du vil spare plass</td></tr>
+<tr><td>MP3 og AAC</td><td>Ja, med tap</td><td>Nett, Teams og podkast</td></tr>
+</tbody>
+</table>
+
+<h2>Sjangre i lyd</h2>
+
+<table>
+<thead><tr><th>Sjanger</th><th>Kjennetegn</th></tr></thead>
+<tbody>
+<tr><td>Nyhetsmelding</td><td>Noen få setninger som svarer på hvem, hva, hvor og når</td></tr>
+<tr><td>Reportasje</td><td>Reporteren er på stedet, med lyder og intervjuer</td></tr>
+<tr><td>Kåseri</td><td>Én person som snakker med humor og meninger</td></tr>
+<tr><td>Hørespill</td><td>En historie med roller, effekter og steder</td></tr>
+<tr><td>Dokumentar</td><td>Ekte opptak satt sammen til en lengre fortelling</td></tr>
+<tr><td>Montasje</td><td>Klipp uten forteller, der lydene taler for seg selv</td></tr>
+<tr><td>Podkast</td><td>Kan være alt det over</td></tr>
+</tbody>
+</table>
+
+<p>I radio må fortelleren <strong>male bildet</strong> for lytteren: «Hun står i en gul regnjakke og holder en ål.» I film ser vi det allerede. Si heller noe vi ikke ser.</p>
+
+<h2>Før du leverer</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Svarer på oppgaven, og er i riktig format</li>
+<li>All tale kan forstås første gang</li>
+<li>Ingen klipp starter eller stopper brått</li>
+<li>Ingen lyd er sprengt</li>
+<li>Kilde og lisens er ført opp for alt jeg ikke har laget</li>
+<li>Noen andre har hørt på det</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>To personer danser til en jukeboks i filmen. Hva slags lyd er musikken?</p>
+<ul>
+<li data-rett>Diegetisk, for de hører den selv</li>
+<li>Ikke-diegetisk, for den er musikk</li>
+<li>Atmosfære</li>
+<li>Montasje</li>
+</ul>
+<p class="forklaring">Spør om personene i filmen kan høre den.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skal intervjue noen på en bråkete fotballbane. Hva velger du?</p>
+<ul>
+<li data-rett>Dynamisk håndmikrofon nær munnen</li>
+<li>Kondensatormikrofon midt på banen</li>
+<li>Mikrofonen i PC-en</li>
+<li>Kulemikrofon to meter unna</li>
+</ul>
+<p class="forklaring">Den dynamiske er mindre følsom for lyder langt unna, og tåler å bli holdt i hånda.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

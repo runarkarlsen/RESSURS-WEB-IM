@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyd og podkast – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Publikum tilgir et litt uskarpt bilde, men ikke lyd de ikke hører. God lyd begynner med mikrofonen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/lyd">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lyd og podkast</h1>
+<p class="ingress">Publikum tilgir et litt uskarpt bilde, men ikke lyd de ikke hører. God lyd begynner med mikrofonen.</p>
+
+<h2>Lagene i lydbildet</h2>
+
+<table>
+<thead><tr><th>Lag</th><th>Eksempel</th><th>Gir</th></tr></thead>
+<tbody>
+<tr><td>Tale</td><td>Dialog, fortellerstemme</td><td>Innhold</td></tr>
+<tr><td>Effekter</td><td>Skritt, dør, telefon</td><td>Troverdighet</td></tr>
+<tr><td>Atmosfære</td><td>Vind, trafikk, kantine</td><td>Sted</td></tr>
+<tr><td>Musikk</td><td>Tema, rytme</td><td>Følelse</td></tr>
+<tr><td>Stillhet</td><td>Ingenting</td><td>Spenning</td></tr>
+</tbody>
+</table>
+
+<h2>Lyd som forteller</h2>
+
+<table>
+<thead><tr><th>Virkemiddel</th><th>Hva det er</th><th>Slik bruker du det</th></tr></thead>
+<tbody>
+<tr><td>Lyd i bildet</td><td>Vi ser det som lager lyden</td><td>Må treffe på bildet, ellers ryker illusjonen</td></tr>
+<tr><td>Lyd utenfor bildet</td><td>Vi hører, men ser ikke kilden</td><td>En sirene langt borte forteller at noen er på vei</td></tr>
+<tr><td>Lydbro</td><td>Lyden starter før bildet skifter, eller varer litt etter</td><td>Binder to scener sammen</td></tr>
+<tr><td>Panorering</td><td>Lyden flytter seg mellom venstre og høyre</td><td>En bil kjører forbi</td></tr>
+<tr><td>Avstand</td><td>Nært er høyt og klart, langt unna er svakt og dempet</td><td>Følg utsnittet: nærbilde, nær lyd</td></tr>
+<tr><td>Kryssfade</td><td>En lyd toner ut mens neste toner inn</td><td>Skjuler klippet</td></tr>
+</tbody>
+</table>
+
+<p>Musikk trenger ikke ligge under hele filmen. Den virker sterkest når den <strong>begynner</strong> og når den <strong>stopper</strong>. Velg musikk uten sang når noen snakker.</p>
+
+<h2>Mikrofoner</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Bra til</th><th>Pass på</th></tr></thead>
+<tbody>
+<tr><td>Mygg (festes på klærne)</td><td>Intervju, forelesning</td><td>Klær som gnisser</td></tr>
+<tr><td>Retningsmikrofon</td><td>Film og reportasje</td><td>Må peke rett på kilden</td></tr>
+<tr><td>Håndholdt</td><td>Gateintervju</td><td>Hold den nær munnen</td></tr>
+<tr><td>Stor membran</td><td>Podkast og sang i stille rom</td><td>Tar opp alt</td></tr>
+</tbody>
+</table>
+
+<p><strong>Avstanden er viktigst.</strong> En billig mikrofon 15 cm unna slår en dyr mikrofon to meter unna.</p>
+
+<h2>Få god lyd på opptaket</h2>
+
+<ol>
+<li>Lytt til rommet. Slå av vifter og kjøleskap. Husk å slå dem på igjen!</li>
+<li>Myke ting demper ekko: gardiner, tepper, jakker.</li>
+<li>Gjør en prøve med samme stemmestyrke som i opptaket.</li>
+<li>Toppene bør ligge mellom <strong>-12 og -6 dB</strong>. Går det over 0, klipper lyden, og det kan ikke repareres.</li>
+<li>Bruk hodetelefoner hele tiden.</li>
+<li>Ta opp 30 sekunder med stille rom. Du får bruk for det i redigeringen.</li>
+</ol>
+
+<h2>Desibel</h2>
+
+<p>Desibel er ikke som vanlige tall. Seks dB opp er omtrent dobbelt så høyt signal.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Gå gjennom fem lydnivåer. 0 dB er taket
+for db in [0, -6, -12, -18, -24]:
+    # Regn om fra desibel til hvor stort signalet er
+    signal = 10 ** (db / 20)
+    # Tegn en stolpe der lengden viser signalet
+    print(f"{db:>4} dB  {'#' * round(signal * 40)}")
+</script>
+</div>
+
+<p>Klar for å klippe? Gå videre til <a href="lydredigering.html">Lydredigering og sjangre</a>.</p>
+
+<h2>Podkast steg for steg</h2>
+
+<ol>
+<li><strong>Idé:</strong> Hva handler den om, og for hvem?</li>
+<li><strong>Plan:</strong> Fem spørsmål i en rekkefølge som bygger seg opp</li>
+<li><strong>Åpning:</strong> Det beste sitatet først, så hvem dere er</li>
+<li><strong>Opptak:</strong> Snakk til én person, ikke til «alle der ute»</li>
+<li><strong>Redigering:</strong> Kutt lange pauser og omveier, men la den puste</li>
+<li><strong>Avslutning:</strong> Oppsummer, og si hva lytteren kan gjøre videre</li>
+</ol>
+
+<h2>Intervju</h2>
+
+<ul>
+<li>Start med noe enkelt.</li>
+<li>Bruk åpne spørsmål: «Fortell om …», «Hvordan var det da …?»</li>
+<li>Vent. Det beste kommer ofte etter en pause.</li>
+<li>Følg opp det personen sier i stedet for å lese neste spørsmål.</li>
+<li>Be om å få navn og tittel på opptaket.</li>
+</ul>
+
+<h2>Lag lydeffekter selv</h2>
+
+<table>
+<thead><tr><th>Lyd</th><th>Prøv med</th></tr></thead>
+<tbody>
+<tr><td>Skritt i snø</td><td>Potetmel i en pose</td></tr>
+<tr><td>Regn</td><td>Bacon i stekepanna</td></tr>
+<tr><td>Bål</td><td>Cellofan som krølles</td></tr>
+<tr><td>Hest</td><td>To kokosnøttskall</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Lyden er forvrengt fordi den gikk over 0 dB. Hva gjør du?</p>
+<ul>
+<li data-rett>Tar opp på nytt med lavere nivå</li>
+<li>Skrur ned volumet i redigeringen</li>
+<li>Legger på musikk</li>
+<li>Lagrer som WAV</li>
+</ul>
+<p class="forklaring">Den ødelagte delen av lyden er borte. Å skru ned etterpå gir bare lavere forvrengt lyd.</p>
+</div>
+
+<div class="sporsmal">
+<p>Intervjuobjektet svarer bare ja og nei. Hva gjør du?</p>
+<ul>
+<li data-rett>Stiller åpne spørsmål som begynner med «hvordan» eller «fortell»</li>
+<li>Snakker mer selv</li>
+<li>Avslutter</li>
+<li>Ber om lengre svar</li>
+</ul>
+<p class="forklaring">Spørsmål som kan besvares med ja eller nei, får ofte bare det.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komposisjon – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Komposisjon er hvordan du plasserer ting i bildet. Den bestemmer hva vi ser først, og hvordan bildet føles.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/komposisjon">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Komposisjon</h1>
+<p class="ingress">Komposisjon er hvordan du plasserer ting i bildet. Den bestemmer hva vi ser først, og hvordan bildet føles.</p>
+
+<h2>Tredjedelsregelen</h2>
+
+<figure><img src="../assets/bilder/tredjedel.svg" alt="Landskapsbilde delt i ni ruter. Treet står på den venstre linjen, og horisonten ligger på den nederste" width="600"><figcaption>Treet står der to linjer møtes, og horisonten følger den nederste linjen.</figcaption></figure>
+
+<p>Del bildet i ni like ruter. Legg det viktigste på en linje, eller der to linjer møtes. De fleste mobiler kan vise rutenettet i kameraet.</p>
+
+<h2>Andre virkemidler</h2>
+
+<table>
+<thead><tr><th>Virkemiddel</th><th>Slik gjør du</th><th>Virkning</th></tr></thead>
+<tbody>
+<tr><td>Ledende linjer</td><td>La en vei eller et gjerde peke mot motivet</td><td>Leder blikket</td></tr>
+<tr><td>Innramming</td><td>Ta bildet gjennom en dør eller greiner</td><td>Dybde og fokus</td></tr>
+<tr><td>Symmetri</td><td>Plasser motivet midt i</td><td>Ro, makt eller noe stivt</td></tr>
+<tr><td>Negativt rom</td><td>La mye være tomt</td><td>Ensomhet, stillhet, plass til tekst</td></tr>
+<tr><td>Kontrast</td><td>Lyst mot mørkt, stort mot lite</td><td>Det som skiller seg ut, ser vi først</td></tr>
+<tr><td>Dybde</td><td>Noe nært, noe midt i og noe langt unna</td><td>Bildet blir levende</td></tr>
+<tr><td>Blikkretning</td><td>Gi plass i den retningen personen ser</td><td>Naturlig balanse</td></tr>
+<tr><td>S-linje</td><td>Finn en sti eller elv som bukter seg</td><td>Drar oss rolig inn i bildet</td></tr>
+<tr><td>Former</td><td>Let etter sirkler, trekanter og gjentakelser</td><td>Orden og rytme</td></tr>
+</tbody>
+</table>
+
+<h2>Vinkelen forteller hvem som bestemmer</h2>
+
+<table>
+<thead><tr><th>Vinkel</th><th>Kameraet er</th><th>Motivet virker</th></tr></thead>
+<tbody>
+<tr><td>Normalperspektiv</td><td>I øyehøyde</td><td>Likeverdig og nøytralt</td></tr>
+<tr><td>Fugleperspektiv</td><td>Over</td><td>Lite og sårbart</td></tr>
+<tr><td>Froskeperspektiv</td><td>Under</td><td>Stort og mektig</td></tr>
+<tr><td>Skråstilt (<em>Dutch angle</em>)</td><td>På skrå</td><td>Urolig, noe er galt</td></tr>
+</tbody>
+</table>
+
+<p>Barn og dyr blir ofte tatt ovenfra, fordi voksne ikke gidder å bøye seg. Sett deg ned, så får du et helt annet bilde.</p>
+
+<h2>Prøv: flytt motivet</h2>
+
+<p>Endre <code>left</code> og <code>top</code>. Når er bildet rolig, når er det spennende, og når ser det ut som et uhell?</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.sol {
+    /* Hvor langt fra venstre kant */
+    left: 66%;
+    /* Hvor langt fra toppen */
+    top: 33%;
+}
+</script>
+<script type="text/plain" class="html">
+<style>
+    .bilde { position: relative; max-width: 480px; aspect-ratio: 3 / 2; overflow: hidden;
+        background: linear-gradient(#f7b267 0 66%, #2f4858 66%); }
+    .sol { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: #fff3c4; translate: -50% -50%; }
+    .linjer { position: absolute; inset: 0; background:
+        linear-gradient(90deg, transparent 33.2%, #fff8 33.2% 33.6%, transparent 33.6% 66.4%, #fff8 66.4% 66.8%, transparent 66.8%),
+        linear-gradient(transparent 33%, #fff8 33% 33.6%, transparent 33.6% 66.4%, #fff8 66.4% 67%, transparent 67%); }
+</style>
+<div class="bilde"><div class="sol"></div><div class="linjer"></div></div>
+</script>
+</div>
+
+<h2>Bryt reglene med vilje</h2>
+
+<p>Reglene er et utgangspunkt. Et ansikt helt inntil kanten kan føles klaustrofobisk, og det kan være akkurat det du vil. Men du må kunne si <strong>hvorfor</strong>.</p>
+
+<h2>Oppdrag: ett motiv, fem bilder</h2>
+
+<p>Ta fem bilder av den samme gjenstanden med hvert sitt virkemiddel fra tabellen. Skriv én setning til hvert om hva det gjør med stemningen.</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Fem bilder av samme motiv</li>
+<li>Hvert bilde bruker ett tydelig virkemiddel</li>
+<li>Jeg kan forklare hvilket bilde som virker best, og hvorfor</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Negativt rom</dt><dd>En liten person på en stor, tom strand</dd>
+<dt>Innramming</dt><dd>Utsikten sett gjennom et vindu</dd>
+<dt>Ledende linjer</dt><dd>Jernbaneskinner som peker mot en stasjon</dd>
+<dt>Symmetri</dt><dd>En trapp fotografert rett forfra</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En person ser mot høyre i bildet. Hvor bør du gi mest plass?</p>
+<ul>
+<li data-rett>Til høyre, foran blikket</li>
+<li>Til venstre, bak hodet</li>
+<li>Over hodet</li>
+<li>Like mye overalt</li>
+</ul>
+<p class="forklaring">Da får blikket et sted å gå. Snur du det, virker bildet trangt eller truende.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

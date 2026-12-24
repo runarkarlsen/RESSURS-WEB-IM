@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plakat, logo og filformater – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Et godt design må også fungere der det skal brukes. Her er det praktiske: plakat, logo, filformater og trykk.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/grafisk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Plakat, logo og filformater</h1>
+<p class="ingress">Et godt design må også fungere der det skal brukes. Her er det praktiske: plakat, logo, filformater og trykk.</p>
+
+<h2>En plakat på tre avstander</h2>
+
+<table>
+<thead><tr><th>Avstand</th><th>Skal se</th></tr></thead>
+<tbody>
+<tr><td>10 meter</td><td>Et sterkt bilde eller en form</td></tr>
+<tr><td>3 meter</td><td>Tittelen</td></tr>
+<tr><td>1 meter</td><td>Tid, sted og hvordan man melder seg på</td></tr>
+</tbody>
+</table>
+
+<p>Kutt halvparten av teksten. Kutt så litt til.</p>
+
+<h2>Logo</h2>
+
+<p>En god logo er <strong>enkel</strong>, <strong>gjenkjennelig</strong> og <strong>virker overalt</strong>. Test den slik:</p>
+
+<ol>
+<li>Fungerer den i svart-hvitt?</li>
+<li>Kan du lese den når den er en centimeter bred?</li>
+<li>Kan noen tegne den etter minnet?</li>
+<li>Ligner den for mye på en annen? Søk først.</li>
+</ol>
+
+<h2>Hele profilen</h2>
+
+<p>Logoen er bare én del av hvordan en bedrift ser ut. <strong>Den visuelle profilen</strong> er alt til sammen: logo, farger, skrifter, bilder og former. Når alt henger sammen, kjenner du igjen avsenderen før du har lest navnet.</p>
+
+<table>
+<thead><tr><th>Skal nå</th><th>Tenk på</th></tr></thead>
+<tbody>
+<tr><td>Eldre over 65</td><td>Tydelig skrift, god kontrast, ro</td></tr>
+<tr><td>Småbarnsforeldre</td><td>Lett å skanne med én hånd og liten tid</td></tr>
+<tr><td>Studenter</td><td>Overraskelse, humor, pris</td></tr>
+<tr><td>Ungdomsskoleelever</td><td>Bevegelse, mobil først. Ikke prøv for hardt</td></tr>
+</tbody>
+</table>
+
+<p>Dette er utgangspunkt, ikke fasit. Snakk med noen i målgruppen. Vil du lage en hel profil, begynner du med <a href="p-logo.html">Lag en logo</a> og går videre til <a href="p-designmanual.html">Designmanual</a>.</p>
+
+<h2>Piksler eller vektor?</h2>
+
+<table>
+<thead><tr><th></th><th>Piksler</th><th>Vektor</th></tr></thead>
+<tbody>
+<tr><td>Bygd av</td><td>Små ruter</td><td>Linjer og kurver</td></tr>
+<tr><td>Forstørres</td><td>Blir uskarpt</td><td>Alltid skarpt</td></tr>
+<tr><td>Passer til</td><td>Foto</td><td>Logo, ikoner, plakater</td></tr>
+<tr><td>Program</td><td>Photoshop, GIMP, Affinity</td><td>Illustrator, Inkscape, Affinity</td></tr>
+<tr><td>Filer</td><td>JPG, PNG, PSD</td><td>SVG, AI, PDF</td></tr>
+</tbody>
+</table>
+
+<p>Du ser forskjellen her. Den samme sirkelen, som vektor og som grove piksler:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- Vektor: sirkelen er beskrevet med tall, og tegnes skarpt i alle
+     størrelser -->
+<svg width="140" height="140" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="crimson"/></svg>
+<!-- Piksler: bildet er bare 10 ganger 10 ruter, og så strukket ut -->
+<canvas width="10" height="10" style="width:140px; image-rendering: pixelated"></canvas>
+<script>
+    // Hent tegneflaten
+    const c = document.querySelector("canvas").getContext("2d");
+    c.fillStyle = "crimson";
+    // Start på en ny figur
+    c.beginPath();
+    // Midtpunkt, radius og hele veien rundt
+    c.arc(5, 5, 4, 0, Math.PI * 2);
+    // Fyll den med farge
+    c.fill();
+<\/script>
+</script>
+</div>
+
+<h2>Skjerm eller trykk?</h2>
+
+<table>
+<thead><tr><th></th><th>Skjerm</th><th>Trykk</th></tr></thead>
+<tbody>
+<tr><td>Farger</td><td>RGB (lys)</td><td>CMYK (blekk)</td></tr>
+<tr><td>Oppløsning</td><td>Piksler, for eksempel 1080 x 1350</td><td>300 punkter per tomme</td></tr>
+<tr><td>Marg</td><td>Trygg sone unna knapper</td><td>3 mm utfall utenfor kanten</td></tr>
+</tbody>
+</table>
+
+<p><strong>Utfall</strong> betyr at bakgrunnen går litt utenfor arket, så det ikke blir hvite striper når det skjæres.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>piksler(cm)</code> som regner ut hvor mange piksler du trenger for et trykk på 300 ppi. Én tomme er 2,54 cm. Rund av til heltall.</p>
+<script type="text/plain" class="start">
+# cm er bredden på trykket
+def piksler(cm):
+    
+
+print(piksler(21))
+</script>
+<script type="text/plain" class="fasit">
+def piksler(cm):
+    # Gjør om til tommer, og gang med 300 piksler per tomme
+    return round(cm / 2.54 * 300)
+
+print(piksler(21))
+</script>
+<script type="text/plain" class="sjekk">
+2,54 cm gir 300 piksler :: piksler(2.54) == 300
+21 cm (bredden på A4) gir 2480 piksler :: piksler(21) == 2480
+29,7 cm (høyden på A4) gir 3508 piksler :: piksler(29.7) == 3508
+</script>
+</div>
+
+<h2>Lever ryddig</h2>
+
+<ul>
+<li>Behold arbeidsfila med lag. Lever en eksport ved siden av.</li>
+<li>Navn: <code>2026-11-13_kulturnatt_plakat_A3_v3.pdf</code></li>
+<li>Legg ved skrifter og bilder du har rett til å bruke.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Kunden skal ha logoen på både penn og lastebil. Hvilket format lager du den i?</p>
+<ul>
+<li data-rett>Vektor, for eksempel SVG</li>
+<li>JPG</li>
+<li>Skjermbilde</li>
+<li>PNG på 200 x 200 piksler</li>
+</ul>
+<p class="forklaring">Vektor kan forstørres uten å bli uskarp.</p>
+</div>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>RGB</dt><dd>Farger laget av lys på en skjerm</dd>
+<dt>CMYK</dt><dd>Farger laget av blekk på papir</dd>
+<dt>Utfall</dt><dd>Bakgrunn som går utenfor kanten som skjæres</dd>
+<dt>PNG</dt><dd>Bilde med gjennomsiktig bakgrunn</dd>
+</dl>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

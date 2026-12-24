@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fargelære – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Farger oppfører seg ulikt på skjerm, på papir og ved siden av hverandre. Når du vet hvorfor, slipper du å gjette.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/fargelaere">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Fargelære</h1>
+<p class="ingress">Farger oppfører seg ulikt på skjerm, på papir og ved siden av hverandre. Når du vet hvorfor, slipper du å gjette.</p>
+
+<h2>To måter å blande på</h2>
+
+<table>
+<thead><tr><th></th><th>Lys (additiv)</th><th>Maling og trykk (subtraktiv)</th></tr></thead>
+<tbody>
+<tr><td>Brukes av</td><td>Skjerm, projektor, sceneslys</td><td>Skriver, trykkeri, maling</td></tr>
+<tr><td>Grunnfarger</td><td>Rød, grønn, blå (RGB)</td><td>Cyan, magenta, gul (CMY)</td></tr>
+<tr><td>Alt blandet</td><td>Hvitt</td><td>Mørkt, nesten svart</td></tr>
+<tr><td>Ingenting</td><td>Svart</td><td>Hvitt, altså papiret</td></tr>
+</tbody>
+</table>
+
+<p>Blandet blekk blir gjørmete, ikke helt svart. Derfor har trykkeriet en egen svart farge, <strong>K</strong>. Navnet kommer av <em>key</em>. Det blir skarpere tekst og mindre bruk av blekk.</p>
+
+<p>Bytt ut <code>screen</code> med <code>multiply</code> og <code>black</code> med <code>white</code>, så går du fra lys til blekk:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Bakgrunnen: svart rom for lys, hvitt papir for blekk */
+.flate { background: black; }
+
+/* screen blander som lys, multiply blander som blekk */
+.ring { mix-blend-mode: screen; }
+
+/* De tre grunnfargene for lys. For blekk: cyan, magenta og yellow */
+.en { background: red; }
+.to { background: lime; }
+.tre { background: blue; }
+</script>
+<script type="text/plain" class="html">
+<style>.flate { position: relative; height: 230px; isolation: isolate; } .ring { position: absolute; width: 140px; height: 140px; border-radius: 50%; } .en { left: 70px; top: 10px; } .to { left: 25px; top: 80px; } .tre { left: 115px; top: 80px; }</style>
+<div class="flate"><div class="ring en"></div><div class="ring to"></div><div class="ring tre"></div></div>
+</script>
+</div>
+
+<h2>Fargesirkelen til Itten</h2>
+
+<p>Johannes Itten laget en fargesirkel med tolv farger. Den bygger på maling, og har derfor <strong>gul, rød og blå</strong> som grunnfarger.</p>
+
+<table>
+<thead><tr><th>Navn</th><th>Slik får du dem</th><th>Eksempler</th></tr></thead>
+<tbody>
+<tr><td>Primærfarger</td><td>Kan ikke blandes fram i denne modellen</td><td>Gul, rød, blå</td></tr>
+<tr><td>Sekundærfarger</td><td>To primærfarger</td><td>Oransje, grønn, fiolett</td></tr>
+<tr><td>Tertiærfarger</td><td>En primær og en sekundær</td><td>Guloransje, rødfiolett, blågrønn</td></tr>
+</tbody>
+</table>
+
+<div class="tips"><p><strong>Hvorfor står det rødt og grønt om hverandre?</strong> Hvilken farge som er motsatt, kommer an på sirkelen. Hos Itten står rød overfor grønn. På en skjerm står rød overfor cyan. Skriv hvilken sirkel du bruker.</p></div>
+
+<h2>Sju kontraster</h2>
+
+<img src="../filer/produksjon/kontraster.svg" width="960" height="470" alt="Sju ruter som viser fargekontrastene: ren farge, lys og mørk, varm og kald, komplementær, simultan, kvalitet og kvantitet.">
+
+<table>
+<thead><tr><th>Kontrast</th><th>Hva er forskjellen?</th><th>Virkning</th></tr></thead>
+<tbody>
+<tr><td>Ren farge</td><td>Sterke farger uten slektskap</td><td>Lekent og høylytt</td></tr>
+<tr><td>Lys og mørk</td><td>Hvor lyse fargene er</td><td>Tydelig og lett å lese</td></tr>
+<tr><td>Varm og kald</td><td>Gul, oransje og rød mot blå og blågrønn</td><td>Varmt kommer nærmere, kaldt trekker seg bort</td></tr>
+<tr><td>Komplementær</td><td>Rett overfor hverandre på sirkelen</td><td>Energi. Kan flimre når begge er sterke</td></tr>
+<tr><td>Simultan</td><td>Øyet endrer fargen etter naboen</td><td>Den grå ruta er <strong>lik</strong> på rødt og grønt</td></tr>
+<tr><td>Kvalitet</td><td>En ren farge mot en grå og dempet</td><td>Blikket går rett til den rene</td></tr>
+<tr><td>Kvantitet</td><td>Hvor mye det er av hver farge</td><td>Litt av en sterk farge rekker langt</td></tr>
+</tbody>
+</table>
+
+<p>Ofte finner du flere kontraster i samme bilde. Spør: Hvilken gjør jobben?</p>
+
+<h2>Bygg en palett</h2>
+
+<table>
+<thead><tr><th>Palett</th><th>Slik velger du</th><th>Passer når</th></tr></thead>
+<tbody>
+<tr><td>Monokrom</td><td>Én farge, lysere og mørkere</td><td>Det skal være rolig</td></tr>
+<tr><td>Analog</td><td>Tre naboer</td><td>Det skal henge sammen</td></tr>
+<tr><td>Komplementær</td><td>To motsatte</td><td>Noe skal springe fram</td></tr>
+<tr><td>Delt komplementær</td><td>Én farge og de to ved siden av den motsatte</td><td>Du vil ha liv, men mindre flimmer</td></tr>
+<tr><td>Triade</td><td>Tre med like stor avstand</td><td>Det skal være lekent</td></tr>
+<tr><td>Firklang</td><td>Fire med like stor avstand, eller i et rektangel</td><td>Du har mange ting å skille</td></tr>
+</tbody>
+</table>
+
+<p>Blir det for voldsomt? Behold én sterk farge, og bland litt grått, hvitt eller svart i de andre.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Plassen på fargesirkelen, fra 0 til 360 */
+:root { --tone: 25; }
+
+/* Triade: 360 delt på 3 er 120 grader mellom hver farge */
+.a { background: hsl(var(--tone) 80% 50%); }
+.b { background: hsl(calc(var(--tone) + 120) 80% 50%); }
+.c { background: hsl(calc(var(--tone) + 240) 80% 50%); }
+
+/* Samme triade med lavere metning: roligere */
+.d { background: hsl(var(--tone) 35% 60%); }
+.e { background: hsl(calc(var(--tone) + 120) 25% 70%); }
+.f { background: hsl(calc(var(--tone) + 240) 30% 45%); }
+</script>
+<script type="text/plain" class="html">
+<style>.rad { display: flex; } .rad div { flex: 1; height: 80px; }</style>
+<div class="rad"><div class="a"></div><div class="b"></div><div class="c"></div></div>
+<div class="rad"><div class="d"></div><div class="e"></div><div class="f"></div></div>
+</script>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>palett(tone, antall)</code>. Den skal gi en liste med like stor avstand rundt sirkelen. Husk at 360 er det samme som 0.</p>
+<script type="text/plain" class="start">
+# tone er startfargen, antall er hvor mange farger du vil ha
+def palett(tone, antall):
+    
+
+print(palett(25, 3))
+</script>
+<script type="text/plain" class="fasit">
+def palett(tone, antall):
+    # Hvor langt det er mellom hver farge
+    steg = 360 // antall
+    farger = []
+    for nr in range(antall):
+        # % 360 gjør at vi begynner på nytt når vi har gått hele runden
+        farger.append((tone + nr * steg) % 360)
+    return farger
+
+print(palett(25, 3))
+</script>
+<script type="text/plain" class="sjekk">
+To farger fra 25 gir 25 og 205 :: palett(25, 2) == [25, 205]
+En triade fra 25 gir 25, 145 og 265 :: palett(25, 3) == [25, 145, 265]
+Går rundt sirkelen fra 300 :: palett(300, 4) == [300, 30, 120, 210]
+</script>
+<p class="hint">Del 360 på antall farger. Bruk en løkke, og ta resten med <code>% 360</code>.</p>
+</div>
+
+<h2>Fra RGB til CMYK</h2>
+
+<p>Skjermen kan vise farger som blekk ikke klarer, særlig sterk grønn, oransje og blå. Derfor kan plakaten se blassere ut på papir.</p>
+
+<ol>
+<li>Jobb i RGB så lenge du kan.</li>
+<li>Se på en prøvevisning av trykket før du leverer.</li>
+<li>Spør trykkeriet hvilken fargeprofil de vil ha.</li>
+<li>Eksporter én fil til skjerm (RGB) og én til trykk (CMYK).</li>
+</ol>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du skrur på rødt, grønt og blått lys med full styrke. Hva får du?</p>
+<ul>
+<li data-rett>Hvitt</li>
+<li>Svart</li>
+<li>Brunt</li>
+<li>Lilla</li>
+</ul>
+<p class="forklaring">Lys legges sammen. Jo mer lys, desto lysere.</p>
+</div>
+
+<div class="sporsmal">
+<p>En grå firkant ser grønnlig ut på rød bakgrunn. Hva kalles det?</p>
+<ul>
+<li data-rett>Simultankontrast</li>
+<li>Kvantitetskontrast</li>
+<li>Triade</li>
+<li>Utfall</li>
+</ul>
+<p class="forklaring">Øyet ditt legger til litt av motsatt farge. Målt med fargevelgeren er firkanten like grå.</p>
+</div>
+
+<div class="sporsmal">
+<p>Alt i designet roper like høyt. Hva prøver du først?</p>
+<ul>
+<li data-rett>Beholder én sterk farge, og demper de andre</li>
+<li>Legger til en farge</li>
+<li>Gjør alt større</li>
+<li>Bytter til CMYK</li>
+</ul>
+<p class="forklaring">Da får du både kvalitetskontrast og kvantitetskontrast, og blikket vet hvor det skal.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

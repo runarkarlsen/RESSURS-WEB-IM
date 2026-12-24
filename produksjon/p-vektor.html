@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tegn med vektor – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Vektorgrafikk er former bygd av punkter og kurver. Du skal øve deg fram til et sett med seks ikoner som ser ut som en familie.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-vektor">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Tegn med vektor</h1>
+<p class="ingress">Vektorgrafikk er former bygd av punkter og kurver. Du skal øve deg fram til et sett med seks ikoner som ser ut som en familie.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene</dd></div>
+<div><dt>Les først</dt><dd><a href="grafisk.html">Plakat, logo og filformater</a>, <a href="fargelaere.html">Fargelære</a></dd></div>
+<div><dt>Lever</dt><dd>Arbeidsfil, øvelsene som PDF og ikonene som SVG</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Tegn_med_vektor.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Bruk Illustrator, Affinity eller Inkscape. Verktøyene heter litt forskjellig, men tankegangen er den samme.</p>
+
+<h2>Se hva som skjer bak tegningen</h2>
+
+<p>En SVG-fil er tekst. Endre tallene, og se hva som skjer:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- viewBox er lerretet: fra 0,0 til 120,120 -->
+<svg viewBox="0 0 120 120" width="240">
+  <!-- Et kvadrat med runde hjørner. rx styrer rundingen -->
+  <rect x="10" y="10" width="100" height="100" rx="20" fill="#15233b"/>
+  <!-- M flytter pennen. Q tegner en kurve: først håndtaket, så sluttpunktet -->
+  <path d="M30 70 Q60 20 90 70" fill="none" stroke="#f2b705" stroke-width="8" stroke-linecap="round"/>
+  <!-- En sirkel med midtpunkt og radius -->
+  <circle cx="60" cy="84" r="8" fill="#f2b705"/>
+</svg>
+</script>
+</div>
+
+<p>Flytt håndtaket fra <code>60 20</code> til <code>60 100</code>. Hva skjer med kurven?</p>
+
+<h2>Øvelse 1: Former</h2>
+
+<p>Tegn en robot med bare rektangler og sirkler. Bruk hold-nede-tasten for perfekte kvadrater, og juster delene mot hverandre med verktøyet for innretting.</p>
+
+<h2>Øvelse 2: Sett sammen og kutt</h2>
+
+<p>Tegn en måne av to sirkler, en sky av fire og en nøkkel av tre former. Bruk verktøyet som legger sammen, trekker fra og beholder overlappen.</p>
+
+<h2>Øvelse 3: Pennen</h2>
+
+<ol>
+<li>Tegn et fjell med bare rette linjer.</li>
+<li>Tegn en bølge. Dra ut håndtakene mens du holder museknappen.</li>
+<li>Tegn et blad med <strong>så få punkter som mulig</strong>. To er nok.</li>
+</ol>
+
+<h2>Øvelse 4: Farge og strek</h2>
+
+<p>Lag et eget bibliotek med fire farger. Gi månen, skyen og nøkkelen tre uttrykk: bare strek, bare fyll og begge. Endre så én farge i biblioteket, og se om den endrer seg overalt.</p>
+
+<h2>Øvelse 5: Tekst</h2>
+
+<p>Skriv navnet på et oppdiktet band. Endre avstanden mellom bokstavene for hånd. Gjør en <strong>kopi</strong> om til kurver, og endre én bokstav. Behold teksten som kan redigeres.</p>
+
+<h2>Hovedoppgave: Seks ikoner</h2>
+
+<p>Lag ikoner til et kart over skolen: kantine, bibliotek, verksted, toalett, wifi og hvilerom.</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Alle er tegnet på samme rutenett, for eksempel 64 x 64</li>
+<li>Strekene er like tykke</li>
+<li>Hjørnene er like runde</li>
+<li>Alle fungerer i én farge</li>
+<li>Alle kan kjennes igjen på 24 piksler</li>
+<li>Tre personer har gjettet riktig uten hjelp</li>
+</ul>
+
+<table>
+<thead><tr><th>Ikon</th><th>Hva gjettet de?</th><th>Hva endret jeg?</th></tr></thead>
+<tbody>
+<tr><td>Kantine</td><td></td><td></td></tr>
+<tr><td>Bibliotek</td><td></td><td></td></tr>
+<tr><td>Verksted</td><td></td><td></td></tr>
+<tr><td>Toalett</td><td></td><td></td></tr>
+<tr><td>Wifi</td><td></td><td></td></tr>
+<tr><td>Hvilerom</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Vil du øve mer, har Adobe gratis nybegynnerøvelser med filer på sine egne sider.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Øvelser</td><td>Tre er gjort</td><td>Alle er gjort</td><td>Få punkter og rene kurver</td></tr>
+<tr><td>Ikoner</td><td>Seks ikoner</td><td>Ser ut som en familie</td><td>Kan leses svært små, og er endret etter test</td></tr>
+<tr><td>Filer</td><td>Leverer PDF</td><td>SVG, PDF og arbeidsfil</td><td>Ryddige lag med navn</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Kurven din er bulkete. Hva hjelper som regel mest?</p>
+<ul>
+<li data-rett>Å slette punkter</li>
+<li>Å legge til flere punkter</li>
+<li>Å gjøre streken tykkere</li>
+<li>Å lagre som JPG</li>
+</ul>
+<p class="forklaring">Få punkter med lange håndtak gir jevne kurver.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor gjør du en kopi før du lager tekst om til kurver?</p>
+<ul>
+<li data-rett>Fordi kurver ikke kan rettes som tekst etterpå</li>
+<li>Fordi fila blir finere</li>
+<li>Fordi skriften blir ulovlig</li>
+<li>Fordi SVG ikke kan ha tekst</li>
+</ul>
+<p class="forklaring">Etterpå er bokstavene bare former. En skrivefeil må da tegnes om.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

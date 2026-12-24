@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaktiv historiefortelling – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="I en interaktiv historie gjør publikum noe som får betydning. Det skaper engasjement, men stiller også nye krav til deg som forteller.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/interaktiv">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Interaktiv historiefortelling</h1>
+<p class="ingress">I en interaktiv historie gjør publikum noe som får betydning. Det skaper engasjement, men stiller også nye krav til deg som forteller.</p>
+
+<h2>Former for interaktivitet</h2>
+
+<table>
+<thead><tr><th>Form</th><th>Publikum</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Forgrenet</td><td>Velger hva som skjer</td><td>Historie med flere slutter</td></tr>
+<tr><td>Utforskende</td><td>Bestemmer rekkefølgen</td><td>Kart med klikkbare steder</td></tr>
+<tr><td>Spill</td><td>Løser oppgaver for å komme videre</td><td>Digitalt rømningsrom</td></tr>
+<tr><td>Bidrag</td><td>Lager innhold selv</td><td>Folk sender inn minner fra byen</td></tr>
+<tr><td>Fysisk</td><td>Beveger seg eller trykker på noe</td><td>Installasjon på et museum</td></tr>
+</tbody>
+</table>
+
+<h2>Gode valg</h2>
+
+<p>Et valg er godt når publikum <strong>forstår</strong> hva de velger mellom, <strong>lurer</strong> på hva som skjer, og <strong>merker</strong> at det betyr noe.</p>
+
+<table>
+<thead><tr><th>Svakt valg</th><th>Bedre valg</th></tr></thead>
+<tbody>
+<tr><td>Venstre eller høyre?</td><td>Følge lyset, eller lyden av gråt?</td></tr>
+<tr><td>Ja eller nei?</td><td>Si sannheten, eller beskytte vennen din?</td></tr>
+</tbody>
+</table>
+
+<h2>Unngå at det eser ut</h2>
+
+<p>To valg ti ganger på rad gir over tusen slutter. Løsningen er å la veiene møtes igjen:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+            /-- følg lyset --\
+  start --<                    >-- ved elva --< to slutter
+            \-- følg lyden --/
+</script>
+
+<p>Valget kan likevel få betydning, for eksempel ved at noen husker hva du gjorde.</p>
+
+<h2>Tre former</h2>
+
+<table>
+<thead><tr><th>Form</th><th>Slik er den</th><th>Fordel</th><th>Ulempe</th></tr></thead>
+<tbody>
+<tr><td><strong>Ruter</strong></td><td>Veiene deler seg og møtes igjen</td><td>Du har kontroll</td><td>Leseren kan merke at valgene betyr lite</td></tr>
+<tr><td><strong>Pyramide</strong></td><td>Hvert valg gir nye valg</td><td>Helt ulike slutter</td><td>Vokser fort</td></tr>
+<tr><td><strong>Fri</strong></td><td>Du kan gå bortover, tilbake og i ring</td><td>Føles som en verden</td><td>Vanskelig å holde orden på</td></tr>
+</tbody>
+</table>
+
+<p>Scenene alle må innom, kalles <strong>kjerner</strong>. De små avstikkerne kalles <strong>satellitter</strong>. Bruk mest tid på kjernene.</p>
+
+<p>En <strong>løkke</strong> sender leseren tilbake til et sted hun har vært. Den må ha en vei ut.</p>
+
+<div class="tips"><p><strong>Hvorfor er det så få interaktive filmer?</strong> Strømmetjenester har prøvd, og tatt dem bort igjen. Hvert valg må filmes, men de fleste ser bare én av veiene. I spill er det lettere, for der blir bildene laget mens du spiller.</p></div>
+
+<h2>Lag en liten forgrenet historie</h2>
+
+<p>Dette er bare HTML og CSS. <code>:target</code> viser den delen lenken peker til. Prøv å legge til en ny scene.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- Utseendet, og det som gjør at historien virker -->
+<style>
+    /* Alle scenene er skjult til å begynne med */
+    .scene { display: none; padding: 20px; background: #15233b; color: white; border-radius: 8px; }
+    /* :target er scenen lenken peker til. Bare den vises */
+    .scene:target { display: block; }
+    a { display: inline-block; margin: 8px 8px 0 0; }
+    .scene a { color: gold; }
+</style>
+
+<!-- # foran navnet sier hvilken scene lenken går til -->
+<p><a href="#skog">Start historien</a></p>
+
+<!-- id må være helt likt navnet i lenken -->
+<div class="scene" id="skog">
+    <p>Du går deg vill i skogen. Du ser et lys, og hører noen gråte.</p>
+    <!-- Hvert valg er en lenke til en ny scene -->
+    <a href="#lys">Følg lyset</a>
+    <a href="#lyd">Følg lyden</a>
+</div>
+<!-- Neste scene -->
+<div class="scene" id="lys">
+    <p>Lyset kommer fra ei hytte. Døra står på gløtt.</p>
+    <a href="#skog">Gå tilbake</a>
+</div>
+<!-- Enda en scene. Kopier en av dem for å lage din egen -->
+<div class="scene" id="lyd">
+    <p>Det er et barn. «Fant du også veien hit?» spør hun.</p>
+    <a href="#lys">Ta henne med til lyset</a>
+</div>
+</script>
+</div>
+
+<p>Vil du lage den i Python? Se <a href="../python/interaktiv-historie.html">Prosjekt: interaktiv historie</a>. <strong>Twine</strong> er et gratis verktøy for forgrenede fortellinger der du ikke trenger å kode.</p>
+
+<h2>Test på andre</h2>
+
+<ul>
+<li>Forstår de at de kan velge?</li>
+<li>Velger alle det samme? Da er det ene valget for svakt.</li>
+<li>Vil de prøve igjen for å se noe annet?</li>
+</ul>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Lag en scene med <code>id="slutt"</code> og klassen <code>scene</code>, og en lenke i den første scenen som fører dit.</p>
+<script type="text/plain" class="start">
+<style>
+    .scene { display: none; }
+    /* Vis scenen lenken peker til, og alltid den første */
+    .scene:target, #start { display: block; }
+</style>
+
+<!-- Den første scenen har ingen valg ennå -->
+<div class="scene" id="start">
+    <p>Telefonen ringer midt på natta.</p>
+</div>
+</script>
+<script type="text/plain" class="fasit">
+<style>
+    .scene { display: none; }
+    .scene:target, #start { display: block; }
+</style>
+
+<div class="scene" id="start">
+    <p>Telefonen ringer midt på natta.</p>
+    <!-- Valget er en lenke til scenen med id «slutt» -->
+    <a href="#slutt">Ta den</a>
+</div>
+
+<!-- Den nye scenen, med samme klasse og sin egen id -->
+<div class="scene" id="slutt">
+    <p>«Endelig,» sier en stemme du kjenner. Den er din egen.</p>
+</div>
+</script>
+<script type="text/plain" class="sjekk">
+Scenen «slutt» finnes og har klassen scene :: $("#slutt").classList.contains("scene")
+Scenen har tekst :: $("#slutt").textContent.trim().length > 5
+Den første scenen har en lenke dit :: $("#start a").getAttribute("href") === "#slutt"
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor lar mange forgrenede historier veiene møtes igjen?</p>
+<ul>
+<li data-rett>Ellers blir det altfor mange scener å lage</li>
+<li>For å lure publikum</li>
+<li>Fordi HTML bare tåler to lenker</li>
+<li>For at alle skal få samme opplevelse</li>
+</ul>
+<p class="forklaring">Da kan du bruke tiden på færre og bedre scener.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

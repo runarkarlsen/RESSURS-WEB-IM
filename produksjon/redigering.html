@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redigering – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="I redigeringen blir historien til for tredje gang. Først i manus, så på opptak, og til slutt her.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/redigering">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Redigering</h1>
+<p class="ingress">I redigeringen blir historien til for tredje gang. Først i manus, så på opptak, og til slutt her.</p>
+
+<h2>Arbeidsflyt</h2>
+
+<ol>
+<li><strong>Kopier</strong> alt fra minnekortet til to steder.</li>
+<li><strong>Sorter</strong> i mapper, og gi klippene navn.</li>
+<li><strong>Se alt,</strong> og merk det beste.</li>
+<li><strong>Grovklipp:</strong> Sett scenene i rekkefølge.</li>
+<li><strong>Finklipp:</strong> Stram inn hvert klipp.</li>
+<li><strong>Lyd:</strong> Tale først, så effekter, atmosfære og musikk.</li>
+<li><strong>Farge</strong> og tekst.</li>
+<li><strong>Vis</strong> den til noen som ikke har sett den. Rett.</li>
+<li><strong>Eksporter.</strong></li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+2026_bussen/
+    01_opptak/
+    02_lyd/
+    03_grafikk/
+    04_prosjekt/
+    05_eksport/
+</script>
+
+<h2>Hvor skal du klippe?</h2>
+
+<ul>
+<li><strong>På bevegelse:</strong> Hånda tar tak i døra, og i neste bilde går den opp. Øyet merker ikke klippet.</li>
+<li><strong>Kom sent, gå tidlig:</strong> Start scenen når det skjer noe. Kutt før det blir stille.</li>
+<li><strong>Skift utsnitt tydelig:</strong> Fra halvnær til nær. To nesten like bilder gir et hopp.</li>
+<li><strong>Vis den som lytter.</strong> Reaksjonen er ofte viktigere enn replikken.</li>
+</ul>
+
+<h2>Typer klipp</h2>
+
+<table>
+<thead><tr><th>Klipp</th><th>Slik</th><th>Virkning</th></tr></thead>
+<tbody>
+<tr><td>Rett klipp</td><td>Bilde rett til bilde</td><td>Det vanligste</td></tr>
+<tr><td>J-klipp</td><td>Lyden kommer før bildet</td><td>Trekker oss inn i neste scene</td></tr>
+<tr><td>L-klipp</td><td>Lyden fortsetter over neste bilde</td><td>Mykt og naturlig</td></tr>
+<tr><td>Kryssklipp</td><td>Veksler mellom to steder</td><td>Spenning</td></tr>
+<tr><td>Hoppklipp</td><td>Hopper fram i samme bilde</td><td>Tempo</td></tr>
+</tbody>
+</table>
+
+<p>Glidende overganger betyr ofte at tiden går. Bruk dem sjelden, og la effektpakkene ligge.</p>
+
+<h2>Prøv rytmen</h2>
+
+<p>Hvert felt er et klipp. Endre tidene, og kjenn på forskjellen.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Hva vi ser, og hvor lenge, i millisekunder
+const klipp = [
+    ["Føtter i vann", 1500],
+    ["Bussen svinger inn", 1200],
+    ["Hånda i lomma", 700],
+    ["Bussjåføren", 600],
+    ["Lomma igjen", 400],
+    ["Dørene lukkes", 2500]
+];
+
+// Stedet på siden der klippene vises
+const skjerm = document.querySelector("#skjerm");
+// Hvilket klipp vi er på
+let nr = 0;
+
+function vis() {
+    // Stopp når alle er vist
+    if (nr === klipp.length) { skjerm.textContent = "Slutt"; return; }
+    // Del klippet i tekst og tid
+    const [tekst, tid] = klipp[nr];
+    skjerm.textContent = tekst;
+    // Bytt farge annenhver gang, så vi merker klippet
+    skjerm.style.background = nr % 2 ? "#33415c" : "#15233b";
+    nr++;
+    // Vent så lenge klippet varer, og vis det neste
+    setTimeout(vis, tid);
+}
+// Start filmen
+vis();
+</script>
+<script type="text/plain" class="html">
+<div id="skjerm" style="height: 170px; display: grid; place-items: center; color: white; font-size: 26px; background: #15233b"></div>
+</script>
+</div>
+
+<p>Klippene blir kortere mot klimaks. Hva skjer hvis alle varer like lenge?</p>
+
+<h2>Lydmiks</h2>
+
+<p>Talen skal alltid være tydelig. Legg musikken 15 til 20 dB lavere når noen snakker. Lytt både på hodetelefoner og på mobilhøyttaler.</p>
+
+<h2>Tekst på filmen</h2>
+
+<p>Mange ser video uten lyd, og noen hører ikke. Legg på teksting: høyst to linjer, lenge nok til å leses to ganger. Automatisk teksting må alltid rettes, særlig navn og dialekt.</p>
+
+<h2>Eksport</h2>
+
+<table>
+<thead><tr><th>Valg</th><th>Vanlig</th></tr></thead>
+<tbody>
+<tr><td>Format</td><td>MP4</td></tr>
+<tr><td>Koding</td><td>H.264</td></tr>
+<tr><td>Oppløsning</td><td>Som prosjektet</td></tr>
+<tr><td>Lyd</td><td>AAC, 48 kHz</td></tr>
+</tbody>
+</table>
+
+<h2>Programmer</h2>
+
+<p>DaVinci Resolve har en svært god gratisutgave. Adobe Premiere Pro brukes mye i bransjen. CapCut og Clipchamp er enkle å starte med. Audacity er gratis til lyd.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>J-klipp</dt><dd>Vi hører toget før vi ser det</dd>
+<dt>Kryssklipp</dt><dd>Tyven bryter seg inn mens eieren er på vei hjem</dd>
+<dt>Hoppklipp</dt><dd>Samme person, samme bilde, men tiden har gått litt</dd>
+<dt>L-klipp</dt><dd>Replikken fortsetter mens vi ser den som lytter</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Scenen føles treg. Hva prøver du først?</p>
+<ul>
+<li data-rett>Kutter starten og slutten av hvert klipp</li>
+<li>Legger på raskere musikk</li>
+<li>Setter inn flere overganger</li>
+<li>Øker farten på alt</li>
+</ul>
+<p class="forklaring">De fleste klipp starter for tidlig og varer for lenge.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

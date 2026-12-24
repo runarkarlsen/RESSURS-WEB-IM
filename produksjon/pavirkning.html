@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik påvirker mediene oss – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Blir vi styrt av mediene, eller er det vi som styrer? Forskere har kranglet om det i hundre år. Her er de viktigste svarene, og hva de betyr når du lager noe selv.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/pavirkning">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Slik påvirker mediene oss</h1>
+<p class="ingress">Blir vi styrt av mediene, eller er det vi som styrer? Forskere har kranglet om det i hundre år. Her er de viktigste svarene, og hva de betyr når du lager noe selv.</p>
+
+<h2>Fem forklaringer</h2>
+
+<table>
+<thead><tr><th>Teori</th><th>Tanken</th><th>Eksempel</th><th>Svakhet</th></tr></thead>
+<tbody>
+<tr><td><strong>Kanyleteorien</strong> (1920- og 30-årene)</td><td>Mediene sprøyter budskapet rett inn i oss</td><td>«Alle som ser reklamen, vil kjøpe»</td><td>Vi er ikke like, og vi tenker selv</td></tr>
+<tr><td><strong>Totrinnsmodellen</strong> (1950-årene)</td><td>Budskapet går via folk vi stoler på</td><td>Du kjøper skoene fordi en venn eller en influenser har dem</td><td>Mye når oss også direkte</td></tr>
+<tr><td><strong>Bruksmodellen</strong></td><td>Vi velger medier for å få dekket et behov</td><td>Du ser en serie for å slappe av, eller for å kunne prate om den</td><td>Velger vi fritt når appen velger neste video?</td></tr>
+<tr><td><strong>Dagsorden</strong> (1970-årene)</td><td>Mediene bestemmer ikke hva vi <strong>mener</strong>, men hva vi tenker <strong>på</strong></td><td>Tre uker med saker om skjermtid, og alle diskuterer skjermtid</td><td>Folk kan også sette dagsorden selv</td></tr>
+<tr><td><strong>Kultivering</strong></td><td>Det vi ser mye av over lang tid, former bildet av virkeligheten</td><td>Mye krim på TV kan få verden til å virke farligere enn den er</td><td>Vanskelig å vite hva som er årsak og virkning</td></tr>
+</tbody>
+</table>
+
+<p>Nesten ingen forskere tror på kanyleteorien i dag. Men du hører den fortsatt, hver gang noen sier at «mobilen ødelegger ungdommen».</p>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>«Tips fra en venn virker bedre enn reklame»</dt><dd>Totrinnsmodellen</dd>
+<dt>«Alle snakker om det nyhetene snakket om i går»</dt><dd>Dagsorden</dd>
+<dt>«Jeg hører på musikk for å få energi»</dt><dd>Bruksmodellen</dd>
+<dt>«Ser du nok krim, låser du døra to ganger»</dt><dd>Kultivering</dd>
+</dl>
+
+<h2>Filterboble og ekkokammer</h2>
+
+<ul>
+<li><strong>Filterboble:</strong> Algoritmen velger bort det du ikke liker, uten at du merker det.</li>
+<li><strong>Ekkokammer:</strong> Du er sammen med folk som mener det samme, og meningene blir sterkere.</li>
+</ul>
+
+<p>Dette læres ofte bort som fakta. Men da forskere ved Reuters Institute i Oxford gikk gjennom studiene i 2022, fant de at ekkokamre er <strong>mye mindre vanlige</strong> enn folk tror, og at påstanden om filterbobler ikke fikk støtte. De fleste møter ganske ulike kilder. Noen få, svært engasjerte mennesker søker seg selv sammen. <a href="https://reutersinstitute.politics.ox.ac.uk/echo-chambers-filter-bubbles-and-polarisation-literature-review">Les rapporten</a>.</p>
+
+<p>Betyr det at algoritmene er ufarlige? Nei. De bestemmer fortsatt hva som havner øverst, og de er laget for å holde på deg. Men «alle lever i hver sin boble» er en påstand du må kunne begrunne.</p>
+
+<h3>Lag en anbefaler</h3>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Oppdiktede videoer. Hver har en tittel og et tema
+videoer = [
+    ("Slik lager du verdens beste taco", "mat"),
+    ("Tre triks på skateboard", "sport"),
+    ("Pannekaker på fem minutter", "mat"),
+    ("Hvorfor er himmelen blå?", "vitenskap"),
+    ("Redningen i siste minutt", "sport"),
+    ("Hva skjer i et sort hull?", "vitenskap"),
+]
+
+# Det Emil har sett før
+historikk = ["mat", "mat", "sport"]
+
+def poeng(tema):
+    # Ett poeng for hver gang han har sett temaet
+    return historikk.count(tema)
+
+# Sorter så flest poeng kommer først
+liste = sorted(videoer, key=lambda v: poeng(v[1]), reverse=True)
+
+for tittel, tema in liste[:4]:
+    print(poeng(tema), "poeng:", tittel)
+</script>
+</div>
+
+<ol>
+<li>Hvilket tema får Emil aldri se? Hva må han gjøre for å få det?</li>
+<li>Legg <code>"mat"</code> til i historikken fire ganger til. Hva skjer med lista?</li>
+<li>Endre koden så den <strong>siste</strong> plassen alltid er noe nytt. Ble det en bedre anbefaler? For hvem?</li>
+</ol>
+
+<h2>Sak: Cambridge Analytica</h2>
+
+<p>I 2018 avslørte journalister at firmaet Cambridge Analytica hadde fått opplysninger om opptil 87 millioner Facebook-brukere. De kom fra en personlighetstest. Den hentet ikke bare data om dem som tok testen, men også om vennene deres.</p>
+
+<table>
+<thead><tr><th>Det vi vet</th><th>Det som er usikkert</th></tr></thead>
+<tbody>
+<tr><td>Dataene ble hentet uten at folk forsto det</td><td>Om annonsene endret stemmene til noen</td></tr>
+<tr><td>Firmaet arbeidet for valgkampanjer i USA</td><td>Hvilke av dataene som faktisk ble brukt der</td></tr>
+<tr><td>Facebook gikk med på å betale 5 milliarder dollar i 2019 for brudd på personvernet</td><td>Om metoden virket så godt som firmaet skrøt av</td></tr>
+</tbody>
+</table>
+
+<p>Du kan ofte lese at firmaet avgjorde folkeavstemningen om brexit. Datatilsynet i Storbritannia undersøkte det i tre år, og fant ikke at Facebook-dataene ble brukt der. De gjaldt velgere i USA.</p>
+
+<p><strong>Diskuter:</strong> Er saken mindre alvorlig hvis påvirkningen ikke virket? Hvem hadde størst ansvar: firmaet, Facebook eller de som laget testen?</p>
+
+<p>Hva gjør en virksomhet når omtalen snur? Prøv <a href="p-medieoverv.html">Hva sier de om oss?</a>.</p>
+
+<h2>Når du lager noe selv</h2>
+
+<ul>
+<li><strong>Hvem stoler målgruppa på?</strong> Totrinnsmodellen sier at det er viktigere enn hvor mange du når.</li>
+<li><strong>Hvilket behov dekker du?</strong> Le, lære, høre til eller få tida til å gå?</li>
+<li><strong>Hva gjør du viktig bare ved å velge det?</strong> Og hva ble borte?</li>
+</ul>
+
+<p>Se nærmere på makten i <a href="mediemakt.html">Medier, makt og samfunn</a>, på triksene i <a href="p-lupe.html">Reklame under lupen</a>, og på strømmen din i <a href="../teknologi/algoritme.html">Undersøk algoritmen</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>«Avisene bestemmer ikke hva folk mener, men hva de diskuterer.» Hvilken teori er det?</p>
+<ul>
+<li data-rett>Dagsorden</li>
+<li>Kanyleteorien</li>
+<li>Bruksmodellen</li>
+<li>Kultivering</li>
+</ul>
+<p class="forklaring">Å velge ut en sak er også makt, selv om saken er nøytralt skrevet.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er kanyleteorien lite brukt i dag?</p>
+<ul>
+<li data-rett>Folk tolker og reagerer ulikt på det samme budskapet</li>
+<li>Den er ulovlig</li>
+<li>Ingen ser på medier lenger</li>
+<li>Den gjelder bare aviser</li>
+</ul>
+<p class="forklaring">Erfaringer, venner og humør påvirker hva vi får ut av det vi ser.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva fant gjennomgangen fra Reuters Institute i 2022?</p>
+<ul>
+<li data-rett>At ekkokamre er mindre utbredt enn mange tror</li>
+<li>At alle lever i en filterboble</li>
+<li>At algoritmer ikke finnes</li>
+<li>At bare unge havner i ekkokamre</li>
+</ul>
+<p class="forklaring">Det gjelder folk flest. En liten gruppe søker seg fortsatt sammen med likesinnede.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

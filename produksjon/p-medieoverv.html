@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hva sier de om oss? – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Klokka er 08.10. Festivalen åpner om ti timer, og noen skriver om dere på nettet akkurat nå. Er det bra eller dårlig, og hva gjør dere?">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-medieoverv">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Hva sier de om oss?</h1>
+<p class="ingress">Klokka er 08.10. Festivalen åpner om ti timer, og noen skriver om dere på nettet akkurat nå. Er det bra eller dårlig, og hva gjør dere?</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på tre</dd></div>
+<div><dt>Les først</dt><dd><a href="pavirkning.html">Slik påvirker mediene oss</a>, <a href="kommunikasjon.html">Kommunikasjon</a></dd></div>
+<div><dt>Lever</dt><dd>Morgenrapport på én side, ett svar og en regel</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Hva_sier_de_om_oss.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Hva er medieovervåking?</h2>
+
+<p>Å følge med på hva som blir sagt om en virksomhet eller et tema i aviser, radio, TV og sosiale medier. Mange bedrifter kjøper det som en tjeneste. Gratis kan du bruke søkevarsler og søkefeltet i hver kanal.</p>
+
+<table>
+<thead><tr><th>Du kan følge</th><th>For å finne ut</th></tr></thead>
+<tbody>
+<tr><td>Eget navn</td><td>Hva folk sier om oss</td></tr>
+<tr><td>Et tema</td><td>Hva som er i ferd med å bli viktig</td></tr>
+<tr><td>Andre i bransjen</td><td>Hva de gjør bedre</td></tr>
+<tr><td>En krise</td><td>Om den vokser eller dør ut</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Følg temaer, ikke privatpersoner</strong> Å lese hva som skrives om en festival, er greit. Å samle på hva <strong>én bestemt person</strong> skriver over tid, er å kartlegge henne. Det krever en god grunn, og regnes som behandling av personopplysninger selv om innleggene er åpne.</p></div>
+
+<h2>Steg 1: Les omtalen</h2>
+
+<p>Bryggefestivalen er oppdiktet, og det er innleggene også:</p>
+
+<table>
+<thead><tr><th>Nr.</th><th>Kl.</th><th>Hvor</th><th>Tekst</th><th>Sett av</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>07.02</td><td>Lokalavis</td><td>«Bryggefestivalen åpner i kveld med rekordsalg»</td><td>9 000</td></tr>
+<tr><td>2</td><td>07.15</td><td>Video</td><td>«Gleder meg SÅ mye til i kveld!!»</td><td>400</td></tr>
+<tr><td>3</td><td>07.21</td><td>Forum</td><td>«Flott at dere stenger hele parkeringen. Tusen takk»</td><td>150</td></tr>
+<tr><td>4</td><td>07.30</td><td>Video</td><td>«Rullestolrampa er fjernet?? Hvordan skal jeg komme inn?»</td><td>2 300</td></tr>
+<tr><td>5</td><td>07.34</td><td>Kommentar</td><td>«Samme her, sønnen min bruker rullestol»</td><td>900</td></tr>
+<tr><td>6</td><td>07.40</td><td>Forum</td><td>«Billettene er ikke dårlige i år»</td><td>80</td></tr>
+<tr><td>7</td><td>07.48</td><td>Lokalradio</td><td>«Vi snakker med festivalsjefen klokka ni»</td><td>5 000</td></tr>
+<tr><td>8</td><td>07.55</td><td>Video</td><td>«Fikk ikke jobb på festivalen, men hørte at lønna er elendig»</td><td>700</td></tr>
+<tr><td>9</td><td>08.01</td><td>Kommentar</td><td>«Deler video nummer 4. Dette er ikke greit»</td><td>6 100</td></tr>
+<tr><td>10</td><td>08.05</td><td>Forum</td><td>«Sykt bra program»</td><td>210</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: La en maskin sortere</h2>
+
+<p>Mange verktøy bruker <strong>sentimentanalyse</strong>: De gjetter om en tekst er positiv eller negativ. Her er en svært enkel utgave:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# omtaler: ord som teller for og mot
+pluss = ["gleder", "flott", "bra", "takk", "rekord"]
+minus = ["dårlig", "ikke greit", "elendig", "sykt", "fjernet"]
+
+tekster = {
+    1: "Bryggefestivalen åpner i kveld med rekordsalg",
+    2: "Gleder meg SÅ mye til i kveld!!",
+    3: "Flott at dere stenger hele parkeringen. Tusen takk",
+    4: "Rullestolrampa er fjernet?? Hvordan skal jeg komme inn?",
+    5: "Samme her, sønnen min bruker rullestol",
+    6: "Billettene er ikke dårlige i år",
+    10: "Sykt bra program",
+}
+
+for nr, tekst in tekster.items():
+    liten = tekst.lower()
+    # Tell hvor mange av ordene som finnes i teksten
+    poeng = sum(o in liten for o in pluss) - sum(o in liten for o in minus)
+    svar = "positiv" if poeng > 0 else "negativ" if poeng < 0 else "vet ikke"
+    print(nr, svar)
+</script>
+</div>
+
+<table>
+<thead><tr><th>Nr.</th><th>Maskinen sier</th><th>Vi sier</th><th>Hvorfor er vi uenige?</th></tr></thead>
+<tbody>
+<tr><td>3</td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td></td><td></td><td></td></tr>
+<tr><td>10</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Legg til to ord som gjør én av dem riktig. Ble en annen feil?</p>
+
+<h2>Steg 3: Hva er viktig?</h2>
+
+<ol>
+<li>Hvilke innlegg handler om <strong>samme</strong> sak? Hvor fort vokser den?</li>
+<li>Hvilket tall lurer deg? «Sett av» sier ikke hvor mange som brydde seg.</li>
+<li>Hvilket innlegg er et rykte? Hva gjør dere med det?</li>
+<li>Hva vil lokalradioen spørre om klokka ni?</li>
+</ol>
+
+<h2>Steg 4: Morgenrapporten</h2>
+
+<p>Festivalsjefen har to minutter. Én side, i denne rekkefølgen:</p>
+
+<table>
+<thead><tr><th>Del</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td>Dette må du vite nå</td><td>Én setning</td></tr>
+<tr><td>Hva har skjedd?</td><td>Tre punkter med klokkeslett</td></tr>
+<tr><td>Hva foreslår vi?</td><td>Hvem gjør hva, innen når</td></tr>
+<tr><td>Hva vet vi ikke?</td><td>Det dere må sjekke før noen uttaler seg</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 5: Svar</h2>
+
+<p>Skriv svaret til nummer 4. Høyst seksti ord. Det skal:</p>
+
+<ul>
+<li>vise at dere har forstått hva problemet er</li>
+<li>si hva dere gjør, og når det er klart</li>
+<li><strong>ikke</strong> love noe dere ikke har sjekket</li>
+</ul>
+
+<p>Les det høyt for en annen gruppe. Høres det ut som et menneske eller som et firma?</p>
+
+<h2>Steg 6: Lag en regel</h2>
+
+<p>Skriv regelen for hvordan festivalen overvåker medier. Fem punkter: Hva følger vi? Hva følger vi <strong>ikke</strong>? Hvem ser rapportene? Når slettes de? Når svarer vi, og når lar vi være?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Analysen</td><td>Gjentar innleggene</td><td>Finner den viktigste saken</td><td>Forklarer hvorfor maskinen og tallene kan lure</td></tr>
+<tr><td>Rapporten</td><td>Mye tekst</td><td>Kan leses på to minutter</td><td>Skiller mellom det vi vet og det vi tror</td></tr>
+<tr><td>Svaret</td><td>Unnskylder seg</td><td>Sier hva som skjer nå</td><td>Får den som spurte, til å føle seg tatt på alvor</td></tr>
+<tr><td>Regelen</td><td>Fem punkter</td><td>Tar med sletting og tilgang</td><td>Vet hvor grensen til kartlegging går</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Maskinen kaller «Flott at dere stenger hele parkeringen. Tusen takk» positiv. Hvorfor?</p>
+<ul>
+<li data-rett>Den teller ord, og forstår ikke ironi</li>
+<li>Den liker parkering</li>
+<li>Teksten er for kort</li>
+<li>Den er på norsk</li>
+</ul>
+<p class="forklaring">Større modeller er bedre, men de bommer også på ironi og interne vitser.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er riktig rekkefølge når en sak vokser?</p>
+<ul>
+<li data-rett>Finn ut hva som stemmer, fiks det, og fortell om det</li>
+<li>Slett kommentarene, og vent</li>
+<li>Svar med en gang, og sjekk etterpå</li>
+<li>La den gå over</li>
+</ul>
+<p class="forklaring">Et raskt «vi sjekker dette nå» er greit. Et raskt feil svar blir en ny sak.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

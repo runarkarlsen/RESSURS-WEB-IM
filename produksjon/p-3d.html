@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tegn og print noe nyttig – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Noe i hverdagen din mangler, er i veien eller ramler ned. Tegn løsningen i 3D, og skriv den ut.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-3d">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Tegn og print noe nyttig</h1>
+<p class="ingress">Noe i hverdagen din mangler, er i veien eller ramler ned. Tegn løsningen i 3D, og skriv den ut.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>8 til 10 timer, pluss utskrift</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene</dd></div>
+<div><dt>Les først</dt><dd><a href="ide.html">Fra idé til budskap</a>, <a href="../teknologi/hms.html">HMS og dokumentasjon</a></dd></div>
+<div><dt>Lever</dt><dd>Skisse med mål, STL-fil, ferdig ting og en logg</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Tegn_og_print.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Programmene er <strong>Blender</strong> til å tegne og et <strong>skiveprogram</strong> til å gjøre tegningen klar for skriveren, for eksempel Bambu Studio. Spør læreren om dere kan hente dem fra Firmaportal.</p>
+
+<h2>Steg 1: Finn problemet</h2>
+
+<p>Gå rundt i ti minutter og let etter noe som irriterer: ladekabelen som faller bak pulten, nøkkelen som blir borte, mobilen som ikke står.</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Hva er problemet?</td><td></td></tr>
+<tr><td>Hvem har det?</td><td></td></tr>
+<tr><td>Hva finnes fra før, og hvorfor er det ikke godt nok?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Vi printer ikke våpen eller deler til våpen, og ingenting som skal i munnen eller bære en person.</p>
+
+<h2>Steg 2: Mål og skisser</h2>
+
+<p>Mål med skyvelære, i <strong>millimeter</strong>. Tegn fra tre sider: foran, ovenfra og fra siden. Skriv målene på.</p>
+
+<p>En ting som skal <strong>inn i</strong> noe, må ha klaring. Er stanga 10 mm, prøver du et hull på 10,4.</p>
+
+<h2>Steg 3: Lær fem ting i Blender</h2>
+
+<table>
+<thead><tr><th>Tast</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td>Tab</td><td>Bytter mellom å flytte hele figuren og å endre på delene</td></tr>
+<tr><td>G, S, R</td><td>Flytter, skalerer og roterer. Trykk X, Y eller Z etterpå for å låse retningen</td></tr>
+<tr><td>E</td><td>Trekker ut en flate (extrude)</td></tr>
+<tr><td>Ctrl + R</td><td>Legger inn en ny kant rundt figuren</td></tr>
+<tr><td>Ctrl + B</td><td>Runder av en kant (bevel)</td></tr>
+</tbody>
+</table>
+
+<p>Vil du lage hull? Legg en sylinder gjennom figuren, og bruk <strong>Boolean</strong> med Difference.</p>
+
+<div class="obs"><p><strong>Størrelsen lurer alle</strong> Sett enheten til millimeter før du begynner: Scene, Units, Length, og Unit Scale 0.001. Ellers kan tingen bli usynlig liten i skiveprogrammet. Har du skalert figuren, trykker du <strong>Ctrl + A</strong> og Scale, så avrunding og hull blir jevne. Sjekk alltid målene i skiveprogrammet.</p></div>
+
+<h2>Steg 4: Tegn for skriveren</h2>
+
+<p>Skriveren legger smeltet plast lag på lag. Den kan ikke tegne i løse lufta.</p>
+
+<table>
+<thead><tr><th>Regel</th><th>Hvorfor?</th></tr></thead>
+<tbody>
+<tr><td>Vegger på minst 1,2 mm</td><td>Tynnere blir sprøtt</td></tr>
+<tr><td>Overheng på høyst 45 grader</td><td>Brattere trenger støtte</td></tr>
+<tr><td>Flat bunn</td><td>Da sitter den fast på platen</td></tr>
+<tr><td>Tett figur, uten hull i skallet</td><td>Programmet må vite hva som er inne og ute</td></tr>
+<tr><td>Tenk på retningen</td><td>Den er svakest <strong>mellom</strong> lagene</td></tr>
+</tbody>
+</table>
+
+<p>En krok som er skrevet ut stående, knekker lett. Legg den ned.</p>
+
+<h2>Steg 5: Skriv ut</h2>
+
+<ol>
+<li>Eksporter som STL.</li>
+<li>Åpne i skiveprogrammet. Stemmer målene?</li>
+<li>Snu den så den trenger minst mulig støtte.</li>
+<li>Se på forhåndsvisningen, lag for lag. Hvor lang tid tar det, og hvor mange gram?</li>
+<li>Skriv ut en <strong>liten prøvebit</strong> først, bare av delen som må passe.</li>
+</ol>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Læreren har godkjent fila</li>
+<li>Dysen og platen er <strong>varme</strong>. Jeg rører dem ikke</li>
+<li>Det er lufting i rommet</li>
+<li>Jeg ser på det første laget. Sitter det fast?</li>
+<li>Jeg fjerner støtte med tang, vekk fra ansiktet</li>
+</ul>
+
+<h2>Steg 6: Prøv, og gjør det bedre</h2>
+
+<table>
+<thead><tr><th>Utgave</th><th>Hva skjedde?</th><th>Hva endret jeg?</th><th>Gram</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Nesten ingen treffer på første forsøk. Loggen over det som ikke virket, er den viktigste delen av leveringen.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# utskrift: Hva koster den egentlig? Tallene er eksempler, finn dine egne
+gram = 38
+pris_per_kilo = 250      # kroner for en rull på ett kilo
+timer = 3.5
+watt = 120               # omtrent hvor mye skriveren bruker
+strompris = 1.20         # kroner per kWh
+
+plast = gram / 1000 * pris_per_kilo
+strom = watt * timer / 1000 * strompris
+print(f"Plast: {plast:.2f} kr. Strøm: {strom:.2f} kr")
+print(f"Tre mislykkede forsøk koster {3 * (plast + strom):.2f} kr")
+</script>
+</div>
+
+<p>Når er det mer miljøvennlig å printe noe selv, og når er det bedre å kjøpe?</p>
+
+<h2>Steg 7: Vis fram</h2>
+
+<p>Ta to bilder: ett av tingen, og ett der den <strong>er i bruk</strong>. Skriv tre setninger om hva den løser.</p>
+
+<p>Vil du mer? Legg til tekst, lag en del som klikker sammen, eller bygg tingen i to farger.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Idé</td><td>Fin, men løser ikke noe</td><td>Løser et ekte problem</td><td>Bedre enn det som finnes, for den det gjelder</td></tr>
+<tr><td>Modell</td><td>Vanskelig å skrive ut</td><td>Tett, med riktige mål</td><td>Tegnet for skriveren, nesten uten støtte</td></tr>
+<tr><td>Logg</td><td>Bare det som gikk bra</td><td>Tre utgaver med endringer</td><td>Forklarer hvorfor det sviktet</td></tr>
+<tr><td>Miljø</td><td>Nevner plast</td><td>Regner på gram og forsøk</td><td>Vurderer om den burde vært laget</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Kroken knakk akkurat der to lag møtes. Hva gjør du først?</p>
+<ul>
+<li data-rett>Snur figuren, så kraften går langs lagene</li>
+<li>Kjøper en dyrere skriver</li>
+<li>Maler den</li>
+<li>Skriver den ut raskere</li>
+</ul>
+<p class="forklaring">Lagene sitter dårligere sammen enn plasten i ett lag. Retningen betyr ofte mer enn tykkelsen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

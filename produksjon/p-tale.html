@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To minutter som teller – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Du får to minutter, ett publikum og én sak du bryr deg om. Etterpå skal noen ha lyst til å gjøre noe.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-tale">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>To minutter som teller</h1>
+<p class="ingress">Du får to minutter, ett publikum og én sak du bryr deg om. Etterpå skal noen ha lyst til å gjøre noe.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>5 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, med en makker</dd></div>
+<div><dt>Les først</dt><dd><a href="retorikk.html">Retorikk</a>, <a href="argument.html">Argumenter som overbeviser</a></dd></div>
+<div><dt>Lever</dt><dd>Talemanus med merker i margen, opptak eller framføring, og en egenvurdering</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/To_minutter_som_teller.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Er det skummelt å stå foran klassen? Du kan holde talen for en liten gruppe, for læreren eller på video. Avtal det på forhånd.</p>
+
+<h2>Steg 1: Velg sak</h2>
+
+<p>Liten og ekte er bedre enn stor og vag. Ikke «verdensfred», men «la kantina selge det som er til overs for halv pris».</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Hva vil jeg at folk skal <strong>gjøre</strong>?</td><td></td></tr>
+<tr><td>Hvem kan gjøre det?</td><td></td></tr>
+<tr><td>Hvorfor akkurat nå? (kairos)</td><td></td></tr>
+<tr><td>Hva tror de fra før?</td><td></td></tr>
+<tr><td>Det beste argumentet <strong>mot</strong> meg</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Vil du ikke bruke en ekte sak, taler du for noe tullete med fullt alvor: Sokker bør selges tre og tre.</p>
+
+<h2>Steg 2: Finn stoffet</h2>
+
+<table>
+<thead><tr><th>Appell</th><th>Hva har jeg?</th></tr></thead>
+<tbody>
+<tr><td>Etos: Hvorfor skal de høre på meg?</td><td></td></tr>
+<tr><td>Logos: Ett tall eller faktum, med kilde</td><td></td></tr>
+<tr><td>Patos: Én person eller ett øyeblikk</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Bygg den</h2>
+
+<p>Skriv <strong>én</strong> setning til hver del først:</p>
+
+<table>
+<thead><tr><th>Del</th><th>Min setning</th></tr></thead>
+<tbody>
+<tr><td>Åpning</td><td></td></tr>
+<tr><td>Fortelling</td><td></td></tr>
+<tr><td>Hovedpoeng</td><td></td></tr>
+<tr><td>Bevis</td><td></td></tr>
+<tr><td>Motargument, og svaret mitt</td><td></td></tr>
+<tr><td>Avslutning</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Kast den første åpningen din. Den er nesten alltid «Hei, jeg skal snakke om …»</p>
+
+<h2>Steg 4: Skriv for øret</h2>
+
+<p>Vi leser med øynene, men lytter med ørene. Korte setninger. Vanlige ord. Ett poeng om gangen.</p>
+
+<p>Merk i margen: <strong>E</strong>, <strong>L</strong> og <strong>P</strong> for appellene, og en strek under to språklige grep. Lim inn talen her for å se hvor lang den blir:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# talemaler: Bytt ut teksten med din egen
+tale = """
+Vi har en kantine. Vi har mat. Vi har sultne elever.
+Hvorfor kaster vi ti brødskiver hver dag?
+Selg dem for halv pris etter klokka ett.
+"""
+
+# Rolig taletempo er omtrent 130 ord i minuttet
+ord = len(tale.split())
+print(f"{ord} ord blir omtrent {ord / 130 * 60:.0f} sekunder")
+
+# Del teksten i setninger. Spørsmål og utrop teller også som slutt
+for tegn in "?!":
+    tale = tale.replace(tegn, ".")
+setninger = [s.split() for s in tale.split(".") if s.strip()]
+
+lengst = max(setninger, key=len)
+print(f"Lengste setning har {len(lengst)} ord")
+
+# Se etter gjentakelse: Hvor mange setninger begynner likt?
+starter = [s[0].lower() for s in setninger]
+for start in sorted(set(starter)):
+    if starter.count(start) > 1:
+        print(f"{starter.count(start)} setninger begynner med «{start}»")
+</script>
+</div>
+
+<p>Er den lengste setningen over 20 ord? Del den.</p>
+
+<h2>Steg 5: Øv på beina</h2>
+
+<ol>
+<li>Les høyt for veggen. Stryk alt du snubler i.</li>
+<li>Lag et kort med <strong>seks stikkord</strong>. Legg bort manuset.</li>
+<li>Hold talen for makkeren. Hun skriver ned det hun husker etterpå. Er det hovedpoenget?</li>
+<li>Finn ett sted der du tier i to sekunder.</li>
+</ol>
+
+<table>
+<thead><tr><th>Kropp og stemme</th><th>Prøv</th></tr></thead>
+<tbody>
+<tr><td>Hender</td><td>La dem henge, eller vis noe. Ikke gjem dem</td></tr>
+<tr><td>Blikk</td><td>Se på én person per setning</td></tr>
+<tr><td>Tempo</td><td>Saktere enn du tror</td></tr>
+<tr><td>Føtter</td><td>Stå. Gå bare når du bytter tema</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 6: Hold den</h2>
+
+<p>Publikum svarer på tre ting, på en lapp:</p>
+
+<ol>
+<li>Hva skal vi gjøre?</li>
+<li>Hvilket øyeblikk husker du?</li>
+<li>Hva tviler du fortsatt på?</li>
+</ol>
+
+<p>Kommenter <strong>talen</strong>, ikke personen. Ingen filmer uten avtale.</p>
+
+<h2>Steg 7: Etterpå</h2>
+
+<p>Skriv åtte setninger: Hvor traff du? Hvilken appell bar talen? Hva ville du sagt til et helt annet publikum, for eksempel foreldrene?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Innhold</td><td>Sier hva du mener</td><td>Grunner, og ett motargument</td><td>Publikum vet nøyaktig hva de kan gjøre</td></tr>
+<tr><td>Appeller</td><td>Én av dem</td><td>Alle tre, og de kan pekes ut</td><td>Én leder, og valget passer publikum</td></tr>
+<tr><td>Språk</td><td>Skriftlig språk lest høyt</td><td>Korte setninger og minst to grep</td><td>Noe publikum siterer etterpå</td></tr>
+<tr><td>Framføring</td><td>Leser fra arket</td><td>Ser på publikum, rolig tempo</td><td>Bruker pauser, og tåler at noe går galt</td></tr>
+<tr><td>Egenvurdering</td><td>Det gikk bra eller dårlig</td><td>Bruker lappene</td><td>Forklarer hva som ville vært annerledes for andre</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du mister tråden midt i talen. Hva gjør du?</p>
+<ul>
+<li data-rett>Tar en pause, ser på kortet og fortsetter</li>
+<li>Beklager lenge</li>
+<li>Begynner helt på nytt</li>
+<li>Setter deg</li>
+</ul>
+<p class="forklaring">Publikum vet ikke hva du skulle ha sagt. En pause på tre sekunder ser ut som et valg.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop motion om søvn – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="Du skal lage en animasjon av stillbilder som gir andre elever lyst til å sove bedre. Kort og godt slår langt og halvferdig.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-stopmotion">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Stop motion om søvn</h1>
+<p class="ingress">Du skal lage en animasjon av stillbilder som gir andre elever lyst til å sove bedre. Kort og godt slår langt og halvferdig.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 til 8 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på tre eller fire</dd></div>
+<div><dt>Les først</dt><dd><a href="manus.html">Manus og storyboard</a>, <a href="redigering.html">Redigering</a></dd></div>
+<div><dt>Lever</dt><dd>Film på 20 til 30 sekunder, storyboard og et notat fra gruppa</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Stop_motion.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Finn budskapet</h2>
+
+<p>Ungdom på 14 til 17 år trenger som regel åtte til ti timer søvn. Bruk <a href="https://www.ung.no">ung.no</a> eller <a href="https://www.helsenorge.no">helsenorge.no</a>, og finn <strong>ett</strong> råd. Ikke lag en film med ti råd.</p>
+
+<p>Hold tonen vennlig. Mange sover dårlig uten at det er deres skyld, og ingen blir bedre av å bli skremt.</p>
+
+<h2>Steg 2: Regn ut hvor mange bilder dere trenger</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hvor lang filmen skal være
+sekunder = 25
+# 12 bilder i sekundet gir god flyt. 8 går også an, og ser mer hakkete ut
+bilder_per_sekund = 12
+# Så mange sekunder tar det omtrent å flytte figuren og ta ett bilde
+sekunder_per_bilde = 15
+
+antall = sekunder * bilder_per_sekund
+# Del på 60 for å gå fra sekunder til minutter
+minutter = antall * sekunder_per_bilde / 60
+print(f"Dere trenger {antall} bilder.")
+print(f"Det tar omtrent {minutter:.0f} minutter uten pauser.")
+</script>
+</div>
+
+<p>Prøv med 60 sekunder. Rekker dere det?</p>
+
+<h2>Steg 3: Velg teknikk</h2>
+
+<table>
+<thead><tr><th>Teknikk</th><th>Bra fordi</th><th>Pass på</th></tr></thead>
+<tbody>
+<tr><td>Ting på et bord</td><td>Lett å styre</td><td>Lyset må ikke endre seg</td></tr>
+<tr><td>Leire</td><td>Figurene kan endre form</td><td>Blir myk av varme hender</td></tr>
+<tr><td>Papir og utklipp</td><td>Raskt å lage</td><td>Teip fast bakgrunnen</td></tr>
+<tr><td>Mennesker</td><td>Morsomt og overraskende</td><td>Vanskelig å stå stille</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 4: Ta bildene</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Kameraet står på stativ og blir ikke flyttet</li>
+<li>Fokus, lys og hvitbalanse er låst</li>
+<li>Gardinene er trukket for, så sola ikke gir blinking</li>
+<li>Vi bruker selvutløser, fjernkontroll eller en stop motion-app</li>
+<li>Vi har tatt en test på to sekunder, og sett på den</li>
+</ul>
+
+<p>Små flytt gir rolig bevegelse, og store flytt gir fart. La figuren <strong>stå stille</strong> i seks til åtte bilder før og etter en handling, så vi rekker å se hva som skjer.</p>
+
+<h2>Steg 5: Sett sammen</h2>
+
+<ol>
+<li>Legg bildene i en egen mappe, med nummer i riktig rekkefølge.</li>
+<li>Lag en sekvens med 24 eller 25 bilder i sekundet.</li>
+<li>Sett lengden på hvert stillbilde til <strong>to ruter</strong> før du importerer. Da blir det omtrent 12 bilder i sekundet.</li>
+<li>Dra alle bildene inn på tidslinjen, og spill av.</li>
+<li>Legg på lyd. Små lyder gjør ting levende: skritt, dyne, klokke, gjesp.</li>
+</ol>
+
+<h2>Steg 6: Vis og evaluer</h2>
+
+<p>Vis filmen for klassen uten å forklare den først. Svar så sammen:</p>
+
+<ol>
+<li>Hva trodde de andre at budskapet var?</li>
+<li>Hvem gjorde hva i gruppa?</li>
+<li>Hva ville dere gjort annerledes neste gang?</li>
+</ol>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Budskap</td><td>Handler om søvn</td><td>Ett tydelig råd med god kilde</td><td>Rådet blir vist, ikke bare sagt</td></tr>
+<tr><td>Animasjon</td><td>Ting beveger seg</td><td>Jevn bevegelse og stødig bilde</td><td>Bevegelsene har rytme og personlighet</td></tr>
+<tr><td>Lyd</td><td>Musikk er lagt på</td><td>Lyden passer til handlingen</td><td>Lyden forteller noe i seg selv</td></tr>
+<tr><td>Samarbeid</td><td>Noen gjorde det meste</td><td>Alle hadde en oppgave</td><td>Dere hjalp hverandre og løste problemer underveis</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Filmen har 25 ruter i sekundet, og hvert bilde står i to ruter. Hvor mange bilder trengs til 20 sekunder?</p>
+<ul>
+<li data-rett>250</li>
+<li>500</li>
+<li>40</li>
+<li>20</li>
+</ul>
+<p class="forklaring">20 · 25 = 500 ruter, og hvert bilde fyller to av dem.</p>
+</div>
+
+<div class="sporsmal">
+<p>Bildet blinker når filmen spilles av. Hva er mest sannsynlig?</p>
+<ul>
+<li data-rett>Lyset eller innstillingene endret seg mellom bildene</li>
+<li>Musikken er for høy</li>
+<li>Bildene er for store</li>
+<li>Figuren flyttes for lite</li>
+</ul>
+<p class="forklaring">Bruk manuelle innstillinger, og steng ute dagslyset.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

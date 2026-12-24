@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designmanual som nettsted – Produksjon og historiefortelling – Greve-IM</title>
+<meta name="description" content="En designmanual forteller andre hvordan de skal bruke logoen, fargene og skriftene. Du skal lage den som et nettsted.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="produksjon/p-designmanual">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Designmanual som nettsted</h1>
+<p class="ingress">En designmanual forteller andre hvordan de skal bruke logoen, fargene og skriftene. Du skal lage den som et nettsted.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>8 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene</dd></div>
+<div><dt>Les først</dt><dd><a href="typografi.html">Typografi og layout</a>, <a href="../prosjekt/bygg-nettside.html">Bygg en nettside steg for steg</a>, <a href="../css/farger-og-skrift.html">Farger og skrift i CSS</a></dd></div>
+<div><dt>Lever</dt><dd>Nettsted (HTML og CSS) som ZIP eller lenke, og bilder av hver del</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/produksjon/Designmanual.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Du trenger en logo. Bruk den fra <a href="p-logo.html">Lag en logo</a>.</p>
+
+<h2>Steg 1: Bestem grunnmuren</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Mitt valg</th><th>Hvorfor?</th></tr></thead>
+<tbody>
+<tr><td>Hovedfarge (HEX)</td><td></td><td></td></tr>
+<tr><td>Støttefarge (HEX)</td><td></td><td></td></tr>
+<tr><td>Blikkfang (HEX)</td><td></td><td></td></tr>
+<tr><td>Tekst og bakgrunn (HEX)</td><td></td><td></td></tr>
+<tr><td>Skrift til overskrifter</td><td></td><td></td></tr>
+<tr><td>Skrift til brødtekst</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Sjekk at skriftene har en lisens som lar deg bruke dem på nett.</p>
+
+<h2>Steg 2: Skriv reglene</h2>
+
+<p>En regel må kunne følges av en som aldri har møtt deg.</p>
+
+<table>
+<thead><tr><th>Vag</th><th>Tydelig</th></tr></thead>
+<tbody>
+<tr><td>Logoen må ha god plass</td><td>La det være luft rundt logoen, minst like mye som høyden på ikonet</td></tr>
+<tr><td>Ikke bruk for mye rødt</td><td>Rødt brukes bare på knapper og viktige beskjeder</td></tr>
+<tr><td>Teksten skal være lett å lese</td><td>Brødteksten er minst 16 piksler, og har mørk skrift på lys bakgrunn</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Bygg siden</h2>
+
+<p>Legg valgene på <strong>ett</strong> sted i CSS-en. Da kan du endre en farge én gang, og se den overalt.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Hele den grafiske profilen samlet på ett sted */
+:root {
+  --hoved: #1f4b94;
+  --stotte: #e6eefb;
+  --blikkfang: #f2b705;
+  --tekst: #15233b;
+  --overskrift: Georgia, serif;
+  --brodtekst: Verdana, sans-serif;
+}
+
+/* Bruk variablene med var() i stedet for å skrive fargen på nytt */
+body { font-family: var(--brodtekst); color: var(--tekst); line-height: 1.6; }
+h1 { font-family: var(--overskrift); color: var(--hoved); }
+
+/* Fargeprøvene ligger ved siden av hverandre, med lik avstand */
+.prover { display: flex; gap: 12px; }
+.prover div { flex: 1; height: 70px; border-radius: 8px; }
+.p1 { background: var(--hoved); }
+.p2 { background: var(--stotte); }
+.p3 { background: var(--blikkfang); }
+</script>
+<script type="text/plain" class="html">
+<h1>Hjul og kaffe</h1>
+<p>Dette er fargene våre.</p>
+<div class="prover"><div class="p1"></div><div class="p2"></div><div class="p3"></div></div>
+</script>
+</div>
+
+<p>Nettstedet skal ha:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li><strong>Om profilen:</strong> hvem kunden er, og de tre ordene</li>
+<li><strong>Logo:</strong> alle utgaver, luft rundt, minste størrelse og tre eksempler på feil bruk</li>
+<li><strong>Farger:</strong> prøver med HEX og RGB, hva de brukes til, og hvor mye</li>
+<li><strong>Skrift:</strong> overskrift, ingress og brødtekst, med størrelser</li>
+<li><strong>I bruk:</strong> minst to eksempler, for eksempel visittkort, skilt eller et innlegg</li>
+</ul>
+
+<h2>Steg 4: Se over</h2>
+
+<ul class="avkryss">
+<li>Alle marger og avstander er like fra del til del</li>
+<li>Elementene flukter</li>
+<li>Det er mer luft enn du først tenkte</li>
+<li>Siden følger sine egne regler</li>
+<li>Den virker på mobil</li>
+<li>Logoen har alternativ tekst, og kontrasten er god</li>
+</ul>
+
+<h2>Steg 5: Test manualen</h2>
+
+<p>Bytt med en annen. Lag et innlegg til sosiale medier for kunden til den andre, <strong>bare</strong> ved å lese manualen. Hva måtte dere spørre om? Skriv det inn.</p>
+
+<p>Legger du siden ut på nett, bruker du ikke fullt navn, og skriver at kunden er oppdiktet.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Innhold</td><td>Viser logo, farger og skrift</td><td>Alle deler, med regler og begrunnelser</td><td>En annen kan bruke manualen uten å spørre</td></tr>
+<tr><td>Design</td><td>Bruker fargene og skriftene</td><td>God layout, luft og flukt</td><td>Siden er selv det beste eksemplet på profilen</td></tr>
+<tr><td>Kode</td><td>Siden virker</td><td>Variabler, ryddig HTML og god kontrast</td><td>Virker på alle skjermer, og er lett å endre</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Kunden vil bytte blåfargen. Hvor mange steder må du endre i CSS-en?</p>
+<ul>
+<li data-rett>Ett, når fargen ligger i en variabel</li>
+<li>Alle steder der fargen er brukt</li>
+<li>Ingen, for farger kan ikke endres</li>
+<li>Ett for hver side</li>
+</ul>
+<p class="forklaring">Det er hele poenget med å samle valgene i <code>:root</code>.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvilken regel er lettest å følge?</p>
+<ul>
+<li data-rett>Logoen skal være minst 24 piksler høy på skjerm</li>
+<li>Logoen må ikke være for liten</li>
+<li>Bruk logoen med omhu</li>
+<li>Logoen skal se bra ut</li>
+</ul>
+<p class="forklaring">Et tall kan måles. Da slipper dere å være uenige om hva «liten» er.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
