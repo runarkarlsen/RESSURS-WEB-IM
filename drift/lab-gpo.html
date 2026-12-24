@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5: Gruppepolicy – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Bedriften vil styre maskinene fra ett sted. Du lager tre gruppepolicyer og beviser at de virker.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-gpo">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 5: Gruppepolicy</h1>
+<p class="ingress">Bedriften vil styre maskinene fra ett sted. Du lager tre gruppepolicyer og beviser at de virker.</p>
+
+<p>Du må være ferdig med <a href="lab-brukere.html">Lab 4</a>. Teorien står i <a href="gpo.html">Gruppepolicy</a>.</p>
+
+<h2>Før du begynner</h2>
+
+<ul>
+<li><code>olano</code> ligger i Brukere, Ansatte</li>
+<li><code>studentv</code> ligger i Brukere, Praktikanter, og kontoen er <strong>slått på</strong></li>
+<li><code>Win11-Klient</code> ligger i Datamaskiner, Klienter</li>
+</ul>
+
+<p>En policy gjelder bare for det som ligger i eller under OU-en den er koblet til.</p>
+
+<h2>Policy 1: Sperr Kontrollpanel for ansatte</h2>
+
+<ol>
+<li>Åpne Tools og Group Policy Management.</li>
+<li>Høyreklikk på OU-en Ansatte, og velg Create a GPO in this domain, and Link it here.</li>
+<li>Kall den <code>GPO-Ansatte-Begrensninger</code>. Høyreklikk og velg Edit.</li>
+<li>Gå til User Configuration, Policies, Administrative Templates, Control Panel.</li>
+<li>Slå på <strong>Prohibit access to Control Panel and PC settings</strong>.</li>
+</ol>
+
+<h2>Policy 2: Bakgrunn for praktikanter</h2>
+
+<ol>
+<li>Legg et bilde i den delte mappa: <code>C:\Bedriftsdata\bakgrunn.jpg</code>.</li>
+<li>Lag <code>GPO-Praktikanter-Bakgrunn</code> på OU-en Praktikanter.</li>
+<li>Gå til User Configuration, Policies, Administrative Templates, Desktop, Desktop.</li>
+<li>Slå på <strong>Desktop Wallpaper</strong>, og skriv <code>\\DC1\Bedriftsdata\bakgrunn.jpg</code>.</li>
+</ol>
+
+<h2>Policy 3: Skjermlås på alle klienter</h2>
+
+<ol>
+<li>Lag <code>GPO-Klient-Sikkerhet</code> på OU-en Klienter.</li>
+<li>Gå til <strong>Computer</strong> Configuration, Policies, Windows Settings, Security Settings, Local Policies, Security Options.</li>
+<li>Sett <strong>Interactive logon: Machine inactivity limit</strong> til 300 sekunder.</li>
+</ol>
+
+<h2>Test</h2>
+
+<p>Kjør dette på klienten, og logg ut og inn. Start på nytt for datamaskinpolicyen.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hent gruppepolicyene på nytt med en gang
+gpupdate /force
+</script>
+
+<table>
+<thead><tr><th>Bruker</th><th>Innstillinger (Win + I)</th><th>Bakgrunn</th></tr></thead>
+<tbody>
+<tr><td><code>olano</code></td><td>Sperret</td><td>Vanlig</td></tr>
+<tr><td><code>studentv</code></td><td>Åpner</td><td>Bildet ditt</td></tr>
+</tbody>
+</table>
+
+<h2>Bevis det med en rapport</h2>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Vis hvilke regler brukeren og maskinen har fått
+gpresult /r
+# Lagre en full rapport på skrivebordet
+gpresult /h "%USERPROFILE%\Desktop\GPO_Rapport.html"
+</script>
+
+<p>Kjør den i Ledetekst. Skal du se datamaskindelen også, må du starte Ledetekst som administrator. Finn skjermlåsen i rapporten.</p>
+
+<div class="obs"><p><strong>Hvem er det du sjekker?</strong> Starter du Ledetekst som administrator med en <strong>annen</strong> konto, handler brukerdelen i <code>gpresult</code> om administratoren, ikke om Ola. Kjør derfor brukerdelen i en vanlig Ledetekst, og bare datamaskindelen som administrator.</p></div>
+
+<p>Skal du levere labben? Last ned <a href="../filer/driftsstotte/labark/Lab_5_Gruppepolicy.docx">innleveringsarket</a>, og se <a href="labrapport.html">hvordan du tar bilder som beviser noe</a>.</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Tre policyer er laget og koblet til riktig OU</li>
+<li>olano er sperret, og studentv er ikke det</li>
+<li>studentv har fått bakgrunnen</li>
+<li>Rapporten viser grensen på 300 sekunder</li>
+<li>Refleksjon: Når bruker du gpupdate, og når bruker du gpresult?</li>
+</ul>
+
+<h2>Ekstra</h2>
+
+<ul>
+<li>Bruk Security Filtering, så policyen for ansatte ikke gjelder for Kari.</li>
+<li>Finn ut hva et WMI-filter er, og når du ville brukt det.</li>
+</ul>
+
+<h2>Prøv å lure en sperre</h2>
+
+<p>Finn <strong>Don't run specified Windows applications</strong> under User Configuration, Policies, Administrative Templates, System. Legg inn <code>notepad.exe</code> for ansatte, og logg inn på nytt som <code>olano</code>.</p>
+
+<table>
+<thead><tr><th>Prøv</th><th>Hva skjedde?</th></tr></thead>
+<tbody>
+<tr><td>Start Notisblokk fra Start</td><td></td></tr>
+<tr><td>Start den fra Ledetekst</td><td></td></tr>
+<tr><td>Kopier <code>notepad.exe</code> til skrivebordet med et nytt navn, og start den</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Les hjelpeteksten i innstillingen. Hva sier Microsoft selv at den ikke stopper? Regelen ser bare på <strong>navnet</strong>. Skal programmer sperres på ordentlig, bruker bedrifter <strong>App Control</strong> eller <strong>AppLocker</strong>, som kan se på hvem som har laget programmet.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>studentv</code> får ikke bakgrunnen. <code>gpresult /r</code> viser at policyen er tatt i bruk. Hva sjekker du?</p>
+<ul>
+<li data-rett>Om studentv har lesetilgang til bildet på nettverket</li>
+<li>Om policyen er koblet til OU-en</li>
+<li>Om klienten er i domenet</li>
+<li>Om olano har samme problem</li>
+</ul>
+<p class="forklaring">Policyen er mottatt, men Windows må også klare å hente bildet. Prøv å åpne stien som studentv.</p>
+</div>
+
+<div class="sporsmal">
+<p>Skjermlåsen skal gjelde uansett hvem som logger på. Hvor setter du den?</p>
+<ul>
+<li data-rett>Computer Configuration, koblet til OU-en Klienter</li>
+<li>User Configuration, koblet til OU-en Klienter</li>
+<li>User Configuration, koblet til OU-en Ansatte</li>
+<li>Computer Configuration, koblet til OU-en Ansatte</li>
+</ul>
+<p class="forklaring">Datamaskininnstillinger må kobles til en OU der datamaskinene ligger.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

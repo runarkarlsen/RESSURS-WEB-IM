@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtualisering med Hyper-V – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Med virtualisering kjører mange datamaskiner på én fysisk maskin. Det er grunnlaget for både labben din og skytjenestene.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/virtualisering">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Virtualisering med Hyper-V</h1>
+<p class="ingress">Med virtualisering kjører mange datamaskiner på én fysisk maskin. Det er grunnlaget for både labben din og skytjenestene.</p>
+
+<h2>Begreper</h2>
+
+<ul>
+<li><strong>Vert (host):</strong> den fysiske maskinen</li>
+<li><strong>Hypervisor:</strong> programmet som deler ut prosessor, minne og disk. Hyper-V, VMware ESXi og Proxmox er eksempler</li>
+<li><strong>Virtuell maskin (VM, gjest):</strong> en hel datamaskin laget av programvare</li>
+</ul>
+
+<p><strong>Type 1</strong> kjører rett på maskinvaren, som Hyper-V og ESXi. <strong>Type 2</strong> kjører som et program i operativsystemet, som VirtualBox.</p>
+
+<h2>Hvorfor?</h2>
+
+<ul>
+<li>Bedre utnyttelse: Én server gjør jobben til ti.</li>
+<li>Isolert: Krasjer én VM, går de andre videre.</li>
+<li>Raskt: En ny server er klar på minutter.</li>
+<li>Trygt å øve: Går det galt, går du tilbake til et kontrollpunkt.</li>
+</ul>
+
+<p>Ulempen er at alle VM-ene rammes hvis verten går ned.</p>
+
+<h3>Passer det for alle?</h3>
+
+<table>
+<thead><tr><th>Taler for</th><th>Taler mot</th></tr></thead>
+<tbody>
+<tr><td>Færre maskiner, mindre strøm og plass</td><td>Ryker verten, ryker alt på den</td></tr>
+<tr><td>Flytt en VM uten at brukerne merker det</td><td>Lisensene kan bli dyrere enn maskinene</td></tr>
+<tr><td>Kopi av hele serveren i én fil</td><td>Noen må kunne det</td></tr>
+<tr><td>Lett å lage ny</td><td>Lett å lage <strong>for mange</strong>. Glemte VM-er blir ikke oppdatert</td></tr>
+</tbody>
+</table>
+
+<p>Noen ting er vanskelige å virtualisere: programmer som krever en egen usb-nøkkel, kontroll av maskiner i sanntid, og utstyr som må ha hele skjermkortet for seg selv.</p>
+
+<p><strong>Oppgave:</strong> En tannlege har to servere. Et trykkeri har elleve. En kiosk har én PC med kasse. Hvem bør virtualisere? Skriv fire setninger til hver, med minst ett motargument.</p>
+
+<h3>Konteinere</h3>
+
+<p>En <strong>konteiner</strong> er lettere enn en VM. Den har bare programmet og det programmet trenger, og deler kjernen med verten.</p>
+
+<table>
+<thead><tr><th></th><th>VM</th><th>Konteiner</th></tr></thead>
+<tbody>
+<tr><td>Har eget operativsystem</td><td>Ja</td><td>Nei, låner kjernen</td></tr>
+<tr><td>Oppstart</td><td>Under et minutt</td><td>Et par sekunder</td></tr>
+<tr><td>Skille mellom gjestene</td><td>Sterkt</td><td>Svakere</td></tr>
+<tr><td>Passer til</td><td>Hele servere, ulike systemer</td><td>Mange kopier av samme program</td></tr>
+</tbody>
+</table>
+
+<h2>Kom i gang</h2>
+
+<p>Hyper-V følger med Windows 11 Pro, Education og Enterprise, men ikke Home. Kjør PowerShell som administrator:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Sjekk om PC-en klarer det
+Get-ComputerInfo -Property "HyperV*"
+# Slå på Hyper-V med alle verktøyene. PC-en må starte på nytt etterpå
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+</script>
+
+<p>En <strong>ISO-fil</strong> er en hel installasjonsplate i én fil. Du kobler den til den virtuelle DVD-stasjonen, og starter fra den. Hent den bare fra produsenten.</p>
+
+<p>Windows 11 krever at VM-en har generasjon 2, minst to prosessorer, 4 GB minne, 64 GB disk, Secure Boot og TPM. Slå på TPM under Settings og Security før du installerer.</p>
+
+<div class="tips"><p><strong>Hyper-V ligger under Windows</strong> Når du slår på Hyper-V, legger hypervisoren seg mellom maskinvaren og Windows. Også ditt eget Windows kjører da oppå den. Derfor er den type 1, selv om det ser ut som et vanlig program.</p></div>
+
+<h2>Virtuelle switcher i Hyper-V</h2>
+
+<table>
+<thead><tr><th>Type</th><th>VM til VM</th><th>VM til vert</th><th>VM til nettet</th><th>Bruk</th></tr></thead>
+<tbody>
+<tr><td>Ekstern</td><td>Ja</td><td>Ja</td><td>Ja</td><td>VM-en skal være på det ekte nettverket</td></tr>
+<tr><td>Intern</td><td>Ja</td><td>Ja</td><td>Nei</td><td>Lab der verten skal være med</td></tr>
+<tr><td>Privat</td><td>Ja</td><td>Nei</td><td>Nei</td><td>Helt isolert lab</td></tr>
+</tbody>
+</table>
+
+<p><code>Default Switch</code> på Windows-klienter gir VM-ene internett gjennom verten.</p>
+
+<div class="obs"><p><strong>Egen DHCP-tjener skal aldri på skolenettet</strong> Har du en DHCP-tjener i labben, bruker du privat eller intern switch. Ellers kan andre på skolen få adresser fra deg og miste nettet.</p></div>
+
+<h2>Lag en VM med PowerShell</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Et privat nett der bare de virtuelle maskinene ser hverandre
+New-VMSwitch -Name "Lab-Privat" -SwitchType Private
+
+# Lag maskinen. ` på slutten betyr at kommandoen fortsetter på neste linje
+New-VM -Name "DC1" -Generation 2 -MemoryStartupBytes 4GB `
+    -NewVHDPath "D:\VM\DC1.vhdx" -NewVHDSizeBytes 60GB `
+    -SwitchName "Lab-Privat"
+
+# To virtuelle prosessorer
+Set-VMProcessor -VMName "DC1" -Count 2
+# Slå på maskinen
+Start-VM -Name "DC1"
+</script>
+
+<p>Generasjon 2 bruker UEFI og passer for nyere operativsystemer. Generasjonen kan ikke endres etterpå.</p>
+
+<h3>Fire ting som ofte sies feil</h3>
+
+<table>
+<thead><tr><th>Påstand</th><th>Slik er det</th></tr></thead>
+<tbody>
+<tr><td>«Ta kopi ved å kopiere disken til VM-en»</td><td>Ikke mens den går. Slå den av, eller bruk <strong>Eksporter</strong> i Hyper-V</td></tr>
+<tr><td>«Blir én VM hacket, er de andre trygge»</td><td>Bare hvis de ikke når hverandre. To VM-er i samme nett er som to PC-er i samme nett</td></tr>
+<tr><td>«En virtuell disk kan krympes når som helst»</td><td>Den må være av typen VHDX, og ha ledig plass <strong>bakerst</strong> etter at du har krympet partisjonen</td></tr>
+<tr><td>«Hyper-V krever Secure Boot på verten»</td><td>Nei. Den krever 64-bits prosessor med virtualisering slått på i UEFI, og minst 4 GB minne</td></tr>
+</tbody>
+</table>
+
+<h2>Virtuell maskinvare</h2>
+
+<table>
+<thead><tr><th>Valg</th><th>Tenk på</th></tr></thead>
+<tbody>
+<tr><td>Fast eller dynamisk minne</td><td>Dynamisk sparer plass. Fast er tryggest for domenekontrollere og databaser</td></tr>
+<tr><td>Dynamisk disk</td><td>Vokser etter behov, men kan fylle verten</td></tr>
+<tr><td>Fast disk</td><td>Tar all plassen med en gang, og er forutsigbar</td></tr>
+<tr><td>Forskjellsdisk</td><td>Lagrer bare endringer fra en hovedkopi. Fint når 15 elever skal ha samme utgangspunkt</td></tr>
+</tbody>
+</table>
+
+<h2>Kontrollpunkter</h2>
+
+<p>Et kontrollpunkt (checkpoint, også kalt snapshot) lagrer tilstanden, så du kan gå tilbake.</p>
+
+<ul>
+<li><strong>Produksjon:</strong> bruker sikkerhetskopifunksjonen inne i VM-en. Trygt for servere.</li>
+<li><strong>Standard:</strong> lagrer også minnet, som et frosset øyeblikk.</li>
+</ul>
+
+<p>Kontrollpunkter er <strong>ikke sikkerhetskopi</strong>. De ligger på samme disk som VM-en. Slett dem når du er ferdig, for de vokser og gjør VM-en tregere.</p>
+
+<h2>Hvor mange VM-er får du plass til?</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Minnet i den fysiske maskinen, i GB
+vert_ram = 32
+# Verten trenger noe selv
+til_verten = 6
+
+# De virtuelle maskinene, og hvor mye minne hver får
+vmer = {"DC1": 4, "FIL01": 4, "KLIENT01": 4, "KLIENT02": 4}
+
+# Legg sammen alt de bruker
+brukt = sum(vmer.values())
+# Trekk fra det verten og VM-ene trenger
+ledig = vert_ram - til_verten - brukt
+print(f"VM-ene bruker {brukt} GB. Ledig: {ledig} GB")
+print("OK" if ledig >= 0 else "For lite minne!")
+</script>
+</div>
+
+<h2>Bygg ditt eget nett</h2>
+
+<p>Klar for å prøve? Start med <a href="lab-nettverk.html">Lab 1: Nettverk og brannmur</a>. Labene bygger på hverandre:</p>
+
+<ol>
+<li><a href="lab-nettverk.html">Nettverk og brannmur</a></li>
+<li><a href="lab-server.html">Server og klient</a></li>
+<li><a href="lab-domene.html">Active Directory</a></li>
+<li><a href="lab-brukere.html">Brukere og delt mappe</a></li>
+<li><a href="lab-gpo.html">Gruppepolicy</a></li>
+<li><a href="lab-kontrollpunkt.html">Kontrollpunkter og krasj</a></li>
+<li><a href="lab-disk.html">Disk og minne</a></li>
+</ol>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Vert</dt><dd>Den fysiske maskinen</dd>
+<dt>Hypervisor</dt><dd>Deler ut maskinvaren til de virtuelle maskinene</dd>
+<dt>Kontrollpunkt</dt><dd>Lagret tilstand du kan gå tilbake til</dd>
+<dt>Privat switch</dt><dd>Bare VM-ene kan snakke sammen</dd>
+<dt>Forskjellsdisk</dt><dd>Lagrer bare endringer fra en hovedkopi</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du skal teste en egen DHCP-tjener sammen med to klient-VM-er. Hvilken switch velger du?</p>
+<ul>
+<li data-rett>Privat</li>
+<li>Ekstern</li>
+<li>Default Switch</li>
+<li>Ingen</li>
+</ul>
+<p class="forklaring">Da kan ingen utenfor labben få adresser fra DHCP-tjeneren din.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er ikke et kontrollpunkt en sikkerhetskopi?</p>
+<ul>
+<li data-rett>Det ligger på samme disk og er avhengig av originalen</li>
+<li>Det kan bare brukes én gang</li>
+<li>Det lagrer ikke filer</li>
+<li>Det fungerer bare i VirtualBox</li>
+</ul>
+<p class="forklaring">Ryker disken, mister du både VM-en og kontrollpunktet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

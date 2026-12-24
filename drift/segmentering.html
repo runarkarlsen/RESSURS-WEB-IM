@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLAN og segmenterte nettverk – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Å segmentere betyr å dele nettverket i soner, og bestemme hvem som får snakke med hvem.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/segmentering">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>VLAN og segmenterte nettverk</h1>
+<p class="ingress">Å segmentere betyr å dele nettverket i soner, og bestemme hvem som får snakke med hvem.</p>
+
+<p>Du bør kunne <a href="../teknologi/subnett.html">subnett</a> før du begynner her.</p>
+
+<h2>Hvorfor segmentere?</h2>
+
+<p>I et flatt nettverk kan alle nå alt. Klikker én elev på feil lenke, kan skadevaren prøve seg på alle maskiner, også serverne. Med soner stopper den ved grensa.</p>
+
+<table>
+<thead><tr><th>Sone</th><th>VLAN</th><th>Subnett</th><th>Får nå</th></tr></thead>
+<tbody>
+<tr><td>Servere</td><td>10</td><td><code>10.0.10.0/24</code></td><td>Internett, etter behov</td></tr>
+<tr><td>Ansatte</td><td>20</td><td><code>10.0.20.0/24</code></td><td>Servere, skrivere, internett</td></tr>
+<tr><td>Elever</td><td>30</td><td><code>10.0.30.0/23</code></td><td>Utvalgte servere, internett</td></tr>
+<tr><td>Skrivere og utstyr</td><td>40</td><td><code>10.0.40.0/24</code></td><td>Ingen</td></tr>
+<tr><td>Gjester</td><td>50</td><td><code>10.0.50.0/24</code></td><td>Bare internett</td></tr>
+<tr><td>Administrasjon</td><td>99</td><td><code>10.0.99.0/24</code></td><td>Alt nettverksutstyr</td></tr>
+</tbody>
+</table>
+
+<h2>VLAN</h2>
+
+<p>Et <strong>VLAN</strong> deler én fysisk switch i flere logiske. Maskiner i ulike VLAN ser ikke hverandre, selv om kablene står i samme boks.</p>
+
+<ul>
+<li><strong>Access-port:</strong> hører til ett VLAN. Her kobler du PC-er og skrivere.</li>
+<li><strong>Trunk-port:</strong> bærer mange VLAN på samme kabel, mellom switcher eller til ruteren. Hver pakke merkes med VLAN-nummeret (802.1Q).</li>
+</ul>
+
+<p>For å komme fra ett VLAN til et annet må trafikken gjennom en ruter eller brannmur. Der ligger reglene.</p>
+
+<h2>Subnett eller VLAN?</h2>
+
+<p>De brukes nesten alltid sammen, og blandes derfor ofte.</p>
+
+<table>
+<thead><tr><th></th><th>Subnett</th><th>VLAN</th></tr></thead>
+<tbody>
+<tr><td>Lag i <a href="osi.html">OSI-modellen</a></td><td>3</td><td>2</td></tr>
+<tr><td>Deler opp</td><td>IP-adressene</td><td>Switchen</td></tr>
+<tr><td>Stilles inn på</td><td>Ruter, DHCP og hver enhet</td><td>Switch og aksesspunkt</td></tr>
+<tr><td>Alene</td><td>Skiller ikke trafikken på switchen</td><td>Skiller, men trenger egne adresser for å rutes</td></tr>
+</tbody>
+</table>
+
+<p>Regelen er enkel: <strong>ett VLAN, ett subnett.</strong> Bruk gjerne samme tall i begge, som VLAN 20 og <code>10.0.20.0/24</code>.</p>
+
+<h2>Hvem havner i hvilket VLAN?</h2>
+
+<table>
+<thead><tr><th>Måte</th><th>Slik virker det</th><th>Passer til</th></tr></thead>
+<tbody>
+<tr><td>Porten</td><td>Kontakten i veggen hører til ett VLAN</td><td>Skrivere og servere</td></tr>
+<tr><td>Nettnavnet</td><td>Hvert trådløse navn gir sitt VLAN</td><td>Gjestenett</td></tr>
+<tr><td>Innlogging (<strong>802.1X</strong>)</td><td>En tjener sjekker hvem du er, og velger VLAN</td><td>Skoler og bedrifter, der folk flytter seg</td></tr>
+</tbody>
+</table>
+
+<p>Noen bruker også MAC-adressen. Den er lett å forfalske, så den er ikke sikkerhet, bare orden.</p>
+
+<div class="tips"><p><strong>Kabelen som tok ned nettet</strong> Kobler noen to svitsjer sammen med <strong>to</strong> kabler, kan rop i nettet gå rundt i ring til alt stopper. <strong>Spanning Tree</strong> (STP) finner slike ringer, og stenger den ene veien til den trengs. Slå det aldri av for å «få fart på nettet».</p></div>
+
+<h2>Lab i Cisco Packet Tracer</h2>
+
+<p>Du trenger to PC-er i ulike VLAN, én switch og én ruter.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+enable
+configure terminal
+vlan 20
+ name Ansatte
+vlan 30
+ name Elever
+interface fastEthernet 0/1
+ switchport mode access
+ switchport access vlan 20
+interface fastEthernet 0/2
+ switchport mode access
+ switchport access vlan 30
+interface gigabitEthernet 0/1
+ switchport mode trunk
+end
+show vlan brief
+</script>
+
+<p>På ruteren får hvert VLAN sin egen undergrensesnitt-adresse, som blir gateway:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+interface gigabitEthernet 0/0
+ no shutdown
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 10.0.20.1 255.255.255.0
+interface gigabitEthernet 0/0.30
+ encapsulation dot1Q 30
+ ip address 10.0.30.1 255.255.254.0
+</script>
+
+<p>Test:</p>
+
+<ol>
+<li>Før ruteren er satt opp skal PC-ene <strong>ikke</strong> nå hverandre.</li>
+<li>Etterpå skal de nå hverandre.</li>
+<li>Lag en regel som stopper elever fra å nå ansatte, og test på nytt.</li>
+</ol>
+
+<p>Hvordan du skriver regelen i punkt 3, og hva den er verdt når noe smitter, lærer du i <a href="lab-stopp.html">Lab: Stopp smitten</a>.</p>
+
+<h2>Brannmurregler</h2>
+
+<p>Regler leses ovenfra og ned, og den første som passer, gjelder. Avslutt med å stoppe alt som ikke er tillatt.</p>
+
+<table>
+<thead><tr><th>Nr</th><th>Fra</th><th>Til</th><th>Port</th><th>Handling</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Elever</td><td>Filserver</td><td>445</td><td>Tillat</td></tr>
+<tr><td>2</td><td>Elever</td><td>Internett</td><td>443</td><td>Tillat</td></tr>
+<tr><td>3</td><td>Gjester</td><td>Internett</td><td>80, 443</td><td>Tillat</td></tr>
+<tr><td>4</td><td>Alle</td><td>Alle</td><td>Alle</td><td>Stopp</td></tr>
+</tbody>
+</table>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Reglene leses ovenfra og ned: fra, til, port og hva som skal skje
+regler = [
+    ("Elever", "Filserver", 445, "TILLAT"),
+    ("Elever", "Internett", 443, "TILLAT"),
+    # * betyr «hva som helst». Alt som ikke er tillatt, blir stoppet
+    ("*", "*", "*", "STOPP"),
+]
+
+def sjekk(fra, til, port):
+    for r_fra, r_til, r_port, handling in regler:
+        # Passer regelen? Enten er verdien lik, eller så står det en stjerne
+        if r_fra in (fra, "*") and r_til in (til, "*") and r_port in (port, "*"):
+            # Den første regelen som passer, bestemmer
+            return handling
+
+# Fildeling er tillatt
+print(sjekk("Elever", "Filserver", 445))
+# Fjernskrivebord til serveren er ikke tillatt
+print(sjekk("Elever", "Filserver", 3389))
+</script>
+</div>
+
+<p>Flytt den siste regelen øverst. Hva skjer da?</p>
+
+<h3>DMZ: en forgang</h3>
+
+<p>En <strong>DMZ</strong> er en egen sone for det som skal nås utenfra, som en webserver. Tenk på en forgang med to dører:</p>
+
+<table>
+<thead><tr><th>Fra</th><th>Til</th><th>Slipper gjennom</th></tr></thead>
+<tbody>
+<tr><td>Internett</td><td>DMZ</td><td>Bare web, port 443</td></tr>
+<tr><td>DMZ</td><td>Innsiden</td><td>Nesten ingenting</td></tr>
+<tr><td>Innsiden</td><td>DMZ</td><td>Det IT trenger for å styre den</td></tr>
+</tbody>
+</table>
+
+<p>Blir webserveren hacket, står angriperen i gangen og ikke i stua. <strong>Prøv:</strong> En skole har én fysisk server med tre VM-er: AD, filer og nettside. Hvilke soner skal de stå i? Hva skjer med alle tre hvis selve serveren blir overtatt?</p>
+
+<h2>Oppgave: tre avdelinger</h2>
+
+<p>En bedrift med 25 ansatte har administrasjon, salg og IT-support. Gjester skal ha Wi-Fi. I dag er alt i samme nett.</p>
+
+<ol>
+<li><strong>Tegn</strong> nettet med ruter, brannmur, switch, aksesspunkt og server.</li>
+<li><strong>Lag en IP-plan.</strong> Bruk ett VLAN og ett subnett per sone:</li>
+</ol>
+
+<table>
+<thead><tr><th>Sone</th><th>VLAN</th><th>Subnett</th><th>Gateway</th><th>DHCP eller fast?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<ol start="3">
+<li><strong>Skriv reglene.</strong> Hvorfor skal salg ikke nå lønnsmappa? Hva trenger IT-support som ingen andre trenger?</li>
+<li><strong>Bygg det</strong> i Packet Tracer, og bevis med <code>ping</code> at noe virker <strong>og</strong> at noe blir stoppet.</li>
+<li><strong>Angrip din egen plan.</strong> En selger åpner et farlig vedlegg. Hva når skadevaren? Finn to tiltak, og begrunn dem med <a href="risiko.html">Risikovurdering</a>.</li>
+</ol>
+
+<p>Vis fram på fem minutter. Den som ser på, får stille ett spørsmål som begynner med «hva hvis».</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>To PC-er står i samme switch, men i ulike VLAN. Hva må til for at de skal nå hverandre?</p>
+<ul>
+<li data-rett>En ruter eller lag 3-switch mellom VLAN-ene</li>
+<li>En lengre kabel</li>
+<li>Samme IP-adresse</li>
+<li>En ny DNS-tjener</li>
+</ul>
+<p class="forklaring">VLAN er egne nettverk. Trafikk mellom nettverk må rutes.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvilken porttype bruker du mellom to switcher som begge har VLAN 20 og 30?</p>
+<ul>
+<li data-rett>Trunk</li>
+<li>Access i VLAN 20</li>
+<li>Access i VLAN 30</li>
+<li>Konsollport</li>
+</ul>
+<p class="forklaring">Trunken bærer alle VLAN-ene og merker hver pakke.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor bør nettkameraer og smartutstyr ha egen sone?</p>
+<ul>
+<li data-rett>De får sjelden oppdateringer og kan være en vei inn</li>
+<li>De bruker mest strøm</li>
+<li>De trenger høyere hastighet</li>
+<li>De kan ikke ha IP-adresse ellers</li>
+</ul>
+<p class="forklaring">Blir kameraet hacket, kommer angriperen ikke videre.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

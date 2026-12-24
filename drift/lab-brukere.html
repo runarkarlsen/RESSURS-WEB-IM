@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4: Brukere og delt mappe – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Du er IT-administrator i en liten bedrift. Ansatte og praktikanter skal ha hver sin konto og riktig tilgang til felles filer.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-brukere">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 4: Brukere og delt mappe</h1>
+<p class="ingress">Du er IT-administrator i en liten bedrift. Ansatte og praktikanter skal ha hver sin konto og riktig tilgang til felles filer.</p>
+
+<p>Du må være ferdig med <a href="lab-domene.html">Lab 3</a>. Teorien står i <a href="brukere.html">Brukere, grupper og delte områder</a>.</p>
+
+<h2>Del 1: OU-struktur</h2>
+
+<p>Åpne Tools og Active Directory Users and Computers. Lag dette under <code>lab.local</code>:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+lab.local
+    Brukere
+        Ansatte
+        Praktikanter
+    Datamaskiner
+        Klienter
+</script>
+
+<p>Flytt <code>Win11-Klient</code> fra Computers til Klienter: Høyreklikk og velg Move.</p>
+
+<h2>Del 2: Brukere</h2>
+
+<table>
+<thead><tr><th>OU</th><th>Navn</th><th>Brukernavn</th></tr></thead>
+<tbody>
+<tr><td>Ansatte</td><td>Ola Nordmann</td><td><code>olano</code></td></tr>
+<tr><td>Ansatte</td><td>Kari Johansen</td><td><code>karij</code></td></tr>
+<tr><td>Praktikanter</td><td>Student Virtuell</td><td><code>studentv</code></td></tr>
+</tbody>
+</table>
+
+<p>Bruk labpassordet, og huk av for User must change password at next logon. Åpne Ola, og fyll inn tittel (Daglig leder) og avdeling (Ledelse) under Organization.</p>
+
+<h2>Del 3: Sikkerhetsgrupper</h2>
+
+<table>
+<thead><tr><th>Gruppe</th><th>Medlemmer</th></tr></thead>
+<tbody>
+<tr><td><code>GG-Ansatte</code></td><td>olano, karij</td></tr>
+<tr><td><code>GG-Praktikanter</code></td><td>studentv</td></tr>
+<tr><td><code>GG-Vaktmester</code></td><td>studentv</td></tr>
+</tbody>
+</table>
+
+<p>Velg Global og Security. Legg til medlemmene under fanen Members.</p>
+
+<h2>Del 4: Delt mappe</h2>
+
+<ol>
+<li>Lag <code>C:\Bedriftsdata</code> på DC1.</li>
+<li>Properties, Sharing, Advanced Sharing. Huk av for Share this folder.</li>
+<li>Klikk <strong>Permissions</strong>. Gi <code>Everyone</code> <strong>Full Control</strong>. Standard er bare Read, og da får ingen skrevet over nettverket.</li>
+<li>Gå til Security og Advanced. Velg <strong>Disable inheritance</strong>, og konverter rettighetene.</li>
+<li>Fjern <code>Users</code> fra lista. Ellers kan alle i domenet lage filer i mappa.</li>
+<li>Legg til <code>GG-Ansatte</code> med <strong>Modify</strong> og <code>GG-Praktikanter</code> med <strong>Read & execute</strong>.</li>
+</ol>
+
+<div class="tips"><p><strong>Er det trygt å gi Everyone Full Control?</strong> Ja, på delingen, så lenge NTFS-rettighetene er riktige. Den strengeste av de to gjelder over nettverket.</p></div>
+
+<h2>Del 5: Test som brukerne</h2>
+
+<table>
+<thead><tr><th>Bruker</th><th>Gjør</th><th>Forventet</th></tr></thead>
+<tbody>
+<tr><td><code>LAB\olano</code></td><td>Åpne <code>\\DC1\Bedriftsdata</code>, lag <code>Ola_test.txt</code></td><td>Virker</td></tr>
+<tr><td><code>LAB\studentv</code></td><td>Åpne <code>Ola_test.txt</code></td><td>Virker</td></tr>
+<tr><td><code>LAB\studentv</code></td><td>Endre eller slette fila</td><td>Ingen tilgang</td></tr>
+<tr><td><code>LAB\studentv</code></td><td>Lage en ny fil</td><td>Ingen tilgang</td></tr>
+</tbody>
+</table>
+
+<p>Kjør <code>whoami</code> og <code>whoami /groups</code> for begge.</p>
+
+<h2>Del 6: To saker på helpdesk</h2>
+
+<p><strong>Sak 1:</strong> Kari har glemt passordet. Finn henne, velg Reset Password, gi et midlertidig passord, og krev at hun bytter det.</p>
+
+<p><strong>Sak 2:</strong> Student Virtuell er ferdig i praksis. <strong>Deaktiver</strong> kontoen, men ikke slett den. Vis at innlogging blir avvist.</p>
+
+<div class="obs"><p><strong>Slå på kontoen igjen etterpå</strong> Du trenger <code>studentv</code> i neste lab. Høyreklikk og velg Enable Account når saken er dokumentert.</p></div>
+
+<p>Skal du levere labben? Last ned <a href="../filer/driftsstotte/labark/Lab_4_Brukere_og_mapper.docx">innleveringsarket</a>, og se <a href="labrapport.html">hvordan du tar bilder som beviser noe</a>.</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>OU-ene er laget, og klienten er flyttet</li>
+<li>Tre brukere og tre grupper er på plass</li>
+<li>Ola kan skrive, og Student kan bare lese</li>
+<li>Begge sakene er løst og dokumentert</li>
+<li>studentv er slått på igjen</li>
+<li>Refleksjon: Hva er forskjellen på en OU og en sikkerhetsgruppe?</li>
+</ul>
+
+<h2>Ekstra</h2>
+
+<ul>
+<li>Koble <code>\\DC1\Bedriftsdata</code> som stasjon Z: på klienten.</li>
+<li>La <code>GG-Vaktmester</code> tilbakestille passord for praktikanter uten å bli administrator. Let etter Delegate Control.</li>
+<li>Lag de samme brukerne med et <a href="powershell.html">PowerShell-skript</a>.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Ola har Modify på mappa, men får ikke lagret over nettverket. Lokalt på serveren går det fint. Hva er galt?</p>
+<ul>
+<li data-rett>Delingsrettigheten er fortsatt Read</li>
+<li>Ola er i feil OU</li>
+<li>Disken er full</li>
+<li>DNS er nede</li>
+</ul>
+<p class="forklaring">Lokalt gjelder bare NTFS. Over nettverket gjelder den strengeste av de to.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor deaktiverer du kontoen i stedet for å slette den?</p>
+<ul>
+<li data-rett>Da beholder du eierskap, grupper og historikk, og kan angre</li>
+<li>Det går ikke an å slette kontoer</li>
+<li>Det bruker mindre plass</li>
+<li>Brukeren kan fortsatt logge inn</li>
+</ul>
+<p class="forklaring">En ny konto med samme navn får en ny SID, og er en annen bruker for Windows.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

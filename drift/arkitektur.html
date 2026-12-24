@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftsarkitektur – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Driftsarkitektur er bildet av hvordan alt henger sammen: maskiner, nettverk, tjenester, brukere og sikkerhet.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/arkitektur">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Driftsarkitektur</h1>
+<p class="ingress">Driftsarkitektur er bildet av hvordan alt henger sammen: maskiner, nettverk, tjenester, brukere og sikkerhet.</p>
+
+<h2>Lagene i en driftsarkitektur</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Brukere        ansatte, elever, gjester
+   |
+Klienter       PC, mobil, nettbrett           styres med MDM og GPO
+   |
+Nettverk       switch, Wi-Fi, ruter, brannmur  delt opp i segmenter
+   |
+Plattform      Hyper-V, skytjeneste            kjører serverne
+   |
+Tjenester      AD, DNS, DHCP, filer, e-post
+   |
+Data           databaser, filer, sikkerhetskopi
+</script>
+
+<p>Rundt alt dette ligger overvåking, dokumentasjon og sikkerhet.</p>
+
+<h2>Avhengigheter</h2>
+
+<p>Tjenester trenger hverandre. Er DNS nede, slutter mye å virke, selv om selve tjenestene er oppe.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hver tjeneste til venstre trenger det som står til høyre
+trenger = {
+    "Innlogging": ["AD", "DNS"],
+    "AD": ["DNS", "Server"],
+    "DNS": ["Server"],
+    "Filer": ["Innlogging", "Server"],
+    "Server": ["Strøm", "Nettverk"],
+}
+
+def rammes_av(feil):
+    # En mengde (set) med det som er rammet, først bare feilen selv
+    rammet = {feil}
+    # Gå flere runder, så feilen får spre seg fra tjeneste til tjeneste
+    for _ in trenger:
+        for tjeneste, behov in trenger.items():
+            # & finner det som er felles. Er noe av det tjenesten trenger, rammet?
+            if rammet & set(behov):
+                rammet.add(tjeneste)
+    # Ta bort feilen selv, så vi bare ser følgene
+    return rammet - {feil}
+
+print("Når DNS svikter, rammes:", ", ".join(sorted(rammes_av("DNS"))))
+</script>
+</div>
+
+<p>Bytt ut <code>"DNS"</code> med <code>"Strøm"</code>. Hva sier det om hva du bør sikre best?</p>
+
+<h2>Unngå enkeltpunkter som kan ta ned alt</h2>
+
+<p>Et <strong>enkeltfeilpunkt</strong> (single point of failure) er en del uten reserve. Gå gjennom tegningen og spør: «Hva skjer hvis akkurat denne slutter å virke?»</p>
+
+<table>
+<thead><tr><th>Svakt punkt</th><th>Mulig løsning</th></tr></thead>
+<tbody>
+<tr><td>Én domenekontroller</td><td>To, helst på hver sin fysiske vert</td></tr>
+<tr><td>Én internettlinje</td><td>Reserve over 5G</td></tr>
+<tr><td>Strømbrudd</td><td>UPS som gir tid til kontrollert stopp</td></tr>
+<tr><td>Bare én som kan systemet</td><td>Dokumentasjon og opplæring</td></tr>
+</tbody>
+</table>
+
+<h2>Redundans og feiltoleranse</h2>
+
+<ul>
+<li><strong>Redundans:</strong> Du har mer enn du trenger, for eksempel to strømforsyninger.</li>
+<li><strong>Feiltoleranse:</strong> Systemet fortsetter <strong>uten stopp</strong> når noe svikter.</li>
+</ul>
+
+<p>Redundans er midlet, og feiltoleranse er målet. Et reservehjul er redundans. Men du må stoppe bilen for å bytte.</p>
+
+<table>
+<thead><tr><th>Hvor</th><th>Reserve</th><th>Merkes feilen?</th></tr></thead>
+<tbody>
+<tr><td>Fly</td><td>Flere motorer</td><td>Flyet kan fortsette</td></tr>
+<tr><td>Heis</td><td>Flere vaiere, og en brems som griper av seg selv</td><td>Heisen stopper trygt</td></tr>
+<tr><td>Fallskjerm</td><td>Reserveskjerm</td><td>Hopperen må handle</td></tr>
+<tr><td>Bedriftsnett</td><td>To linjer fra ulike leverandører</td><td>Ofte et kort brudd</td></tr>
+</tbody>
+</table>
+
+<p>Hvorfor ikke doble alt? Det koster penger, strøm og arbeid. Mer utstyr betyr også mer som kan gå galt. Sikre det som er dyrest å miste.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+timer_i_aaret = 24 * 365
+
+def nede(oppetid, antall):
+    # Alle må svikte samtidig for at tjenesten skal stoppe
+    alle_nede = (1 - oppetid) ** antall
+    return alle_nede * timer_i_aaret
+
+# 0.99 betyr at én server er oppe 99 prosent av tiden
+for antall in (1, 2, 3):
+    print(f"{antall} server(e): nede omtrent {nede(0.99, antall):.2f} timer i året")
+</script>
+</div>
+
+<p>Regnestykket gjelder bare hvis de svikter <strong>uavhengig</strong> av hverandre. Står begge på samme kurs, er de nede samtidig.</p>
+
+<h2>Lokalt, sky eller begge deler?</h2>
+
+<ul>
+<li><strong>Lokalt (on-premises):</strong> Dere eier og drifter utstyret selv.</li>
+<li><strong>Sky:</strong> Dere leier. Se <a href="sky.html">Skytjenester</a>.</li>
+<li><strong>Hybrid:</strong> En blanding, og det vanligste i større virksomheter.</li>
+</ul>
+
+<h2>Oppgave: tegn skolens arkitektur</h2>
+
+<ol>
+<li>Skriv ned alt du bruker på skolen i løpet av en dag: innlogging, Wi-Fi, Teams, utskrift, dørkort.</li>
+<li>Tegn hva hver tjeneste er avhengig av.</li>
+<li>Marker det du tror er enkeltfeilpunkter.</li>
+<li>Foreslå to forbedringer, og begrunn hvilken du ville gjort først.</li>
+</ol>
+
+<p>Bruk draw.io eller Visio. Ikke skriv ned ekte IP-adresser og servernavn i noe du deler.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>UPS</dt><dd>Gir strøm lenge nok til å slå av kontrollert</dd>
+<dt>Redundans</dt><dd>En reserve tar over når noe svikter</dd>
+<dt>Hybrid</dt><dd>Noe lokalt og noe i skyen</dd>
+<dt>Enkeltfeilpunkt</dt><dd>En del som tar ned tjenesten alene</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Bedriften har to domenekontrollere som virtuelle maskiner på samme fysiske server. Er de sikret?</p>
+<ul>
+<li data-rett>Delvis. Begge går ned hvis den fysiske serveren svikter</li>
+<li>Ja, to er alltid nok</li>
+<li>Nei, domenekontrollere kan ikke være virtuelle</li>
+<li>Ja, hvis de har ulike navn</li>
+</ul>
+<p class="forklaring">Reserven må ikke være avhengig av det samme som originalen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

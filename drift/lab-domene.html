@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3: Active Directory – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Serveren blir domenekontroller, og klienten blir med i domenet. Da kan alle logge på med samme konto overalt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-domene">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 3: Active Directory</h1>
+<p class="ingress">Serveren blir domenekontroller, og klienten blir med i domenet. Da kan alle logge på med samme konto overalt.</p>
+
+<p>Du må være ferdig med <a href="lab-server.html">Lab 2</a>. Teorien står i <a href="domene.html">Windows Server og domene</a>.</p>
+
+<h2>Før du begynner</h2>
+
+<p>Ta et kontrollpunkt av DC1. Kall det <code>Før AD</code>.</p>
+
+<h2>Del 1: Installer Active Directory</h2>
+
+<ol>
+<li>Server Manager, Manage, Add Roles and Features.</li>
+<li>Velg <strong>Active Directory Domain Services</strong>, og installer.</li>
+<li>Klikk på det gule varselet, og velg Promote this server to a domain controller.</li>
+<li>Velg <strong>Add a new forest</strong>, og skriv <code>lab.local</code>.</li>
+<li>La DNS og Global Catalog stå på. Lag et DSRM-passord.</li>
+<li>Se bort fra advarselen om DNS-delegering. NetBIOS-navnet skal bli <code>LAB</code>.</li>
+<li>Installer. Serveren starter på nytt.</li>
+</ol>
+
+<p>Påloggingen viser nå <code>LAB\Administrator</code>.</p>
+
+<h2>Del 2: Godkjenn DHCP</h2>
+
+<p>Når serveren blir med i et domene, slutter DHCP å dele ut adresser til den er godkjent i AD.</p>
+
+<ol>
+<li>Åpne Tools og DHCP.</li>
+<li>Høyreklikk på serveren, og velg <strong>Authorize</strong>.</li>
+<li>Oppdater visningen. Pilen ved IPv4 skal bli grønn.</li>
+</ol>
+
+<h2>Del 3: Kontroller domenekontrolleren</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Vis delte mapper på denne maskinen
+net share
+# Finner maskinen domenekontrolleren?
+nltest /dsgetdc:lab.local
+</script>
+
+<p><code>net share</code> skal vise både <code>SYSVOL</code> og <code>NETLOGON</code>.</p>
+
+<h2>Del 4: Meld inn klienten</h2>
+
+<ol>
+<li>Sjekk DNS på klienten: <code>nslookup lab.local</code> skal svare <code>192.168.1.10</code>.</li>
+<li>Åpne System, Domene eller arbeidsgruppe, og Endre.</li>
+<li>Velg Domene, og skriv <code>lab.local</code>.</li>
+<li>Oppgi <code>LAB\Administrator</code> og passordet.</li>
+<li>Start klienten på nytt.</li>
+</ol>
+
+<h2>Del 5: Bevis at det virker</h2>
+
+<table>
+<thead><tr><th>Maskin</th><th>Kommando</th><th>Skal vise</th></tr></thead>
+<tbody>
+<tr><td>Klient</td><td><code>nslookup -type=srv _ldap._tcp.dc._msdcs.lab.local</code></td><td>At DC1 er domenekontroller</td></tr>
+<tr><td>Klient</td><td><code>whoami /user</code></td><td>Domenebruker og SID</td></tr>
+<tr><td>Klient</td><td><code>gpresult /r</code></td><td>Default Domain Policy</td></tr>
+<tr><td>Klient</td><td>Åpne <code>\\lab.local\sysvol</code></td><td>Mappa i Utforsker</td></tr>
+</tbody>
+</table>
+
+<h2>Klarer du mer? Slå opp baklengs</h2>
+
+<p>DNS gjør navn om til adresser. En <strong>reverse-sone</strong> gjør det motsatte. Den er nyttig når loggen bare viser en adresse, og du lurer på hvilken maskin det er.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Lag sonen for hele 192.168.1-nettet, og lagre den i Active Directory
+Add-DnsServerPrimaryZone -NetworkID "192.168.1.0/24" -ReplicationScope "Domain"
+# Be DC1 om å melde inn sitt eget navn og sin adresse på nytt
+ipconfig /registerdns
+</script>
+
+<p>Vent et halvt minutt, og kjør <code>nslookup 192.168.1.10</code>. Du skal få <code>dc1.lab.local</code>. Finn sonen i DNS Manager. Hvorfor står adressen baklengs i navnet på den?</p>
+
+<h2>Klarer du mer? To domenekontrollere</h2>
+
+<p>Går DC1 ned, kan ingen nye logge på. Derfor har bedrifter minst to.</p>
+
+<p><strong>1. Ta kopi av selve katalogen.</strong> Gi DC1 en ekstra virtuell disk, <code>E:</code>, og kjør:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Installer kopiverktøyet i Windows Server
+Install-WindowsFeature Windows-Server-Backup
+# System State er databasen til AD, DNS, registeret og SYSVOL
+wbadmin start systemstatebackup -backupTarget:E: -quiet
+</script>
+
+<p><strong>2. Lag DC2</strong> med adressen <code>192.168.1.11</code>. Den <strong>må</strong> bruke DC1 som DNS før du starter:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Finn domenet gjennom DC1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.1.10
+# Installer rollen, og bli med i domenet som kontroller nummer to
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSDomainController -DomainName "lab.local" -InstallDns -Credential (Get-Credential)
+</script>
+
+<p><strong>3. Bevis at de snakker sammen.</strong> Lag en bruker på DC1, og finn den igjen på DC2.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Viser siste kopiering mellom kontrollerne. Feil skal være 0
+repadmin /replsummary
+# Helsesjekk av kontrolleren. /q viser bare feil
+dcdiag /q
+</script>
+
+<p><strong>4. Slå av DC1.</strong> Kan klienten fortsatt logge på? Hva må stå som DNS nummer to på klienten? Og hvor får nye klienter adressen fra nå?</p>
+
+<div class="obs"><p><strong>Aldri et gammelt kontrollpunkt på en domenekontroller</strong> Med to kontrollere holder de styr på hvem som er nyest. Går den ene tilbake i tid, kan de komme i utakt. Bruk sikkerhetskopien i stedet.</p></div>
+
+<p>Skal du levere labben? Last ned <a href="../filer/driftsstotte/labark/Lab_3_Active_Directory.docx">innleveringsarket</a>, og se <a href="labrapport.html">hvordan du tar bilder som beviser noe</a>.</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Jeg kan logge på DC1 som LAB\Administrator</li>
+<li>DHCP er godkjent, og klienten får adresse</li>
+<li>Win11-Klient vises i Active Directory Users and Computers</li>
+<li>Jeg har logget på klienten med en domenekonto</li>
+<li>De fire bevisene er dokumentert med skjermbilder</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Etter at DC1 ble domenekontroller, får klienten <code>169.254</code>-adresse. Hva har du glemt?</p>
+<ul>
+<li data-rett>Å godkjenne DHCP-tjeneren i Active Directory</li>
+<li>Å installere DNS</li>
+<li>Å gi klienten nytt navn</li>
+<li>Å slå av brannmuren</li>
+</ul>
+<p class="forklaring">I et domene deler ikke Windows ut adresser før tjeneren er godkjent.</p>
+</div>
+
+<div class="sporsmal">
+<p><code>nslookup lab.local</code> svarer ikke fra klienten. Kan du melde den inn i domenet?</p>
+<ul>
+<li data-rett>Nei, den finner ikke domenekontrolleren</li>
+<li>Ja, hvis passordet er riktig</li>
+<li>Ja, hvis ping til 192.168.1.10 virker</li>
+<li>Bare med kabel</li>
+</ul>
+<p class="forklaring">Klienten bruker DNS for å finne domenekontrolleren. Rett det først.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

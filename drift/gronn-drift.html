@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grønn IT-drift – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="IT bruker strøm hele døgnet, ofte uten at noen trenger det. En god driftstekniker kan spare både penger og miljø.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/gronn-drift">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Grønn IT-drift</h1>
+<p class="ingress">IT bruker strøm hele døgnet, ofte uten at noen trenger det. En god driftstekniker kan spare både penger og miljø.</p>
+
+<p>Livsløpet til utstyr står i <a href="../teknologi/baerekraft.html">Bærekraft og utstyr</a>. Her ser vi på driften.</p>
+
+<h2>Hvor går strømmen?</h2>
+
+<p>I et serverrom går strøm både til utstyret og til å kjøle det. <strong>PUE</strong> viser hvor effektivt rommet er:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+PUE = all strøm til rommet / strøm til IT-utstyret
+</script>
+
+<p>En PUE på 2,0 betyr at det går like mye til kjøling og annet som til selve utstyret. Gode datasentre ligger under 1,3.</p>
+
+<h2>Regn ut forbruket</h2>
+
+<p>Watt ganger timer delt på 1000 er kilowattimer (kWh).</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+def kostnad(watt, timer_per_dag, dager, pris_per_kwh):
+    # Watt ganger timer gir wattimer. Vi deler på 1000 for å få kilowattimer
+    kwh = watt * timer_per_dag * dager / 1000
+    # Gi tilbake både forbruket og prisen
+    return kwh, kwh * pris_per_kwh
+
+pcer = 60
+# To svar kommer tilbake, og lagres i hver sin variabel
+kwh, kr = kostnad(watt=70 * pcer, timer_per_dag=16, dager=190, pris_per_kwh=1.20)
+# :.0f viser tallet uten desimaler
+print(f"60 PC-er som står på 16 timer ekstra: {kwh:.0f} kWh, {kr:.0f} kr i året")
+</script>
+</div>
+
+<p>Tallene er eksempler. Mål selv med en effektmåler, og finn strømprisen skolen betaler.</p>
+
+<h2>Tiltak</h2>
+
+<table>
+<thead><tr><th>Tiltak</th><th>Effekt</th><th>Hvordan</th></tr></thead>
+<tbody>
+<tr><td>Dvale etter 20 minutter</td><td>Høy, og gratis</td><td>GPO eller Intune</td></tr>
+<tr><td>Samle servere på færre maskiner</td><td>Høy</td><td><a href="virtualisering.html">Virtualisering</a></td></tr>
+<tr><td>Slå av VM-er ingen bruker</td><td>Middels</td><td>Gjennomgang hver måned</td></tr>
+<tr><td>Riktig temperatur i serverrommet</td><td>Middels</td><td>Det trenger ikke være iskaldt. Følg anbefalingen fra produsenten</td></tr>
+<tr><td>Skille varm og kald luft</td><td>Middels</td><td>Alle servere vender samme vei</td></tr>
+<tr><td>Bruke varmen</td><td>Varierer</td><td>Overskuddsvarme kan varme bygg</td></tr>
+<tr><td>Slette data ingen trenger</td><td>Lav til middels</td><td>Regler for hvor lenge ting lagres</td></tr>
+</tbody>
+</table>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Dvale etter 20 minutter når maskinen står i strøm
+powercfg /change standby-timeout-ac 20
+# Skjermen slås av etter 10 minutter
+powercfg /change monitor-timeout-ac 10
+</script>
+
+<h2>Mer effektivt er ikke alltid mindre</h2>
+
+<p>Datasentrene brukte omtrent 1,5 prosent av verdens strøm i 2024, ifølge <a href="https://www.iea.org/reports/energy-and-ai">Det internasjonale energibyrået (IEA)</a>. De regner med at det blir nesten 3 prosent i 2030, mye på grunn av KI. Likevel blir utstyret stadig mer effektivt. Hvordan henger det sammen?</p>
+
+<p>Når noe blir billigere å bruke, bruker vi mer av det. Det kalles <strong>tilbakeslagseffekten</strong> (rebound). LED-pærer bruker lite strøm, så folk lar flere stå på.</p>
+
+<p>Derfor holder det ikke å kjøpe effektivt utstyr. Dere må også spørre: Trenger vi dette? Undersøk det i oppdraget <a href="itogmiljo.html">IT og miljø: hjelper eller skader?</a></p>
+
+<h3>Datasentre i Norge</h3>
+
+<p>Slik har strømbruken vokst, ifølge <a href="https://www.tu.no/nyhetsstudio/132452">Elhub, gjengitt i Teknisk Ukeblad</a>:</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# datasenter: strøm til norske datasentre, i TWh (1 TWh er en milliard kWh)
+forbruk = {2022: 0.82, 2023: 1.36, 2024: 1.97, 2025: 3.14}
+
+forrige = None
+for ar, twh in forbruk.items():
+    # Én # for hver 0,1 TWh gir et enkelt søylediagram
+    linje = f"{ar} {twh:.2f} " + "#" * round(twh * 10)
+    if forrige:
+        # Hvor mange prosent økte det fra året før?
+        linje += f"  +{(twh / forrige - 1) * 100:.0f} %"
+    print(linje)
+    forrige = twh
+</script>
+</div>
+
+<p>I 2025 var det over to prosent av all strøm i Norge. Selskapene kommer hit fordi strømmen er fornybar og ganske billig, klimaet er kjølig, og landet er stabilt, ifølge <a href="https://publikasjoner.nve.no/rapport/2026/rapport2026_17.pdf">NVE</a>.</p>
+
+<p>Diskuter:</p>
+
+<ol>
+<li>Et stort datasenter er ofte mer effektivt enn skapet på gangen. Hvorfor? Tenk på kjøling, og på hvor mye maskinene faktisk brukes.</li>
+<li>Bør strømmen heller gå til industri, til varme i hus eller til eksport? Finn ett argument for hver.</li>
+<li>Hvordan påvirker en KI-assistent på egen maskin regnestykket? Mål det i <a href="bedriftski.html">Bedriftens egen KI</a>.</li>
+</ol>
+
+<h2>Vurder tiltak</h2>
+
+<p>Et godt forslag svarer på:</p>
+
+<ol>
+<li>Hva er forbruket i dag? Mål eller beregn.</li>
+<li>Hva sparer vi i kWh, kroner og utstyr?</li>
+<li>Hva koster tiltaket?</li>
+<li>Merker brukerne noe? Må noen maskiner være på om natta for oppdateringer?</li>
+<li>Hvordan følger vi opp at det virker?</li>
+</ol>
+
+<h2>Oppdrag: grønn kontroll på skolen</h2>
+
+<ol>
+<li>Velg ett rom. Tell skjermer, PC-er, ladere, skrivere og annet utstyr.</li>
+<li>Finn ut hva som står på etter skoletid.</li>
+<li>Beregn forbruk og kostnad for et skoleår.</li>
+<li>Foreslå tre tiltak, og prioriter dem.</li>
+<li>Presenter for driftsansvarlig på én side.</li>
+</ol>
+
+<p>Hvor lenge bør utstyret leve, og hvem betaler når det ryker? Se <a href="levetid.html">Levetid, garanti og reklamasjon</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Et serverrom bruker 30 kW totalt, og utstyret bruker 20 kW. Hva er PUE?</p>
+<ul>
+<li data-rett>1,5</li>
+<li>0,67</li>
+<li>2,0</li>
+<li>10</li>
+</ul>
+<p class="forklaring">30 delt på 20 er 1,5.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er vanligvis det enkleste tiltaket med størst effekt i et klasserom?</p>
+<ul>
+<li data-rett>Automatisk dvale på alle maskiner</li>
+<li>Å kjøpe nye PC-er</li>
+<li>Å bytte bakgrunnsbilde</li>
+<li>Å slå av Wi-Fi</li>
+</ul>
+<p class="forklaring">Det er gratis, kan rulles ut sentralt og krever ikke at noen husker det.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>spart(antall, watt, timer, pris)</code> som regner ut hvor mange kroner skolen sparer på ett døgn når <code>antall</code> maskiner slås av i <code>timer</code> timer.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+def spart(antall, watt, timer, pris):
+    # Antall maskiner, watt og timer, gjort om til kilowattimer
+    kwh = antall * watt * timer / 1000
+    # Ganger med prisen, og får kroner
+    return kwh * pris
+
+print(spart(100, 50, 10, 1.5))
+</script>
+<script type="text/plain" class="sjekk">
+100 maskiner på 50 W i 10 timer til 1,50 kr gir 75 :: abs(spart(100, 50, 10, 1.5) - 75) < 0.001
+20 maskiner på 60 W i 5 timer til 2 kr gir 12 :: abs(spart(20, 60, 5, 2) - 12) < 0.001
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helsesjekken – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Er PC-en frisk? Lag et skript som svarer på ti sekunder, og finn så de syke maskinene i en hel park.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/ps-rapport">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Helsesjekken</h1>
+<p class="ingress">Er PC-en frisk? Lag et skript som svarer på ti sekunder, og finn så de syke maskinene i en hel park.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, steg 4 to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="skript.html">Fra kommando til skript</a>, <a href="vedlikehold.html">Vedlikehold av Windows 11</a></dd></div>
+<div><dt>Maskinpark</dt><dd><a href="../filer/driftsstotte/maskinpark.csv">Last ned maskinpark.csv</a></dd></div>
+<div><dt>Lever</dt><dd>Skriptet (.ps1), en rapport og lista fra steg 4</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Helsesjekken.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Hva må legen vite?</h2>
+
+<p>Tenk først, og fyll ut kolonnen til høyre:</p>
+
+<table>
+<thead><tr><th>Mål</th><th>Kommando</th><th>Når er det et problem?</th></tr></thead>
+<tbody>
+<tr><td>Ledig plass på C:</td><td><code>Get-CimInstance Win32_LogicalDisk</code></td><td></td></tr>
+<tr><td>Sist startet</td><td><code>Get-CimInstance Win32_OperatingSystem</code></td><td></td></tr>
+<tr><td>Minne</td><td><code>Get-CimInstance Win32_ComputerSystem</code></td><td></td></tr>
+<tr><td>Tjenester</td><td><code>Get-Service Spooler, WinDefend</code></td><td></td></tr>
+<tr><td>Travle programmer</td><td><code>Get-Process</code></td><td></td></tr>
+</tbody>
+</table>
+
+<p>En rapport uten grenser er bare tall. Det er <strong>grensene</strong> dine som gjør den nyttig.</p>
+
+<p>Finner du <code>Get-WmiObject</code> i en oppskrift, er den gammel. Den finnes ikke i PowerShell 7. Bruk <code>Get-CimInstance</code>.</p>
+
+<h3>To feller</h3>
+
+<p><strong>CPU er ikke prosent.</strong> Kolonnen <code>CPU</code> i <code>Get-Process</code> viser hvor mange sekunder prosessoren har jobbet siden programmet startet. Nettleseren du har hatt oppe i hele dag, «vinner» selv om den hviler nå. Finn en måte å måle hva som er travelt <strong>akkurat nå</strong>.</p>
+
+<p><strong>Stoppet er ikke alltid galt.</strong> Mange tjenester starter bare når de trengs. Velg tre til fem som <strong>skal</strong> kjøre, og skriv hvorfor.</p>
+
+<h2>Steg 2: Lag skriptet</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Viser maskinnavn, system, minne, ledig plass og dager siden start</li>
+<li>Viser status for tjenestene du valgte</li>
+<li>Viser de fem travleste programmene akkurat nå</li>
+<li>Øverst står det <strong>om noe er galt</strong>, ikke bare tall</li>
+<li>Lagres med dato i navnet</li>
+<li>Tåler at en tjeneste ikke finnes</li>
+</ul>
+
+<h2>Steg 3: Gjør den lesbar</h2>
+
+<p>Lag rapporten som nettside. Da får du bruk for HTML og CSS:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Litt CSS som gjør tabellen penere
+$stil = "<style>body{font-family:sans-serif} td,th{border:1px solid #999;padding:6px}</style>"
+
+# Hent to tjenester, behold to kolonner, og gjør dem om til en HTML-tabell.
+# n er navnet på kolonnen, og e regner ut innholdet. Uten den får du tall for status
+Get-Service Spooler, WinDefend |
+    Select-Object Name, @{ n = "Status"; e = { "$($_.Status)" } } |
+    ConvertTo-Html -Head $stil -Title "Tjenester" |
+    Set-Content "C:\Temp\tjenester.html" -Encoding UTF8
+
+# Åpne siden i nettleseren
+Invoke-Item "C:\Temp\tjenester.html"
+</script>
+
+<p>Bruk rødt på det som er galt, men skriv det også. Ikke alle ser forskjell på rødt og grønt.</p>
+
+<h2>Steg 4: Finn de syke</h2>
+
+<p>Fila <code>maskinpark.csv</code> har tolv oppdiktede PC-er. Lagre den i <code>C:\Temp</code>, og finn dem med under 15 prosent ledig:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Les fila. Hver linje blir et objekt med navn på kolonnene
+$pcer = Import-Csv "C:\Temp\maskinpark.csv"
+# Vis PC-ene med lite ledig plass
+$pcer | Where-Object LedigProsent -lt 15 | Select-Object Navn, LedigProsent
+</script>
+
+<p>Åpne fila, og sjekk svaret for hånd. <strong>Det er feil.</strong> Hvem mangler, og hvem skulle ikke vært der?</p>
+
+<p><strong>Hint:</strong> Alt i en CSV-fil er tekst. Hvordan sorterer en ordbok «100», «14» og «7»? Prøv å sette <code>[int]</code> foran verdien.</p>
+
+<p>Lag så en liste over hvem dere hjelper først:</p>
+
+<table>
+<thead><tr><th>Plass</th><th>PC</th><th>Hva er galt?</th><th>Hva gjør dere?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Begge skal være enige. Er full disk verre enn avslått virusvern?</p>
+
+<h2>Steg 5: Hvem bør se dette?</h2>
+
+<ol>
+<li>En liste over programmer kan avsløre hva en person holder på med. Hva trenger IT <strong>egentlig</strong>?</li>
+<li>Hvem skal kunne lese rapportene, og når slettes de?</li>
+<li>Hvordan forteller du de ansatte at dette samles inn?</li>
+</ol>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Skriptet</td><td>Henter noen tall</td><td>Lager en komplett rapport</td><td>Sier fra om det som er galt, og tåler feil</td></tr>
+<tr><td>Tolkning</td><td>Gjengir tallene</td><td>Forklarer hva de betyr</td><td>Unngår begge fellene, og begrunner grensene</td></tr>
+<tr><td>Lista</td><td>Tar den øverste</td><td>Rangerer med begrunnelse</td><td>Ser sammenhenger, som rom og alder</td></tr>
+<tr><td>Personvern</td><td>Nevner det</td><td>Sier hvem som får se</td><td>Samler inn mindre enn det som er mulig</td></tr>
+</tbody>
+</table>
+
+<h2>Klarer du mer?</h2>
+
+<ul>
+<li>Legg til én linje i en CSV-fil hver dag med <code>Export-Csv -Append</code>. Lag et diagram etter en uke.</li>
+<li>Lag rapporten som et vindu med farger, i stedet for en fil.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor er <code>"7" -lt 15</code> usant i PowerShell?</p>
+<ul>
+<li data-rett>Venstre side er tekst, så tallet blir også gjort om til tekst</li>
+<li>7 er større enn 15</li>
+<li><code>-lt</code> betyr «større enn»</li>
+<li>PowerShell kan ikke sammenligne tall</li>
+</ul>
+<p class="forklaring">Den som står til venstre, bestemmer. <code>[int]"7" -lt 15</code> gir riktig svar.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

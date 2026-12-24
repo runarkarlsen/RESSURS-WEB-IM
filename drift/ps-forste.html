@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ditt første skript – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Finn én kommando, kjør den, og ta vare på svaret. Det høres lite ut, men det er slik alle som jobber med drift, begynte.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/ps-forste">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Ditt første skript</h1>
+<p class="ingress">Finn én kommando, kjør den, og ta vare på svaret. Det høres lite ut, men det er slik alle som jobber med drift, begynte.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>90 minutter</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene</dd></div>
+<div><dt>Les først</dt><dd><a href="powershell.html">Automatisering med PowerShell</a>, <a href="skript.html">Fra kommando til skript</a></dd></div>
+<div><dt>Lever</dt><dd>Én fil med skjermbilder og forklaringer, og skriptet (.ps1)</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Ditt_foerste_skript.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p><strong>Ikke bruk KI i dette oppdraget.</strong> Du skal øve på å lete, lese og prøve. Senere får du bruke KI, og da må du kunne se når den tar feil.</p>
+
+<h2>Steg 1: Velg et spørsmål</h2>
+
+<p>Start med noe du lurer på, ikke med en kommando. Velg ett, eller finn på et eget:</p>
+
+<ul>
+<li>Hvilke programmer starter sammen med PC-en?</li>
+<li>Hvilke filer i Nedlastinger er størst?</li>
+<li>Hvilke trådløse nett har PC-en husket?</li>
+<li>Når ble PC-en sist startet?</li>
+<li>Hvilken skriver er standard?</li>
+</ul>
+
+<p>Spørsmålet skal bare <strong>hente</strong> informasjon. Ikke slett, stopp eller endre noe.</p>
+
+<h2>Steg 2: Finn kommandoen</h2>
+
+<p>Prøv først innebygd hjelp, så nettet:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Let blant alle kommandoer på maskinen. Bytt ut disk med ditt ord
+Get-Command *disk*
+# Vis eksempler på bruk. -Online åpner hjelpesiden hos Microsoft
+Get-Help Get-Volume -Examples
+</script>
+
+<table>
+<thead><tr><th>Sted jeg lette</th><th>Søkeord</th><th>Hva fant jeg?</th><th>Stoler jeg på det? Hvorfor?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Les hele linja før du trykker Enter</strong> Kjør aldri noe som inneholder <code>iex</code>, <code>Invoke-Expression</code> eller <code>DownloadString</code> fra en nettside. Det henter kode og kjører den med en gang. Noen falske «Bevis at du er et menneske»-sider ber deg lime inn slikt i PowerShell. Det er svindel.</p></div>
+
+<h2>Steg 3: Kjør og forstå</h2>
+
+<p>Del kommandoen i biter:</p>
+
+<table>
+<thead><tr><th>Bit</th><th>Hva gjør den?</th><th>Hva skjer når jeg tar den bort?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 4: Gjør den bedre</h2>
+
+<p>Bruk røret <code>|</code> til minst én av disse:</p>
+
+<ul>
+<li>sorter med <code>Sort-Object</code></li>
+<li>behold bare noe med <code>Where-Object</code></li>
+<li>vis bare de første med <code>Select-Object -First 5</code></li>
+</ul>
+
+<h2>Steg 5: Lag et skript</h2>
+
+<p>Skriptet skal kjøre kommandoen, og lagre svaret i en tekstfil i <code>C:\Temp</code>. Dette er et eksempel med et <strong>annet</strong> spørsmål:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# storste-filer.ps1: finner de fem største filene i Nedlastinger
+# Laget av: Nora Holm, 12. januar
+
+# Lag mappa hvis den ikke finnes. Out-Null skjuler meldingen
+New-Item -ItemType Directory -Path "C:\Temp" -Force | Out-Null
+
+# Hent filene, sorter med den største først, og behold fem
+Get-ChildItem "$env:USERPROFILE\Downloads" -File |
+    Sort-Object Length -Descending |
+    Select-Object -First 5 Name, Length |
+    # Ta vare på svaret i en tekstfil
+    Out-File "C:\Temp\storste-filer.txt"
+
+Write-Host "Ferdig. Se i C:\Temp\storste-filer.txt"
+</script>
+
+<h2>Steg 6: Vis at det virker</h2>
+
+<p>Skjermbilder av søket, kjøringen og tekstfila. Skriv tre setninger til hvert bilde: Hva ser vi? Hva gjorde du? Hvorfor?</p>
+
+<p>Sladd navn, e-post og nettverksnavn du ikke vil dele.</p>
+
+<p>Svar til slutt med fem til åtte setninger: Hva svarte kommandoen på? Når ville du brukt den på jobb?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Kommandoen</td><td>Virker med hjelp</td><td>Virker, og svarer på spørsmålet</td><td>Er gjort bedre med røret, og du sier hvorfor</td></tr>
+<tr><td>Forståelse</td><td>Gjentar det nettsiden sa</td><td>Forklarer hver bit</td><td>Vet hva som skjer når en bit endres</td></tr>
+<tr><td>Kilder</td><td>«Fant det på nettet»</td><td>Viser søk og treff</td><td>Vurderer hvem du stoler på</td></tr>
+<tr><td>Dokumentasjon</td><td>Bilder uten tekst</td><td>Bilder med forklaring</td><td>En medelev kan gjøre det samme uten hjelp</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du finner en kommando i et forum fra 2014. Hva gjør du først?</p>
+<ul>
+<li data-rett>Slår opp hver del med <code>Get-Help</code></li>
+<li>Kjører den som administrator</li>
+<li>Limer den rett inn i et skript</li>
+<li>Sender den til en medelev, så hen kan teste</li>
+</ul>
+<p class="forklaring">Verbet først gir et hint. <code>Get</code> henter, men <code>Remove</code>, <code>Stop</code> og <code>Set</code> endrer noe.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

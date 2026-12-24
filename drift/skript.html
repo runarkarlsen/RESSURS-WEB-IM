@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra kommando til skript – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En kommando gjør noe én gang. Et skript gjør det likt hver gang, også når du sover. Her lærer du å gå fra det ene til det andre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/skript">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Fra kommando til skript</h1>
+<p class="ingress">En kommando gjør noe én gang. Et skript gjør det likt hver gang, også når du sover. Her lærer du å gå fra det ene til det andre.</p>
+
+<h2>Fra kommando til skript</h2>
+
+<p>Et skript er en tekstfil som slutter på <code>.ps1</code>. Linjene kjøres ovenfra og ned, akkurat som om du skrev dem selv.</p>
+
+<ol>
+<li>Lag mappa <code>C:\Skript</code>, og åpne den i VS Code.</li>
+<li>Lag fila <code>hei.ps1</code>, og skriv koden under.</li>
+<li>Åpne PowerShell, gå til mappa, og start skriptet med <code>.\hei.ps1</code>.</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Fila hei.ps1: sier hei, og viser hvor lenge maskinen har vært på
+
+# Hent opplysninger om Windows, og legg dem i en variabel
+$os = Get-CimInstance Win32_OperatingSystem
+# Trekk to tidspunkter fra hverandre, så får du et tidsrom
+$tid = (Get-Date) - $os.LastBootUpTime
+# $( ) gjør at PowerShell regner ut det som står inni teksten
+Write-Host "Hei, $env:USERNAME! Maskinen har vært på i $($tid.Days) dager."
+</script>
+
+<p><code>.\</code> betyr «i denne mappa». PowerShell kjører ikke filer herfra uten at du sier det rett ut.</p>
+
+<h2>«Kan ikke lastes fordi kjøring av skript er deaktivert»</h2>
+
+<p>Den meldingen får nesten alle første gang. Windows stopper skript til du har bestemt deg.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Se reglene. Den øverste som er satt, bestemmer
+Get-ExecutionPolicy -List
+
+# Tillat egne skript, men bare i dette vinduet. Lukker du det, er alt som før
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+</script>
+
+<table>
+<thead><tr><th>Regel</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>Restricted</code></td><td>Ingen skript. Vanlig på nye Windows-PC-er</td></tr>
+<tr><td><code>RemoteSigned</code></td><td>Dine egne går bra. Nedlastede må være signert</td></tr>
+<tr><td><code>Bypass</code></td><td>Alt kjører, uten spørsmål</td></tr>
+</tbody>
+</table>
+
+<p>Mange oppskrifter på nettet bruker <code>Bypass</code>. <code>RemoteSigned</code> holder til dine egne skript. Har du lastet ned et skript, lest det og forstått det, åpner du akkurat den fila med <code>Unblock-File</code>.</p>
+
+<div class="obs"><p><strong>Et sikkerhetsbelte, ikke en lås</strong> Regelen skal hindre uhell. Den stopper ikke en angriper. Står det noe ved <code>MachinePolicy</code> eller <code>UserPolicy</code>, er det skolen som har bestemt. Da bruker du en virtuell maskin i labben, og prøver ikke å komme rundt.</p></div>
+
+<h3>Tre feil alle gjør én gang</h3>
+
+<table>
+<thead><tr><th>Du ser</th><th>Årsak</th><th>Løsning</th></tr></thead>
+<tbody>
+<tr><td>Fila åpner seg i Notisblokk</td><td>Den heter egentlig <code>hei.ps1.txt</code></td><td>Slå på «Filnavnetternavn» i Filutforsker, og gi nytt navn</td></tr>
+<tr><td><code>Ã¥</code> i stedet for <code>å</code></td><td>Windows PowerShell 5.1 gjettet feil tegnsett</td><td>Lagre som «UTF-8 with BOM» i VS Code</td></tr>
+<tr><td>«Finner ikke stien»</td><td>Du står i feil mappe</td><td>Skriv <code>Get-Location</code>, og bytt med <code>cd</code></td></tr>
+</tbody>
+</table>
+
+<h2>Gjør skriptet nyttig for andre</h2>
+
+<p><code>param</code> øverst gjør at andre kan bruke skriptet uten å endre i det:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Fila ledig.ps1. Kjør den med: .\ledig.ps1 -Stasjon D
+param(
+    [string]$Stasjon = "C"    # C brukes hvis du ikke skriver noe
+)
+# 1GB er innebygd og betyr 1024*1024*1024 byte. Rund av til én desimal
+$ledig = [math]::Round((Get-Volume -DriveLetter $Stasjon).SizeRemaining / 1GB, 1)
+Write-Host "Stasjon ${Stasjon}: har $ledig GB ledig"
+</script>
+
+<h3>Skriv hjelp til ditt eget skript</h3>
+
+<p>Legg dette øverst, så virker <code>Get-Help .\ledig.ps1</code> også for ditt skript:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+<#
+.SYNOPSIS
+Viser hvor mange GB som er ledig på en stasjon.
+.PARAMETER Stasjon
+Bokstaven på stasjonen, uten kolon.
+.EXAMPLE
+.\ledig.ps1 -Stasjon D
+#>
+</script>
+
+<h3>Ett punktum gjør forskjell</h3>
+
+<table>
+<thead><tr><th>Du skriver</th><th>Dette skjer</th></tr></thead>
+<tbody>
+<tr><td><code>.\verktoy.ps1</code></td><td>Skriptet kjører for seg selv. Variablene forsvinner når det er ferdig</td></tr>
+<tr><td><code>. .\verktoy.ps1</code></td><td>Skriptet kjører <strong>her</strong>. Funksjoner og variabler blir igjen i vinduet</td></tr>
+</tbody>
+</table>
+
+<p>Den siste heter <em>dot-sourcing</em>. Den er nyttig når du har en fil med egne funksjoner.</p>
+
+<h2>Skriv en logg</h2>
+
+<p>Når skriptet kjører klokka tre om natta, er loggen det eneste vitnet.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Fila alle meldinger havner i
+$logg = "C:\Temp\jobb.txt"
+# Lag mappa. -Force gjør at det ikke blir feil når den finnes fra før
+New-Item -ItemType Directory -Path "C:\Temp" -Force | Out-Null
+
+# Funksjonen setter tid og maskinnavn foran teksten, og skriver to steder
+function Skriv-Logg {
+    param([string]$Tekst)
+    $linje = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $env:COMPUTERNAME $Tekst"
+    Add-Content -Path $logg -Value $linje -Encoding UTF8
+    Write-Host $linje
+}
+
+Skriv-Logg "Startet"
+</script>
+
+<p>Logg <strong>hva</strong> som skjedde og <strong>hvordan det gikk</strong>. Logg aldri passord eller innholdet i folks filer.</p>
+
+<h2>Når noe går galt</h2>
+
+<p>PowerShell fortsetter ofte selv om en linje feiler. Derfor kan et skript si «Ferdig!» uten å ha gjort noe.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+try {
+    # -ErrorAction Stop gjør feilen om til noe catch kan ta imot
+    Copy-Item "C:\Finnes\ikke.txt" "C:\Temp" -ErrorAction Stop
+    Write-Host "Kopiert"
+}
+catch {
+    # $_ er feilen. Exception.Message er den lesbare forklaringen
+    Write-Host "FEILET: $($_.Exception.Message)" -ForegroundColor Red
+    # Et annet tall enn 0 forteller resten av verden at det gikk galt
+    exit 1
+}
+</script>
+
+<p>Programmer som <code>winget</code>, <code>ping</code> og <code>robocopy</code> er ikke PowerShell-kommandoer. <code>try</code> merker ikke at de feiler. Der ser du på tallet i <code>$LASTEXITCODE</code> rett etterpå.</p>
+
+<h2>La Windows starte det for deg</h2>
+
+<p>Bruk <strong>Oppgaveplanlegging</strong> i Startmenyen, eller gjør det med kode. Prøv det i labben:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hva skal kjøres? Hele stien må med, for oppgaven starter i en annen mappe
+$hva = New-ScheduledTaskAction -Execute "powershell.exe" `
+    -Argument '-NoProfile -ExecutionPolicy RemoteSigned -File "C:\Skript\ledig.ps1"'
+
+# Når? Hver dag klokka sju
+$nar = New-ScheduledTaskTrigger -Daily -At "07:00"
+
+# Var PC-en avslått klokka sju, tar den jobben når den kommer på igjen
+$valg = New-ScheduledTaskSettingsSet -StartWhenAvailable
+
+Register-ScheduledTask -TaskName "Ledig plass" -Action $hva -Trigger $nar -Settings $valg
+
+# Ikke vent til i morgen. Kjør den nå, og se hvordan det gikk. 0 betyr bra
+Start-ScheduledTask -TaskName "Ledig plass"
+Start-Sleep -Seconds 5
+(Get-ScheduledTaskInfo -TaskName "Ledig plass").LastTaskResult
+</script>
+
+<p>Laget på denne måten kjører oppgaven bare når du er logget inn.</p>
+
+<div class="obs"><p><strong>Hvem kan endre fila?</strong> Kjører oppgaven som administrator, må bare administratorer kunne skrive i mappa. Ellers kan hvem som helst bytte ut innholdet, og få sitt eget skript kjørt med full tilgang.</p></div>
+
+<h2>PowerShell eller Python?</h2>
+
+<p>Begge kan lage en diskrapport. Her er den i Python:</p>
+
+<script type="text/plain" class="kode" data-sprak="python">
+# shutil følger med Python, og kan spørre om diskplass på alle systemer
+import shutil
+
+# Tre tall i byte: totalt, brukt og ledig
+totalt, brukt, ledig = shutil.disk_usage("C:/")
+# 1024 tre ganger gjør byte om til GB
+print(f"Ledig: {ledig / 1024**3:.1f} GB av {totalt / 1024**3:.1f}")
+</script>
+
+<table>
+<thead><tr><th></th><th>PowerShell</th><th>Python</th></tr></thead>
+<tbody>
+<tr><td>Følger med Windows</td><td>Ja, utgave 5.1</td><td>Nei</td></tr>
+<tr><td>Finnes for Linux og Mac</td><td>Ja, utgave 7</td><td>Ja</td></tr>
+<tr><td>Best til</td><td>Brukere, tjenester og AD</td><td>Data, nett og alt mulig</td></tr>
+</tbody>
+</table>
+
+<p>Skal du styre Windows, velger du PowerShell. Skal du behandle data på flere systemer, er Python ofte enklere.</p>
+
+<h2>Sjekkliste før du slipper det løs</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Det står øverst hva skriptet gjør, hvem som laget det, og når</li>
+<li>Mapper og grenser ligger i variabler øverst</li>
+<li>Det kan kjøres to ganger uten å ødelegge noe</li>
+<li>Det sier fra når det feiler, og avslutter med et annet tall enn 0</li>
+<li>Jeg har <strong>prøvd</strong> å få det til å feile</li>
+<li>Ingen passord i fila</li>
+</ul>
+
+<p>Øv i denne rekkefølgen: <a href="ps-forste.html">Ditt første skript</a>, <a href="ps-disk.html">Diskrapporten</a>, <a href="ps-installer.html">Installer uten å klikke</a>, <a href="ps-backup.html">Kopien som virker</a> og <a href="ps-rapport.html">Helsesjekken</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>param</dt><dd>Lar andre velge verdier uten å endre i skriptet</dd>
+<dt>try og catch</dt><dd>Tar imot en feil</dd>
+<dt>$LASTEXITCODE</dt><dd>Svaret fra forrige program</dd>
+<dt>exit 1</dt><dd>Forteller at skriptet feilet</dd>
+<dt>Unblock-File</dt><dd>Åpner én nedlastet fil du har lest</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Skriptet ditt skriver «Installert!» nederst. Hva har du bevist?</p>
+<ul>
+<li data-rett>Bare at skriptet kom til siste linje</li>
+<li>At programmet er installert</li>
+<li>At det ikke var noen feil</li>
+<li>At loggen er riktig</li>
+</ul>
+<p class="forklaring">Se etter om det faktisk skjedde, og skriv meldingen ut fra svaret.</p>
+</div>
+
+<div class="sporsmal">
+<p>Oppgaven virker når du starter skriptet selv, men ikke klokka sju. Hva sjekker du først?</p>
+<ul>
+<li data-rett><code>LastTaskResult</code>, om stien er hel, og om du var logget inn</li>
+<li>Om PC-en har nok minne</li>
+<li>Om skriptet er for langt</li>
+<li>Om klokka går på vintertid</li>
+</ul>
+<p class="forklaring">En planlagt oppgave starter i en annen mappe, og kanskje som en annen bruker.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nettverkskommandoer og feilsøking – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Når nettet svikter, er kommandolinja det raskeste verktøyet. Her øver du på ekte feil i en liksom-terminal.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/kommandoer">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Nettverkskommandoer og feilsøking</h1>
+<p class="ingress">Når nettet svikter, er kommandolinja det raskeste verktøyet. Her øver du på ekte feil i en liksom-terminal.</p>
+
+<h2>De viktigste kommandoene</h2>
+
+<table>
+<thead><tr><th>Kommando</th><th>Svarer på</th></tr></thead>
+<tbody>
+<tr><td><code>ipconfig /all</code></td><td>Hvilke adresser har maskinen?</td></tr>
+<tr><td><code>ipconfig /release</code> og <code>/renew</code></td><td>Kan den få ny adresse fra DHCP?</td></tr>
+<tr><td><code>ipconfig /flushdns</code></td><td>Tømmer gamle DNS-svar</td></tr>
+<tr><td><code>ping adresse</code></td><td>Får jeg svar? Hvor lang tid tar det?</td></tr>
+<tr><td><code>tracert adresse</code></td><td>Hvor på veien stopper det?</td></tr>
+<tr><td><code>nslookup navn</code></td><td>Virker navneoppslag?</td></tr>
+<tr><td><code>arp -a</code></td><td>Hvilke naboer har maskinen snakket med?</td></tr>
+<tr><td><code>netstat -ano</code></td><td>Hvilke porter er i bruk?</td></tr>
+<tr><td><code>Test-NetConnection server -Port 443</code></td><td>Er denne porten åpen? (PowerShell)</td></tr>
+</tbody>
+</table>
+
+<h2>Fast rekkefølge</h2>
+
+<ol>
+<li>Er kabelen i, og lyser det i porten?</li>
+<li>Har maskinen fått en gyldig adresse? <code>ipconfig</code></li>
+<li>Når jeg gatewayen? <code>ping</code> til ruteren</li>
+<li>Når jeg internett? <code>ping 1.1.1.1</code></li>
+<li>Virker navn? <code>nslookup nrk.no</code></li>
+<li>Er det bare denne ene tjenesten? Test porten.</li>
+</ol>
+
+<p>Stopp der det svikter. Feilen ligger mellom det siste som virket, og det første som ikke gjorde det.</p>
+
+<div class="tips"><p><strong>Manglende svar på ping betyr ikke alltid feil</strong> Mange brannmurer blokkerer ping. Windows gjør det ofte som standard. Bruk <code>Test-NetConnection</code> mot en port du vet skal være åpen.</p></div>
+
+<h2>Sak 1: «Nettet er borte!»</h2>
+
+<p>Skriv kommandoer og finn feilen. Skriv <code>hjelp</code> for å se hva du kan bruke.</p>
+
+<!-- Øvingsterminal: linjer med > er kommandoer, og svaret står under -->
+<div class="terminal">
+<script type="text/plain" class="svar">
+> ipconfig
+Ethernet-kort Ethernet:
+   IPv4-adresse  . . . . . : 169.254.83.12
+   Nettverksmaske  . . . . : 255.255.0.0
+   Standard gateway  . . . :
+> ping 192.168.20.1
+PING: overføring mislyktes. Generell feil.
+> ping 1.1.1.1
+PING: overføring mislyktes. Generell feil.
+> nslookup nrk.no
+DNS-forespørselen ble tidsavbrutt.
+> ipconfig /renew
+Det oppstod en feil under fornying av grensesnittet Ethernet:
+kan ikke kontakte DHCP-serveren. Forespørselen er tidsavbrutt.
+</script>
+</div>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er galt i sak 1?</p>
+<ul>
+<li data-rett>Maskinen får ikke kontakt med DHCP-tjeneren</li>
+<li>DNS-tjeneren er nede</li>
+<li>Internettleverandøren har feil</li>
+<li>Nettleseren må oppdateres</li>
+</ul>
+<p class="forklaring">Adressen <code>169.254</code> har maskinen laget selv. Sjekk kabel, port i switchen, riktig VLAN og DHCP-tjeneren.</p>
+</div>
+
+<h2>Sak 2: «Teams virker, men ingen nettsider åpnes»</h2>
+
+<div class="terminal">
+<script type="text/plain" class="svar">
+> ipconfig
+Ethernet-kort Ethernet:
+   IPv4-adresse  . . . . . : 192.168.20.45
+   Nettverksmaske  . . . . : 255.255.255.0
+   Standard gateway  . . . : 192.168.20.1
+> ipconfig /all
+Ethernet-kort Ethernet:
+   Fysisk adresse  . . . . : 3C-52-82-1A-9F-04
+   DHCP aktivert . . . . . : Ja
+   IPv4-adresse  . . . . . : 192.168.20.45
+   Nettverksmaske  . . . . : 255.255.255.0
+   Standard gateway  . . . : 192.168.20.1
+   DHCP-server . . . . . . : 192.168.20.1
+   DNS-servere . . . . . . : 192.168.20.99
+> ping 192.168.20.1
+Svar fra 192.168.20.1: byte=32 tid=1ms TTL=64
+> ping 1.1.1.1
+Svar fra 1.1.1.1: byte=32 tid=8ms TTL=57
+> ping 192.168.20.99
+Svar fra 192.168.20.45: Målverten kan ikke nås.
+> nslookup nrk.no
+DNS-forespørselen ble tidsavbrutt.
+   Server:  UnKnown
+   Address: 192.168.20.99
+</script>
+</div>
+
+<div class="sporsmal">
+<p>Hva er galt i sak 2?</p>
+<ul>
+<li data-rett>DNS-tjeneren maskinen er satt til å bruke, svarer ikke</li>
+<li>Gatewayen er feil</li>
+<li>Subnettmasken er feil</li>
+<li>Kabelen er ødelagt</li>
+</ul>
+<p class="forklaring">Du når internett med tall, men ikke med navn. Programmer som allerede er tilkoblet, kan virke en stund til.</p>
+</div>
+
+<h2>Sak 3: «Jeg når alt unntatt nettet utenfor skolen»</h2>
+
+<div class="terminal">
+<script type="text/plain" class="svar">
+> ipconfig
+Ethernet-kort Ethernet:
+   IPv4-adresse  . . . . . : 192.168.20.60
+   Nettverksmaske  . . . . : 255.255.255.0
+   Standard gateway  . . . : 192.168.20.10
+> ipconfig /all
+Ethernet-kort Ethernet:
+   DHCP aktivert . . . . . : Nei
+   IPv4-adresse  . . . . . : 192.168.20.60
+   Nettverksmaske  . . . . : 255.255.255.0
+   Standard gateway  . . . : 192.168.20.10
+   DNS-servere . . . . . . : 192.168.20.5
+> ping 192.168.20.5
+Svar fra 192.168.20.5: byte=32 tid=1ms TTL=128
+> ping 192.168.20.1
+Svar fra 192.168.20.1: byte=32 tid=1ms TTL=64
+> ping 192.168.20.10
+Svar fra 192.168.20.60: Målverten kan ikke nås.
+> ping 1.1.1.1
+Forespørsel avbrutt.
+> arp -a
+Internett-adresse     Fysisk adresse        Type
+192.168.20.1          b4-fb-e4-11-20-01     dynamisk   (ruter)
+192.168.20.5          00-15-5d-0a-14-05     dynamisk   (DC01)
+</script>
+</div>
+
+<div class="sporsmal">
+<p>Hva er galt i sak 3?</p>
+<ul>
+<li data-rett>Standard gateway er satt til feil adresse</li>
+<li>DNS-tjeneren er nede</li>
+<li>Maskinen mangler IP-adresse</li>
+<li>Switchen er ødelagt</li>
+</ul>
+<p class="forklaring">Ruteren svarer på <code>.1</code>, men maskinen er satt opp manuelt med <code>.10</code>. Rett adressen, eller slå på DHCP.</p>
+</div>
+
+<p>Vil du se selve pakkene? Gå til <a href="lab-trafikk.html">Lab: Se trafikken</a>.</p>
+
+<h2>Skriv en feilrapport</h2>
+
+<table>
+<thead><tr><th>Punkt</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Symptom</td><td>Bruker får ikke åpnet nettsider</td></tr>
+<tr><td>Hvem og når</td><td>Én PC på rom 214, siden kl. 09.10</td></tr>
+<tr><td>Undersøkt</td><td>Gateway OK, 1.1.1.1 OK, <code>nslookup</code> feiler</td></tr>
+<tr><td>Årsak</td><td>Feil DNS-tjener satt manuelt</td></tr>
+<tr><td>Løsning</td><td>Satt til automatisk, testet OK kl. 09.35</td></tr>
+</tbody>
+</table>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

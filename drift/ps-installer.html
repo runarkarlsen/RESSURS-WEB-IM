@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer uten å klikke – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Førti lærere skal ha samme program. Ingen skal klikke «Neste» 15 ganger, og du skal kunne bevise at det gikk bra.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/ps-installer">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Installer uten å klikke</h1>
+<p class="ingress">Førti lærere skal ha samme program. Ingen skal klikke «Neste» 15 ganger, og du skal kunne bevise at det gikk bra.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, og test hos hverandre</dd></div>
+<div><dt>Les først</dt><dd><a href="skript.html">Fra kommando til skript</a></dd></div>
+<div><dt>Trenger</dt><dd>En virtuell Windows 11-maskin med internett, og et kontrollpunkt</dd></div>
+<div><dt>Lever</dt><dd>Skriptet (.ps1), loggfila og et notat om sikkerhet</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Installer_uten_aa_klikke.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Du skal installere <strong>Microsoft PowerToys</strong>, en gratis pakke med smarte verktøy. Bruk en virtuell maskin, ikke skole-PC-en.</p>
+
+<h2>Steg 1: For hånd</h2>
+
+<p><code>winget</code> er pakkebehandleren i Windows. Den vet hvor programmene ligger, og sjekker at fila er den riktige.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Let etter programmet. Kolonnen ID er den vi trenger
+winget search powertoys
+# Se hvem som står bak, og hvor fila hentes fra
+winget show --id Microsoft.PowerToys --exact
+# Er det installert? --exact krever at ID-en er helt lik
+winget list --id Microsoft.PowerToys --exact
+# Tallet er 0 når programmet ble funnet, og noe annet når det mangler
+$LASTEXITCODE
+</script>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Hvem er utgiveren?</td><td></td></tr>
+<tr><td>Hvilken adresse lastes fila ned fra?</td><td></td></tr>
+<tr><td>Hva var <code>$LASTEXITCODE</code> når programmet manglet?</td><td></td></tr>
+<tr><td>Finn én <strong>annen</strong> måte å se om et program er installert på</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Skriptet som løy</h2>
+
+<p>Dette skriptet sier alltid at alt gikk bra. Ikke kjør det. Les det, og finn minst tre feil.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# OBS: Dette skriptet har feil med vilje
+if (-not (Get-Command "powertoys" -ErrorAction SilentlyContinue)) {
+    Write-Host "PowerToys er ikke installert. Starter ..."
+    winget install --id Microsoft.PowerToys --silent
+    Write-Host "PowerToys installert!"
+} else {
+    Write-Host "PowerToys er allerede installert."
+}
+</script>
+
+<table>
+<thead><tr><th>Linje</th><th>Hva er feil?</th><th>Hva kan skje på 40 PC-er?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p><strong>Hint:</strong> Skriv <code>Get-Command notepad</code> og <code>Get-Command powertoys</code> på en maskin der begge er installert. Hva leter kommandoen egentlig etter? Og hva skjer hvis nettet er borte?</p>
+
+<h2>Steg 3: Lag det riktig</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Sjekker på en måte som virker, om programmet finnes</li>
+<li>Installerer uten vinduer og spørsmål</li>
+<li>Sjekker <strong>etterpå</strong> om det faktisk ble installert</li>
+<li>Logger tid, maskin, hva som ble gjort, og resultatet</li>
+<li>Resultatet er alltid ett av tre: installert, allerede installert eller feilet</li>
+<li>Programmets ID ligger i en variabel, så du kan bytte til <code>7zip.7zip</code></li>
+</ul>
+
+<p>Disse valgene til <code>winget install</code> er nyttige. Slå dem opp:</p>
+
+<table>
+<thead><tr><th>Valg</th><th>Hva gjør det?</th></tr></thead>
+<tbody>
+<tr><td><code>--silent</code></td><td></td></tr>
+<tr><td><code>--source winget</code></td><td></td></tr>
+<tr><td><code>--accept-package-agreements</code></td><td></td></tr>
+<tr><td><code>--scope machine</code></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 4: Test tre utfall</h2>
+
+<table>
+<thead><tr><th>Test</th><th>Slik får du det til</th><th>Hva sto i loggen?</th></tr></thead>
+<tbody>
+<tr><td>Installert</td><td>Ren maskin fra kontrollpunktet</td><td></td></tr>
+<tr><td>Allerede installert</td><td>Kjør en gang til</td><td></td></tr>
+<tr><td>Feilet</td><td>Koble fra nettet, eller skriv feil ID</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Får du ikke fram alle tre, er du ikke ferdig.</p>
+
+<h2>Steg 5: Tenk som en angriper</h2>
+
+<p>Skriptet ditt skal kjøre med høye rettigheter på 40 maskiner. Svar kort:</p>
+
+<ol>
+<li>Hvorfor er <code>winget</code> tryggere enn å laste ned fra første treff i et søk?</li>
+<li>Hva kan en angriper gjøre hvis hen får endre <strong>én linje</strong> i skriptet ditt?</li>
+<li>Hvem bør kunne skrive i mappa der det ligger?</li>
+<li><code>--accept-package-agreements</code> sier ja til vilkårene. På vegne av hvem? Hvem bør ha lest dem først?</li>
+</ol>
+
+<div class="tips"><p><strong>Slik gjøres det i virkeligheten</strong> Store virksomheter bruker verktøy som Intune, som sender ut programmer og viser hvem som mangler dem. Tanken er den samme som i skriptet ditt: sjekk, installer, sjekk igjen, og si fra.</p></div>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Skriptet</td><td>Installerer med noe hjelp</td><td>Installerer stille, og logger</td><td>Kontrollerer resultatet, og virker for andre programmer</td></tr>
+<tr><td>Feilsøking</td><td>Finner én feil i eksempelet</td><td>Finner tre</td><td>Forklarer hvordan feilene ville sett ut for brukeren</td></tr>
+<tr><td>Sikkerhet</td><td>«Bruk offisiell kilde»</td><td>Forklarer rettigheter og logg</td><td>Tenker på hvem som kan endre skriptet</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Loggen viser «installert» på 38 av 40 PC-er. De to siste finnes ikke i loggen. Hva betyr det?</p>
+<ul>
+<li data-rett>Skriptet har kanskje aldri kjørt der</li>
+<li>Programmet er installert der også</li>
+<li>Loggen er full</li>
+<li>De to trenger det ikke</li>
+</ul>
+<p class="forklaring">Ingen beskjed er også et funn. Sammenlign alltid med lista over maskiner som <strong>skulle</strong> ha svart.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

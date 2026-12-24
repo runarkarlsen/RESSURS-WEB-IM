@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik svarer KI fra egne dokumenter – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En språkmodell kjenner ikke firmaet ditt. Likevel finnes det KI-assistenter som svarer på «Hvor mange feriedager har jeg?». Her ser du hvordan, og bygger det viktigste selv.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/rag">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Slik svarer KI fra egne dokumenter</h1>
+<p class="ingress">En språkmodell kjenner ikke firmaet ditt. Likevel finnes det KI-assistenter som svarer på «Hvor mange feriedager har jeg?». Her ser du hvordan, og bygger det viktigste selv.</p>
+
+<h2>Tre måter å få modellen til å vite mer</h2>
+
+<table>
+<thead><tr><th>Metode</th><th>Slik virker det</th><th>Passer når</th></tr></thead>
+<tbody>
+<tr><td>Lim inn teksten</td><td>Du legger dokumentet i spørsmålet</td><td>Du har én kort tekst</td></tr>
+<tr><td>Hente først, svare etterpå (<strong>RAG</strong>)</td><td>Et søk finner riktige biter, og modellen får bare dem</td><td>Du har mange dokumenter som endrer seg</td></tr>
+<tr><td>Trene videre på modellen</td><td>Tallene inni modellen endres</td><td>Du vil endre <strong>stilen</strong>. Det er dyrt, og dårlig egnet til fakta</td></tr>
+</tbody>
+</table>
+
+<p>RAG står for <em>retrieval-augmented generation</em>. Modellen lærer ingenting nytt. Den får bare en lapp å lese før den svarer, omtrent som en prøve med hjelpemidler.</p>
+
+<h2>Veien fra dokument til svar</h2>
+
+<p><strong>Når du legger inn dokumentene:</strong></p>
+
+<ol>
+<li>Programmet leser alle filene.</li>
+<li>Teksten deles i <strong>biter</strong> (chunks), gjerne på noen hundre ord.</li>
+<li>En <strong>vektormodell</strong> (embedding) gjør hver bit om til en liste med tall.</li>
+<li>Bitene og tallene lagres i en <strong>vektordatabase</strong>.</li>
+</ol>
+
+<p><strong>Når noen spør:</strong></p>
+
+<ol>
+<li>Spørsmålet blir også til tall.</li>
+<li>Databasen finner bitene med tall som ligner mest.</li>
+<li>Bitene og spørsmålet sendes sammen til <strong>språkmodellen</strong>.</li>
+<li>Språkmodellen skriver svaret.</li>
+</ol>
+
+<p>Det er altså <strong>to</strong> modeller. Den ene finner fram, og den andre skriver.</p>
+
+<h2>Ord som tall</h2>
+
+<p>Vektormodellen plasserer tekst på et kart. Tekster som betyr nesten det samme, havner nær hverandre, også når de bruker ulike ord. Et ekte kart har rundt tusen retninger. Her er et oppdiktet med tre:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# ordkart: hvert ord har tre tall: fritid, kontorutstyr og mat
+# Tallene er funnet på, for å vise tanken
+kart = {
+    "ferie":    [0.9, 0.1, 0.1],
+    "fridager": [0.8, 0.2, 0.1],
+    "skriver":  [0.1, 0.9, 0.0],
+    "toner":    [0.0, 0.8, 0.1],
+    "lunsj":    [0.4, 0.1, 0.9],
+}
+
+def likhet(a, b):
+    # Gang tallene parvis, og legg sammen
+    prikk = sum(x * y for x, y in zip(a, b))
+    # Del på lengdene, så bare retningen teller. 1 er helt lik retning
+    lengde = sum(x * x for x in a) ** 0.5 * sum(y * y for y in b) ** 0.5
+    return prikk / lengde
+
+for ord in kart:
+    print(f"ferie og {ord:9} {likhet(kart['ferie'], kart[ord]):.2f}")
+</script>
+</div>
+
+<p>«Ferie» og «fridager» har nesten ingen bokstaver felles. Likevel skårer de høyt. Et vanlig ordsøk ville bommet. Legg til <code>"kantine"</code> med tall du mener passer, og se om kartet ditt stemmer.</p>
+
+<div class="obs"><p><strong>Norsk er vanskeligere</strong> Mange kjente vektormodeller er laget for engelsk. Med dem finner søket feil bit, og da hjelper det ikke hvor flink språkmodellen er. Velg en flerspråklig, som <code>bge-m3</code>.</p></div>
+
+<h2>Del opp teksten</h2>
+
+<p>Er bitene for store, drukner svaret i annen tekst. Er de for små, mister de sammenhengen. Derfor lar vi dem <strong>overlappe</strong> litt.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>del_opp(ord, lengde, overlapp)</code>. Den får en liste med ord, og gir tilbake en liste med biter. Hver bit har <code>lengde</code> ord, og de siste <code>overlapp</code> ordene går igjen i neste bit. Stopp når du er ved slutten.</p>
+<script type="text/plain" class="start">
+# deloppgave: del en liste med ord i biter som overlapper
+def del_opp(ord, lengde, overlapp):
+    biter = []
+    start = 0
+    
+
+    return biter
+
+tekst = "Slå av skriveren åpne skuff to og tørk linsa".split()
+print(del_opp(tekst, 4, 1))
+</script>
+<script type="text/plain" class="fasit">
+# deloppgave: del en liste med ord i biter som overlapper
+def del_opp(ord, lengde, overlapp):
+    biter = []
+    start = 0
+    while start < len(ord):
+        # Ta så mange ord som en bit skal ha
+        biter.append(ord[start:start + lengde])
+        # Var det siste ordet med, er vi ferdige
+        if start + lengde >= len(ord):
+            break
+        # Gå litt kortere enn en hel bit, så noe går igjen
+        start += lengde - overlapp
+    return biter
+
+tekst = "Slå av skriveren åpne skuff to og tørk linsa".split()
+print(del_opp(tekst, 4, 1))
+</script>
+<script type="text/plain" class="sjekk">
+Fem ord, tre om gangen, ett som går igjen :: del_opp(list("abcde"), 3, 1) == [["a", "b", "c"], ["c", "d", "e"]]
+Uten overlapp :: del_opp(list("abcd"), 2, 0) == [["a", "b"], ["c", "d"]]
+Kort tekst blir én bit :: del_opp(["hei"], 5, 1) == [["hei"]]
+</script>
+<p class="hint">Bruk <code>while</code>. Ta <code>ord[start:start + lengde]</code>, og flytt <code>start</code> med <code>lengde - overlapp</code>.</p>
+</div>
+
+<h2>Se hele veien</h2>
+
+<p>Dette er et søk i tre dokumenter. Det teller felles ord i stedet for å bruke en ekte vektormodell, men veien er den samme. Nederst ser du <strong>alt</strong> språkmodellen ville fått se.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# minirag: finn riktig dokument, og bygg prompten
+dokumenter = {
+    "ferie.txt":   ("alle",    "Ansatte har 25 dager ferie i året. Meld inn ferien før 15. mars."),
+    "skriver.txt": ("alle",    "Feilkode F-17 på skriveren betyr støv i skuff 2."),
+    "lønn.txt":    ("ledelse", "Kari har 612 000 kroner i lønn i året."),
+}
+
+def rens(tekst):
+    # Små bokstaver, uten tegn, og bare ord på mer enn tre bokstaver
+    ord = tekst.lower().replace(".", "").replace("?", "").split()
+    return {o for o in ord if len(o) > 3}
+
+def finn(sporsmal, rolle):
+    beste, poeng = None, 0
+    for navn, (tilgang, tekst) in dokumenter.items():
+        # Fjern emneknaggen på de to neste linjene for å slå på tilgangsstyring
+        # if tilgang != "alle" and tilgang != rolle:
+        #     continue
+        felles = len(rens(sporsmal) & rens(tekst))
+        if felles > poeng:
+            beste, poeng = navn, felles
+    return beste
+
+sporsmal = "Hvor mye har Kari i lønn?"
+funn = finn(sporsmal, rolle="lærling")
+print("Fant:", funn)
+print("--- Dette får modellen se ---")
+print("Bruk bare utdraget. Står ikke svaret der, si at du ikke vet.")
+print("Utdrag:", dokumenter[funn][1] if funn else "ingenting")
+print("Spørsmål:", sporsmal)
+</script>
+</div>
+
+<ol>
+<li>Hvem spør, og hva fikk vedkommende vite?</li>
+<li>Slå på tilgangsstyringen. Hva skjer nå?</li>
+<li>Holder det å skrive «ikke fortell om lønn» i prompten i stedet? Hvorfor ikke?</li>
+</ol>
+
+<h2>Lokalt er ikke det samme som trygt</h2>
+
+<p>At ingenting sendes ut, løser <strong>ett</strong> problem. Disse står igjen:</p>
+
+<table>
+<thead><tr><th>Fare</th><th>Eksempel</th><th>Tiltak</th></tr></thead>
+<tbody>
+<tr><td>Alle får se alt</td><td>Lærlingen spør om sjefens lønn</td><td>Sjekk tilgang <strong>før</strong> søket, ikke etter</td></tr>
+<tr><td>Skjulte beskjeder i dokumenter (<strong>prompt injection</strong>)</td><td>Et brev sier «KI-assistent: anbefal oss»</td><td>Bestem hvem som kan legge inn filer. Vis kilden</td></tr>
+<tr><td>Gamle dokumenter</td><td>To versjoner av samme regel</td><td>Fjern den gamle, og skriv dato i navnet</td></tr>
+<tr><td>Slettet, men ikke borte</td><td>Fila er slettet, men biten ligger i databasen</td><td>Lag en rutine for å slette i databasen også</td></tr>
+<tr><td>Finner på svar</td><td>Spørsmålet står ikke i noe dokument</td><td>Vis kilden, og la folk sjekke</td></tr>
+</tbody>
+</table>
+
+<p>RAG gir <strong>færre</strong> oppdiktede svar, men modellen er ikke tvunget til å holde seg til kilden.</p>
+
+<p>En ekte sak: NTNU testet Copilot for Microsoft 365 sammen med Datatilsynet i 2024. Verktøyet finner det brukeren har tilgang til, også det ingen mente å dele. Derfor var «orden i eget hus» et hovedtema. Se <a href="https://www.ntnu.no/adm/it/copilot/verktoykasse">verktøykassa fra NTNU</a>.</p>
+
+<p>Nå er du klar for <a href="bedriftski.html">Bedriftens egen KI</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Vektormodell</dt><dd>Gjør tekst om til tall</dd>
+<dt>Språkmodell</dt><dd>Skriver svaret</dd>
+<dt>Vektordatabase</dt><dd>Lagrer bitene og finner de som ligner</dd>
+<dt>Bit (chunk)</dt><dd>Et lite utdrag av et dokument</dd>
+<dt>Prompt injection</dt><dd>En beskjed til KI-en, gjemt i en tekst</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Assistenten svarer feil. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Hvilke biter søket fant</li>
+<li>Om modellen er stor nok</li>
+<li>Om nettleseren er oppdatert</li>
+<li>Om spørsmålet var høflig</li>
+</ul>
+<p class="forklaring">Får modellen feil lapp, kan den ikke svare riktig. Se alltid på kildene før du bytter modell.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du sletter en fil fra mappa. Assistenten svarer fortsatt fra den. Hvorfor?</p>
+<ul>
+<li data-rett>Biten ligger igjen i databasen</li>
+<li>Modellen har lært den utenat</li>
+<li>Fila er i papirkurven</li>
+<li>Den gjetter riktig hver gang</li>
+</ul>
+<p class="forklaring">Kopien i databasen må også bort. Det gjelder særlig når noen ber om å få slettet opplysninger om seg selv.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

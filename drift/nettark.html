@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nettverk på ett ark – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Et godt juksark får plass på én side, og du husker det fordi du laget det selv. Men først må du finne feilene i et ark som ser helt riktig ut.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/nettark">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Nettverk på ett ark</h1>
+<p class="ingress">Et godt juksark får plass på én side, og du husker det fordi du laget det selv. Men først må du finne feilene i et ark som ser helt riktig ut.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>2 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="osi.html">OSI-modellen</a>, <a href="../teknologi/nettverk.html">Datanettverk</a></dd></div>
+<div><dt>Lever</dt><dd>Rettelsene, og ditt eget ark på én A4-side</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Nettverk_paa_ett_ark.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Størrelsen på nettet</h2>
+
+<table>
+<thead><tr><th>Navn</th><th>Rekkevidde</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td><strong>PAN</strong></td><td>Rundt én person</td><td>Klokke og ørepropper koblet til mobilen</td></tr>
+<tr><td><strong>LAN</strong></td><td>Et hjem, en etasje eller en skole</td><td>Digilaben</td></tr>
+<tr><td><strong>MAN</strong></td><td>En by eller en campus</td><td>Fiberen mellom skolene i en kommune</td></tr>
+<tr><td><strong>WAN</strong></td><td>Land og verdensdeler</td><td>Internett er det største</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 1: Finn feilene</h2>
+
+<p>Noah har laget et juksark til prøven. Det er <strong>sju feil</strong> i det. Skriv av linja, og rett den.</p>
+
+<table>
+<thead><tr><th>Nr.</th><th>Det Noah skrev</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>IPv4 har 32 bits, og gir omtrent 4,3 milliarder adresser</td></tr>
+<tr><td>2</td><td>IPv6 har 64 bits</td></tr>
+<tr><td>3</td><td>MAC-adressen er brent inn, så den kan aldri endres</td></tr>
+<tr><td>4</td><td>DNS gjør navn om til IP-adresser</td></tr>
+<tr><td>5</td><td>DHCP finner MAC-adressen til en IP-adresse</td></tr>
+<tr><td>6</td><td>En switch kobler sammen ulike nett</td></tr>
+<tr><td>7</td><td>En ruter sender pakker mellom nett</td></tr>
+<tr><td>8</td><td>TCP sjekker at alt kommer fram. UDP gjør ikke det</td></tr>
+<tr><td>9</td><td>Med en VPN er du helt anonym</td></tr>
+<tr><td>10</td><td>En hub sender alt til alle portene</td></tr>
+<tr><td>11</td><td>OSI har sju lag, og lag 1 er programmene</td></tr>
+<tr><td>12</td><td>NAT lar mange private adresser dele én offentlig</td></tr>
+<tr><td>13</td><td>HTTPS bruker vanligvis port 80</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>Nr.</th><th>Rettelsen</th><th>Hvordan kan dere vise det?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Fant dere bare fem? Slå opp linjene dere er <strong>mest</strong> sikre på.</p>
+
+<h3>Om å bytte MAC-adresse</h3>
+
+<p>Mange mobiler lager en tilfeldig MAC-adresse for hvert trådløse nett, så butikker ikke kan følge deg fra sted til sted. Det er lovlig og lurt.</p>
+
+<p>Å låne adressen til en <strong>annen</strong> for å slippe inn på et nett, kalles <strong>MAC-spoofing</strong>, og er å gi seg ut for å være en annen. Derfor er en liste over godkjente MAC-adresser en dårlig lås. Den stopper bare dem som ikke prøver.</p>
+
+<h2>Steg 2: Test på din egen maskin</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Adressen din, masken, ruteren og DNS
+ipconfig /all
+# Hvilke MAC-adresser har PC-en din snakket med i samme nett?
+arp -a
+</script>
+
+<p>Finn MAC-adressen til ruteren. Hvorfor finner du <strong>ikke</strong> MAC-adressen til en nettavis på samme måte?</p>
+
+<h2>Steg 3: Lag ditt eget ark</h2>
+
+<p>Én A4-side. Tegn mer enn du skriver.</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>En tegning av veien fra PC-en din til internett</li>
+<li>OSI-lagene, med ett eksempel på hvert</li>
+<li>Fem begreper forklart med <strong>egne</strong> ord</li>
+<li>Fem porter du trenger</li>
+<li>Tre kommandoer, og når du bruker dem</li>
+<li>Én ting du pleier å blande, og et triks for å huske den</li>
+</ul>
+
+<p>Bytt med et annet par. De skal finne én feil, eller én ting de ikke forstår.</p>
+
+<div class="tips"><p><strong>Hvorfor for hånd?</strong> Du kan ikke skrive av alt for hånd. Da må du velge, og valgene er det du lærer av.</p></div>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Feilene</td><td>Fant tre</td><td>Fant alle</td><td>Kan vise hver av dem på en PC eller i labben</td></tr>
+<tr><td>Arket</td><td>Mye avskrift</td><td>Egne ord og tegning</td><td>En annen kan lære av det</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva gjør ARP?</p>
+<ul>
+<li data-rett>Finner MAC-adressen som hører til en IP-adresse i samme nett</li>
+<li>Deler ut IP-adresser</li>
+<li>Gjør navn om til IP-adresser</li>
+<li>Krypterer trafikken</li>
+</ul>
+<p class="forklaring">PC-en roper «Hvem har denne adressen?», og den som har den, svarer.</p>
+</div>
+
+<div class="sporsmal">
+<p>Klokka di er koblet til mobilen med Bluetooth. Hva slags nett er det?</p>
+<ul>
+<li data-rett>PAN</li>
+<li>LAN</li>
+<li>MAN</li>
+<li>WAN</li>
+</ul>
+<p class="forklaring">P-en står for personlig.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

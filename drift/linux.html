@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux i terminalen – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="De fleste nettsteder og skytjenester kjører på Linux. Med ti kommandoer kommer du langt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/linux">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Linux i terminalen</h1>
+<p class="ingress">De fleste nettsteder og skytjenester kjører på Linux. Med ti kommandoer kommer du langt.</p>
+
+<h2>Finn fram i filene</h2>
+
+<p>Linux har ikke <code>C:</code>. Alt begynner i <strong>rota</strong>, som skrives <code>/</code>.</p>
+
+<table>
+<thead><tr><th>Mappe</th><th>Inneholder</th></tr></thead>
+<tbody>
+<tr><td><code>/home</code></td><td>Mappene til brukerne</td></tr>
+<tr><td><code>/etc</code></td><td>Innstillinger, som tekstfiler</td></tr>
+<tr><td><code>/var/log</code></td><td>Logger</td></tr>
+<tr><td><code>/var/www</code></td><td>Ofte nettsidene på en webserver</td></tr>
+<tr><td><code>/usr/bin</code></td><td>Programmer</td></tr>
+<tr><td><code>/tmp</code></td><td>Midlertidige filer</td></tr>
+</tbody>
+</table>
+
+<p>Store og små bokstaver er <strong>forskjellige</strong>. <code>Logg.txt</code> og <code>logg.txt</code> er to filer.</p>
+
+<h2>Kommandoene</h2>
+
+<table>
+<thead><tr><th>Kommando</th><th>Gjør</th><th>Ligner på i PowerShell</th></tr></thead>
+<tbody>
+<tr><td><code>pwd</code></td><td>Viser hvilken mappe du står i</td><td><code>Get-Location</code></td></tr>
+<tr><td><code>ls -l</code></td><td>Viser hva som ligger i mappa, med detaljer</td><td><code>Get-ChildItem</code></td></tr>
+<tr><td><code>cd mappe</code></td><td>Går inn i en mappe. <code>cd ..</code> går ett steg opp</td><td><code>Set-Location</code></td></tr>
+<tr><td><code>cat fil</code></td><td>Skriver ut innholdet i en fil</td><td><code>Get-Content</code></td></tr>
+<tr><td><code>tail -n 20 fil</code></td><td>Viser de siste 20 linjene. Bra til logger</td><td><code>Get-Content -Tail 20</code></td></tr>
+<tr><td><code>grep ord fil</code></td><td>Viser bare linjer med ordet</td><td><code>Select-String</code></td></tr>
+<tr><td><code>cp</code> og <code>mv</code></td><td>Kopierer, og flytter eller gir nytt navn</td><td><code>Copy-Item</code>, <code>Move-Item</code></td></tr>
+<tr><td><code>rm fil</code></td><td>Sletter for godt. Ingen papirkurv</td><td><code>Remove-Item</code></td></tr>
+<tr><td><code>ps aux</code></td><td>Viser det som kjører</td><td><code>Get-Process</code></td></tr>
+<tr><td><code>ip a</code></td><td>Viser nettverkskort og adresser</td><td><code>Get-NetIPAddress</code></td></tr>
+<tr><td><code>sudo</code> foran</td><td>Kjører kommandoen som administrator</td><td>Kjør som administrator</td></tr>
+<tr><td><code>man ls</code></td><td>Viser bruksanvisningen</td><td><code>Get-Help</code></td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Tenk før du skriver rm</strong> <code>rm -r</code> sletter en mappe med alt i, uten å spørre. Kjør <code>ls</code> på det samme først, så du ser hva som forsvinner. Kopier aldri en kommando med <code>sudo</code> fra nettet uten å forstå den.</p></div>
+
+<h2>Hvem har lov til hva?</h2>
+
+<p><code>ls -l</code> viser rettighetene først på linja:</p>
+
+<table>
+<thead><tr><th>Eksempel</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>-rw-r--r--</code></td><td>Eieren kan lese og skrive. Alle andre kan bare lese</td></tr>
+<tr><td><code>drwxr-x---</code></td><td>En mappe (<code>d</code>). Eieren kan alt, gruppa kan lese og gå inn, andre slipper ikke til</td></tr>
+</tbody>
+</table>
+
+<p><strong>r</strong> er les, <strong>w</strong> er skriv og <strong>x</strong> er kjør. De kommer i tre grupper: eier, gruppe og alle andre.</p>
+
+<h2>Sak: «Nettsiden er nede!»</h2>
+
+<p>Fjordtech har en webserver med Linux. Finn feilen. Skriv <code>hjelp</code> for å se hva du kan bruke.</p>
+
+<!-- Øvingsterminal: linjer med > er kommandoer, og svaret står under -->
+<div class="terminal" data-ledetekst="elev@web01:~$">
+<script type="text/plain" class="svar">
+> systemctl status apache2
+apache2.service - The Apache HTTP Server
+     Active: failed (Result: exit-code)
+> tail -n 3 /var/log/apache2/error.log
+[error] could not write to log file
+[error] No space left on device
+[notice] shutting down
+> df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        40G   40G     0 100% /
+/dev/sdb1       200G   21G  179G  11% /data
+> du -sh /var/log /var/www /home
+31G   /var/log
+1.2G  /var/www
+3.4G  /home
+> ls -lh /var/log
+-rw-r--r-- 1 root root  30G  gammel-debug.log
+-rw-r--r-- 1 root root 412M  syslog
+</script>
+</div>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor stoppet webserveren?</p>
+<ul>
+<li data-rett>Disken er full, så den fikk ikke skrevet til loggen</li>
+<li>Nettverkskabelen er løs</li>
+<li>Noen har slettet nettsiden</li>
+<li>Passordet er feil</li>
+</ul>
+<p class="forklaring"><code>df -h</code> viser 100 prosent brukt på disken der systemet ligger.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er det beste neste steget?</p>
+<ul>
+<li data-rett>Finne ut hva <code>gammel-debug.log</code> er, flytte den til <code>/data</code>, og starte tjenesten</li>
+<li>Slette hele <code>/var/log</code> med en gang</li>
+<li>Installere Linux på nytt</li>
+<li>Kjøpe ny server</li>
+</ul>
+<p class="forklaring">Spør før du sletter en logg. Den kan være viktig. Etterpå må du finne ut hvorfor den ble så stor.</p>
+</div>
+
+<h2>Kartlegg et nettverk</h2>
+
+<p><strong>Nmap</strong> viser hvilke maskiner som svarer, og hvilke porter som er åpne. Driftere bruker det til å finne utstyr de har glemt, og tjenester som ikke skulle vært åpne.</p>
+
+<div class="obs"><p><strong>Bare der du har fått lov</strong> Skann aldri skolens nett, naboens nett eller en maskin på internett. Bruk laben, og få det skriftlig på jobb. Å bryte seg inn i et datasystem er straffbart, og å skanne uten lov kan være brudd på reglene der du er.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>ls</dt><dd>Hva ligger i mappa?</dd>
+<dt>cat</dt><dd>Hva står i fila?</dd>
+<dt>grep</dt><dd>Hvilke linjer har dette ordet?</dd>
+<dt>pwd</dt><dd>Hvor er jeg?</dd>
+</dl>
+
+<div class="sporsmal">
+<p>Hva gjør <code>cat notat.txt</code>?</p>
+<ul>
+<li data-rett>Skriver ut innholdet i fila på skjermen</li>
+<li>Sorterer fila i en kategori</li>
+<li>Lager en katalog</li>
+<li>Sletter fila</li>
+</ul>
+<p class="forklaring">Navnet kommer av <em>concatenate</em>, å sette sammen. Med flere filer skriver den ut den ene etter den andre.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du får beskjeden «Permission denied». Hva gjør du først?</p>
+<ul>
+<li data-rett>Ser med <code>ls -l</code> hvem som eier fila, og hvem som har lov</li>
+<li>Skriver <code>sudo</code> foran og prøver igjen</li>
+<li>Gir alle rettigheter til alle</li>
+<li>Sletter fila</li>
+</ul>
+<p class="forklaring">Ofte er det en grunn til at du ikke har tilgang. Finn den før du bruker mer makt.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

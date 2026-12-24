@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Server og domene – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="I et domene styres brukere og maskiner fra ett sted. Her bygger du et lite domene i labben.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/domene">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Windows Server og domene</h1>
+<p class="ingress">I et domene styres brukere og maskiner fra ett sted. Her bygger du et lite domene i labben.</p>
+
+<h2>Active Directory</h2>
+
+<p><strong>Active Directory Domain Services (AD DS)</strong> er en katalog over alt i virksomheten: brukere, grupper, maskiner og skrivere. Serveren som har katalogen, heter <strong>domenekontroller (DC)</strong>.</p>
+
+<table>
+<thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead>
+<tbody>
+<tr><td>Domene</td><td>Området som styres samlet, for eksempel <code>lab.local</code></td></tr>
+<tr><td>OU (organisasjonsenhet)</td><td>Mappe i katalogen. Brukes til å ordne og til gruppepolicy</td></tr>
+<tr><td>Objekt</td><td>En bruker, gruppe eller maskin</td></tr>
+<tr><td>Skog (forest)</td><td>Ett eller flere domener som hører sammen</td></tr>
+</tbody>
+</table>
+
+<p>Når du logger inn på en skole-PC, spør PC-en domenekontrolleren om passordet er riktig, og hva du har lov til.</p>
+
+<h2>DNS er en del av domenet</h2>
+
+<p>Klientene finner domenekontrolleren gjennom DNS. Derfor skal klientene bruke <strong>domenekontrolleren som DNS-tjener</strong>, ikke 1.1.1.1. Dette er den vanligste årsaken til at en PC ikke får meldt seg inn i domenet.</p>
+
+<h2>Sett opp domenet med PowerShell</h2>
+
+<p>I <a href="lab-server.html">Lab 2</a> og <a href="lab-domene.html">Lab 3</a> gjør du dette med mus og menyer. Her er de samme stegene som kommandoer. Bruk én av måtene, ikke begge.</p>
+
+<p><strong>Steg 1: Fast adresse og navn på serveren</strong></p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Finn navnet på nettverkskortet. Bruk det i linjene under
+Get-NetAdapter
+# Fast IP-adresse. PrefixLength 24 er det samme som 255.255.255.0
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.1.10 -PrefixLength 24 -DefaultGateway 192.168.1.1
+# Serveren skal bruke seg selv som DNS
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.1.10
+# Gi maskinen et tydelig navn. Den starter på nytt
+Rename-Computer -NewName "DC1" -Restart
+</script>
+
+<p><strong>Steg 2: Gjør serveren til domenekontroller</strong></p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Installer rollen for Active Directory
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+# Lag et nytt domene. Serveren starter på nytt når den er ferdig
+Install-ADDSForest -DomainName "lab.local" -InstallDns
+</script>
+
+<p>Du må velge et passord for gjenoppretting (DSRM). Serveren starter på nytt.</p>
+
+<p><strong>Steg 3: DHCP</strong></p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Installer DHCP-rollen
+Install-WindowsFeature DHCP -IncludeManagementTools
+# Godkjenn serveren i domenet, ellers deler den ikke ut adresser
+Add-DhcpServerInDC -DnsName "dc1.lab.local" -IPAddress 192.168.1.10
+# Hvilke adresser klientene kan få
+Add-DhcpServerv4Scope -Name "Klienter" -StartRange 192.168.1.100 `
+    -EndRange 192.168.1.200 -SubnetMask 255.255.255.0
+# Hva klientene får i tillegg: gateway, DNS og domenenavn
+Set-DhcpServerv4OptionValue -Router 192.168.1.1 -DnsServer 192.168.1.10 -DnsDomain "lab.local"
+</script>
+
+<p>I et domene må DHCP-tjeneren godkjennes i AD. Det hindrer at noen setter opp en falsk.</p>
+
+<p><strong>Steg 4: Meld inn klienten</strong></p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Har klienten fått adresse fra DHCP, og riktig DNS?
+ipconfig /all
+# Finner den domenet?
+nslookup lab.local
+# Meld maskinen inn i domenet, og start på nytt
+Add-Computer -DomainName "lab.local" -Restart
+</script>
+
+<p>De to første kommandoene er kontroll: Klienten skal ha en adresse fra 100 til 200, og DNS skal være <code>192.168.1.10</code>.</p>
+
+<h2>Sjekkliste</h2>
+
+<ul>
+<li>Klienten får adresse fra DHCP</li>
+<li><code>nslookup lab.local</code> svarer <code>192.168.1.10</code></li>
+<li>Klienten vises under Computers i AD</li>
+<li>Du kan logge inn på klienten med en domenebruker</li>
+</ul>
+
+<div class="tips"><p><strong>Tiden må stemme</strong> Innlogging med Kerberos feiler hvis klokka på klienten og serveren er mer enn fem minutter fra hverandre.</p></div>
+
+<h2>Når domenet svikter</h2>
+
+<table>
+<thead><tr><th>Du ser</th><th>Vanlig årsak</th><th>Sjekk</th></tr></thead>
+<tbody>
+<tr><td>Klienten finner ikke domenet</td><td>Feil DNS-tjener</td><td><code>ipconfig /all</code> og <code>nslookup lab.local</code></td></tr>
+<tr><td>Riktig passord blir avvist</td><td>Klokka går feil</td><td><code>w32tm /query /status</code></td></tr>
+<tr><td>«Klareringsforholdet mellom denne arbeidsstasjonen og primærdomenet mislyktes»</td><td>Maskinen og domenet er ikke enige om maskinens eget passord. Vanlig etter at du går tilbake til et gammelt kontrollpunkt</td><td><code>Test-ComputerSecureChannel -Repair -Credential LAB\Administrator</code></td></tr>
+<tr><td>Gruppepolicy kommer ikke</td><td>DNS, eller feil OU</td><td><code>gpresult /r</code></td></tr>
+</tbody>
+</table>
+
+<h2>Pass på nøklene til riket</h2>
+
+<p>Den som tar domenekontrolleren, har tatt alt. Derfor:</p>
+
+<ul>
+<li><strong>To kontoer:</strong> én vanlig til e-post og nett, og én til administrasjon.</li>
+<li><strong>Egen maskin til administrasjon.</strong> Logger du inn som domeneadministrator på en elev-PC, kan skadevare der stjele innloggingen.</li>
+<li><strong>Tjenestekontoer</strong> får bare det tjenesten trenger. Windows kan bytte passordet for deg med en gMSA-konto.</li>
+<li><strong>Utløpsdato</strong> på kontoer til vikarer og konsulenter.</li>
+<li><strong>Slå av</strong> det serveren ikke trenger, som utskriftskøen (Print Spooler).</li>
+</ul>
+
+<h2>Feilsøk</h2>
+
+<!-- Øvingsterminal: linjer med > er kommandoer, og svaret står under -->
+<div class="terminal">
+<script type="text/plain" class="svar">
+> whoami
+klient01\elev
+> ipconfig /all
+   IPv4-adresse  . . . . . : 192.168.1.101
+   Standard gateway  . . . : 192.168.1.1
+   DHCP-server . . . . . . : 192.168.1.10
+   DNS-servere . . . . . . : 8.8.8.8
+> ping 192.168.1.10
+Svar fra 192.168.1.10: byte=32 tid<1ms TTL=128
+> nslookup lab.local
+DNS-forespørselen ble tidsavbrutt.
+   Server:  UnKnown
+   Address: 8.8.8.8
+</script>
+</div>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Klienten får ikke meldt seg inn i <code>lab.local</code>. Hva er galt?</p>
+<ul>
+<li data-rett>Klienten bruker feil DNS-tjener</li>
+<li>Klienten mangler IP-adresse</li>
+<li>Domenekontrolleren er slått av</li>
+<li>Subnettmasken er feil</li>
+</ul>
+<p class="forklaring">8.8.8.8 kjenner ikke domenet ditt. Klienten må spørre domenekontrolleren.</p>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Domenekontroller</dt><dd>Server som har katalogen og godkjenner innlogging</dd>
+<dt>OU</dt><dd>Mappe i katalogen for å ordne brukere og maskiner</dd>
+<dt>Scope</dt><dd>Adressene DHCP kan dele ut</dd>
+<dt>DNS</dt><dd>Hjelper klientene å finne domenekontrolleren</dd>
+</dl>
+
+<div class="sporsmal">
+<p>Hvorfor må en domenekontroller ha fast IP-adresse?</p>
+<ul>
+<li data-rett>Klientene er satt opp til å finne den på akkurat den adressen</li>
+<li>Den kan ikke bruke DHCP av juridiske grunner</li>
+<li>Den blir raskere</li>
+<li>Ellers får den ikke internett</li>
+</ul>
+<p class="forklaring">Bytter DNS-tjeneren adresse, finner ingen fram.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

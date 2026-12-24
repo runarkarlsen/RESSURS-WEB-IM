@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Stram inn klienten – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Noen har installert et spill på en jobb-PC, og en annen fikk et virus fra en minnepenn. Du skal stramme inn klientene uten å gjøre dem umulige å jobbe på.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-stramme">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Stram inn klienten</h1>
+<p class="ingress">Noen har installert et spill på en jobb-PC, og en annen fikk et virus fra en minnepenn. Du skal stramme inn klientene uten å gjøre dem umulige å jobbe på.</p>
+
+<p>Du må være ferdig med <a href="lab-gpo.html">Lab 5</a>. Ta kontrollpunkt av DC1 og klienten først.</p>
+
+<h2>Del 1: Fire innstillinger</h2>
+
+<p>Lag to policyer. Hold bruker og maskin hver for seg.</p>
+
+<p><strong>GPO-Gaming-Bruker</strong>, koblet til OU-en med brukerne. Gå til User Configuration, Policies, Administrative Templates:</p>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Sted</th></tr></thead>
+<tbody>
+<tr><td>Remove Recycle Bin icon from desktop</td><td>Desktop</td></tr>
+<tr><td>Prevent access to the command prompt</td><td>System</td></tr>
+</tbody>
+</table>
+
+<p><strong>GPO-Klient-Maskin</strong>, koblet til OU-en Klienter. Gå til Computer Configuration, Policies, Administrative Templates:</p>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Sted</th></tr></thead>
+<tbody>
+<tr><td>All Removable Storage classes: Deny all access</td><td>System, Removable Storage Access</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Les hele innstillingen</strong> Prevent access to the command prompt spør også om skript skal stoppes. Svarer du Yes, slutter påloggingsskript i <code>.cmd</code> å virke.</p></div>
+
+<h2>Del 2: Virker det?</h2>
+
+<p>Kjør <code>gpupdate /force</code>, og logg ut og inn. Prøv så å komme rundt din egen sperre:</p>
+
+<table>
+<thead><tr><th>Prøv</th><th>Hva skjedde?</th></tr></thead>
+<tbody>
+<tr><td>Start <code>cmd</code></td><td></td></tr>
+<tr><td>Start <code>powershell</code></td><td></td></tr>
+<tr><td>Åpne papirkurven fra Utforsker</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Hva stoppet du egentlig? Å skjule et ikon er pynt. Å sperre <code>cmd</code> hindrer uhell, men stopper ikke en som vil. Det som virkelig hjelper, er at vanlige brukere <strong>ikke er administratorer</strong>.</p>
+
+<h2>Del 3: Hvem er administrator på PC-en?</h2>
+
+<p>Hver PC har sin egen lokale gruppe med administratorer. Den som er med der, kan slå av nesten alt du nettopp satte opp.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hvem er med? SID-en er lik på alle språk. På norsk heter gruppa Administratorer
+Get-LocalGroupMember -SID "S-1-5-32-544"
+</script>
+
+<p>Brukerstøtte trenger tilgang på alle klienter. Ikke legg dem inn for hånd på 200 PC-er:</p>
+
+<ol>
+<li>Lag gruppa <code>GG-Klientadmin</code>, og legg inn én bruker som ikke er din vanlige.</li>
+<li>Gå til GPO-Klient-Maskin, Computer Configuration, Preferences, Control Panel Settings, Local Users and Groups.</li>
+<li>Velg New og Local Group. Action <strong>Update</strong>, Group name <strong>Administrators (built-in)</strong>.</li>
+<li>Trykk Add, og velg <code>LAB\GG-Klientadmin</code>.</li>
+</ol>
+
+<p>Test med <code>gpupdate /force</code> på klienten, og kjør kommandoen over på nytt.</p>
+
+<table>
+<thead><tr><th>Konto</th><th>Finnes hvor?</th><th>Kan logge inn hvor?</th></tr></thead>
+<tbody>
+<tr><td>Lokal bruker</td><td>Bare på den ene PC-en</td><td>Bare der</td></tr>
+<tr><td>Domenebruker</td><td>I Active Directory</td><td>På alle PC-er i domenet</td></tr>
+</tbody>
+</table>
+
+<div class="tips"><p><strong>Samme passord overalt er farlig</strong> Har alle PC-ene samme lokale administratorpassord, er alle tapt når ett lekker. <strong>Windows LAPS</strong> gir hver PC sitt eget passord, og bytter det av seg selv. Legg aldri et passord i et skript.</p></div>
+
+<h2>Del 4: Snakk med brukerne</h2>
+
+<p>Skriv en melding på høyst 80 ord til de ansatte: Hva endres, hvorfor, og hva gjør de hvis de trenger en minnepenn?</p>
+
+<p>Fyll så ut:</p>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Hva beskytter den mot?</th><th>Hvem blir irritert?</th><th>Verdt det?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Begge policyene vises i <code>gpresult</code></li>
+<li>Jeg har prøvd å komme rundt sperrene, og skrevet hva jeg fant</li>
+<li>GG-Klientadmin er lokal administrator, og ingen vanlige brukere er det</li>
+<li>Meldingen til de ansatte er skrevet</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En ansatt vil bli lokal administrator «for å slippe å mase på dere». Hva er best?</p>
+<ul>
+<li data-rett>Finne ut hva hun trenger, og løse det uten å gi full tilgang</li>
+<li>Gi henne tilgangen</li>
+<li>Si nei uten forklaring</li>
+<li>Gi henne passordet ditt</li>
+</ul>
+<p class="forklaring">Behovet er ofte ett program. Det kan IT legge ut til alle som trenger det.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du kobler maskinpolicyen til OU-en med brukere. Hva skjer?</p>
+<ul>
+<li data-rett>Ingenting, for det ligger ingen maskiner der</li>
+<li>Alle blir sperret ute</li>
+<li>Den virker, men tregere</li>
+<li>Windows varsler deg</li>
+</ul>
+<p class="forklaring">Computer Configuration gjelder for maskinkontoer i eller under OU-en.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

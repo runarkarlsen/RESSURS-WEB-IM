@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Reserveveien – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En gravemaskin tar fiberen mellom to kontorer. Skal alle gå hjem, eller finner pakkene en annen vei? Du bygger tre kontorer i trekant, og så klipper du kabelen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-reservevei">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Reserveveien</h1>
+<p class="ingress">En gravemaskin tar fiberen mellom to kontorer. Skal alle gå hjem, eller finner pakkene en annen vei? Du bygger tre kontorer i trekant, og så klipper du kabelen.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3–4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="../teknologi/subnett.html">IP-adresser og subnett</a>, <a href="../teknologi/lab-nett.html">Lab: Ditt første nettverk</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer</dd></div>
+<div><dt>Lever</dt><dd><code>.pkt</code>-fil og <a href="../filer/driftsstotte/labark/Lab_Reservevei.docx">innleveringsarket</a></dd></div>
+</dl>
+
+<h2>Dette skal du bygge</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+              PC-A   192.168.10.10
+               |
+              [R1]   Hovedkontor
+        G0/1 /    \ G0/2
+  10.0.12.0 /      \ 10.0.13.0
+           /        \
+   G0/1  [R2]------[R3]  G0/1
+     Avdeling  G0/2-G0/2  Lager
+          |  10.0.23.0   |
+        PC-B            PC-C
+</script>
+
+<table>
+<thead><tr><th>Ruter</th><th>G0/0 (egne PC-er)</th><th>G0/1</th><th>G0/2</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td><code>192.168.10.1/24</code></td><td><code>10.0.12.1/30</code> til R2</td><td><code>10.0.13.1/30</code> til R3</td></tr>
+<tr><td>R2</td><td><code>192.168.20.1/24</code></td><td><code>10.0.12.2/30</code> til R1</td><td><code>10.0.23.1/30</code> til R3</td></tr>
+<tr><td>R3</td><td><code>192.168.30.1/24</code></td><td><code>10.0.13.2/30</code> til R1</td><td><code>10.0.23.2/30</code> til R2</td></tr>
+</tbody>
+</table>
+
+<p>PC-A, PC-B og PC-C får <code>.10</code> i sitt eget nett, og ruteren som gateway. Bruk tre rutere av typen <strong>2911</strong>. Mellom ruterne bruker du <strong>Copper Cross-Over</strong>, og mellom PC og ruter også. PC og ruter er like typer utstyr sett fra kabelen.</p>
+
+<p>Hvorfor <code>/30</code>? Regn ut hvor mange enheter det er plass til. Hvor mange trenger en kabel mellom to rutere?</p>
+
+<h2>Del 1: Adresser</h2>
+
+<p>På R1, etter <code>enable</code> og <code>configure terminal</code>. Linjer som starter med <code>!</code>, er kommentarer. Ruteren hopper over dem:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Gi ruteren et navn
+hostname R1
+! Mot PC-en på kontoret
+interface gigabitEthernet 0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+! Mot R2
+interface gigabitEthernet 0/1
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+! Mot R3
+interface gigabitEthernet 0/2
+ ip address 10.0.13.1 255.255.255.252
+ no shutdown
+end
+</script>
+
+<p>Skriv R2 og R3 selv, ut fra tabellen. Kontroller med <code>show ip interface brief</code>. Alle tre portene skal være <strong>up</strong> og <strong>up</strong>.</p>
+
+<p>Test fra PC-A: Når du <code>192.168.10.1</code>? Når du <code>10.0.12.1</code>? Når du PC-B?</p>
+
+<h2>Del 2: Lær R1 veien, og bare R1</h2>
+
+<p>En ruter kjenner bare nettene den selv står i. Resten må den få vite. Skriv dette på <strong>R1</strong>:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+configure terminal
+! Mål, maske og neste ruter på veien
+ip route 192.168.20.0 255.255.255.0 10.0.12.2
+end
+</script>
+
+<p>Les den slik: «Skal du til 192.168.20.0, gi pakken til 10.0.12.2.»</p>
+
+<p>Ping PC-B fra PC-A, <strong>før</strong> og <strong>etter</strong> linja. Du får to ulike feil:</p>
+
+<table>
+<thead><tr><th>Når</th><th>Svaret du får</th><th>Hva betyr det?</th></tr></thead>
+<tbody>
+<tr><td>Før</td><td></td><td></td></tr>
+<tr><td>Etter</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Pakken kommer fram nå. Hvorfor får du ikke svar? Bytt til <strong>Simulation</strong>, og se hvor den stopper.</p>
+
+<h2>Del 3: Gjør alle veiene ferdige</h2>
+
+<p>Alle tre ruterne må kjenne de to nettene de ikke står i. Fyll ut tabellen før du skriver noe:</p>
+
+<table>
+<thead><tr><th>Ruter</th><th>Til nett</th><th>Gi pakken til</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td><code>192.168.20.0</code></td><td><code>10.0.12.2</code></td></tr>
+<tr><td>R1</td><td><code>192.168.30.0</code></td><td></td></tr>
+<tr><td>R2</td><td><code>192.168.10.0</code></td><td></td></tr>
+<tr><td>R2</td><td><code>192.168.30.0</code></td><td></td></tr>
+<tr><td>R3</td><td><code>192.168.10.0</code></td><td></td></tr>
+<tr><td>R3</td><td><code>192.168.20.0</code></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Test at alle tre PC-ene når hverandre. Kjør så <code>tracert 192.168.20.10</code> fra PC-A, og skriv ned hvert hopp.</p>
+
+<p>Lagre på alle ruterne: <code>copy running-config startup-config</code>.</p>
+
+<h2>Del 4: Klipp kabelen</h2>
+
+<p>Start <code>ping -t 192.168.20.10</code> på PC-A. Slett kabelen mellom R1 og R2, eller skriv <code>shutdown</code> på G0/1 på R1.</p>
+
+<ol>
+<li>Hva skjer?</li>
+<li>Kjør <code>show ip route</code> på R1. Hvilken linje er borte?</li>
+<li>Det finnes en vei til, gjennom R3. Hvorfor bruker ikke R1 den?</li>
+</ol>
+
+<h2>Del 5: Lag en reservevei</h2>
+
+<p>Sett kabelen tilbake. Skriv på R1:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+configure terminal
+! Samme mål, men gjennom R3. Brukes bare når den andre er borte
+ip route 192.168.20.0 255.255.255.0 10.0.13.2 5
+end
+</script>
+
+<p>Tallet <strong>5</strong> til slutt er avstanden, eller hvor lite ruteren stoler på veien. En vanlig statisk rute har 1. Lavest vinner, så denne ligger skjult til den andre forsvinner.</p>
+
+<p>Kjør <code>show ip route</code>. Du ser den <strong>ikke</strong>. Klipp kabelen igjen, og se en gang til.</p>
+
+<p>Virker pingen nå? Hvis ikke: Hvem andre må kjenne en reservevei? Tenk på veien <strong>tilbake</strong>.</p>
+
+<p>Når alt virker, kjører du <code>tracert 192.168.20.10</code> igjen. Hvor mange hopp er det nå?</p>
+
+<h3>Se det uten Packet Tracer</h3>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# reservevei: alle rutene i laben. (nett, neste ruter, avstand)
+ruter = {
+    "R1": [("B", "R2", 1), ("C", "R3", 1), ("B", "R3", 5), ("C", "R2", 5)],
+    "R2": [("A", "R1", 1), ("C", "R3", 1), ("A", "R3", 5), ("C", "R1", 5)],
+    "R3": [("A", "R1", 1), ("B", "R2", 1), ("A", "R2", 5), ("B", "R1", 5)],
+}
+hjem = {"R1": "A", "R2": "B", "R3": "C"}    # nettet hver ruter selv står i
+klippet = [{"R1", "R2"}]                    # kabelen som er borte
+
+def reis(fra, til):
+    vei = [fra]
+    while hjem[vei[-1]] != til:
+        her = vei[-1]
+        # Ta bare med veier til riktig nett, der kabelen er hel
+        mulig = [(avstand, neste) for nett, neste, avstand in ruter[her]
+                 if nett == til and {her, neste} not in klippet]
+        if not mulig:
+            return " -> ".join(vei) + " -> ingen vei"
+        vei.append(min(mulig)[1])           # lavest avstand vinner
+        if len(vei) > 6:
+            return " -> ".join(vei) + " -> går i ring!"
+    return " -> ".join(vei)
+
+print("A til B:", reis("R1", "B"))
+print("B til A:", reis("R2", "A"))
+</script>
+</div>
+
+<ol>
+<li>Fjern <code>("A", "R3", 5)</code> fra R2. Hvilken retning virker fortsatt? Merker brukeren forskjell på det og ingenting?</li>
+<li>Klipp to kabler: <code>klippet = [{"R1", "R2"}, {"R2", "R3"}]</code>. Hvorfor går pakken i ring?</li>
+</ol>
+
+<h2>Del 6: Når nettet vokser</h2>
+
+<p>Tre kontorer trenger seks ruter, og seks til i reserve. Regn ut hvor mange ti kontorer trenger når hver ruter må kjenne alle de andre nettene. Regn uten reserve.</p>
+
+<p>Derfor lar større nett ruterne <strong>fortelle hverandre</strong> om veiene. Det kalles dynamisk ruting. Lagre en kopi av fila, og prøv <strong>OSPF</strong>:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+configure terminal
+! Fjern de statiske rutene. Ellers vinner de over OSPF
+no ip route 192.168.20.0 255.255.255.0 10.0.12.2
+no ip route 192.168.20.0 255.255.255.0 10.0.13.2
+no ip route 192.168.30.0 255.255.255.0 10.0.13.2
+! Slå på OSPF, og fortell hvilke nett R1 står i
+router ospf 1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.0.13.0 0.0.0.3 area 0
+end
+! Se hva R1 har lært
+show ip route
+</script>
+
+<p>Dette er R1. Har du lagt inn flere reserveveier, må de også vekk. Gjør det samme på R2 og R3, med <strong>nettene de selv står i</strong>. Ruter merket med <strong>O</strong> har ruteren lært av naboene.</p>
+
+<p>Klipp kabelen en siste gang. Hvor lang tid går det, og hvem ordnet det?</p>
+
+<table>
+<thead><tr><th></th><th>Statisk</th><th>OSPF</th></tr></thead>
+<tbody>
+<tr><td>Passer til</td><td>Små nett som sjelden endres</td><td>Mange rutere</td></tr>
+<tr><td>Ny kabel</td><td>Du må endre hver ruter</td><td>De finner det ut selv</td></tr>
+<tr><td>Fare</td><td>Glemte linjer</td><td>Ruterne må vite hvem de kan stole på</td></tr>
+</tbody>
+</table>
+
+<h2>Klarer du mer?</h2>
+
+<ul>
+<li>Finn <strong>én</strong> kabel som likevel lammer et helt kontor, uansett hvor mange reserveveier du lager.</li>
+<li>To fibre fra to firmaer kan ligge i samme grøft. Hva hjelper reserveveien da?</li>
+<li>Følg pakken på ekte: <code>tracert nrk.no</code> hjemme. Hvor mange hopp?</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>PC-A pinger PC-B. Pakken kommer fram, men svaret gjør det ikke. Hva mangler trolig?</p>
+<ul>
+<li data-rett>R2 kjenner ikke veien tilbake til nettet til PC-A</li>
+<li>PC-A har feil navn</li>
+<li>PC-B er slått av</li>
+<li>R1 mangler ruten til PC-B</li>
+</ul>
+<p class="forklaring">Ruting må virke begge veier. Det er den vanligste feilen i statiske ruter.</p>
+</div>
+
+<div class="sporsmal">
+<p>To ruter går til samme nett, med avstand 1 og 5. Når brukes den med 5?</p>
+<ul>
+<li data-rett>Når den med 1 er borte</li>
+<li>Annenhver gang</li>
+<li>Når trafikken er høy</li>
+<li>Aldri</li>
+</ul>
+<p class="forklaring">Den ligger klar, men vises ikke i rutetabellen før den trengs.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

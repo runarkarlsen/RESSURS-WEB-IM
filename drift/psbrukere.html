@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brukere fra en liste, med KI – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Mandag begynner ti nye. Du får navnene i en tekstfil, og skal lage et skript som oppretter alle. Du kan bruke KI, men du skal forstå hver linje.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/psbrukere">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Brukere fra en liste, med KI</h1>
+<p class="ingress">Mandag begynner ti nye. Du får navnene i en tekstfil, og skal lage et skript som oppretter alle. Du kan bruke KI, men du skal forstå hver linje.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 til 8 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, med kodegjennomgang to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="powershell.html">Automatisering med PowerShell</a>, <a href="brukere.html">Brukere og grupper</a></dd></div>
+<div><dt>Navneliste</dt><dd><a href="../filer/driftsstotte/nyansatte.txt">Last ned nyansatte.txt</a></dd></div>
+<div><dt>Lever</dt><dd>Skriptet (.ps1), promptene dine og en muntlig forklaring på fem minutter</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Brukere_fra_en_liste.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Skriptet skal</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Lage OU-en <code>Nyansatte</code> under <code>lab.local</code> hvis den ikke finnes</li>
+<li>Lese navnene fra fila, og tåle tomme linjer og ekstra mellomrom</li>
+<li>Lage brukernavn uten æ, ø, å, mellomrom og bindestrek</li>
+<li>Håndtere at to personer får samme brukernavn</li>
+<li>Hoppe over linjer som ikke har både fornavn og etternavn, og si fra</li>
+<li>Spørre om startpassordet, og kreve at det byttes ved første innlogging</li>
+<li>Kunne kjøres to ganger uten å lage alle på nytt</li>
+<li>Virke med <code>-WhatIf</code>, så ingenting skjer på ordentlig</li>
+</ul>
+
+<p>Lista er oppdiktet, og laget for å være vanskelig. Se på den først. Hvilke tre linjer tror du skaper trøbbel?</p>
+
+<h2>Steg 1: Tenk før du spør</h2>
+
+<p>Skriv planen på norsk, uten kode:</p>
+
+<ol>
+<li>Hva skal skje først?</li>
+<li>Hva gjør skriptet med <strong>én</strong> linje?</li>
+<li>Hva kan gå galt?</li>
+</ol>
+
+<p>Bestem også regelen for brukernavn. Hva blir <code>Øyvind Ås</code>? Hva gjør du med den som har tre navn?</p>
+
+<h2>Steg 2: Bruk KI som en kollega</h2>
+
+<div class="obs"><p><strong>Hva du aldri limer inn</strong> Ingen ekte navn, passord, servernavn eller nettverkskart fra skole eller praksis. Bruk oppdiktede eksempler.</p></div>
+
+<p>En god prompt forteller miljøet, kravene og hva du vil ha igjen. Skriv din egen, og ta vare på den. Be om <strong>én del av gangen</strong>, og be KI-en forklare det du ikke skjønner.</p>
+
+<table>
+<thead><tr><th>Prompt</th><th>Hva var bra?</th><th>Hva var feil eller manglet?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Vær skeptisk</h2>
+
+<p>KI-skript ser ofte riktige ut. Sjekk disse:</p>
+
+<table>
+<thead><tr><th>Se etter</th><th>Hvorfor</th></tr></thead>
+<tbody>
+<tr><td>Passord skrevet rett i skriptet</td><td>Alle som ser fila, har det</td></tr>
+<tr><td><code>Start-Process powershell -Verb runAs</code> øverst</td><td>Åpner et <strong>nytt</strong> vindu, mens resten går videre uten rettigheter</td></tr>
+<tr><td><code>Split(' ')</code> og bare de to første delene</td><td>Mister etternavnet når noen har tre navn</td></tr>
+<tr><td>Ingen sjekk av om brukeren finnes</td><td>Stopper midt i, og halve lista mangler</td></tr>
+<tr><td>Kommandoer du ikke finner med <code>Get-Help</code></td><td>KI kan finne på dem</td></tr>
+</tbody>
+</table>
+
+<p>Skal skriptet kreve administrator, skriver du dette øverst:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Skriptet nekter å starte hvis du ikke er administrator eller mangler AD-verktøyene
+#Requires -RunAsAdministrator
+#Requires -Modules ActiveDirectory
+</script>
+
+<h2>Steg 4: Test trygt</h2>
+
+<ol>
+<li>Ta et kontrollpunkt av DC1.</li>
+<li>Kjør med <code>-WhatIf</code>, og les alt.</li>
+<li>Kjør med to navn, så hele lista.</li>
+<li>Kjør en gang til. Skjer det noe?</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Sjekk resultatet. Tell, og se etter rare brukernavn
+Get-ADUser -Filter * -SearchBase "OU=Nyansatte,DC=lab,DC=local" |
+    Select-Object Name, SamAccountName, Enabled
+</script>
+
+<p>Skriv i VS Code med PowerShell-utvidelsen. Den eldre PowerShell ISE følger med Windows, men får ikke nye funksjoner.</p>
+
+<div class="tips"><p><strong>Få ikke slettet OU-en?</strong> Windows beskytter OU-er mot å bli slettet ved et uhell. Det er bra i drift. I labben kan du lage den med <code>-ProtectedFromAccidentalDeletion $false</code>, så du får ryddet.</p></div>
+
+<h2>Steg 5: Forklar</h2>
+
+<p>Medeleven peker på fem linjer. Du forklarer hva de gjør, og hva som skjer uten dem. Klarer du det ikke, må du tilbake til steg 2.</p>
+
+<p>Skriv til slutt fem setninger: Hva gjorde KI-en bedre enn deg? Hva måtte du rette? Ville du turt å kjøre det på skolens domene?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Skriptet</td><td>Lager noen brukere</td><td>Oppfyller kravene</td><td>Tåler hele lista, og kan kjøres på nytt</td></tr>
+<tr><td>Sikkerhet</td><td>Passord i klartekst</td><td>Spør om passord</td><td>Tester med -WhatIf, og begrunner valgene</td></tr>
+<tr><td>Forståelse</td><td>Leser opp kommentarer</td><td>Forklarer med egne ord</td><td>Kan endre skriptet mens du ser på</td></tr>
+<tr><td>Bruk av KI</td><td>Limer inn og håper</td><td>Tar vare på promptene, og retter feil</td><td>Viser hvor KI-en tok feil, og hvorfor</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>KI-en foreslår <code>Sommer2026!</code> som startpassord i skriptet. Hva gjør du?</p>
+<ul>
+<li data-rett>Bytter det ut med <code>Read-Host -AsSecureString</code></li>
+<li>Beholder det, for alle må bytte uansett</li>
+<li>Skriver det baklengs</li>
+<li>Legger det i en kommentar</li>
+</ul>
+<p class="forklaring">Skript blir kopiert og delt. Et passord der er et passord på avveie.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

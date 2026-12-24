@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nytt klasserom: fra krav til bruk – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Rom 203 skal få eget nett til høsten. Du får en bestilling, og skal levere alt en ekte driftsavdeling ville levert: krav, plan, oppsett, test og en veiledning læreren faktisk forstår.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/klasserom">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Nytt klasserom: fra krav til bruk</h1>
+<p class="ingress">Rom 203 skal få eget nett til høsten. Du får en bestilling, og skal levere alt en ekte driftsavdeling ville levert: krav, plan, oppsett, test og en veiledning læreren faktisk forstår.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>8 til 10 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="dokumentasjon.html">Planlegging og dokumentasjon</a>, <a href="segmentering.html">VLAN og segmenterte nettverk</a>, <a href="../teknologi/subnett.html">Subnett</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer</dd></div>
+<div><dt>Lever</dt><dd>Driftsdokument, <code>.pkt</code>-fil og veiledning på én side</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Nytt_klasserom.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Bestillingen</h2>
+
+<blockquote>
+<p>Hei! Vi pusser opp 203, og trenger nytt nett der til skolestart. Det må være raskt og sikkert, og elevene må ikke komme inn på lærerne sine ting. Vi er 28 elever og 2 lærere, og alle har PC og mobil. Skriveren må virke for alle. Kan dere fikse det? Hilsen Marit, rektor</p>
+</blockquote>
+
+<p>Skolen og personene er oppdiktede.</p>
+
+<h2>Steg 1: Fra ønske til krav</h2>
+
+<p>«Raskt og sikkert» kan ingen teste. Gjør ønskene om til krav som kan få ja eller nei:</p>
+
+<table>
+<thead><tr><th>Marit sier</th><th>Krav vi kan teste</th><th>Slik tester vi</th></tr></thead>
+<tbody>
+<tr><td>Raskt</td><td></td><td></td></tr>
+<tr><td>Sikkert</td><td></td><td></td></tr>
+<tr><td>Elevene må ikke komme inn på lærerne sine ting</td><td></td><td></td></tr>
+<tr><td>Skriveren må virke for alle</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Merk kravene med <strong>F</strong> når de sier hva løsningen skal <strong>gjøre</strong>, og <strong>K</strong> når de sier hvor <strong>godt</strong> den skal gjøre det.</p>
+
+<p>Hvilke tre spørsmål må dere stille Marit før dere begynner? Regn også ut hvor mange enheter som kan være på samtidig. Det er flere enn 30.</p>
+
+<h2>Steg 2: Finn feilene i planen</h2>
+
+<p>En lærling laget denne planen. Den ser ryddig ut, men vil ikke virke. Det er åtte svakheter. Finn minst fem:</p>
+
+<blockquote>
+<p><strong>Plan for rom 203</strong></p>
+<p>1. Lærere: VLAN 10, <code>10.10.10.0/24</code>. Elever: VLAN 20, <code>10.10.20.0/27</code>.</p>
+<p>2. DHCP- og DNS-tjeneren står i lærernettet, på <code>10.10.10.5</code>. Den deler ut adresser til begge nett.</p>
+<p>3. Elevnettet kan bare nå internett på port 443. Alt annet er stengt.</p>
+<p>4. Skriveren står i lærernettet på <code>10.10.10.40</code>.</p>
+<p>5. Begge trådløse nett bruker passordet <code>Rom203!</code>, som henger på tavla.</p>
+<p>6. Alle i driftsgruppa logger inn på utstyret med den samme brukeren.</p>
+<p>7. Oppsettet til svitsjen er lagret på skrivebordet til Arne.</p>
+<p>8. Vi logger alle nettsider elevene besøker, og sletter ingenting.</p>
+</blockquote>
+
+<table>
+<thead><tr><th>Punkt</th><th>Hva går galt?</th><th>Slik retter vi det</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Test reglene før du bygger</h2>
+
+<p>Programmet sjekker hvem som når hva. Regelen er: <strong>Det som ikke er tillatt, er stengt.</strong> Kjør det, og legg til så få regler som mulig til alt er <code>OK</code>.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# regler: fra, til, port. Alt som ikke står her, er stengt
+tillatt = [
+    ("elev", "internett", 443),
+    ("lærer", "internett", 443),
+]
+
+# Slik skal det virke: fra, til, port, og om det skal slippe gjennom
+krav = [
+    ("elev", "internett", 443, True),    # nettsider
+    ("elev", "server", 53, True),        # DNS: finne navn
+    ("elev", "server", 67, True),        # DHCP: få adresse
+    ("elev", "skriver", 631, True),      # utskrift
+    ("elev", "lærer", 445, False),       # lærernes delte mapper
+    ("elev", "svitsj", 22, False),       # styring av utstyret
+    ("lærer", "internett", 443, True),
+    ("lærer", "server", 53, True),
+    ("lærer", "server", 67, True),
+    ("lærer", "skriver", 631, True),
+]
+
+feil = 0
+for fra, til, port, skal in krav:
+    # Finnes det en regel som passer?
+    slipper = (fra, til, port) in tillatt
+    if slipper == skal:
+        print("OK  ", fra, "->", til, port)
+    else:
+        feil += 1
+        print("FEIL", fra, "->", til, port, "skulle vært", "åpent" if skal else "stengt")
+print("Feil igjen:", feil)
+</script>
+</div>
+
+<p>DHCP trenger en ting til: Spørsmålet ropes ut i nettet, og en ruter stopper rop. Finn ut hva <code>ip helper-address</code> gjør.</p>
+
+<h2>Steg 4: Lag deres egen plan</h2>
+
+<ul>
+<li><strong>Nettverkskart</strong> med utstyr, porter og VLAN. Et gratis verktøy er <a href="https://www.drawio.com/">draw.io</a>.</li>
+<li><strong>IP-plan:</strong></li>
+</ul>
+
+<table>
+<thead><tr><th>VLAN</th><th>Navn</th><th>Nett</th><th>Gateway</th><th>DHCP-område</th><th>Faste adresser</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>Lærer</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>20</td><td>Elev</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>30</td><td>Server og skriver</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>99</td><td>Styring</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><strong>Hvorfor?</strong> Én setning for hvert valg. «Fordi det er vanlig» teller ikke.</li>
+<li><strong>Plan B:</strong> Når gir dere opp og går tilbake til det gamle nettet?</li>
+</ul>
+
+<h2>Steg 5: Bygg og bevis</h2>
+
+<p>Bygg det i Packet Tracer med minst to PC-er i hvert nett. Test <strong>hvert</strong> krav fra steg 1:</p>
+
+<table>
+<thead><tr><th>Krav</th><th>Test</th><th>Forventet</th><th>Resultat</th><th>Rettet?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Test også det som <strong>ikke</strong> skal virke. En ping som feiler, kan være beviset på at dere har gjort jobben.</p>
+
+<p>Lim inn konfigurasjonen, med en forklaring til hver del. Ingen passord i dokumentet.</p>
+
+<h2>Steg 6: Veiledning til læreren</h2>
+
+<p>Tittel: «Slik kobler du til nettet i 203». Høyst én side. Læreren har tretti elever foran seg og to minutter.</p>
+
+<ol>
+<li>Hva ser læreren på skjermen? Bruk <strong>de samme ordene</strong>.</li>
+<li>Hva gjør læreren hvis det ikke virker? Gi to ting å prøve, og hvem hen ringer.</li>
+<li>La en som ikke går på IM, følge den mens dere er helt stille. Skriv ned hvor vedkommende stopper.</li>
+</ol>
+
+<h2>Steg 7: Overlever</h2>
+
+<p>Driftsdokumentet er ferdig når en annen gruppe kan svare på disse uten å spørre dere:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Hvilken adresse har skriveren?</li>
+<li>Hvilken port står aksesspunktet i?</li>
+<li>Hva gjør jeg hvis svitsjen ryker, og jeg har en ny i hånda?</li>
+<li>Hvem har ansvaret, og når skal dette sjekkes igjen?</li>
+<li>Hva ble endret underveis, og hvorfor?</li>
+</ul>
+
+<p>Bytt dokument med en annen gruppe, og prøv.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Krav</td><td>Gjentar bestillingen</td><td>Kan testes</td><td>Har funnet det Marit glemte å si</td></tr>
+<tr><td>Plan</td><td>Tegning uten forklaring</td><td>Riktige nett, med begrunnelse</td><td>Tåler feil, og har en plan B</td></tr>
+<tr><td>Sikkerhet</td><td>Passord og VLAN</td><td>Bare det nødvendige er åpent</td><td>Sier også hva som ikke er løst</td></tr>
+<tr><td>Test</td><td>«Det virker»</td><td>Alle krav er testet</td><td>Tester det som ikke skal virke</td></tr>
+<tr><td>Veiledning</td><td>For en IT-person</td><td>Læreren klarer det</td><td>Er prøvd og forbedret</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Elevene får adresse, men ingen nettsider åpner seg. <code>ping 1.1.1.1</code> virker. Hva er mest sannsynlig stengt?</p>
+<ul>
+<li data-rett>DNS, port 53</li>
+<li>Port 443</li>
+<li>DHCP</li>
+<li>Strømmen til aksesspunktet</li>
+</ul>
+<p class="forklaring">Nettet er der, men PC-en finner ikke navnene.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvor mange enheter får plass i <code>10.10.20.0/27</code>?</p>
+<ul>
+<li data-rett>30</li>
+<li>27</li>
+<li>254</li>
+<li>64</li>
+</ul>
+<p class="forklaring">Fem biter igjen gir 32 adresser. To går bort, og gatewayen trenger én av de 30.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

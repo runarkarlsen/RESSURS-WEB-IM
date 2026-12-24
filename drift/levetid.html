@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levetid, garanti og reklamasjon – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Alt utstyr dør til slutt. En god driftstekniker bytter det før det skjer, men ikke lenge før. Her lærer du å planlegge, og å vite hvem som betaler når noe ryker.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/levetid">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Levetid, garanti og reklamasjon</h1>
+<p class="ingress">Alt utstyr dør til slutt. En god driftstekniker bytter det før det skjer, men ikke lenge før. Her lærer du å planlegge, og å vite hvem som betaler når noe ryker.</p>
+
+<h2>Når ryker ting?</h2>
+
+<p>Feil fordeler seg ikke jevnt. Kurven ligner et badekar:</p>
+
+<table>
+<thead><tr><th>Fase</th><th>Hva skjer</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Ny</td><td>Mange feil den første tiden. Skyldes produksjonen</td><td>Disk som er død etter to uker</td></tr>
+<tr><td>Midt i livet</td><td>Få og tilfeldige feil</td><td>Strømforsyning som ryker et tilfeldig år</td></tr>
+<tr><td>Gammel</td><td>Stadig flere feil. Delene er slitt</td><td>Vifter, batterier og harddisker etter mange år</td></tr>
+</tbody>
+</table>
+
+<p>Derfor tester du nytt utstyr <strong>før</strong> det settes i drift, og bytter viktig utstyr før siste fase.</p>
+
+<h2>MTBF: et tall som lurer mange</h2>
+
+<p><strong>MTBF</strong> betyr gjennomsnittlig tid mellom feil. En disk med MTBF på 1 000 000 timer varer <strong>ikke</strong> i 114 år. Tallet gjelder mange disker i midten av livet. Har du 1000 slike disker, ryker det omtrent én hver 1000. time.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Timene i ett år
+timer_i_aaret = 24 * 365
+
+def feil_per_aar(antall, mtbf):
+    # Alle diskene går samtidig, så timene legges sammen
+    return antall * timer_i_aaret / mtbf
+
+# Bytt ut tallene, og se hva som skjer
+for antall in (4, 100, 1000):
+    print(f"{antall} disker: omtrent {feil_per_aar(antall, 1_000_000):.2f} feil i året")
+</script>
+</div>
+
+<p>Fire disker i en server ryker sjelden. Et datasenter med tusenvis bytter disker hver uke. Begge trenger likevel sikkerhetskopi.</p>
+
+<h2>Tegn på at det nærmer seg slutten</h2>
+
+<ul>
+<li>Mer støy, varme eller flere omstarter</li>
+<li>Feil i hendelsesloggen, eller varsel fra SMART</li>
+<li>Batteriet buler. Slå av, og lever det inn. Ikke stikk hull</li>
+<li>Produsenten slutter med <strong>sikkerhetsoppdateringer</strong>. Da er levetiden over, selv om maskinen virker</li>
+</ul>
+
+<h2>Reklamasjon og garanti er ikke det samme</h2>
+
+<table>
+<thead><tr><th></th><th>Reklamasjonsrett</th><th>Garanti</th></tr></thead>
+<tbody>
+<tr><td>Hvem bestemmer?</td><td>Loven</td><td>Selger eller produsent</td></tr>
+<tr><td>Kan den tas bort?</td><td>Ikke når du er forbruker</td><td>Ja, den er frivillig</td></tr>
+<tr><td>Dekker</td><td>Feil som var der fra starten, også om de viser seg senere</td><td>Det som står i avtalen</td></tr>
+</tbody>
+</table>
+
+<p>Når du kjøper noe <strong>privat</strong>, gjelder forbrukerkjøpsloven:</p>
+
+<table>
+<thead><tr><th>Vare</th><th>Frist</th></tr></thead>
+<tbody>
+<tr><td>Ting flest</td><td>2 år</td></tr>
+<tr><td>Ting som er ment å vare vesentlig lenger, som mobil, PC og vaskemaskin</td><td>5 år</td></tr>
+</tbody>
+</table>
+
+<p>Du må også si fra innen rimelig tid etter at du oppdaget feilen. Slitasje og skader du har laget selv, er ikke en mangel.</p>
+
+<div class="obs"><p><strong>Bedriften har dårligere vern</strong> Kjøper <strong>jobben</strong> en PC, gjelder den vanlige kjøpsloven. Der er fristen to år, og selgeren kan avtale noe annet. Derfor kjøper bedrifter ofte en egen serviceavtale. Les hva den dekker, og hvor fort de kommer.</p></div>
+
+<p>Reglene kan endres. Sjekk hos <a href="https://www.forbrukerradet.no/">Forbrukerrådet</a> eller Lovdata før du bruker dem.</p>
+
+<h2>Lag en utskiftingsplan</h2>
+
+<table>
+<thead><tr><th>Utstyr</th><th>Kjøpt</th><th>Garanti ut</th><th>Oppdateringer ut</th><th>Hvor kritisk?</th><th>Byttes</th></tr></thead>
+<tbody>
+<tr><td>DC1</td><td>2023</td><td>2028</td><td>2029</td><td>Svært</td><td>2028</td></tr>
+<tr><td>Skriver, bygg B</td><td>2018</td><td>2020</td><td>Utgått</td><td>Lite</td><td>Nå, og ta den av nett</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Å vente til noe ryker, er greit for en skjerm. Det er ikke greit for den eneste serveren.</p>
+
+<h2>Oppgave</h2>
+
+<ol>
+<li>Du skal finne ut hvor lenge en kontorstol varer, men har bare tre måneder. Hvordan tester du?</li>
+<li>Finn to PC-er med ulik garanti. Hva dekker den ene som den andre ikke gjør? Hva er ikke med?</li>
+<li>En elev kjøpte mobil for tre år siden. Den slutter å lade. Skriv en høflig klage på fem setninger. Hva må den ha med?</li>
+<li>Lengre reklamasjonstid kan gjøre varene dyrere. Er det bra for miljøet likevel? Gi ett argument for og ett mot.</li>
+</ol>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du kjøpte en PC privat for fire år siden. Hovedkortet dør, og du har ikke mistet den. Garantien var på ett år. Hva kan du gjøre?</p>
+<ul>
+<li data-rett>Reklamere til butikken, for fristen er fem år</li>
+<li>Ingenting, for garantien er ute</li>
+<li>Kreve ny PC fra Microsoft</li>
+<li>Vente til den virker igjen</li>
+</ul>
+<p class="forklaring">Garantien er et tillegg. Den tar ikke bort retten du har etter loven.</p>
+</div>
+
+<div class="sporsmal">
+<p>Serveren virker fint, men får ikke flere sikkerhetsoppdateringer. Hva er riktig?</p>
+<ul>
+<li data-rett>Planlegge å bytte den eller systemet nå</li>
+<li>Bruke den til den ryker</li>
+<li>Slå av brannmuren</li>
+<li>Kjøpe en større skjerm</li>
+</ul>
+<p class="forklaring">Nye hull blir ikke tettet. Da er den en risiko, selv om den går.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

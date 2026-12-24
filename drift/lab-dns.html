@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DNS i Packet Tracer – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Sett opp en DNS-tjener og en nettside i Packet Tracer. Etterpå ødelegger du den på tre måter, og lærer å kjenne igjen feilen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-dns">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: DNS i Packet Tracer</h1>
+<p class="ingress">Sett opp en DNS-tjener og en nettside i Packet Tracer. Etterpå ødelegger du den på tre måter, og lærer å kjenne igjen feilen.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>2 til 3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="protokoller.html">Protokoller, porter og serverroller</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer. Det er gratis, men krever en konto hos Cisco Networking Academy</dd></div>
+<div><dt>Lever</dt><dd>Packet Tracer-fila, ett bilde og feiltabellen</dd></div>
+</dl>
+
+<h2>Dette skal du bygge</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+   PC1               PC2
+   .21               .22
+     \               /
+      [   Switch   ]
+            |
+        SRV1  .10
+     DNS og webserver
+
+   Nett: 192.168.50.0/24
+</script>
+
+<table>
+<thead><tr><th>Enhet</th><th>IP-adresse</th><th>Maske</th><th>DNS-tjener</th></tr></thead>
+<tbody>
+<tr><td>SRV1</td><td><code>192.168.50.10</code></td><td><code>255.255.255.0</code></td><td><code>192.168.50.10</code></td></tr>
+<tr><td>PC1</td><td><code>192.168.50.21</code></td><td><code>255.255.255.0</code></td><td><code>192.168.50.10</code></td></tr>
+<tr><td>PC2</td><td><code>192.168.50.22</code></td><td><code>255.255.255.0</code></td><td><code>192.168.50.10</code></td></tr>
+</tbody>
+</table>
+
+<p>Ingen trenger gateway her, for alt er i samme nett.</p>
+
+<h2>Del 1: Bygg</h2>
+
+<ol>
+<li>Hent en switch (2960), to PC-er og en server. Koble dem med rett kabel (Copper Straight-Through).</li>
+<li>Klikk på hver PC, velg Desktop og IP Configuration, og fyll inn tabellen.</li>
+<li>Gjør det samme på serveren.</li>
+<li>Test fra PC1, i Desktop og Command Prompt: <code>ping 192.168.50.10</code>.</li>
+</ol>
+
+<p>Gå ikke videre før ping virker. Den første pingen kan feile mens enhetene finner hverandre. Prøv én gang til.</p>
+
+<h2>Del 2: DNS</h2>
+
+<ol>
+<li>Klikk på SRV1, velg Services og DNS, og slå tjenesten på (On).</li>
+<li>Legg inn oppføringene. Trykk Add etter hver.</li>
+</ol>
+
+<table>
+<thead><tr><th>Navn</th><th>Type</th><th>Adresse</th></tr></thead>
+<tbody>
+<tr><td><code>intranett.greve.lab</code></td><td>A Record</td><td><code>192.168.50.10</code></td></tr>
+<tr><td><code>pc2.greve.lab</code></td><td>A Record</td><td><code>192.168.50.22</code></td></tr>
+</tbody>
+</table>
+
+<p>En <strong>A-post</strong> kobler et navn til en IPv4-adresse.</p>
+
+<h2>Del 3: Nettsiden</h2>
+
+<ol>
+<li>Velg HTTP under Services, og se at den står på.</li>
+<li>Rediger <code>index.html</code>. Skriv en overskrift med navnet ditt.</li>
+<li>Åpne Desktop og Web Browser på PC1, og gå til <code>http://intranett.greve.lab</code>.</li>
+</ol>
+
+<p>Ta et bilde der både adressen og siden synes.</p>
+
+<h2>Del 4: Se spørsmålet reise</h2>
+
+<ol>
+<li>Bytt til <strong>Simulation</strong> nede til høyre. Velg Edit Filters, og vis bare DNS og HTTP.</li>
+<li>Last nettsiden på nytt, og trykk framover ett steg om gangen.</li>
+<li>Klikk på en konvolutt. Hvilken port går DNS til? Hvilket lag i <a href="osi.html">OSI-modellen</a> står porten på?</li>
+</ol>
+
+<p>Hva kommer først, DNS eller HTTP? Hvorfor?</p>
+
+<h2>Del 5: Ødelegg og finn feilen</h2>
+
+<p>Lag én feil om gangen. Test, skriv ned, og rett den før du går videre.</p>
+
+<table>
+<thead><tr><th>Feil</th><th>Ping til IP?</th><th>Ping til navn?</th><th>Nettsiden?</th><th>Hva ville brukeren sagt?</th></tr></thead>
+<tbody>
+<tr><td>DNS-tjenesten er slått av</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PC1 har DNS-tjener <code>192.168.50.99</code></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>A-posten til intranett peker på <code>.22</code></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Bytt så PC med en annen. Lag en hemmelig feil til hverandre, og finn den på fem minutter.</p>
+
+<p>Hva skjer når spørsmålet skal helt ut på internett? Følg det i <a href="navn.html">Hvem svarer på navnet?</a></p>
+
+<h2>Klarer du mer?</h2>
+
+<ul>
+<li>Legg til en ruter og et nett til, <code>192.168.60.0/24</code>. Hva må PC-ene nå ha som de ikke trengte før?</li>
+<li>Legg til en CNAME, så <code>www.greve.lab</code> peker på <code>intranett.greve.lab</code>.</li>
+<li>Gjør det samme på ekte i <a href="lab-server.html">Lab 2</a>.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>PC1 kan pinge <code>192.168.50.10</code>, men ikke <code>intranett.greve.lab</code>. PC2 klarer begge. Hvor er feilen?</p>
+<ul>
+<li data-rett>I DNS-innstillingen på PC1</li>
+<li>På serveren</li>
+<li>I switchen</li>
+<li>I kabelen til PC1</li>
+</ul>
+<p class="forklaring">PC2 får svar, så tjenesten virker. PC1 når serveren, så nettet virker.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor bør en server ha fast adresse?</p>
+<ul>
+<li data-rett>Klientene må vite hvor de skal spørre</li>
+<li>Den går raskere</li>
+<li>DHCP virker ikke på servere</li>
+<li>Den bruker mindre strøm</li>
+</ul>
+<p class="forklaring">Flytter DNS-tjeneren seg, finner ingen den igjen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

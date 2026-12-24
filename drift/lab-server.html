@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2: Server og klient – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Nå kommer serveren og klienten på plass. Du gir serveren fast adresse og lar den dele ut adresser til andre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-server">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 2: Server og klient</h1>
+<p class="ingress">Nå kommer serveren og klienten på plass. Du gir serveren fast adresse og lar den dele ut adresser til andre.</p>
+
+<p>Du må være ferdig med <a href="lab-nettverk.html">Lab 1</a>.</p>
+
+<h2>Del 1: Lag de to maskinene</h2>
+
+<table>
+<thead><tr><th></th><th>DC1</th><th>Win11-Klient</th></tr></thead>
+<tbody>
+<tr><td>Generasjon</td><td>2</td><td>2</td></tr>
+<tr><td>Minne</td><td>4096 MB</td><td>4096 MB</td></tr>
+<tr><td>Disk</td><td>60 GB</td><td>64 GB eller mer</td></tr>
+<tr><td>Switch</td><td><code>IPFire-LAN-Internal</code></td><td><code>IPFire-LAN-Internal</code></td></tr>
+<tr><td>ISO</td><td>Windows Server, <strong>Desktop Experience</strong></td><td>Windows 11 <strong>Pro</strong></td></tr>
+<tr><td>Ekstra</td><td></td><td>Slå på TPM under Settings, Security</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li>Velger du Windows Server uten Desktop Experience, får du bare kommandolinje.</li>
+<li>Windows 11 Home kan ikke meldes inn i et domene.</li>
+<li>Ctrl + Alt + Del sender du til VM-en med Ctrl + Alt + End.</li>
+</ul>
+
+<div class="tips"><p><strong>Lokal bruker i Windows 11 Pro</strong> Når oppsettet ber om en Microsoft-konto, velger du påloggingsalternativer og «Bli med i domene i stedet». Da får du lage en lokal bruker. Teksten kan variere litt mellom versjonene.</p></div>
+
+<h2>Del 2: Navn og fast adresse på serveren</h2>
+
+<p>Gi serveren navnet <code>DC1</code> i Server Manager, Local Server, og start på nytt. Sett så adressen under egenskapene til nettverkskortet, IPv4:</p>
+
+<table>
+<thead><tr><th>Felt</th><th>Verdi</th></tr></thead>
+<tbody>
+<tr><td>IP-adresse</td><td><code>192.168.1.10</code></td></tr>
+<tr><td>Nettverksmaske</td><td><code>255.255.255.0</code></td></tr>
+<tr><td>Standard gateway</td><td><code>192.168.1.1</code></td></tr>
+<tr><td>DNS</td><td><code>192.168.1.10</code></td></tr>
+</tbody>
+</table>
+
+<p>Med PowerShell:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Gi serveren et navn. Den starter på nytt
+Rename-Computer -NewName "DC1" -Restart
+# Fast IP-adresse og gateway
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.1.10 `
+    -PrefixLength 24 -DefaultGateway 192.168.1.1
+# Serveren bruker seg selv som DNS
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.1.10
+</script>
+
+<h2>Del 3: DNS</h2>
+
+<ol>
+<li>Server Manager, Manage, Add Roles and Features. Installer <strong>DNS Server</strong>.</li>
+<li>Åpne Tools og DNS. Høyreklikk på DC1, velg Properties og fanen Forwarders.</li>
+<li>Legg inn <code>192.168.1.1</code>. Da sender serveren spørsmål den ikke kan svare på, videre ut.</li>
+</ol>
+
+<p>Sonen <code>lab.local</code> lager Active Directory for deg i neste lab.</p>
+
+<h2>Del 4: DHCP</h2>
+
+<ol>
+<li>Installer rollen <strong>DHCP Server</strong>, og fullfør oppsettet fra det gule varselet.</li>
+<li>Åpne Tools og DHCP. Høyreklikk på IPv4, og velg New Scope.</li>
+<li>Navn <code>LAN-Scope</code>, fra <code>192.168.1.100</code> til <code>192.168.1.200</code>, maske <code>255.255.255.0</code>.</li>
+<li>Router: <code>192.168.1.1</code>. DNS: <code>192.168.1.10</code>. Domenenavn: <code>lab.local</code>.</li>
+<li>Svar ja til å aktivere scopet.</li>
+</ol>
+
+<h2>Del 5: Tillat ping</h2>
+
+<p>Windows blokkerer ping som standard. Åpne bare for det, i stedet for å slå av hele brannmuren:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Lag en regel i brannmuren som slipper inn ping. Type 8 er forespørselen
+New-NetFirewallRule -DisplayName "Tillat ping" -Protocol ICMPv4 `
+    -IcmpType 8 -Direction Inbound -Action Allow
+</script>
+
+<h2>Del 6: Test</h2>
+
+<table>
+<thead><tr><th>Fra</th><th>Kommando</th><th>Forventet</th></tr></thead>
+<tbody>
+<tr><td>Klient</td><td><code>ipconfig /renew</code> og <code>ipconfig /all</code></td><td>Adresse fra 100 til 200, DNS <code>192.168.1.10</code></td></tr>
+<tr><td>Klient</td><td><code>ping 192.168.1.10</code></td><td>Svar fra DC1</td></tr>
+<tr><td>DC1</td><td><code>ping 192.168.1.1</code></td><td>Svar fra IPFire</td></tr>
+<tr><td>Klient</td><td><code>nslookup nrk.no</code></td><td>Får en adresse</td></tr>
+</tbody>
+</table>
+
+<p>Skal du levere labben? Last ned <a href="../filer/driftsstotte/labark/Lab_2_Server_og_klient.docx">innleveringsarket</a>, og se <a href="labrapport.html">hvordan du tar bilder som beviser noe</a>.</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>DC1 har riktig navn og fast adresse</li>
+<li>Klienten har fått adresse fra DHCP på DC1</li>
+<li>Klienten bruker 192.168.1.10 som DNS</li>
+<li>Begge maskinene når internett gjennom IPFire</li>
+<li>Skjermbilder av ipconfig /all og DHCP-leasen er lagret</li>
+<li>Jeg har tatt et kontrollpunkt av DC1</li>
+</ul>
+
+<p>Vil du styre leieavtaler og holde av adresser? Ta <a href="lab-dhcp.html">Lab: DHCP på dypet</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Klienten får <code>192.168.1.100</code>, men DNS er <code>192.168.1.1</code>. Hva er sannsynligvis galt?</p>
+<ul>
+<li data-rett>IPFire deler også ut adresser</li>
+<li>DC1 mangler internett</li>
+<li>Klienten har feil navn</li>
+<li>Switchen er privat</li>
+</ul>
+<p class="forklaring">Serveren deler ut <code>192.168.1.10</code> som DNS. Får klienten noe annet, har den fått svar fra en annen DHCP-tjener.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor ligger ikke <code>192.168.1.10</code> i DHCP-området?</p>
+<ul>
+<li data-rett>Den brukes fast av serveren og må ikke deles ut til andre</li>
+<li>Lave tall virker ikke i DHCP</li>
+<li>Den er nettverksadressen</li>
+<li>Den er reservert av Windows</li>
+</ul>
+<p class="forklaring">To maskiner med samme adresse gir konflikt.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

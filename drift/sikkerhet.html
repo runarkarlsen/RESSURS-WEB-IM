@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasikkerhet og trusselbilde – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Her går vi dypere enn i Verdier, trusler og sårbarheter: Hvordan foregår et angrep, og hvordan stopper drift det?">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/sikkerhet">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Datasikkerhet og trusselbilde</h1>
+<p class="ingress">Her går vi dypere enn i <a href="../teknologi/trusler.html">Verdier, trusler og sårbarheter</a>: Hvordan foregår et angrep, og hvordan stopper drift det?</p>
+
+<h2>Slik foregår et typisk angrep</h2>
+
+<table>
+<thead><tr><th>Fase</th><th>Hva angriperen gjør</th><th>Hva som kan stoppe det</th></tr></thead>
+<tbody>
+<tr><td>1. Inngang</td><td>Phishing, lekket passord eller et hull som ikke er tettet</td><td>Tofaktor, opplæring, oppdateringer</td></tr>
+<tr><td>2. Fotfeste</td><td>Sørger for å komme inn igjen</td><td>Sikkerhetsprogram som varsler om uvanlig oppførsel</td></tr>
+<tr><td>3. Flere rettigheter</td><td>Leter etter administratorkontoer</td><td>Minste privilegium, egne adminkontoer</td></tr>
+<tr><td>4. Spredning</td><td>Går fra maskin til maskin</td><td>Segmentering, ulike lokale passord</td></tr>
+<tr><td>5. Tyveri</td><td>Kopierer ut data</td><td>Logging og varsel om uvanlig trafikk</td></tr>
+<tr><td>6. Skade</td><td>Krypterer eller sletter</td><td>Frakoblet sikkerhetskopi, øvd beredskap</td></tr>
+</tbody>
+</table>
+
+<p>Det kan gå uker fra fase 1 til 6. Jo tidligere det oppdages, jo mindre blir skaden. Tiltakene ligger i <strong>lag</strong>, så ett hull ikke er nok.</p>
+
+<h2>Hvem står bak?</h2>
+
+<table>
+<thead><tr><th>Aktør</th><th>Motiv</th></tr></thead>
+<tbody>
+<tr><td>Kriminelle grupper</td><td>Penger</td></tr>
+<tr><td>Stater</td><td>Spionasje, påvirkning og sabotasje</td></tr>
+<tr><td>Aktivister</td><td>Oppmerksomhet om en sak</td></tr>
+<tr><td>Innsidere</td><td>Hevn, penger eller uhell</td></tr>
+</tbody>
+</table>
+
+<p>NSM, Etterretningstjenesten og PST gir hvert år ut åpne vurderinger av trusselbildet. Les den nyeste, for bildet endrer seg.</p>
+
+<h2>Når samfunnet rammes</h2>
+
+<ul>
+<li><strong>Sykehus:</strong> Uten journalsystem må operasjoner utsettes og pasienter sendes videre. Her er tilgjengelighet og riktige data livsviktig.</li>
+<li><strong>Strømselskap:</strong> Systemene som styrer nettet, skal holdes adskilt fra kontornettet.</li>
+<li><strong>Demokratiet:</strong> Falske nyheter, hets og angrep på medier og valg kan svekke tilliten og få folk til å trekke seg fra debatten, også når angrepet teknisk sett mislykkes.</li>
+</ul>
+
+<h2>Når personopplysninger kommer på avveie</h2>
+
+<table>
+<thead><tr><th>Rammer</th><th>Mulige følger</th></tr></thead>
+<tbody>
+<tr><td>Enkeltpersoner</td><td>Svindel, utpressing, skam, fare for personer med skjult adresse</td></tr>
+<tr><td>Virksomheten</td><td>Bot, tapt tillit, kostnader og stans</td></tr>
+<tr><td>Samfunnet</td><td>Folk tør ikke gi fra seg opplysninger, eller bruke tjenestene</td></tr>
+</tbody>
+</table>
+
+<p>Husk fristen på 72 timer til Datatilsynet. Se <a href="../teknologi/personvern.html">Personvern og regelverk</a>.</p>
+
+<h2>Les loggene</h2>
+
+<p>Mange forsøk på kort tid fra samme adresse er et tydelig tegn. I Windows er hendelse <strong>4625</strong> mislykket innlogging, og <strong>4624</strong> vellykket.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Vis de 20 siste mislykkede innloggingene. 4625 er nummeret på hendelsen
+Get-WinEvent -FilterHashtable @{ LogName = "Security"; Id = 4625 } -MaxEvents 20
+</script>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>mistenkelige(logg, grense)</code> som returnerer en liste med IP-adressene som har minst <code>grense</code> mislykkede innlogginger.</p>
+<script type="text/plain" class="start">
+# Hver linje har tid, resultat, adresse og brukernavn
+logg = [
+    "08:01 FEIL 10.0.30.14 leaber",
+    "08:02 OK 10.0.30.14 leaber",
+    "08:05 FEIL 203.0.113.9 admin",
+    "08:05 FEIL 203.0.113.9 admin",
+    "08:06 FEIL 203.0.113.9 rektor",
+    "08:06 FEIL 203.0.113.9 test",
+]
+
+def mistenkelige(logg, grense):
+    # Her skal vi telle feil for hver adresse
+    antall = {}
+    for linje in logg:
+        # Del linja i fire deler
+        tid, status, ip, bruker = linje.split()
+
+    # Gir foreløpig en tom liste
+    return []
+
+print(mistenkelige(logg, 3))
+</script>
+<script type="text/plain" class="fasit">
+logg = [
+    "08:01 FEIL 10.0.30.14 leaber",
+    "08:02 OK 10.0.30.14 leaber",
+    "08:05 FEIL 203.0.113.9 admin",
+    "08:05 FEIL 203.0.113.9 admin",
+    "08:06 FEIL 203.0.113.9 rektor",
+    "08:06 FEIL 203.0.113.9 test",
+]
+
+def mistenkelige(logg, grense):
+    antall = {}
+    for linje in logg:
+        tid, status, ip, bruker = linje.split()
+        # Vi teller bare de mislykkede
+        if status == "FEIL":
+            # Hent tallet adressen har fra før, eller 0, og legg til 1
+            antall[ip] = antall.get(ip, 0) + 1
+    # Behold adressene som har nådd grensen
+    return [ip for ip, n in antall.items() if n >= grense]
+
+print(mistenkelige(logg, 3))
+</script>
+<script type="text/plain" class="sjekk">
+Med grense 3 finner du 203.0.113.9 :: mistenkelige(logg, 3) == ["203.0.113.9"]
+Med grense 1 finner du begge :: sorted(mistenkelige(logg, 1)) == ["10.0.30.14", "203.0.113.9"]
+Vellykkede innlogginger telles ikke :: mistenkelige(["08:00 OK 10.0.0.5 a", "08:01 OK 10.0.0.5 a"], 1) == []
+</script>
+</div>
+
+<h2>Oppgave: angrep på et sykehus</h2>
+
+<p>Et oppdiktet sykehus oppdager klokka 06.40 at journalsystemet ikke åpner, og at filene på fellesområdet har fått ny filendelse.</p>
+
+<ol>
+<li>Hvilke verdier er rammet? Bruk konfidensialitet, integritet og tilgjengelighet.</li>
+<li>Hva gjør dere de første 30 minuttene? Hva lar dere være å gjøre?</li>
+<li>Hvem må varsles, i og utenfor sykehuset?</li>
+<li>Hvordan kan pasienter behandles mens systemet er nede?</li>
+<li>Hvilke tre tiltak ville gjort skaden mindre?</li>
+</ol>
+
+<p>Se <a href="beredskap.html">Sikkerhetskopi og beredskap</a> når dere diskuterer.</p>
+
+<p>Hva gjør du de første fem minuttene? Øv i <a href="hacket.html">Du er hacket!</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Segmentering</dt><dd>Hindrer at angrepet sprer seg mellom soner</dd>
+<dt>Minste privilegium</dt><dd>En stjålet konto gir liten tilgang</dd>
+<dt>Tofaktor</dt><dd>Et lekket passord er ikke nok</dd>
+<dt>Oppdateringer</dt><dd>Tetter kjente hull</dd>
+<dt>Logging</dt><dd>Gjør at du oppdager det i tide</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor bør en administrator ha to kontoer?</p>
+<ul>
+<li data-rett>Blir den daglige kontoen lurt, får ikke angriperen adminrettigheter</li>
+<li>Det er raskere å logge inn</li>
+<li>Windows krever det</li>
+<li>Den ene er til hjemmebruk</li>
+</ul>
+<p class="forklaring">E-post og nettsurfing skal aldri skje med adminkontoen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

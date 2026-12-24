@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacknet: fra spill til fag – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Hacknet er et spill der du jobber i en terminal. Dere skal spille, og finne ut hva som er ekte og hva som er film.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/hacknet">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Hacknet: fra spill til fag</h1>
+<p class="ingress">Hacknet er et spill der du jobber i en terminal. Dere skal spille, og finne ut hva som er ekte og hva som er film.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 til 6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to ved én maskin</dd></div>
+<div><dt>Les først</dt><dd><a href="linux.html">Linux i terminalen</a>, <a href="protokoller.html">Protokoller, porter og serverroller</a></dd></div>
+<div><dt>Lever</dt><dd>Logg, sammenligning og råd til en bedrift</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Hacknet.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Har ikke skolen lisens? Da kan du gjøre steg 1, 3 og 4 med saken på siden <a href="linux.html">Linux i terminalen</a>.</p>
+
+<h2>Steg 1: Varm opp</h2>
+
+<p>Skriv hva kommandoene gjør, uten å slå opp. Sjekk etterpå.</p>
+
+<table>
+<thead><tr><th>Kommando</th><th>Jeg tror</th><th>Riktig</th></tr></thead>
+<tbody>
+<tr><td><code>ls</code></td><td></td><td></td></tr>
+<tr><td><code>cd ..</code></td><td></td><td></td></tr>
+<tr><td><code>cat</code></td><td></td><td></td></tr>
+<tr><td><code>rm</code></td><td></td><td></td></tr>
+<tr><td><code>ps</code></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Spill, og før logg</h2>
+
+<p>Spill introduksjonen og de første oppdragene. Stopp hvert tjuende minutt, og fyll ut:</p>
+
+<table>
+<thead><tr><th>Hva skulle jeg gjøre?</th><th>Hvilke kommandoer brukte jeg?</th><th>Hva lærte jeg?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Står du fast? Spør naboen om et <strong>hint</strong>, ikke om svaret.</p>
+
+<h2>Steg 3: Ekte eller film?</h2>
+
+<table>
+<thead><tr><th>I spillet</th><th>Ekte, nesten eller film?</th><th>Hvordan er det egentlig?</th></tr></thead>
+<tbody>
+<tr><td>Du finner fram i mapper med <code>ls</code> og <code>cd</code></td><td></td><td></td></tr>
+<tr><td>En skanning viser hvilke porter som er åpne</td><td></td><td></td></tr>
+<tr><td>Et program «knekker» en port på noen sekunder</td><td></td><td></td></tr>
+<tr><td>Du sletter logger for å skjule deg</td><td></td><td></td></tr>
+<tr><td>Du blir sporet, og en klokke teller ned</td><td></td><td></td></tr>
+<tr><td>Folk har svake passord</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 4: Bytt side</h2>
+
+<p>Nå jobber du på driftsavdelingen hos Fjordtech, som forsvarer seg. Velg tre ting du gjorde i spillet, og foreslå tiltak:</p>
+
+<table>
+<thead><tr><th>Angrep i spillet</th><th>Hvordan ville vi oppdaget det?</th><th>Hva kunne stoppet det?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 5: Snakk om det</h2>
+
+<ol>
+<li>I spillet følger du ordre fra folk du ikke kjenner. Når burde du sagt nei?</li>
+<li>Hva skiller en etisk hacker fra en kriminell? Det er ikke verktøyene.</li>
+<li>Har spillet gitt deg lyst til å jobbe med sikkerhet? Hva måtte du lært mer om?</li>
+</ol>
+
+<div class="obs"><p><strong>Det som er greit i spillet, er straffbart utenfor</strong> Prøv aldri kommandoer eller verktøy mot maskiner du ikke har fått lov til å teste. Vil du øve mer, finnes det lovlige øvingsmiljøer og konkurranser, for eksempel CTF.</p></div>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Kommandoer</td><td>Kjenner noen</td><td>Bruker dem riktig, og forklarer</td><td>Kan overføre det til Linux i laben</td></tr>
+<tr><td>Sammenligning</td><td>Svarer på noen</td><td>Skiller mellom ekte og film</td><td>Forklarer hvordan det virker i virkeligheten</td></tr>
+<tr><td>Forsvar</td><td>Nevner tiltak</td><td>Tiltakene passer til angrepet</td><td>Prioriterer, og sier hva som koster mest og minst</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva gjør en hacker etisk?</p>
+<ul>
+<li data-rett>Hun har fått tillatelse, holder seg til avtalen og sier fra om det hun finner</li>
+<li>Hun bruker andre verktøy</li>
+<li>Hun gjør det bare om natta</li>
+<li>Hun tar ikke betalt</li>
+</ul>
+<p class="forklaring">Avtalen kommer <strong>først</strong>. Å si fra etterpå gjør ikke et innbrudd lovlig.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

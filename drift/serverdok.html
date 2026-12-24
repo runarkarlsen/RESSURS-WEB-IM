@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumenter serveren – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Du har satt opp server og klient. I morgen er du syk. Kan en annen drifte den med det du har skrevet?">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/serverdok">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Dokumenter serveren</h1>
+<p class="ingress">Du har satt opp server og klient. I morgen er du syk. Kan en annen drifte den med det du har skrevet?</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 til 6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Dere kan ha bygget sammen, men alle skriver sin egen</dd></div>
+<div><dt>Les først</dt><dd><a href="dokumentasjon.html">Planlegging og dokumentasjon</a>, <a href="lab-nettverk.html">Lab 1 til 5</a></dd></div>
+<div><dt>Lever</dt><dd>PDF på høyst seks sider</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Dokumenter_serveren.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Hvem leser?</h2>
+
+<p>Skriv for en som kan Windows Server, men som aldri har sett ditt oppsett. Hen vil finne svar på under ett minutt. Derfor: tabeller og kart først, forklaringer etterpå.</p>
+
+<h2>Steg 2: Hent fakta fra serveren</h2>
+
+<p>Ikke skriv etter hukommelsen. Spør serveren. Kjør PowerShell som administrator på DC1:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Navn, versjon og hvor lenge den har stått på
+Get-ComputerInfo -Property CsName, OsName, OsUptime
+# Bare rollene og funksjonene som er installert
+Get-WindowsFeature | Where-Object Installed | Select-Object DisplayName
+# IP-adresse, gateway og DNS
+Get-NetIPConfiguration
+# Adresseområdet som deles ut
+Get-DhcpServerv4Scope
+# Navnene i DNS-sonen. Bytt ut lab.local med ditt eget domene
+Get-DnsServerResourceRecord -ZoneName "lab.local"
+# Mappene som er delt
+Get-SmbShare
+# OU-ene, med hele stien
+Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
+# Gruppepolicyene
+Get-GPO -All | Select-Object DisplayName, GpoStatus
+</script>
+
+<p>Lim ikke inn alt. Velg det leseren trenger, og sett det i tabeller.</p>
+
+<h2>Steg 3: Servere og tjenester</h2>
+
+<table>
+<thead><tr><th>Navn</th><th>Rolle</th><th>IP-adresse</th><th>System</th><th>Minne og disk</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>Tjeneste</th><th>Kjører på</th><th>Hvorfor vi trenger den</th><th>Hva skjer hvis den stopper?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 4: IP-plan og kart</h2>
+
+<table>
+<thead><tr><th>Område</th><th>Brukes til</th><th>Fast eller DHCP</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn nettverkskartet i draw.io. Ta med brannmur, virtuelle switcher, servere, klienter og adresser.</p>
+
+<h2>Steg 5: Active Directory</h2>
+
+<p>Vis OU-ene som et tre. Fyll så inn:</p>
+
+<table>
+<thead><tr><th>Gruppe</th><th>Hvem er med?</th><th>Hva får de tilgang til?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>Gruppepolicy</th><th>Koblet til</th><th>Hva gjør den?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 6: Slik ble den bygget</h2>
+
+<p>Skriv stegene kort, i riktig rekkefølge. Ta med <strong>valgene</strong>: Hvorfor denne adressen? Hvorfor to grupper? Et skjermbilde av hvert klikk hjelper ingen.</p>
+
+<p>Skriv også hva som gikk galt, og hvordan dere løste det.</p>
+
+<h2>Steg 7: Test den</h2>
+
+<p>Gi dokumentet til en annen. Hen skal svare uten hjelp:</p>
+
+<ol>
+<li>Hvilken adresse har serveren?</li>
+<li>Hvem kan lese fellesmappa?</li>
+<li>Klienten får ikke adresse. Hvor ser du først?</li>
+<li>Hvordan legger du til en ny ansatt?</li>
+</ol>
+
+<p>Rett opp det hen ikke fant.</p>
+
+<h2>Kryss av før du leverer</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Det står ingen passord i dokumentet, bare hvor de ligger</li>
+<li>Dato, versjon og navnet mitt er med</li>
+<li>Kartet og tabellene sier det samme</li>
+<li>Sikkerhetskopi er beskrevet, eller det står at den mangler</li>
+<li>En annen har testet dokumentet</li>
+</ul>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Innhold</td><td>Noen deler mangler</td><td>Alt er med, og det stemmer med serveren</td><td>Forklarer valg og kjente svakheter</td></tr>
+<tr><td>Kart og tabeller</td><td>Vanskelig å lese</td><td>Tydelig, med navn og adresser</td><td>Kan brukes til feilsøking</td></tr>
+<tr><td>Brukbarhet</td><td>Bare den som bygde, forstår den</td><td>En annen fant svarene</td><td>En annen kunne bygget serveren på nytt</td></tr>
+<tr><td>Sikkerhet</td><td>Tenker ikke på det</td><td>Ingen passord i dokumentet</td><td>Sier hvem som bør få se dokumentet, og hvorfor</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor bør ikke hele verden få se nettverkskartet?</p>
+<ul>
+<li data-rett>Det viser en angriper hva som finnes, og hvor</li>
+<li>Kartet er stygt</li>
+<li>Det bryter opphavsretten</li>
+<li>Det er ulovlig å tegne nettverk</li>
+</ul>
+<p class="forklaring">God dokumentasjon er også en verdi som må beskyttes.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

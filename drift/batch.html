@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kommandofiler: .bat – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Før PowerShell fantes .bat-filer, og du møter dem fortsatt på gamle servere. Her lærer du å lese dem, lage to nyttige, og vite når du bør bytte.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/batch">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kommandofiler: .bat</h1>
+<p class="ingress">Før PowerShell fantes <code>.bat</code>-filer, og du møter dem fortsatt på gamle servere. Her lærer du å lese dem, lage to nyttige, og vite når du bør bytte.</p>
+
+<h2>Hva er en kommandofil?</h2>
+
+<p>En tekstfil med kommandoer som kjøres ovenfra og ned. Filnavnet slutter på <code>.bat</code> eller <code>.cmd</code>. Skriv dem i Notepad++ eller VS Code, ikke i Word.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bat">
+@echo off
+rem @echo off skjuler selve kommandoene, så bare resultatet vises
+rem rem betyr at resten av linja er en kommentar
+
+rem chcp 65001 gjør at æ, ø og å vises riktig. Lagre fila som UTF-8
+chcp 65001 >nul
+
+echo God dag, %USERNAME%!
+echo Du sitter på %COMPUTERNAME%.
+
+rem pause holder vinduet åpent til noen trykker på en tast
+pause
+</script>
+
+<p>Lagre den som <code>velkommen.bat</code>, og dobbeltklikk.</p>
+
+<div class="obs"><p><strong>Les før du klikker</strong> En <code>.bat</code>-fil kan slette alt du har tilgang til. Får du en i en e-post, skal du ikke åpne den. Vil du se hva en fil gjør, høyreklikker du og velger Rediger.</p></div>
+
+<h2>Kommandoene du trenger</h2>
+
+<table>
+<thead><tr><th>Kommando</th><th>Gjør</th><th>I PowerShell</th></tr></thead>
+<tbody>
+<tr><td><code>dir</code></td><td>Viser innholdet i mappa</td><td><code>Get-ChildItem</code></td></tr>
+<tr><td><code>cd</code></td><td>Bytter mappe</td><td><code>Set-Location</code></td></tr>
+<tr><td><code>md</code></td><td>Lager mappe</td><td><code>New-Item -ItemType Directory</code></td></tr>
+<tr><td><code>copy</code></td><td>Kopierer filer</td><td><code>Copy-Item</code></td></tr>
+<tr><td><code>ren</code></td><td>Gir nytt navn</td><td><code>Rename-Item</code></td></tr>
+<tr><td><code>type</code></td><td>Viser innholdet i en tekstfil</td><td><code>Get-Content</code></td></tr>
+<tr><td><code>del</code></td><td>Sletter filer. De havner <strong>ikke</strong> i papirkurven</td><td><code>Remove-Item</code></td></tr>
+<tr><td><code>systeminfo</code></td><td>Viser fakta om maskinen</td><td><code>Get-ComputerInfo</code></td></tr>
+</tbody>
+</table>
+
+<p>Skriv <code>/?</code> etter en kommando for å få hjelp, som <code>ren /?</code>.</p>
+
+<p>Noen til som er gode å ha:</p>
+
+<table>
+<thead><tr><th>Kommando</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td><code>cls</code></td><td>Tømmer skjermen</td></tr>
+<tr><td><code>cd ..</code> og <code>cd \</code></td><td>Opp ett nivå, og helt til toppen</td></tr>
+<tr><td><code>cd /d D:\Film</code></td><td>Bytter både stasjon og mappe</td></tr>
+<tr><td><code>move</code></td><td>Flytter, eller gir nytt navn</td></tr>
+<tr><td><code>tree</code></td><td>Tegner mappene som et tre</td></tr>
+<tr><td><code>rd</code></td><td>Sletter en <strong>tom</strong> mappe</td></tr>
+</tbody>
+</table>
+
+<p>De fleste kommandoene sier <strong>ingenting</strong> når det går bra. <code>md Film</code> svarer med en tom linje. Stillhet er altså gode nyheter.</p>
+
+<h3>Øv før du sletter</h3>
+
+<p>Stjernen betyr «hva som helst». Prøv alltid mønsteret med <code>dir</code> først, og bytt så ut ordet:</p>
+
+<script type="text/plain" class="kode" data-sprak="bat">
+rem Hva kommer til å bli slettet? Se nøye på lista
+dir *.log
+rem Ser den riktig ut, bruker du det samme mønsteret. /p spør for hver fil
+del /p *.log
+</script>
+
+<p><strong>Øvelse:</strong> Lag mappa <code>Trening</code> med tre tekstfiler (<code>echo Hei &gt; a.txt</code>). Kopier dem til <code>Trening\Kopi</code>, gi én av dem nytt navn, og slett én. Gjør alt uten mus. Vis resultatet med <code>tree /f</code>.</p>
+
+<h2>Variabler, valg og løkker</h2>
+
+<script type="text/plain" class="kode" data-sprak="bat">
+@echo off
+rem /p spør brukeren og lagrer svaret i variabelen navn
+set /p navn=Hva heter du?
+
+rem Anførselstegn gjør at fila også tåler et tomt svar
+if "%navn%"=="" (
+    echo Du skrev ingenting.
+) else (
+    echo Hei, %navn%!
+)
+
+rem Løkke: start på 1, øk med 1, stopp på 5. %% må skrives dobbelt i en fil
+for /L %%t in (1,1,5) do echo Runde %%t
+pause
+</script>
+
+<h2>Tegn først: flytskjema</h2>
+
+<table>
+<thead><tr><th>Figur</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>Avrundet boks</td><td>Start og slutt</td></tr>
+<tr><td>Rektangel</td><td>Noe skjer</td></tr>
+<tr><td>Rombe</td><td>Et valg, med ja og nei</td></tr>
+<tr><td>Pil</td><td>Veien videre</td></tr>
+</tbody>
+</table>
+
+<p>Tegn flyten til denne menyen før du leser videre:</p>
+
+<script type="text/plain" class="kode" data-sprak="bat">
+@echo off
+:meny
+rem En linje som starter med kolon er et merke vi kan hoppe til
+cls
+echo 1. Vis IP-adressen
+echo 2. Test nettet
+echo 3. Avslutt
+
+rem choice godtar bare tastene 1, 2 og 3
+choice /c 123 /n /m "Velg: "
+
+rem Sjekk det HØYESTE tallet først. errorlevel 2 betyr nemlig «2 eller mer»
+if errorlevel 3 goto slutt
+if errorlevel 2 goto nett
+if errorlevel 1 goto ip
+
+:ip
+ipconfig
+pause
+goto meny
+
+:nett
+ping -n 2 1.1.1.1
+pause
+goto meny
+
+:slutt
+echo Ha det!
+</script>
+
+<p>Snu rekkefølgen på de tre <code>if</code>-linjene. Hva går galt?</p>
+
+<h2>Oppgave: ukentlig kopi</h2>
+
+<p>Lag en fil som kopierer endret innhold fra <code>C:\Arbeid</code> til <code>D:\Backup\Arbeid</code>. Prøv den på en VM i labben.</p>
+
+<script type="text/plain" class="kode" data-sprak="bat">
+@echo off
+rem Fra-mappa, til-mappa og loggfila står øverst, så de er lette å endre
+set FRA=C:\Arbeid
+set TIL=D:\Backup\Arbeid
+set LOGG=D:\Backup\logg.txt
+
+rem /E tar med undermapper. Robocopy hopper over filer som er like fra før
+rem /R:2 og /W:5 betyr: prøv to ganger til, og vent fem sekunder
+rem /LOG+: legger til nederst i loggen i stedet for å skrive over
+robocopy "%FRA%" "%TIL%" /E /R:2 /W:5 /LOG+:"%LOGG%"
+
+rem Robocopy svarer med et tall. 8 eller mer betyr at noe gikk galt
+if errorlevel 8 (
+    echo FEIL %DATE% %TIME% >> "%LOGG%"
+    exit /b 1
+)
+exit /b 0
+</script>
+
+<p>La Windows kjøre den hver fredag klokka 15:</p>
+
+<script type="text/plain" class="kode" data-sprak="bat">
+rem /tn er navnet, /tr er fila, /sc er hvor ofte, /d er dagen og /st er klokka
+schtasks /create /tn "Ukentlig kopi" /tr "C:\Skript\kopi.bat" /sc weekly /d FRI /st 15:00
+
+rem Kjør den med en gang, så du vet at den virker
+schtasks /run /tn "Ukentlig kopi"
+</script>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>En ny fil kommer med</li>
+<li>En endret fil blir oppdatert</li>
+<li>Loggen viser hva som skjedde</li>
+<li>Jeg har slettet en fil i <code>C:\Arbeid</code>, og hentet den tilbake</li>
+</ul>
+
+<table>
+<thead><tr><th>Tenk gjennom</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Du lagrer over en god fil med noe tull. Fredag kjører kopien. Hva har du nå?</td><td></td></tr>
+<tr><td>Noen foreslår <code>/MIR</code>. Slå det opp. Hva skjer med filer du sletter?</td><td></td></tr>
+<tr><td>D: er en disk i samme maskin. Hva beskytter kopien <strong>ikke</strong> mot?</td><td></td></tr>
+<tr><td>Hvem får vite det hvis jobben feiler?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Sammenlign med <a href="beredskap.html">Sikkerhetskopi og beredskap</a>.</p>
+
+<h2>Start et PowerShell-skript med dobbeltklikk</h2>
+
+<p>Dobbeltklikk på en <code>.ps1</code> åpner den bare i et tekstprogram. En liten <code>.bat</code> ved siden av løser det:</p>
+
+<script type="text/plain" class="kode" data-sprak="bat">
+@echo off
+rem %~dp0 er mappa denne fila ligger i. Da kan begge flyttes sammen
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File "%~dp0ledig.ps1" -Stasjon C
+rem Hold vinduet åpent, så du får lest svaret
+pause
+</script>
+
+<p>Mange eksempler bruker <code>-WindowStyle Hidden</code>, så ingen ser at skriptet kjører. Det gjør skadevare også. Skjult kjøring skal alltid være dokumentert, og noen må vite om den.</p>
+
+<h2>Når bør du bytte?</h2>
+
+<table>
+<thead><tr><th>Bruk <code>.bat</code> når</th><th>Bruk PowerShell når</th></tr></thead>
+<tbody>
+<tr><td>Du starter ett program eller to kommandoer</td><td>Du skal behandle data, som brukere fra en liste</td></tr>
+<tr><td>Den må virke på svært gamle maskiner</td><td>Du trenger ordentlig feilhåndtering</td></tr>
+<tr><td>Noen andre har en som virker</td><td>Du lager noe nytt</td></tr>
+</tbody>
+</table>
+
+<p>Slik ser kopien ut i PowerShell. Finn igjen hver del:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+$fra  = "C:\Arbeid"
+$til  = "D:\Backup\Arbeid"
+$logg = "D:\Backup\logg.txt"
+
+# Robocopy virker like godt herfra
+robocopy $fra $til /E /R:2 /W:5 "/LOG+:$logg"
+
+# $LASTEXITCODE er tallet det forrige programmet svarte med
+if ($LASTEXITCODE -ge 8) {
+    Add-Content -Path $logg -Value "FEIL $(Get-Date)"
+    exit 1
+}
+exit 0
+</script>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor bør du skrive <code>pause</code> nederst når du tester en <code>.bat</code>-fil?</p>
+<ul>
+<li data-rett>Vinduet lukker seg ellers før du får lest</li>
+<li>Maskinen må hvile</li>
+<li>Den lagrer fila</li>
+<li>Uten den kjører ikke fila</li>
+</ul>
+<p class="forklaring">Men ta den bort før fila skal kjøre av seg selv. Ellers står den og venter på en tast.</p>
+</div>
+
+<div class="sporsmal">
+<p><code>robocopy</code> svarer med tallet 1. Hva betyr det?</p>
+<ul>
+<li data-rett>Filer ble kopiert, og alt gikk bra</li>
+<li>Én fil feilet</li>
+<li>Ingenting skjedde</li>
+<li>Disken er full</li>
+</ul>
+<p class="forklaring">De fleste programmer bruker 0 for «bra» og resten for «feil». Robocopy er et unntak. Under 8 er greit.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

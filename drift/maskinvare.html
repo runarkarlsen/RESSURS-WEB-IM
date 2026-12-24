@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datakomponenter – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En driftstekniker må vite hva som er inni boksen. Da kan du velge riktig utstyr, oppgradere det og finne feil.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/maskinvare">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Datakomponenter</h1>
+<p class="ingress">En driftstekniker må vite hva som er inni boksen. Da kan du velge riktig utstyr, oppgradere det og finne feil.</p>
+
+<p>Dette temaet bygger videre på <a href="../teknologi/internett.html">Teknologiforståelse</a>. Er du usikker på nettverk og IP-adresser, repeterer du der først.</p>
+
+<h2>Hoveddelene i en datamaskin</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Jobb</th><th>Hva du merker når den er for svak</th></tr></thead>
+<tbody>
+<tr><td>Prosessor (CPU)</td><td>Utfører instruksjoner</td><td>Alt går tregt når mye skjer samtidig</td></tr>
+<tr><td>Minne (RAM)</td><td>Arbeidsbord for det som er åpent</td><td>Maskinen hakker når mange programmer er åpne</td></tr>
+<tr><td>Lagring (SSD, HDD)</td><td>Tar vare på filer når strømmen er av</td><td>Lang oppstart, trege filer</td></tr>
+<tr><td>Hovedkort</td><td>Kobler alt sammen</td><td>Ingenting virker, eller porter faller ut</td></tr>
+<tr><td>Skjermkort (GPU)</td><td>Tegner bilde, regner parallelt</td><td>Hakking i spill, video og 3D</td></tr>
+<tr><td>Strømforsyning (PSU)</td><td>Gir riktig spenning</td><td>Maskinen slår seg av under belastning</td></tr>
+<tr><td>Nettverkskort (NIC)</td><td>Kobler til nettet</td><td>Ikke kontakt, eller lav hastighet</td></tr>
+</tbody>
+</table>
+
+<h2>RAM og lagring er ikke det samme</h2>
+
+<p>RAM er raskt, men tømmes når strømmen går. Lagring er tregere, men husker. Når RAM er fullt, bruker Windows en fil på disken i stedet. Det er mye tregere, og derfor føles en maskin med lite minne treg selv om prosessoren er god.</p>
+
+<h2>Fra strøm til tall</h2>
+
+<p>En <strong>transistor</strong> er en bitte liten bryter uten bevegelige deler. En liten spenning bestemmer om strømmen slipper gjennom. En moderne prosessor har mange milliarder av dem.</p>
+
+<ul>
+<li>Av eller på er én <strong>bit</strong>: 0 eller 1.</li>
+<li>8 biter er én <strong>byte</strong>. Det gir 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 = 256 muligheter.</li>
+<li>Nettfart måles i <strong>bit</strong>, og filer i <strong>byte</strong>. Derfor tar 100 MB åtte sekunder på 100 Mbit/s, ikke ett.</li>
+</ul>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hver byte i minnet må ha sin egen adresse. Hvor langt rekker biten?
+for biter in (8, 16, 32, 64):
+    antall = 2 ** biter
+    # 1024 tre ganger gjør byte om til GiB
+    print(f"{biter} biter: {antall / 1024**3:,.7f} GiB")
+</script>
+</div>
+
+<p>Se på 32 biter. Der har du grunnen til at gamle 32-bits maskiner stopper ved 4 GB minne.</p>
+
+<p><strong>Klokkefrekvensen</strong> (GHz) sier hvor mange takter kjernen går i sekundet. Den er ikke hele svaret: En ny kjerne gjør mer per takt enn en gammel. Sammenlign derfor med en test av det du skal bruke maskinen til.</p>
+
+<h2>PC eller server?</h2>
+
+<p>En server er en datamaskin som er bygd for å stå på hele tiden.</p>
+
+<table>
+<thead><tr><th></th><th>PC</th><th>Server</th></tr></thead>
+<tbody>
+<tr><td>Bruk</td><td>Én person om gangen</td><td>Mange brukere og tjenester</td></tr>
+<tr><td>Minne</td><td>Vanlig RAM</td><td>ECC-RAM, som oppdager og retter feil</td></tr>
+<tr><td>Strøm</td><td>Én strømforsyning</td><td>Ofte to, så den ene kan byttes i drift</td></tr>
+<tr><td>Disker</td><td>Én eller to</td><td>Mange, som kan byttes uten å slå av</td></tr>
+<tr><td>Fjernstyring</td><td>Krever at Windows kjører</td><td>Egen styringsport (iDRAC, iLO) som virker uten operativsystem</td></tr>
+</tbody>
+</table>
+
+<h2>Oppstarten</h2>
+
+<ol>
+<li>Strømmen slås på, og <strong>UEFI</strong> (tidligere BIOS) starter.</li>
+<li>UEFI sjekker maskinvaren. Feil her gir pipelyder, lys eller koder.</li>
+<li>UEFI finner en enhet å starte fra: disk, minnepinne eller <strong>nettverk (PXE)</strong>.</li>
+<li>Oppstartslasteren starter operativsystemet.</li>
+<li>Drivere og tjenester lastes, og du kan logge inn.</li>
+</ol>
+
+<p><strong>Secure Boot</strong> sjekker at det som startes, er signert av noen maskinen stoler på.</p>
+
+<h2>Finn ut hva maskinen har</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Modell, prosessor og minne
+Get-ComputerInfo | Select-Object CsModel, CsProcessors, CsTotalPhysicalMemory
+# Diskene som står i maskinen
+Get-PhysicalDisk
+# Nettverkskortene
+Get-NetAdapter
+</script>
+
+<p>Du kan også trykke Ctrl + Shift + Esc og velge Ytelse i Oppgavebehandling.</p>
+
+<div class="obs"><p><strong>Før du åpner en maskin</strong> Slå av, trekk ut strømmen og hold inne av/på-knappen noen sekunder. Ta på metallet i kabinettet, eller bruk armbånd, så du ikke skader delene med statisk elektrisitet. Åpne aldri strømforsyningen.</p></div>
+
+<p>Velg delene til en PC selv i <a href="../teknologi/pc-bygg.html">Bygg en PC</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>CPU</dt><dd>Utfører instruksjonene i programmene</dd>
+<dt>RAM</dt><dd>Raskt minne som tømmes når strømmen går</dd>
+<dt>SSD</dt><dd>Tar vare på filer når maskinen er av</dd>
+<dt>UEFI</dt><dd>Starter maskinen og finner operativsystemet</dd>
+<dt>PSU</dt><dd>Gjør om strømmen til riktig spenning</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En PC er rask rett etter oppstart, men hakker når 20 faner og Teams er åpne. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Hvor mye minne som er i bruk</li>
+<li>Om skjermkabelen sitter</li>
+<li>Om tastaturet er oppdatert</li>
+<li>Om Secure Boot er på</li>
+</ul>
+<p class="forklaring">Når RAM er fullt, må Windows bruke disken i stedet. Se under Ytelse og Minne i Oppgavebehandling.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor har mange servere to strømforsyninger?</p>
+<ul>
+<li data-rett>Den ene kan svikte eller byttes uten at serveren stopper</li>
+<li>Den blir dobbelt så rask</li>
+<li>Den ene er til skjermen</li>
+<li>Det bruker mindre strøm</li>
+</ul>
+<p class="forklaring">Det kalles redundans: Ingen enkelt del skal kunne ta ned tjenesten.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

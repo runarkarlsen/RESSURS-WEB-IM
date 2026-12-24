@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 9: Utrulling med FOG – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Skal du sette opp 60 like PC-er, gjør du ikke det for hånd. Du lager én perfekt maskin og kopierer den over nettverket.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/utrulling">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 9: Utrulling med FOG</h1>
+<p class="ingress">Skal du sette opp 60 like PC-er, gjør du ikke det for hånd. Du lager én perfekt maskin og kopierer den over nettverket.</p>
+
+<h2>Måter å rulle ut på</h2>
+
+<table>
+<thead><tr><th>Metode</th><th>Slik virker det</th><th>Passer til</th></tr></thead>
+<tbody>
+<tr><td>Manuell</td><td>Minnepinne og mye klikking</td><td>Én eller to PC-er</td></tr>
+<tr><td>Avbildning (imaging)</td><td>En hovedkopi legges på alle maskinene</td><td>Mange like PC-er, datarom</td></tr>
+<tr><td>Autopilot og Intune</td><td>PC-en henter oppsettet fra skyen ved første oppstart</td><td>Bærbare som sendes rett til brukeren</td></tr>
+</tbody>
+</table>
+
+<p><strong>FOG Project</strong> er et gratis system for avbildning. Det kjører på Linux og kan både hente (Capture) og rulle ut (Deploy).</p>
+
+<h2>Ord du møter</h2>
+
+<table>
+<thead><tr><th>Ord</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>Gullbilde</td><td>Hovedkopien som er satt opp ferdig</td></tr>
+<tr><td>Capture</td><td>Laste disken fra referanse-PC-en opp til serveren</td></tr>
+<tr><td>Deploy</td><td>Legge bildet ned på en ny maskin</td></tr>
+<tr><td>PXE</td><td>Oppstart over nettverket i stedet for fra disk</td></tr>
+<tr><td>Sysprep</td><td>Klargjør Windows for kopiering</td></tr>
+<tr><td>Multicast</td><td>Én sending som mange maskiner tar imot samtidig</td></tr>
+</tbody>
+</table>
+
+<h2>Oppstart over nettverket</h2>
+
+<ol>
+<li>Maskinen starter fra nettverkskortet og ber om en IP-adresse.</li>
+<li>DHCP-svaret forteller også hvor oppstartsserveren er, og hvilken fil som skal hentes.</li>
+<li>Maskinen henter en liten oppstartsfil fra serveren.</li>
+<li>Oppstartsfila viser en meny, der du velger hva som skal skje.</li>
+<li>Et lite Linux-system startes, og bildet kopieres til eller fra disken.</li>
+</ol>
+
+<p>Dette avhenger av at klient og server er på samme nettverk, eller at DHCP videresendes.</p>
+
+<div class="obs"><p><strong>Bare i et isolert nett</strong> Utrullingsserveren har egen DHCP og kan overskrive disker. Kjør den på en <strong>privat switch</strong> i Hyper-V, aldri på skolenettet.</p></div>
+
+<h2>Lab: FOG i Hyper-V</h2>
+
+<p>Last ned <a href="../filer/laboppgave-fog.pdf">oppgaveheftet (PDF)</a>. Der står alle kommandoene, og der dokumenterer du arbeidet.</p>
+
+<table>
+<thead><tr><th>Nivå</th><th>Du skal klare</th></tr></thead>
+<tbody>
+<tr><td>1 Grunnmuren</td><td>Fast IP, egen disk til bildene, installere FOG, Sysprep, Capture og Deploy til en ny, tom VM</td></tr>
+<tr><td>2 Automatisering</td><td>Fjerne unødvendige apper, svarfil (<code>unattend.xml</code>) og automatisk maskinnavn</td></tr>
+<tr><td>3 Skalering og drift</td><td>Minst to av: Multicast, Snapins eller pakkeanalyse</td></tr>
+</tbody>
+</table>
+
+<p>Før du begynner:</p>
+
+<ul>
+<li>Les hele Nivå 1 én gang først.</li>
+<li>Tegn oppsettet: Hvilke maskiner, hvilke switcher og hvilke adresser?</li>
+<li>Skal du gjøre Nivå 2, gjør du endringene <strong>før</strong> Sysprep.</li>
+</ul>
+
+<h2>Kontrollpunkter underveis</h2>
+
+<table>
+<thead><tr><th>Etter</th><th>Sjekk</th></tr></thead>
+<tbody>
+<tr><td>Del 1</td><td>Viser <code>ip a</code> riktig adresse på lab-kortet? Viser <code>df -h /images</code> den store disken?</td></tr>
+<tr><td>Del 2</td><td>Når du nettsiden til FOG fra PC-en din?</td></tr>
+<tr><td>Del 3</td><td>Slo maskinen seg helt av etter Sysprep? <strong>Ikke</strong> start den inn i Windows igjen</td></tr>
+<tr><td>Del 4</td><td>Har bildet fått en størrelse i FOG?</td></tr>
+<tr><td>Del 5</td><td>Er mappa di på skrivebordet på den nye maskinen?</td></tr>
+</tbody>
+</table>
+
+<h2>Når noe ikke virker</h2>
+
+<table>
+<thead><tr><th>Symptom</th><th>Undersøk</th></tr></thead>
+<tbody>
+<tr><td>Maskinen starter ikke fra nettverket</td><td>Rekkefølgen under Firmware, og innstillingen for Secure Boot</td></tr>
+<tr><td>Opplastingen stopper med feil på disken</td><td>Er BitLocker av? Ble maskinen slått av med Sysprep?</td></tr>
+<tr><td>FOG-siden åpnes ikke på din egen PC</td><td>PC-en din er ikke på den private switchen. Hvilken av serverens to adresser kan den nå?</td></tr>
+<tr><td>Windows startet før kopieringen</td><td>Fullfør oppsettet, og kjør Sysprep på nytt</td></tr>
+</tbody>
+</table>
+
+<p>Skal du bare ha ut ett program, og ikke hele Windows? Se <a href="ps-installer.html">Installer uten å klikke</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Capture</dt><dd>Fra referanse-PC til server</dd>
+<dt>Deploy</dt><dd>Fra server til ny maskin</dd>
+<dt>PXE</dt><dd>Starter maskinen over nettverket</dd>
+<dt>Svarfil</dt><dd>Svarer på spørsmålene i Windows-oppsettet for deg</dd>
+<dt>Snapin</dt><dd>Skript eller program FOG kjører på klientene</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du ruller ut til 20 maskiner samtidig. Hvorfor kan Multicast være lurt?</p>
+<ul>
+<li data-rett>Serveren sender bildet én gang i stedet for 20</li>
+<li>Maskinene får ulike bilder</li>
+<li>Det virker uten nettverk</li>
+<li>Bildet blir mindre</li>
+</ul>
+<p class="forklaring">Med Unicast får hver maskin sin egen strøm, og nettverket blir flaskehalsen.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor må ikke referanse-PC-en startes i Windows mellom Sysprep og Capture?</p>
+<ul>
+<li data-rett>Da går oppsettet i gang, og maskinen er ikke lenger klar for kopiering</li>
+<li>Da slettes FOG-serveren</li>
+<li>Da mister den nettverkskortet</li>
+<li>Da blir disken for stor</li>
+</ul>
+<p class="forklaring">Første oppstart etter Sysprep tilpasser Windows til akkurat den maskinen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

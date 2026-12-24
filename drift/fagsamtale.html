@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fagsamtale to og to – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En fagsamtale er ikke en gjettelek. Dere øver på hverandre, finner hullene, og tetter dem sammen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/fagsamtale">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Fagsamtale to og to</h1>
+<p class="ingress">En fagsamtale er ikke en gjettelek. Dere øver på hverandre, finner hullene, og tetter dem sammen.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>En fagdag, omtrent fem timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to. Bytt roller for hver runde</dd></div>
+<div><dt>Les først</dt><dd><a href="vis-kompetanse.html">Vis kompetansen din</a></dd></div>
+<div><dt>Lever</dt><dd>Skjemaet fra runde 4</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Fagsamtale_to_og_to.docx">Last ned kort og utskrifter</a></dd></div>
+</dl>
+
+<h2>Slik gjør dere det</h2>
+
+<p>Den ene spør, den andre svarer. Spørreren skal <strong>ikke</strong> si «feil», men stille ett oppfølgingsspørsmål: Hvordan vet du det? Hva skjer hvis …? Kan du gi et eksempel fra labben?</p>
+
+<p>Kan ingen svare, skriver dere det ned og finner det ut etterpå. Det er det dagen er til.</p>
+
+<h2>Runde 1: Begreper</h2>
+
+<p>Trekk fem kort hver. To minutter per kort.</p>
+
+<!-- Kort som åpnes når eleven klikker på det -->
+<details class="kort"><summary>Kort: Nettverk</summary><p>1. Forklar OSI-modellen nedenfra, med ett eksempel på hvert lag.</p><p>2. Hva er forskjellen på switch, ruter og brannmur?</p><p>3. TCP eller UDP: Hva velger du til et spill, og hva velger du til en filoverføring?</p><p>4. Hva er forskjellen på IP-adresse og MAC-adresse?</p><p>5. Ping, forsinkelse og jitter: Hva betyr de for en videosamtale?</p></details>
+
+<details class="kort"><summary>Kort: Server og klient</summary><p>6. Hva skjer fra du slår på klienten til du er logget inn i domenet?</p><p>7. Hvorfor trenger domenet DNS?</p><p>8. Hva er forskjellen på en OU og en gruppe?</p><p>9. Deling gir Full Control, NTFS gir Read. Hva får brukeren?</p><p>10. Forklar hvordan du setter opp en ny server, fra tom maskin til den er i drift.</p></details>
+
+<details class="kort"><summary>Kort: Sikkerhet</summary><p>11. Forklar konfidensialitet, integritet og tilgjengelighet, med et sykehus som eksempel.</p><p>12. Hva er en risiko? Nevn ett tiltak som senker sannsynligheten, og ett som senker konsekvensen.</p><p>13. En kollega har sendt en elevliste til feil adresse. Hva gjør dere, og når?</p><p>14. Hvordan kan et dataangrep påvirke tilliten i et demokrati?</p><p>15. Hvorfor er ikke et kontrollpunkt en sikkerhetskopi?</p></details>
+
+<h2>Runde 2: Les utskriftene</h2>
+
+<p>Ikke bruk nettet. Si høyt hva du ser.</p>
+
+<h3>Utskrift A</h3>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Wireless LAN adapter Wi-Fi:
+   DHCP Enabled. . . . . . . : Yes
+   IPv4 Address. . . . . . . : 10.40.6.23
+   Subnet Mask . . . . . . . : 255.255.252.0
+   Lease Obtained. . . . . . : mandag 5. januar 07:41
+   Lease Expires . . . . . . : mandag 5. januar 15:41
+   Default Gateway . . . . . : 10.40.4.1
+   DHCP Server . . . . . . . : 10.40.0.5
+   DNS Servers . . . . . . . : 10.40.0.10
+</script>
+
+<ul>
+<li>Hvor lenge har PC-en lånt adressen?</li>
+<li>Er <code>10.40.7.200</code> i samme nett? Hva med <code>10.40.8.1</code>?</li>
+<li>DHCP-tjeneren er i et annet nett. Hvordan kan det virke?</li>
+</ul>
+
+<h3>Utskrift B</h3>
+
+<p>Klienten er i domenet <code>lab.local</code>, men får ikke logget inn nye brukere.</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+   IPv4 Address. . . . . . . : 192.168.1.57
+   Subnet Mask . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . : 192.168.2.1
+   DNS Servers . . . . . . . : 8.8.8.8
+</script>
+
+<p>Finn <strong>to</strong> feil. Hva merker brukeren til hver av dem?</p>
+
+<h3>Utskrift C</h3>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+Tracing route to nettavis.example [203.0.113.40]
+  1     2 ms     1 ms     1 ms  10.40.4.1
+  2     3 ms     2 ms     2 ms  10.255.0.1
+  3     *        *        *     Request timed out.
+  4     8 ms     7 ms     7 ms  198.51.100.9
+  5    58 ms   101 ms    56 ms  198.51.100.77
+  6     9 ms     8 ms     9 ms  203.0.113.40
+</script>
+
+<ul>
+<li>Er det en feil i hopp 3?</li>
+<li>Hopp 5 er tregt, men hopp 6 er raskt. Hva betyr det?</li>
+</ul>
+
+<h3>Utskrift D</h3>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+lab.local
+    Default Domain Policy
+    Avdelinger
+        Salg          GPO-Salg-Stasjoner
+            olga (bruker)
+        Teknisk
+            tore (bruker)
+    Datamaskiner
+        Klienter      GPO-Klient-Skjermlas
+            PC-01 (maskin)
+</script>
+
+<ul>
+<li>Hvilke policyer gjelder når Olga logger inn på PC-01?</li>
+<li>Hva med Tore?</li>
+<li>GPO-Klient-Skjermlas blir ved et uhell koblet til Salg i stedet. Hva skjer?</li>
+</ul>
+
+<h2>Runde 3: Vis det</h2>
+
+<p>Sett opp DC1 og klienten. Partneren trekker tre oppdrag, og ser på mens du forklarer hva du gjør.</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Lag en bruker, og gi hen riktig tilgang gjennom en gruppe</li>
+<li>Meld en klient inn i domenet</li>
+<li>Endre adresseområdet i DHCP, og bevis at det virker</li>
+<li>Lag en gruppepolicy, og vis den i <code>gpresult</code></li>
+<li>Del en mappe som bare én gruppe kan skrive i</li>
+<li>Finn feilen partneren lager i skjul. Du har ti minutter</li>
+</ul>
+
+<p>Ta kontrollpunkt først, så dere kan gå tilbake.</p>
+
+<h2>Runde 4: Hva nå?</h2>
+
+<p>Fyll ut for deg selv, men la partneren si seg enig eller uenig.</p>
+
+<table>
+<thead><tr><th>Tema</th><th>Kan forklare</th><th>Kan vise</th><th>Må øve på</th></tr></thead>
+<tbody>
+<tr><td>Nettverk og protokoller</td><td></td><td></td><td></td></tr>
+<tr><td>Server, domene og brukere</td><td></td><td></td><td></td></tr>
+<tr><td>Gruppepolicy</td><td></td><td></td><td></td></tr>
+<tr><td>Sikkerhet og risiko</td><td></td><td></td><td></td></tr>
+<tr><td>Dokumentasjon</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Velg <strong>to</strong> ting du skal øve på, og skriv når og hvordan.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Fag</td><td>Gjengir ord</td><td>Forklarer med eksempler</td><td>Ser sammenhenger mellom temaene</td></tr>
+<tr><td>Praktisk</td><td>Trenger hjelp</td><td>Løser oppdragene</td><td>Forklarer valg og finner feil systematisk</td></tr>
+<tr><td>Samarbeid</td><td>Retter på partneren</td><td>Stiller gode spørsmål</td><td>Hjelper partneren å finne svaret selv</td></tr>
+<tr><td>Egenvurdering</td><td>Alt er bra</td><td>Ser hva som mangler</td><td>Lager en plan som passer til hullene</td></tr>
+</tbody>
+</table>
+
+<p>Mangler du ordene? Øv i <a href="../begreper.html">Begrepstreneren</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du vet ikke svaret i en fagsamtale. Hva er best?</p>
+<ul>
+<li data-rett>Si hva du vet, og hvordan du ville funnet resten</li>
+<li>Si «vet ikke», og vente</li>
+<li>Finne på noe</li>
+<li>Bytte tema</li>
+</ul>
+<p class="forklaring">Å kunne finne ut av ting er en del av faget.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

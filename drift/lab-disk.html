@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 7: Disk og minne – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="C:-disken på serveren er nesten full, og den bruker for mye minne. Du retter begge deler, og flytter filene uten at brukerne mister tilgangen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-disk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 7: Disk og minne</h1>
+<p class="ingress">C:-disken på serveren er nesten full, og den bruker for mye minne. Du retter begge deler, og flytter filene uten at brukerne mister tilgangen.</p>
+
+<p>Du trenger den delte mappa fra <a href="lab-brukere.html">Lab 4</a>.</p>
+
+<h2>Del 1: Dynamisk minne</h2>
+
+<ol>
+<li>Slå av DC1 på vanlig måte.</li>
+<li>Åpne Settings og Memory. Huk av for Enable Dynamic Memory.</li>
+<li>Fyll inn verdiene, og start serveren.</li>
+</ol>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Verdi</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>Startup RAM</td><td>2048 MB</td><td>Det den får ved oppstart</td></tr>
+<tr><td>Minimum RAM</td><td>512 MB</td><td>Så lite kan den krympe til</td></tr>
+<tr><td>Maximum RAM</td><td>4096 MB</td><td>Så mye kan den ta</td></tr>
+</tbody>
+</table>
+
+<p>Følg med på Assigned Memory i Hyper-V Manager. Åpne et par programmer på serveren, og se hva som skjer.</p>
+
+<div class="tips"><p><strong>I produksjon</strong> På en ekte domenekontroller velger mange fast minne, så den alltid har det den trenger. I labben er dynamisk fint, fordi verten har lite å gå på.</p></div>
+
+<h2>Del 2: Ny disk mens serveren går</h2>
+
+<ol>
+<li>La DC1 stå på. Åpne Settings, SCSI Controller, Hard Drive og Add.</li>
+<li>Velg New, VHDX og Dynamically expanding.</li>
+<li>Kall den <code>DC1-DataDisk.vhdx</code>, 20 GB. Klikk OK.</li>
+</ol>
+
+<p>Å koble til noe uten å slå av kalles <strong>hot-add</strong>.</p>
+
+<h2>Del 3: Gjør disken klar i Windows</h2>
+
+<ol>
+<li>Høyreklikk på Start på DC1, og velg Disk Management.</li>
+<li>Initialiser disken med <strong>GPT</strong>.</li>
+<li>Høyreklikk på det svarte området, og velg New Simple Volume.</li>
+<li>Bokstav <code>E:</code>, NTFS, navn <code>Data</code>.</li>
+</ol>
+
+<h2>Del 4: Flytt filene</h2>
+
+<ol>
+<li>Slå av delingen av <code>C:\Bedriftsdata</code>.</li>
+<li>Flytt mappa til <code>E:\Bedriftsdata</code>.</li>
+<li>Del den på nytt, på samme måte som i Lab 4: Share, og Permissions med Everyone Full Control.</li>
+<li>Sett NTFS-rettighetene på nytt. Når filer flyttes til en <strong>annen</strong> stasjon, arver de rettighetene fra det nye stedet.</li>
+<li>Test som <code>olano</code> og <code>studentv</code> fra klienten.</li>
+</ol>
+
+<p>Vil du beholde rettighetene, kan du kopiere med robocopy:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Kopier alt. /E tar med tomme mapper, og /COPYALL tar med rettighetene
+robocopy C:\Bedriftsdata E:\Bedriftsdata /E /COPYALL
+</script>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Dynamisk minne er slått på</li>
+<li>E: er laget med GPT og NTFS</li>
+<li>Mappa er flyttet og delt på nytt</li>
+<li>olano kan skrive, og studentv kan bare lese</li>
+<li>Bakgrunnsbildet i gruppepolicyen virker fortsatt</li>
+<li>Refleksjon: Hvorfor bør Windows og bedriftens filer ligge på hver sin disk?</li>
+</ul>
+
+<h2>Ekstra</h2>
+
+<ul>
+<li>Utvid disken fra 20 til 30 GB i Hyper-V, og bruk Extend Volume i Windows.</li>
+<li>Finn ut hva Storage Spaces er, og hvordan det kan speile data over to disker.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Disken er på 20 GB og «dynamically expanding». Hvor stor er fila på verten rett etterpå?</p>
+<ul>
+<li data-rett>Mye mindre enn 20 GB</li>
+<li>Akkurat 20 GB</li>
+<li>40 GB</li>
+<li>0, for den lages først ved omstart</li>
+</ul>
+<p class="forklaring">Fila vokser etter hvert som du fyller den. Pass på at verten ikke går tom når mange disker vokser samtidig.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du flyttet mappa til E:, og nå kan studentv endre filer. Hvorfor?</p>
+<ul>
+<li data-rett>Mappa har arvet rettigheter fra E:</li>
+<li>studentv er blitt administrator</li>
+<li>Delingen er slettet</li>
+<li>GPT gir alle tilgang</li>
+</ul>
+<p class="forklaring">Ved flytting til en annen stasjon settes rettighetene på nytt. Sjekk alltid etterpå.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

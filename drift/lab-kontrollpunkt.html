@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6: Kontrollpunkter og krasj – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Du lager et sikkerhetsnett, ødelegger DNS med vilje og redder bedriften tilbake til normal drift.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-kontrollpunkt">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 6: Kontrollpunkter og krasj</h1>
+<p class="ingress">Du lager et sikkerhetsnett, ødelegger DNS med vilje og redder bedriften tilbake til normal drift.</p>
+
+<p>Du trenger DC1 og Win11-Klient fra de tidligere labene.</p>
+
+<div class="obs"><p><strong>I arbeidslivet er dette en planlagt endring</strong> Du endrer aldri en server i drift uten en godkjent plan. I labben har du lov til å feile.</p></div>
+
+<h2>Del 1: Lag sikkerhetsnettet</h2>
+
+<ol>
+<li>Høyreklikk på DC1 i Hyper-V Manager, og velg Checkpoint.</li>
+<li>Gi det navnet <code>KP1 - Stabil tilstand før endring</code>.</li>
+</ol>
+
+<p>Hyper-V fryser den virtuelle disken (<code>.vhdx</code>), og skriver alle nye endringer til en egen fil (<code>.avhdx</code>).</p>
+
+<h2>Del 2: En enkel test</h2>
+
+<ol>
+<li>Lag mappa <code>TEST-SKAL-SLETTES</code> på skrivebordet til DC1, med en tekstfil i.</li>
+<li>Høyreklikk på KP1, og velg Apply.</li>
+<li>Logg inn på DC1 igjen. Hva har skjedd med mappa?</li>
+</ol>
+
+<h2>Del 3: Det store krasjet</h2>
+
+<ol>
+<li>Sjekk at klienten får svar på <code>ping lab.local</code>.</li>
+<li>Lag et nytt kontrollpunkt: <code>KP2 - Før feilsimulering</code>.</li>
+<li>Åpne <code>services.msc</code> på DC1. Finn DNS Server, sett Startup type til Disabled, og stopp tjenesten.</li>
+<li>Gå til klienten, og kjør:</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Glem gamle navneoppslag
+ipconfig /flushdns
+# Virker navnet?
+ping lab.local
+# Virker adressen? Hvis ja her, men nei over, er det DNS som er feil
+ping 192.168.1.10
+</script>
+
+<p>Den første kommandoen tømmer gamle svar. Uten den kan klienten huske adressen, og testen lurer deg.</p>
+
+<h2>Del 4: Redd driften</h2>
+
+<p>Bruk KP2, start DC1, og test på nytt fra klienten. Noter hvor lang tid det tok fra du oppdaget feilen til alt virket.</p>
+
+<p>Diskuter: Hvordan kunne du rettet denne feilen <strong>uten</strong> å rulle tilbake? Hva mister bedriften når en server rulles tilbake en time?</p>
+
+<h2>Del 5: To feil på rad</h2>
+
+<p>I virkeligheten kommer sjelden én feil alene. Gjør dette i <strong>nøyaktig</strong> denne rekkefølgen på DC1:</p>
+
+<table>
+<thead><tr><th>Steg</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Lag kontrollpunktet <code>KP3 - Før DHCP-endring</code></td></tr>
+<tr><td>2</td><td><strong>Feil A:</strong> Åpne DHCP, og endre DNS-tjeneren i Scope Options til <code>192.168.1.1</code></td></tr>
+<tr><td>3</td><td>Ekte arbeid: Lag brukeren <code>nyansatt</code> i Active Directory</td></tr>
+<tr><td>4</td><td>Lag kontrollpunktet <code>KP4 - Før DNS-endring</code></td></tr>
+<tr><td>5</td><td><strong>Feil B:</strong> Stopp DNS Server, og sett den til Disabled</td></tr>
+</tbody>
+</table>
+
+<p>Kjør <code>ipconfig /renew</code> og <code>ipconfig /flushdns</code> på klienten. Test så <code>nslookup nrk.no</code> og <code>nslookup dc1.lab.local</code>. Hvorfor virker det ene og ikke det andre?</p>
+
+<p><strong>Tenk før du klikker.</strong> Fyll ut tabellen først, og prøv etterpå:</p>
+
+<table>
+<thead><tr><th>Valg</th><th>Feil A</th><th>Feil B</th><th>Brukeren <code>nyansatt</code></th></tr></thead>
+<tbody>
+<tr><td>Rull tilbake til KP4</td><td></td><td></td><td></td></tr>
+<tr><td>Rull tilbake til KP3</td><td></td><td></td><td></td></tr>
+<tr><td>Rett begge for hånd</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Hva er best for bedriften? Rydd opp på den måten, og bevis at alt virker. Husk at klienten må hente adressen på nytt.</p>
+
+<h3>Bytt feil med en annen</h3>
+
+<p>Lag et kontrollpunkt. La en annen legge inn <strong>én</strong> feil på DC1 mens du ser bort, og skrive den på en lapp. Du får ti minutter på å finne den. Først da er det lov å rulle tilbake.</p>
+
+<p>Greit: stoppe en tjeneste, endre en innstilling i DHCP eller DNS, deaktivere en konto, fjerne noen fra en gruppe. Ikke greit: slette filer, endre passord eller gjøre noe utenfor labben.</p>
+
+<p>Skal du levere labben? Last ned <a href="../filer/driftsstotte/labark/Lab_6_Kontrollpunkter.docx">innleveringsarket</a>, og se <a href="labrapport.html">hvordan du tar bilder som beviser noe</a>.</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>KP1 og KP2 er laget med tydelige navn</li>
+<li>Jeg har vist at testmappa forsvant</li>
+<li>Jeg har skjermbilde av feilen på klienten</li>
+<li>Alt virker igjen etter tilbakerulling</li>
+<li>Gamle kontrollpunkter er slettet</li>
+<li>Refleksjon: Hvorfor er ikke et kontrollpunkt en sikkerhetskopi?</li>
+</ul>
+
+<h2>Ekstra</h2>
+
+<ul>
+<li>Eksporter DC1 til en annen disk. Hva er forskjellen på en eksport og et kontrollpunkt?</li>
+<li>Søk opp USN rollback. Hvorfor er tilbakerulling risikabelt når det finnes flere domenekontrollere?</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>DNS er stoppet. <code>ping 192.168.1.10</code> virker, men ikke <code>ping lab.local</code>. Hva viser det?</p>
+<ul>
+<li data-rett>Nettverket virker, men navneoppslag gjør det ikke</li>
+<li>Kabelen er ute</li>
+<li>DC1 er slått av</li>
+<li>Klienten er meldt ut av domenet</li>
+</ul>
+<p class="forklaring">Du når serveren med adressen. Det er bare oversettelsen fra navn som mangler.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

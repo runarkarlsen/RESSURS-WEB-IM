@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Mist en disk (RAID) – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En disk skal dø i dag, og ingen skal merke det. Du bygger et RAID av virtuelle disker, trekker ut én, og redder alt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-raid">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Mist en disk (RAID)</h1>
+<p class="ingress">En disk skal dø i dag, og ingen skal merke det. Du bygger et RAID av virtuelle disker, trekker ut én, og redder alt.</p>
+
+<p>Les <a href="lagring.html">Lagring og filorganisering</a> først. Bruk en server-VM i Hyper-V, for eksempel <code>WEB1</code>, og ta et kontrollpunkt. Ikke bruk domenekontrolleren.</p>
+
+<h2>Paritet: slik kan data komme tilbake</h2>
+
+<p>I RAID 5 lagres en <strong>kontrollsum</strong> i tillegg til dataene. Mangler én disk, regnes innholdet ut fra resten. Trikset er XOR, som i Python skrives <code>^</code>:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Tre disker med data. Her er hver disk bare ett tall
+disk1, disk2, disk3 = 23, 145, 78
+
+# ^ er XOR. Resultatet lagres på en fjerde plass, og kalles paritet
+paritet = disk1 ^ disk2 ^ disk3
+print("Paritet:", paritet)
+
+# Disk 2 dør. Regn den ut fra de tre som er igjen
+reddet = disk1 ^ disk3 ^ paritet
+print("Disk 2 var:", reddet)
+</script>
+</div>
+
+<p>Bytt ut tallene. Virker det alltid? Hva skjer hvis <strong>to</strong> disker dør?</p>
+
+<p>RAID 5 har én slik kontrollsum, og tåler at én disk dør. RAID 6 har to ulike, og tåler to.</p>
+
+<h2>Hvor mye plass går bort?</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+for antall in (4, 8, 16):
+    # Plassen til én disk går til paritet i RAID 5, og til to disker i RAID 6
+    r5 = 1 / antall * 100
+    r6 = 2 / antall * 100
+    print(f"{antall} disker: RAID 5 mister {r5:.1f} %, RAID 6 mister {r6:.1f} %")
+</script>
+</div>
+
+<p>Da er vel seksten disker best? Nei. Når en disk dør, må <strong>alle</strong> de andre leses fra start til slutt. Med store disker kan det ta dager. Dør én til mens det pågår, er alt i RAID 5 borte. Diskene er ofte like gamle, og sliter hardt akkurat da.</p>
+
+<table>
+<thead><tr><th>Løsning</th><th>Hva den gjør</th></tr></thead>
+<tbody>
+<tr><td><strong>Hot spare</strong></td><td>En ledig disk står klar, og tar over av seg selv</td></tr>
+<tr><td><strong>RAID 6</strong></td><td>Tåler at en disk til dør underveis</td></tr>
+<tr><td><strong>RAID 50</strong></td><td>Flere små RAID 5-grupper settes sammen med RAID 0. Hver gruppe tåler én død disk</td></tr>
+</tbody>
+</table>
+
+<h2>Del 1: Fire virtuelle disker</h2>
+
+<p>Kjør dette på <strong>verten</strong>, som administrator. Slå gjerne på VM-en først.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Bytt ut navnet og mappa med dine egne
+$vm = "WEB1"
+$mappe = "D:\VM"
+
+1..4 | ForEach-Object {
+    $fil = "$mappe\raid$_.vhdx"
+    # Dynamic betyr at fila bare tar den plassen som faktisk brukes
+    New-VHD -Path $fil -SizeBytes 10GB -Dynamic
+    # SCSI-disker kan kobles til og fra mens maskinen går
+    Add-VMHardDiskDrive -VMName $vm -ControllerType SCSI -Path $fil
+}
+</script>
+
+<h2>Del 2: Bygg</h2>
+
+<p>Resten kjøres <strong>inne i VM-en</strong>. Windows kaller dette Storage Spaces. Det er ikke helt likt RAID 5, men virker på samme måte.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Diskene som er ledige. Du skal se fire på 10 GB
+Get-PhysicalDisk -CanPool $true
+
+# Bruk bare tre av dem. Den fjerde er reserven din
+$tre = Get-PhysicalDisk -CanPool $true | Select-Object -First 3
+New-StoragePool -FriendlyName "Labpool" -StorageSubSystemFriendlyName "Windows Storage*" -PhysicalDisks $tre
+
+# Parity er slektningen til RAID 5
+New-VirtualDisk -StoragePoolFriendlyName "Labpool" -FriendlyName "Trygg" -ResiliencySettingName Parity -UseMaximumSize
+
+# Gjør den klar til bruk med stasjonsbokstav og filsystem
+Get-VirtualDisk -FriendlyName "Trygg" | Get-Disk |
+    Initialize-Disk -PartitionStyle GPT -PassThru |
+    New-Partition -AssignDriveLetter -UseMaximumSize |
+    Format-Volume -FileSystem NTFS -NewFileSystemLabel "Trygg"
+</script>
+
+<p>Du hadde tre disker på 10 GB. Hvor stor ble stasjonen? Hvorfor?</p>
+
+<p>Legg inn 20 testfiler, og åpne et bilde.</p>
+
+<h2>Del 3: Drep en disk</h2>
+
+<p>Gå til <strong>verten</strong>. Fjern en av de tre diskene som er i bruk:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Se diskene først. Velg en av raid1, raid2 eller raid3
+Get-VMHardDiskDrive -VMName "WEB1"
+# Trekk ut raid2, som om den døde
+Get-VMHardDiskDrive -VMName "WEB1" | Where-Object Path -like "*raid2*" | Remove-VMHardDiskDrive
+</script>
+
+<p>Inne i VM-en:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hva sier Windows nå?
+Get-PhysicalDisk | Select-Object DeviceId, Size, OperationalStatus, HealthStatus
+Get-VirtualDisk | Select-Object FriendlyName, OperationalStatus, HealthStatus
+</script>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Virker filene fortsatt?</td><td></td></tr>
+<tr><td>Fikk brukeren noe varsel?</td><td></td></tr>
+<tr><td>Hvordan ville du oppdaget det på en ekte server?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Det siste er viktigst. Mange har mistet alt fordi disk nummer én døde for et halvt år siden, og <strong>ingen så det</strong>.</p>
+
+<h2>Del 4: Reparer</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Sett inn reserven
+$ny = Get-PhysicalDisk -CanPool $true | Select-Object -First 1
+Add-PhysicalDisk -StoragePoolFriendlyName "Labpool" -PhysicalDisks $ny
+
+# Si at den døde ikke skal brukes mer, og bygg opp igjen
+Get-PhysicalDisk | Where-Object OperationalStatus -eq "Lost Communication" |
+    Set-PhysicalDisk -Usage Retired
+Repair-VirtualDisk -FriendlyName "Trygg"
+# Følg med til jobben er ferdig
+Get-StorageJob
+</script>
+
+<h2>Del 5: Nå sletter du en fil</h2>
+
+<p>Slett en av testfilene. Redder paritet den? Hvorfor ikke?</p>
+
+<p>RAID holder tjenesten <strong>oppe</strong>. <a href="beredskap.html">Sikkerhetskopien</a> får data <strong>tilbake</strong>. Du trenger begge.</p>
+
+<h2>Ekstra</h2>
+
+<ul>
+<li>Finn prisen på et NAS med plass til seks disker, og på diskene. Hva blir prisen per TB du faktisk kan bruke, i RAID 5 og i RAID 6?</li>
+<li>Hvorfor er ikke alltid den største disken billigst per TB?</li>
+</ul>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Jeg kan forklare paritet med tre tall</li>
+<li>Filene virket mens disken var borte</li>
+<li>Stasjonen er frisk igjen med den nye disken</li>
+<li>Jeg kan si hvordan jeg ville fått varsel i drift</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Et RAID 5 har åtte disker på 10 TB. Hvor mye plass får du?</p>
+<ul>
+<li data-rett>70 TB</li>
+<li>80 TB</li>
+<li>60 TB</li>
+<li>40 TB</li>
+</ul>
+<p class="forklaring">Plassen til én disk går til paritet.</p>
+</div>
+
+<div class="sporsmal">
+<p>En server i RAID 5 har kjørt med én død disk i tre måneder. Hva er galt?</p>
+<ul>
+<li data-rett>Ingen overvåker den, og neste død disk tar alt</li>
+<li>Ingenting, for den virker</li>
+<li>Den bruker mer strøm</li>
+<li>Den må bygges om til RAID 0</li>
+</ul>
+<p class="forklaring">Så lenge en disk mangler, finnes det ingen reserve.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

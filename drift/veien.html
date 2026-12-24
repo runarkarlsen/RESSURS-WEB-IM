@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veien til nettsiden – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Du skriver en adresse, og siden er der. Hva skjedde? Du skal følge signalet fra tastaturet til tjeneren og tilbake, og bevise hvert steg.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/veien">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Veien til nettsiden</h1>
+<p class="ingress">Du skriver en adresse, og siden er der. Hva skjedde? Du skal følge signalet fra tastaturet til tjeneren og tilbake, og bevise hvert steg.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="../teknologi/internett.html">Slik virker internett</a>, <a href="osi.html">OSI-modellen</a>, <a href="protokoller.html">Protokoller</a></dd></div>
+<div><dt>Lever</dt><dd>Trinnliste med bevis, og en presentasjon på 5 til 7 minutter</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Veien_til_nettsiden.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Gjett først</h2>
+
+<p>Tegn veien på papir, uten å søke. Fra PC-en på skolen til en nettavis. Ta vare på tegningen. Dere skal rette den til slutt.</p>
+
+<h2>Steg 2: Finn boksene</h2>
+
+<p>Gå fra PC-en og utover. Spør IT-avdelingen pent om å få se resten.</p>
+
+<table>
+<thead><tr><th>Enhet</th><th>Hvor er den?</th><th>Hva gjør den?</th><th>Lag</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Be om lov før dere tar bilder i et nettverksskap. Ikke ta med IP-adresser, merkelapper eller passord som viser hvordan skolen er sikret.</p>
+
+<h2>Steg 3: Samle bevis</h2>
+
+<p>Kjør kommandoene på din egen PC. Bytt ut nettavisen om du vil.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Adressen din, gatewayen og DNS-tjeneren
+ipconfig /all
+# Hvilken MAC-adresse har gatewayen? Se etter IP-adressen til den
+arp -a
+# Hvilken IP-adresse hører til navnet?
+nslookup vg.no
+# Hvilke rutere går trafikken gjennom?
+tracert vg.no
+# Er porten for kryptert nettside åpen?
+Test-NetConnection vg.no -Port 443
+</script>
+
+<p>Åpne også nettsiden, trykk <strong>F12</strong> og velg Nettverk. Last siden på nytt. Hvor mange filer ble hentet? Fra hvor mange ulike adresser?</p>
+
+<div class="tips"><p><strong>Stjerner i tracert</strong> <code>* * *</code> betyr at en ruter ikke svarer på slike spørsmål. Trafikken kan gå helt fint videre likevel.</p></div>
+
+<h2>Steg 4: Sett hendelsene i rekkefølge</h2>
+
+<p>Hendelsene er stokket. Sett dem i riktig rekkefølge, skriv hvilket lag de hører til, og legg ved bevis der dere har det. To av dem skjer lenge før du åpner nettleseren.</p>
+
+<table>
+<thead><tr><th>Hendelse</th><th>Nr.</th><th>Lag</th><th>Bevis</th></tr></thead>
+<tbody>
+<tr><td>PC-en spør etter IP-adressen til nettavisen</td><td></td><td></td><td></td></tr>
+<tr><td>Tjeneren sender HTML-fila</td><td></td><td></td><td></td></tr>
+<tr><td>PC-en får IP-adresse, gateway og DNS</td><td></td><td></td><td></td></tr>
+<tr><td>Ruteren bytter ut den private adressen din</td><td></td><td></td><td></td></tr>
+<tr><td>PC-en kobler seg til nettet med kabel eller Wi-Fi</td><td></td><td></td><td></td></tr>
+<tr><td>De to maskinene hilser: SYN, SYN-ACK, ACK</td><td></td><td></td><td></td></tr>
+<tr><td>Nettleseren ber om forsiden</td><td></td><td></td><td></td></tr>
+<tr><td>Nettleseren sjekker sertifikatet, og de avtaler kryptering</td><td></td><td></td><td></td></tr>
+<tr><td>Nettleseren henter bilder, CSS og skript</td><td></td><td></td><td></td></tr>
+<tr><td>Nettleseren tegner siden</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Én hendelse passer flere steder i lista. Finn den, og forklar hvorfor.</p>
+
+<h2>Steg 5: Forklar det enkelt</h2>
+
+<p>Skriv hele reisen på 100 ord til en som aldri har hørt om nettverk. Ikke bruk forkortelser. Bruk gjerne et bilde, for eksempel posten. Skriv også <strong>ett sted der bildet ditt ikke stemmer</strong>.</p>
+
+<h2>Steg 6: Presenter</h2>
+
+<p>Vis først tegningen fra steg 1, så den nye. Hva hadde dere glemt?</p>
+
+<p>Læreren trekker en feil. Dere har to minutter på å si hva brukeren ser, og hvilken kommando som finner feilen:</p>
+
+<ul>
+<li>DNS-tjeneren svarer ikke</li>
+<li>Kabelen er ute</li>
+<li>DHCP-tjeneren er nede</li>
+<li>Brannmuren stopper port 443</li>
+<li>Nettavisen har slått av tjeneren sin</li>
+</ul>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Veien</td><td>Har med de viktigste enhetene</td><td>Riktig rekkefølge, med riktige lag</td><td>Forklarer hva som endres i pakken underveis</td></tr>
+<tr><td>Bevis</td><td>Noen kommandoer</td><td>Bevis til de fleste stegene</td><td>Tolker resultatet, også det som var uventet</td></tr>
+<tr><td>Protokoller</td><td>Kjenner navnene</td><td>Forklarer hva IP, TCP, DNS og HTTPS gjør</td><td>Forklarer hvordan de er avhengige av hverandre</td></tr>
+<tr><td>Formidling</td><td>Leser fra lysbildene</td><td>Forklarer med egne ord</td><td>Finner feilen læreren trekker, og begrunner</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>nslookup</code> gir to ulike IP-adresser for samme nettsted. Hva er den vanligste grunnen?</p>
+<ul>
+<li data-rett>Nettstedet leveres fra flere tjenere</li>
+<li>Du er hacket</li>
+<li>DNS er ødelagt</li>
+<li>Du har to nettverkskort</li>
+</ul>
+<p class="forklaring">Store nettsteder fordeler trafikken på mange tjenere, ofte gjennom et innholdsnett (CDN).</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

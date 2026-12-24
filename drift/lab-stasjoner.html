@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Hjemmeområde og stasjoner – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Bedriften GAMING skal ha et privat område til hver ansatt, og et felles område der avdelingene ikke ser hverandres mapper. Alt skal være klart når de logger inn.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-stasjoner">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Hjemmeområde og stasjoner</h1>
+<p class="ingress">Bedriften GAMING skal ha et privat område til hver ansatt, og et felles område der avdelingene ikke ser hverandres mapper. Alt skal være klart når de logger inn.</p>
+
+<p>Du må være ferdig med <a href="lab-brukere.html">Lab 4</a>. Ta et kontrollpunkt av DC1 først.</p>
+
+<h2>Dette skal du ende opp med</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+C:\Shares
+    Home      -> H:  privat for hver bruker
+    Felles    -> F:
+        Alle      alle kan skrive
+        Teknisk   bare GG-Teknisk
+        Salg      bare GG-Salg
+        Okonomi   bare GG-Okonomi
+</script>
+
+<p>I en ekte bedrift ligger filene på en egen filserver, ikke på domenekontrolleren. Vi gjør det enkelt i labben.</p>
+
+<h2>Del 1: OU-er, brukere og grupper</h2>
+
+<ol>
+<li>Lag OU-en <code>GAMING</code> under <code>lab.local</code>, og under den <code>Teknisk</code>, <code>Salg</code> og <code>Okonomi</code>.</li>
+<li>Lag to brukere i hver avdeling, med labpassordet.</li>
+<li>Lag gruppene <code>GG-Teknisk</code>, <code>GG-Salg</code>, <code>GG-Okonomi</code> og <code>GG-Gaming-Alle</code>.</li>
+<li>Legg brukerne i avdelingsgruppa si. Legg så de tre avdelingsgruppene inn i <code>GG-Gaming-Alle</code>.</li>
+</ol>
+
+<p>Bruk <code>Okonomi</code> uten ø i navn på grupper og mapper. Det gir færre feil i skript.</p>
+
+<h2>Del 2: Mappene</h2>
+
+<p>Kjør PowerShell som administrator på DC1:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Lag alle mappene på én gang. -Force lager også mappene over hvis de mangler
+$mapper = "Home", "Felles\Alle", "Felles\Teknisk", "Felles\Salg", "Felles\Okonomi"
+foreach ($m in $mapper) {
+    New-Item -Path "C:\Shares\$m" -ItemType Directory -Force
+}
+
+# Del mappene. NTFS bestemmer resten, så her kan alle innloggede få endre
+New-SmbShare -Name "Felles" -Path "C:\Shares\Felles" -ChangeAccess "Authenticated Users" -FullAccess "Administrators"
+# $ til slutt skjuler delingen når noen blar i nettverket. Det er ikke en sperre
+New-SmbShare -Name 'Home$' -Path "C:\Shares\Home" -ChangeAccess "Authenticated Users" -FullAccess "Administrators"
+
+# Brukerne ser bare mapper de har tilgang til
+Set-SmbShare -Name "Felles" -FolderEnumerationMode AccessBased -Force
+</script>
+
+<p>Så rettighetene. <code>icacls</code> styrer NTFS:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Fjern det som arves fra C:, og gi tilbake til systemet og administratorene
+icacls "C:\Shares\Felles" /inheritance:r /grant "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F"
+# Alle i firmaet kan åpne Felles, men rettigheten arves ikke nedover
+icacls "C:\Shares\Felles" /grant "LAB\GG-Gaming-Alle:RX"
+
+# M betyr endre (Modify). (OI)(CI) gjør at det gjelder filer og mapper inni
+icacls "C:\Shares\Felles\Alle" /grant "LAB\GG-Gaming-Alle:(OI)(CI)M"
+icacls "C:\Shares\Felles\Teknisk" /grant "LAB\GG-Teknisk:(OI)(CI)M"
+icacls "C:\Shares\Felles\Salg" /grant "LAB\GG-Salg:(OI)(CI)M"
+icacls "C:\Shares\Felles\Okonomi" /grant "LAB\GG-Okonomi:(OI)(CI)M"
+
+# Home: folk får komme inn i mappa, men ikke se i mappene til andre
+icacls "C:\Shares\Home" /inheritance:r /grant "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F" "LAB\GG-Gaming-Alle:RX"
+</script>
+
+<div class="tips"><p><strong>Ingen skal stå på Nekt</strong> Teknisk skal ikke inn hos Salg. Da lar du være å gi tilgang. Bruker du Nekt, blir det trøbbel den dagen noen jobber begge steder.</p></div>
+
+<h2>Del 3: Hjemmeområdet H:</h2>
+
+<ol>
+<li>Merk brukerne i Active Directory Users and Computers. Du kan merke flere samtidig.</li>
+<li>Høyreklikk, velg Properties og fanen Profile.</li>
+<li>Under Home folder velger du Connect, <code>H:</code> og skriver <code>\\DC1\Home$\%username%</code>.</li>
+</ol>
+
+<p>Windows lager én mappe per bruker, og gir brukeren tilgang til sin egen.</p>
+
+<h2>Del 4: Fellesområdet F:</h2>
+
+<p>Velg én måte. Prøv gjerne begge, men aldri samtidig.</p>
+
+<h3>Måte A: Påloggingsskript</h3>
+
+<p>Lag fila <code>login.cmd</code> i <code>\\lab.local\NETLOGON</code>:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+@echo off
+rem Koble fra en gammel F: først. Feilmeldingen skjules hvis den ikke finnes
+net use F: /delete /y >nul 2>&1
+rem Koble til på nytt. persistent:no betyr at skriptet bestemmer, hver gang
+net use F: \\DC1\Felles /persistent:no
+</script>
+
+<p>Skriv <code>login.cmd</code> i feltet Logon script på fanen Profile.</p>
+
+<h3>Måte B: Gruppepolicy</h3>
+
+<ol>
+<li>Lag <code>GPO-Gaming-Stasjoner</code> på OU-en <code>GAMING</code>.</li>
+<li>Gå til User Configuration, Preferences, Windows Settings, Drive Maps.</li>
+<li>Velg New og Mapped Drive. Action <strong>Update</strong>, Location <code>\\DC1\Felles</code>, bokstav F.</li>
+</ol>
+
+<table>
+<thead><tr><th></th><th>Skript</th><th>Gruppepolicy</th></tr></thead>
+<tbody>
+<tr><td>Settes på</td><td>Hver bruker</td><td>OU-en, én gang</td></tr>
+<tr><td>Ny ansatt</td><td>Må huskes</td><td>Får det automatisk</td></tr>
+<tr><td>Feilsøking</td><td>Kjør fila for hånd</td><td><code>gpresult /r</code></td></tr>
+</tbody>
+</table>
+
+<p>Hvilken ville du valgt for 200 ansatte?</p>
+
+<h3>P: for programmer</h3>
+
+<p>Firmaet vil ha ett sted med installasjonsfiler og maler. Alle skal kunne <strong>åpne og kjøre</strong>, men ingen skal kunne endre dem:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Lag mappa, og legg inn en fil å teste med
+New-Item -Path "C:\Shares\Program" -ItemType Directory -Force
+Set-Content -Path "C:\Shares\Program\les-meg.txt" -Value "Hit skal bare IT legge filer."
+
+# RX betyr lese og kjøre. Ingen vanlige brukere får M (endre)
+icacls "C:\Shares\Program" /inheritance:r /grant "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F" "LAB\GG-Gaming-Alle:(OI)(CI)RX"
+# Her er også delingen bare lesbar. Da må to ting gå galt før noen kan endre en fil
+New-SmbShare -Name "Program" -Path "C:\Shares\Program" -ReadAccess "LAB\GG-Gaming-Alle" -FullAccess "Administrators"
+</script>
+
+<p>Koble <code>\\DC1\Program</code> til <strong>P:</strong> på samme måte som F:. Bruker du gruppepolicy, kan du åpne fanen <strong>Common</strong>, velge <strong>Item-level targeting</strong> og peke på <code>GG-Gaming-Alle</code>. Da får bare medlemmene stasjonen.</p>
+
+<p>Hvorfor er det farlig om alle kan bytte ut en installasjonsfil som andre kjører?</p>
+
+<h2>Del 5: Test</h2>
+
+<p>Medlemskap i grupper leses ved innlogging. Har du endret en gruppe, må brukeren logge ut og inn.</p>
+
+<table>
+<thead><tr><th>Bruker</th><th>H:</th><th>F:\Alle</th><th>F:\Salg</th><th>F:\Okonomi</th></tr></thead>
+<tbody>
+<tr><td>En fra Salg</td><td>Skrive</td><td>Skrive</td><td>Skrive</td><td>Vises ikke</td></tr>
+<tr><td>En fra Teknisk</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>En fra Okonomi</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Fyll ut hva du <strong>forventer</strong> først. Logg så inn og sjekk. Prøv også om én bruker kan åpne <code>\\DC1\Home$\</code> og navnet til en annen.</p>
+
+<p>Prøv også P: med en bruker fra Salg. Hun skal få åpne <code>les-meg.txt</code>, men ikke lagre den.</p>
+
+<p>Skal du levere labben? Last ned <a href="../filer/driftsstotte/labark/Lab_Stasjoner.docx">innleveringsarket</a>, og se <a href="labrapport.html">hvordan du tar bilder som beviser noe</a>.</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>H: og F: kommer automatisk</li>
+<li>Ingen ser mappene til andre avdelinger</li>
+<li>Ingen kommer inn i andres hjemmeområde</li>
+<li>Alt er gitt til grupper, ikke til enkeltpersoner, bortsett fra Home</li>
+<li>Eksempelfilene er oppdiktede, ikke mine egne private filer</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En ny ansatt i Salg ser F:, men ikke mappa Salg. Hva er mest sannsynlig?</p>
+<ul>
+<li data-rett>Hun er ikke med i GG-Salg, eller har ikke logget inn på nytt</li>
+<li>Disken er full</li>
+<li>H: tar plassen til F:</li>
+<li>DNS er nede</li>
+</ul>
+<p class="forklaring">F: virker, så nettverk og deling er i orden. Da er det gruppa.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva skjer hvis både skriptet og Profile-fanen kobler til H:?</p>
+<ul>
+<li data-rett>Det andre forsøket feiler, for bokstaven er opptatt</li>
+<li>Brukeren får to H:</li>
+<li>Windows velger I:</li>
+<li>Mappa blir slettet</li>
+</ul>
+<p class="forklaring">La ett sted bestemme hver bokstav.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

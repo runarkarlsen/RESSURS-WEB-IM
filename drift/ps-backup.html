@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopien som virker – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Alle kan lage en kopi. Få har prøvd å hente den tilbake. Her lager du et skript som gjør begge deler, og som ikke lurer deg.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/ps-backup">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kopien som virker</h1>
+<p class="ingress">Alle kan lage en kopi. Få har prøvd å hente den tilbake. Her lager du et skript som gjør begge deler, og som ikke lurer deg.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, og bytt PC i steg 4</dd></div>
+<div><dt>Les først</dt><dd><a href="skript.html">Fra kommando til skript</a>, <a href="beredskap.html">Sikkerhetskopi og beredskap</a></dd></div>
+<div><dt>Trenger</dt><dd>En virtuell maskin med to disker, og en mappe med oppdiktede filer</dd></div>
+<div><dt>Lever</dt><dd>Skriptet (.ps1), loggfila og beviset fra steg 4</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Kopien_som_virker.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Lag noe å miste</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Lag en mappe med en undermappe. -Force lager også mappene over
+New-Item -ItemType Directory -Path "C:\BrukerData\Norsk" -Force | Out-Null
+# Lag to filer med litt innhold
+"Første utkast" | Set-Content "C:\BrukerData\Norsk\stil.txt"
+"Melk, brød"    | Set-Content "C:\BrukerData\handleliste.txt"
+
+# Kopier for hånd til en mappe med dagens dato
+$til = "E:\Backup\$(Get-Date -Format 'yyyy-MM-dd')"
+Copy-Item "C:\BrukerData" $til -Recurse
+# Sjekk hva som kom med
+Get-ChildItem $til -Recurse
+</script>
+
+<p>Kopier <strong>en gang til</strong> uten å slette den første. Se nøye på mappene. Hva skjedde?</p>
+
+<h2>Steg 2: Regelen som lurte alle</h2>
+
+<p>En vanlig regel er: «Finnes fila i dagens kopi, så hopp over den. Da overskriver vi ingenting.» Kjør en dag med den regelen:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# kopien: to kopier samme dag, med regelen «hopp over det som finnes»
+pc = {"stil.txt": "Første utkast"}
+kopi = {}
+
+def ta_kopi():
+    for navn, innhold in pc.items():
+        if navn in kopi:
+            print("  hoppet over", navn)
+        else:
+            kopi[navn] = innhold
+            print("  kopierte", navn)
+
+print("Klokka 08:")
+ta_kopi()
+
+# Eleven skriver hele dagen
+pc["stil.txt"] = "Ferdig stil, 1200 ord"
+
+print("Klokka 15:")
+ta_kopi()
+
+# Klokka 16 dør PC-en. Hva får eleven tilbake?
+print("Fra kopien:", kopi["stil.txt"])
+</script>
+</div>
+
+<ol>
+<li>Loggen har ingen feil. Hva har eleven mistet?</li>
+<li>Endre regelen så eleven får tilbake den ferdige stilen, <strong>uten</strong> at det første utkastet blir borte.</li>
+</ol>
+
+<h2>Steg 3: Lag skriptet</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Kilde, mål og logg ligger i variabler øverst</li>
+<li>To kopier samme dag ødelegger ikke for hverandre</li>
+<li>Undermappene er med</li>
+<li>Loggen viser hver fil: kopiert eller feilet</li>
+<li>Én låst fil stopper ikke resten</li>
+<li>Siste linje i loggen sier hvor mange som gikk bra, og hvor mange som feilet</li>
+<li>Kopien ligger på en <strong>annen disk</strong> enn originalen</li>
+</ul>
+
+<p>Slik sjekker du at to filer er helt like:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Get-FileHash lager et fingeravtrykk av innholdet
+$a = (Get-FileHash "C:\BrukerData\handleliste.txt").Hash
+$b = (Get-FileHash "E:\Backup\2027-01-15\handleliste.txt").Hash
+# Er én eneste bokstav ulik, blir hele fingeravtrykket ulikt
+$a -eq $b
+</script>
+
+<div class="obs"><p><strong>C:\Backup er ikke en sikkerhetskopi</strong> Ligger kopien på samme disk, ryker begge samtidig. En ekstra disk hjelper mot diskfeil, men ikke mot brann, tyveri eller løsepengevirus. Se 3-2-1-regelen i <a href="beredskap.html">Sikkerhetskopi og beredskap</a>.</p></div>
+
+<h2>Steg 4: Katastrofen</h2>
+
+<p>Bytt plass med en medelev. Hen gjør én av disse på den virtuelle maskinen din, uten å si hvilken:</p>
+
+<ul>
+<li>sletter en fil</li>
+<li>endrer innholdet i en fil</li>
+<li>gir en mappe nytt navn</li>
+</ul>
+
+<p>Du har ti minutter på å finne ut hva som skjedde, og rette det.</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Hva var skaden? Hvordan fant du det ut?</td><td></td></tr>
+<tr><td>Hvor lang tid tok det å få alt tilbake?</td><td></td></tr>
+<tr><td>Hvor mye arbeid var tapt?</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 5: Rydd uten å angre</h2>
+
+<p>Diskene fylles. Noen foreslår: «Slett alle kopier som er eldre enn 30 dager.» Tenk deg at kopieringen sluttet å virke for 31 dager siden, men at ryddingen virker fint.</p>
+
+<ol>
+<li>Hva har dere igjen i dag?</li>
+<li>Lag en regel som ikke kan ende slik.</li>
+<li>Test ryddingen med <code>-WhatIf</code> før du tar den i bruk.</li>
+</ol>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Skriptet</td><td>Kopierer noen filer</td><td>Kopierer alt, og logger</td><td>Tåler feil, og kontrollerer kopiene</td></tr>
+<tr><td>Gjenoppretting</td><td>Har en kopi</td><td>Fikk tilbake fila i tide</td><td>Vet hvor mye som var tapt, og hvorfor</td></tr>
+<tr><td>Forståelse</td><td>«Backup er viktig»</td><td>Forklarer dato og versjoner</td><td>Ser hva løsningen <strong>ikke</strong> beskytter mot</td></tr>
+</tbody>
+</table>
+
+<h2>Klarer du mer?</h2>
+
+<p>Kjør skriptet hver dag med en planlagt oppgave. Lag så et <strong>lite</strong> skript til, som bare gjør én ting: sier fra hvis nyeste kopi er eldre enn to dager.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er det beste beviset på at sikkerhetskopien virker?</p>
+<ul>
+<li data-rett>At du har hentet filer tilbake fra den</li>
+<li>At loggen sier «Ferdig»</li>
+<li>At mappa er stor</li>
+<li>At skriptet ikke ga feil</li>
+</ul>
+<p class="forklaring">En kopi du aldri har prøvd, er et håp.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er en egen alarm for gammel kopi lurt?</p>
+<ul>
+<li data-rett>Et skript som ikke starter, kan ikke si fra selv</li>
+<li>Den sparer plass</li>
+<li>Den gjør kopieringen raskere</li>
+<li>Loven krever to skript</li>
+</ul>
+<p class="forklaring">Stillhet kan bety at alt er bra, eller at ingenting skjer.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

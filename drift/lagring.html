@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagring og filorganisering – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Data er ofte det mest verdifulle en virksomhet har. Her lærer du hvordan disker, filsystemer og mapper henger sammen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lagring">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lagring og filorganisering</h1>
+<p class="ingress">Data er ofte det mest verdifulle en virksomhet har. Her lærer du hvordan disker, filsystemer og mapper henger sammen.</p>
+
+<h2>Disktyper</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Hastighet</th><th>Passer til</th></tr></thead>
+<tbody>
+<tr><td>HDD</td><td>Omtrent 150 MB/s</td><td>Mye og billig lagring, sikkerhetskopi</td></tr>
+<tr><td>SATA SSD</td><td>Omtrent 550 MB/s</td><td>Oppgradering av eldre PC-er</td></tr>
+<tr><td>NVMe SSD</td><td>3000 MB/s og oppover</td><td>Systemdisk, virtuelle maskiner, databaser</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>MB/s eller Mbit/s?</strong> Disker måles i <strong>megabyte</strong> per sekund, og nettlinjer i <strong>megabit</strong>. Det går 8 bit på en byte. En linje på 1000 Mbit/s gir altså høyst 125 MB/s, og er tregere enn en vanlig harddisk.</p></div>
+
+<h3>Hvorfor er de så ulike?</h3>
+
+<ul>
+<li><strong>HDD:</strong> Plater snurrer rundt, og en arm må flytte seg til riktig sted. Hodet svever noen få nanometer over plata. Derfor tåler den dårlig støt mens den går.</li>
+<li><strong>SSD:</strong> Ingenting beveger seg. Dataene ligger i små <strong>sider</strong> som er samlet i store <strong>blokker</strong>. Den kan skrive én side, men må slette en hel blokk om gangen.</li>
+</ul>
+
+<p>Derfor rydder Windows jevnlig med <strong>TRIM</strong>: Den forteller SSD-en hvilke sider som er ledige. Du skal <strong>ikke</strong> defragmentere en SSD på gammelmåten. Det gir ingen fart, bare slitasje. En annen følge er at slettede filer ofte er borte for godt.</p>
+
+<h2>Fra disk til mappe</h2>
+
+<ol>
+<li><strong>Disken</strong> må ha en partisjonstabell. Bruk GPT på nye maskiner.</li>
+<li>Disken deles i én eller flere <strong>partisjoner</strong>.</li>
+<li>Partisjonen får et <strong>filsystem</strong>: NTFS i Windows, ext4 i Linux, exFAT på minnepinner som skal virke overalt.</li>
+<li>Så får den en stasjonsbokstav (<code>D:</code>) i Windows, eller kobles til en mappe (<code>/images</code>) i Linux.</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Vis diskene. Finn nummeret på den nye
+Get-Disk
+# Klargjør disken med GPT. Sjekk at nummeret er riktig, for alt på disken blir
+# slettet
+Initialize-Disk -Number 1 -PartitionStyle GPT
+# Lag én partisjon av hele disken, gi den en bokstav, og formater den med NTFS
+New-Partition -DiskNumber 1 -UseMaximumSize -AssignDriveLetter |
+    Format-Volume -FileSystem NTFS -NewFileSystemLabel "Data"
+</script>
+
+<div class="obs"><p><strong>Sjekk disknummeret to ganger</strong> Kommandoene over sletter det som er på disken. Kjør <code>Get-Disk</code> først, og se på størrelsen. Øv på en virtuell disk.</p></div>
+
+<h2>RAID: flere disker som én</h2>
+
+<table>
+<thead><tr><th>Nivå</th><th>Slik virker det</th><th>Tåler</th><th>Plass du får</th></tr></thead>
+<tbody>
+<tr><td>RAID 0</td><td>Deler data mellom diskene</td><td>Ingen feil</td><td>Alle</td></tr>
+<tr><td>RAID 1</td><td>Speiler: samme data på to</td><td>1 disk</td><td>Halvparten</td></tr>
+<tr><td>RAID 5</td><td>Deler data, og sprer kontrolldata</td><td>1 disk</td><td>Alle minus én</td></tr>
+<tr><td>RAID 6</td><td>Som RAID 5, med dobbel kontroll</td><td>2 disker</td><td>Alle minus to</td></tr>
+<tr><td>RAID 10</td><td>Speilede par som deles</td><td>1 disk i hvert par</td><td>Halvparten</td></tr>
+</tbody>
+</table>
+
+<p><strong>RAID er ikke sikkerhetskopi.</strong> Sletter noen en fil, eller blir den kryptert av et virus, skjer det på alle diskene samtidig.</p>
+
+<p>Vil du se hvordan paritet virker, og trekke ut en disk? Gå til <a href="lab-raid.html">Lab: Mist en disk</a>.</p>
+
+<div class="obs"><p><strong>M.2 er formen, ikke farten</strong> En M.2-disk ser rask ut, men kan være både SATA og NVMe. Formen er lik, og farten kan være seks ganger så høy på den ene. Les hva som står i spesifikasjonen, og sjekk hva hovedkortet støtter.</p></div>
+
+<h2>Hvilket filsystem?</h2>
+
+<table>
+<thead><tr><th>Filsystem</th><th>Brukes til</th><th>Vær obs på</th></tr></thead>
+<tbody>
+<tr><td>NTFS</td><td>Windows</td><td>Mac kan lese, men ikke skrive uten et eget program</td></tr>
+<tr><td>exFAT</td><td>Minnepinner mellom Windows og Mac</td><td>Ingen tilgangsstyring. Ta alltid pinnen trygt ut</td></tr>
+<tr><td>FAT32</td><td>Gamle kameraer og utstyr</td><td>Én fil kan ikke være større enn 4 GB</td></tr>
+<tr><td>ext4</td><td>Linux</td><td>Windows leser den ikke uten videre</td></tr>
+<tr><td>APFS</td><td>Mac og iPhone</td><td>Bare Apple</td></tr>
+</tbody>
+</table>
+
+<p><strong>Sak:</strong> Kunden har 30 GB ledig på minnepinnen, men får beskjed om at det ikke er plass til en film på 6 GB. Hva er galt?</p>
+
+<h2>Når flere skal dele</h2>
+
+<table>
+<thead><tr><th>Løsning</th><th>Hva er det?</th><th>Du ser</th><th>Passer for</th></tr></thead>
+<tbody>
+<tr><td><strong>NAS</strong></td><td>En liten filserver i nettet</td><td>En delt mappe</td><td>Familie, liten bedrift</td></tr>
+<tr><td><strong>SAN</strong></td><td>Et eget, raskt nett bare for lagring</td><td>En hel disk, som om den satt i serveren</td><td>Datasentre med mange VM-er</td></tr>
+<tr><td><strong>Sky</strong></td><td>Lagring hos en leverandør</td><td>En mappe eller en nettside</td><td>De som jobber fra flere steder</td></tr>
+</tbody>
+</table>
+
+<p>En NAS deler ut <strong>filer</strong>. Et SAN deler ut <strong>blokker</strong>, og serveren må selv lage filsystemet oppå.</p>
+
+<p><strong>Er skyen en sikkerhetskopi?</strong> Ikke alene. OneDrive og Google Drive <strong>synkroniserer</strong>. Sletter du en fil på PC-en, forsvinner den i skyen også. Papirkurven og gamle versjoner redder deg bare en stund.</p>
+
+<p><strong>Oppgave:</strong> Hva velger du til et fotostudio med to ansatte, et sykehus og en student? Skriv også hva som må til i tillegg, så ingenting går tapt.</p>
+
+<h2>Orden i mapper og filer</h2>
+
+<p>En felles mappestruktur gjør at alle finner fram, også når du er syk.</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+Felles/
+    01_Administrasjon/
+    02_Kunder/
+        Hansen_Bygg/
+            2026-09-14_nettverksskisse_v2.vsdx
+    03_Maler/
+</script>
+
+<ul>
+<li>Skriv dato som <code>ÅÅÅÅ-MM-DD</code>. Da sorteres filene riktig.</li>
+<li>Unngå æ, ø, å, mellomrom og spesialtegn i navn som skript skal bruke.</li>
+<li>Ha færre enn fem nivåer. Lange stier skaper problemer i Windows.</li>
+<li>Bestem <strong>ett</strong> sted som er originalen.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du har fire disker på 4 TB i RAID 5. Hvor mye plass får du?</p>
+<ul>
+<li data-rett>12 TB</li>
+<li>16 TB</li>
+<li>8 TB</li>
+<li>4 TB</li>
+</ul>
+<p class="forklaring">Plass tilsvarende én disk går til kontrolldata.</p>
+</div>
+
+<div class="sporsmal">
+<p>En ansatt overskriver et viktig dokument på en server med RAID 1. Hva redder dokumentet?</p>
+<ul>
+<li data-rett>Sikkerhetskopien</li>
+<li>Den andre disken i speilet</li>
+<li>Å bytte disk</li>
+<li>Å starte serveren på nytt</li>
+</ul>
+<p class="forklaring">Speilet inneholder den samme overskrevne filen. RAID beskytter mot diskfeil, ikke mot folk.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>raid_plass(niva, antall, storrelse)</code> som returnerer hvor mange TB du får for RAID 0, 1 (to disker), 5 og 6.</p>
+<script type="text/plain" class="start">
+# niva er RAID-nivået, og storrelse er plassen på hver disk
+def raid_plass(niva, antall, storrelse):
+    
+
+# RAID 5 med fire disker på 4 TB
+print(raid_plass(5, 4, 4))
+</script>
+<script type="text/plain" class="fasit">
+def raid_plass(niva, antall, storrelse):
+    # RAID 0: all plassen kan brukes, men én feil tar alt
+    if niva == 0:
+        return antall * storrelse
+    # RAID 1: alt er kopiert, så du får plassen til én disk
+    if niva == 1:
+        return storrelse
+    # RAID 5: plassen til én disk går til sikkerhet
+    if niva == 5:
+        return (antall - 1) * storrelse
+    # RAID 6: plassen til to disker går til sikkerhet
+    if niva == 6:
+        return (antall - 2) * storrelse
+
+print(raid_plass(5, 4, 4))
+</script>
+<script type="text/plain" class="sjekk">
+RAID 0 med 3 disker på 2 TB gir 6 :: raid_plass(0, 3, 2) == 6
+RAID 1 med 2 disker på 4 TB gir 4 :: raid_plass(1, 2, 4) == 4
+RAID 5 med 4 disker på 4 TB gir 12 :: raid_plass(5, 4, 4) == 12
+RAID 6 med 6 disker på 8 TB gir 32 :: raid_plass(6, 6, 8) == 32
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

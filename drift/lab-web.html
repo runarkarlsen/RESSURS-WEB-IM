@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Webserver med IIS – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Nettsiden du laget i programmering, skal ut på en ekte server. Du setter opp en ny virtuell maskin med webserveren IIS, og lar klienten åpne siden med et navn.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-web">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Webserver med IIS</h1>
+<p class="ingress">Nettsiden du laget i programmering, skal ut på en ekte server. Du setter opp en ny virtuell maskin med webserveren IIS, og lar klienten åpne siden med et navn.</p>
+
+<p>Du må være ferdig med <a href="lab-domene.html">Lab 3</a>. Alt kjører i Hyper-V.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+   Win11-Klient  --->  WEB1            DC1
+   adresse fra DHCP    192.168.1.20    192.168.1.10
+                       IIS             DNS, DHCP og AD
+</script>
+
+<h2>Del 1: En ny server</h2>
+
+<ol>
+<li>Lag <code>WEB1</code> i Hyper-V: Generation 2, 4 GB minne og 60 GB disk. Koble den til <code>IPFire-LAN-Internal</code>.</li>
+<li>Installer Windows Server med Desktop Experience.</li>
+<li>Sett navn og adresse, og meld den inn i domenet:</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Fast adresse, for andre skal kunne finne serveren
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.1.20 -PrefixLength 24 -DefaultGateway 192.168.1.1
+# DC1 svarer på navn i domenet
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.1.10
+# Nytt navn og inn i domenet i samme steg. Du blir spurt om passordet
+Add-Computer -DomainName "lab.local" -NewName "WEB1" -Credential "LAB\Administrator" -Restart
+</script>
+
+<p>Hvorfor en egen server? Blir nettsiden hacket, skal ikke angriperen stå midt i domenekontrolleren.</p>
+
+<h2>Del 2: Installer IIS</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Installer webserveren med verktøyet for å styre den
+Install-WindowsFeature Web-Server -IncludeManagementTools
+# Svarer den? 200 betyr at alt er bra
+(Invoke-WebRequest http://localhost -UseBasicParsing).StatusCode
+</script>
+
+<p>Åpne <code>http://192.168.1.20</code> på klienten. Du skal se standardsiden til IIS.</p>
+
+<h2>Del 3: Din egen side</h2>
+
+<ol>
+<li>Lag <code>C:\Nettsted</code> på WEB1, og kopier inn nettsiden din. Hovedsiden må hete <code>index.html</code>.</li>
+<li>Lag et nettsted i IIS:</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Nettstedet svarer bare når noen spør etter dette navnet
+New-Website -Name "Intranett" -Port 80 -HostHeader "intranett.lab.local" -PhysicalPath "C:\Nettsted"
+</script>
+
+<ol start="3">
+<li>Lag navnet på DC1:</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Et kallenavn (CNAME) som peker på WEB1
+Add-DnsServerResourceRecordCName -ZoneName "lab.local" -Name "intranett" -HostNameAlias "web1.lab.local"
+</script>
+
+<ol start="4">
+<li>Åpne <code>http://intranett.lab.local</code> på klienten.</li>
+</ol>
+
+<p>Ett nettsted til kan ligge på samme server og samme port. <strong>HostHeader</strong> skiller dem.</p>
+
+<h2>Del 4: Les loggen</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# De ti siste linjene i den nyeste loggfila
+Get-ChildItem C:\inetpub\logs\LogFiles -Recurse -Filter *.log |
+    Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content -Tail 10
+</script>
+
+<p>IIS venter litt før den skriver til loggen. Finn din egen IP-adresse, siden du hentet, og statuskoden.</p>
+
+<table>
+<thead><tr><th>Kode</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>200</td><td>Alt er bra</td></tr>
+<tr><td>304</td><td>Uendret, nettleseren bruker sin egen kopi</td></tr>
+<tr><td>403</td><td>Ikke lov</td></tr>
+<tr><td>404</td><td>Finnes ikke</td></tr>
+<tr><td>500</td><td>Feil på serveren</td></tr>
+</tbody>
+</table>
+
+<h2>Del 5: Ødelegg og finn feilen</h2>
+
+<p>Gjør én ting om gangen, og skriv hva klienten viser:</p>
+
+<table>
+<thead><tr><th>Feil du lager</th><th>Hva viser nettleseren?</th><th>Hvordan ville du funnet den?</th></tr></thead>
+<tbody>
+<tr><td>Stopp nettstedet i IIS Manager</td><td></td><td></td></tr>
+<tr><td>Gi <code>index.html</code> et annet navn</td><td></td><td></td></tr>
+<tr><td>Slå av brannmurregelen for HTTP på WEB1</td><td></td><td></td></tr>
+<tr><td>La navnet i DNS peke på DC1</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Del 6: HTTPS</h2>
+
+<ol>
+<li>Lag et sertifikat:</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Sertifikatet gjelder bare i labben, for ingen andre har godkjent det
+New-SelfSignedCertificate -DnsName "intranett.lab.local" -CertStoreLocation "Cert:\LocalMachine\My"
+</script>
+
+<ol start="2">
+<li>Velg nettstedet i IIS Manager, Bindings, Add. Velg https, port 443, vertsnavnet og sertifikatet.</li>
+<li>Åpne <code>https://intranett.lab.local</code>. Hvorfor varsler nettleseren?</li>
+</ol>
+
+<p>Forbindelsen er kryptert, men nettleseren vet ikke <strong>hvem</strong> du snakker med. På en ekte side må en utsteder den stoler på, gå god for deg.</p>
+
+<h2>Klarer du mer?</h2>
+
+<ul>
+<li>Legg nettsiden på Linux i stedet. Sammenlign i <a href="linux.html">Linux i terminalen</a>.</li>
+<li>Lag en regel i IPFire som slipper port 80 inn fra utsiden til WEB1. Hvorfor bør WEB1 da stå i en egen sone?</li>
+</ul>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Klienten åpner siden med navn</li>
+<li>Jeg fant min egen forespørsel i loggen</li>
+<li>De fire feilene er prøvd og rettet</li>
+<li>HTTPS virker, og jeg kan forklare varselet</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>ping web1</code> virker, men nettsiden laster ikke. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Om nettstedet er startet, og om port 80 er åpen</li>
+<li>Om kabelen er i</li>
+<li>Om DHCP deler ut adresser</li>
+<li>Om klienten er i domenet</li>
+</ul>
+<p class="forklaring">Maskinen svarer, så nettet er i orden. <code>Test-NetConnection web1 -Port 80</code> gir svaret.</p>
+</div>
+
+<div class="sporsmal">
+<p>Klienten viser standardsiden til IIS i stedet for din. Hva er galt?</p>
+<ul>
+<li data-rett>Du åpnet IP-adressen, så HostHeader passer ikke</li>
+<li>Nettsiden din har skrivefeil</li>
+<li>Serveren har feil tid</li>
+<li>DNS er slått av</li>
+</ul>
+<p class="forklaring">Uten riktig navn velger IIS standardnettstedet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

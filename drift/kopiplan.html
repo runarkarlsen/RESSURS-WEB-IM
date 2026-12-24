@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planlegg sikkerhetskopien – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Tre kunder har ingen sikkerhetskopi. De har ulike data, ulikt budsjett og ulik toleranse for å miste ting. Hva anbefaler du?">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/kopiplan">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Planlegg sikkerhetskopien</h1>
+<p class="ingress">Tre kunder har ingen sikkerhetskopi. De har ulike data, ulikt budsjett og ulik toleranse for å miste ting. Hva anbefaler du?</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 til 8 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="beredskap.html">Sikkerhetskopi og beredskap</a>, <a href="lagring.html">Lagring</a></dd></div>
+<div><dt>Lever</dt><dd>Anbefaling til to av kundene, én side hver, og en priskalkyle</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Planlegg_sikkerhetskopien.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Kundene</h2>
+
+<p>Alle er oppdiktede. Alle grupper tar kunde 1. Velg så kunde 2 eller 3.</p>
+
+<p><strong>Kunde 1: Solveig Hytteservice.</strong> Solveig vasker og leier ut hytter. Hun har alt på én bærbar PC som ligger i bilen: bestillinger, nøkkelkoder, regnskap og kontrakter. Det er 6 GB, og det kommer 150 MB i måneden. Hun skriver noe nesten hver dag. Uten PC-en vet hun ikke hvem som kommer i kveld.</p>
+
+<p><strong>Kunde 2: Nordvik Avis.</strong> Avisa har alle bildene sine siden 1998 på et NAS med fire disker på 12 TB i RAID 5. Det er brukt 22 TB, og det kommer 400 GB i måneden. «Vi har jo RAID», sier redaktøren.</p>
+
+<p><strong>Kunde 3: Fjellfilm.</strong> Et produksjonsselskap har 300 TB råfilm på to servere. Det kommer 1 TB hver uke. Filene endres aldri etter at de er lagt inn. «Det er for dyrt å ta kopi», sier sjefen.</p>
+
+<h2>Steg 1: Hva er det verdt?</h2>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Kunde 1</th><th>Kunde 2 eller 3</th></tr></thead>
+<tbody>
+<tr><td>Hva kan ikke lages på nytt?</td><td></td><td></td></tr>
+<tr><td>Hvor mye arbeid tåler de å miste (RPO)?</td><td></td><td></td></tr>
+<tr><td>Hvor lenge kan de være uten (RTO)?</td><td></td><td></td></tr>
+<tr><td>Hvilke personopplysninger er med?</td><td></td><td></td></tr>
+<tr><td>Må noe tas vare på etter loven?</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Regnskapsmateriale skal som hovedregel oppbevares i <strong>fem år</strong> etter regnskapsårets slutt. Finn ut hvor det står.</p>
+
+<h2>Steg 2: Hva kan gå galt?</h2>
+
+<p>Gi hver hendelse et kryss der løsningen ville reddet kunden:</p>
+
+<table>
+<thead><tr><th>Hendelse</th><th>RAID</th><th>Ekstern disk ved siden av</th><th>Sky</th><th>Frakoblet kopi et annet sted</th></tr></thead>
+<tbody>
+<tr><td>En disk dør</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Noen sletter feil mappe</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Løsepengevirus</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Brann eller tyveri</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Skykontoen blir hacket</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Hvor mange løsninger må du ha for å dekke alle radene?</p>
+
+<h2>Steg 3: Regn</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Tallene er til en oppdiktet kunde. Bytt dem ut med din
+na_tb = 2.0          # hvor mye de har i dag
+vekst_tb_mnd = 0.05  # hvor mye som kommer hver måned
+plass_tb = 4.0       # hvor mye det er plass til
+opplasting = 100     # Mbit per sekund ut på nettet
+
+# Hvor mye blir det om fem år?
+om_fem = na_tb + vekst_tb_mnd * 60
+print(f"Om fem år: {om_fem:.1f} TB")
+
+# Når blir det fullt?
+print(f"Fullt om {(plass_tb - na_tb) / vekst_tb_mnd:.0f} måneder")
+
+# Første opplasting: 1 TB er 8 000 000 Mbit, og ett døgn er 86 400 sekunder
+dogn = na_tb * 8_000_000 / opplasting / 86_400
+print(f"Første kopi til skyen tar {dogn:.1f} døgn")
+</script>
+</div>
+
+<p>Nettet er sjelden så raskt hele tiden. Hva gjør du hvis svaret blir flere uker?</p>
+
+<table>
+<thead><tr><th>Post</th><th>Pris</th><th>Per måned eller en gang?</th><th>Kilde og dato</th></tr></thead>
+<tbody>
+<tr><td>Utstyr</td><td></td><td></td><td></td></tr>
+<tr><td>Skylagring</td><td></td><td></td><td></td></tr>
+<tr><td>Hente data ut av skyen</td><td></td><td></td><td></td></tr>
+<tr><td>Arbeidstid til test</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Noen skytjenester er billige å legge inn i, men dyre å hente ut fra. Les hele prislista.</p>
+
+<h2>Steg 4: Lag planen</h2>
+
+<p>Bruk 3-2-1 som utgangspunkt. Planen skal svare på:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Hva kopieres, og hva kan vi la være å kopiere?</li>
+<li>Hvor ofte, og hvem eller hva starter det?</li>
+<li>Hvor ligger kopiene, og er én av dem frakoblet eller låst?</li>
+<li>Er kopien kryptert? Hvem har nøkkelen?</li>
+<li>Hvor lenge beholder vi gamle versjoner?</li>
+<li>Hvem får varsel når det feiler?</li>
+<li>Når og hvordan tester vi gjenoppretting?</li>
+</ul>
+
+<h2>Steg 5: Skriv til kunden</h2>
+
+<p>Én side, uten fagord. Start med hva som kan skje i dag. Gi så <strong>én</strong> anbefaling, med pris. Skriv også hva løsningen din <strong>ikke</strong> beskytter mot.</p>
+
+<h2>Steg 6: Forsvar den</h2>
+
+<p>En annen gruppe spiller kunden, og sier: «Hva hvis vi bare gjør halvparten?» Ta stilling til hva som i så fall er viktigst.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Behov</td><td>Samme løsning til alle</td><td>Passer løsningen til kunden</td><td>Begrunner med RPO, RTO og hva som kan gå galt</td></tr>
+<tr><td>Løsning</td><td>Én kopi</td><td>3-2-1 med frakoblet eller låst kopi</td><td>Ser grensene til sin egen løsning</td></tr>
+<tr><td>Økonomi</td><td>Noen priser</td><td>Pris nå og over tid, med kilder</td><td>Viser hva det koster å la være</td></tr>
+<tr><td>Formidling</td><td>Mange fagord</td><td>Kunden forstår</td><td>Kunden kan si ja eller nei med en gang</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Avisa vil ta kopi til en ekstern disk som alltid står i NAS-et. Hva er svakheten?</p>
+<ul>
+<li data-rett>Løsepengevirus og brann tar begge</li>
+<li>Eksterne disker virker ikke med NAS</li>
+<li>Den blir for treg</li>
+<li>Den kan ikke krypteres</li>
+</ul>
+<p class="forklaring">Det som alltid er koblet til, rammes ofte av det samme.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

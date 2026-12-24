@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 8: Sikkerhetstest hos Fjordtech – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Gruppa di er leid inn som sikkerhetskonsulenter for det oppdiktede firmaet Fjordtech AS. Dere skal finne svakheter, vurdere risikoen og foreslå tiltak.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-fjordtech">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 8: Sikkerhetstest hos Fjordtech</h1>
+<p class="ingress">Gruppa di er leid inn som sikkerhetskonsulenter for det oppdiktede firmaet Fjordtech AS. Dere skal finne svakheter, vurdere risikoen og foreslå tiltak.</p>
+
+<h2>Last ned</h2>
+
+<ul>
+<li><a href="../filer/fjordtech-oppgave.pdf">Oppgaven (PDF)</a></li>
+<li><a href="../filer/fjordtech-mal.xlsx">Innleveringsmal (Excel)</a></li>
+</ul>
+
+<div class="obs"><p><strong>Bare i dette labnettet</strong> Dere har fått tillatelse til å teste maskinene i labben, og ingen andre. Å skanne eller teste systemer uten avtale kan være straffbart, også på skolenettet og hjemme hos andre.</p></div>
+
+<h2>Oppsettet</h2>
+
+<table>
+<thead><tr><th>Maskin</th><th>Rolle</th></tr></thead>
+<tbody>
+<tr><td><code>FT-DC01</code></td><td>Domenekontroller, DNS og DHCP</td></tr>
+<tr><td><code>FT-FIL01</code></td><td>Filserver</td></tr>
+<tr><td><code>FT-WEB01</code></td><td>Kundeportal, database og filoverføring</td></tr>
+<tr><td><code>FT-KLIENT01</code></td><td>Ansatt-PC med Windows 11</td></tr>
+<tr><td><code>FT-KALI01</code></td><td>Testmaskinen deres</td></tr>
+</tbody>
+</table>
+
+<p>Alt kjører i et lukket nett, <code>10.10.10.0/24</code>.</p>
+
+<h2>Slik jobber dere</h2>
+
+<p>Alle skal være aktive hele tiden. Fordel sporene, og bytt halvveis.</p>
+
+<table>
+<thead><tr><th>Spor</th><th>Runde 1: Kartlegg</th><th>Runde 2: Beredskap og tiltak</th></tr></thead>
+<tbody>
+<tr><td>A: Nettverk og web</td><td>Finn åpne tjenester og svakheter på webserveren</td><td>Bytt med B eller C</td></tr>
+<tr><td>B: Klient, AD og filer</td><td>Sjekk rettigheter, kontoer og passordregler</td><td>Bytt med A eller C</td></tr>
+<tr><td>C: Logg og risiko</td><td>Skriv ned alle funn med skjermbilder</td><td>Bytt med A eller B</td></tr>
+</tbody>
+</table>
+
+<h2>Fra funn til tiltak</h2>
+
+<p>Excel-malen følger rekkefølgen i en ekte risikovurdering:</p>
+
+<ol>
+<li><strong>Verdiliste:</strong> Hva er viktig for Fjordtech?</li>
+<li><strong>Sårbarhetslogg:</strong> Hva fant dere, hvor, og hvordan?</li>
+<li><strong>Risikoregister:</strong> Sannsynlighet og konsekvens fra 1 til 5, med begrunnelse og kobling til NSMs grunnprinsipper</li>
+<li><strong>Tiltaksplan:</strong> Hvem gjør hva, når, og hvordan vet dere at det virker?</li>
+<li><strong>Bevis:</strong> Skjermbilder og test av gjenoppretting</li>
+</ol>
+
+<p>Repeter gjerne <a href="risiko.html">Risikovurdering</a> og <a href="beredskap.html">Sikkerhetskopi og beredskap</a> først.</p>
+
+<h2>Skriv funn som en konsulent</h2>
+
+<table>
+<thead><tr><th>Svakt</th><th>Bedre</th></tr></thead>
+<tbody>
+<tr><td>«FTP er åpen»</td><td>«Filtjenesten på FT-WEB01 godtar innlogging uten passord. Hvem som helst på nettet kan lese filene.»</td></tr>
+<tr><td>«Fiks passord»</td><td>«Krev minst 14 tegn i domenet. Ansvarlig: drift. Kontroll: <code>net accounts /domain</code> viser ny grense.»</td></tr>
+</tbody>
+</table>
+
+<p>Et tiltak uten ansvarlig, frist og kontroll blir sjelden gjort.</p>
+
+<h2>Kryss av før dere leverer</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Gruppe og rollebytte er fylt ut</li>
+<li>Verdiene er vurdert etter konfidensialitet, integritet og tilgjengelighet</li>
+<li>Minst seks egne sårbarheter er loggført</li>
+<li>Hvert risikotall har en begrunnelse</li>
+<li>Tiltakene er prioritert, med ansvarlig og kontroll</li>
+<li>Alle fire bevisene er på plass</li>
+<li>Alle på gruppa kan forklare alle funnene</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Sårbarhet</dt><dd>Filserveren lar alle skrive i mappa Økonomi</dd>
+<dt>Trussel</dt><dd>En ansatt som klikker på en falsk lenke</dd>
+<dt>Konsekvens</dt><dd>Regnskapet blir kryptert, og fakturering stopper</dd>
+<dt>Tiltak</dt><dd>Bare økonomigruppa får skrivetilgang</dd>
+<dt>Kontroll</dt><dd>Teste innlogging med en konto uten tilgang</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Dere finner 14 svakheter, men firmaet har tid til å rette tre denne uka. Hvordan velger dere?</p>
+<ul>
+<li data-rett>Etter risiko, og hvor raskt tiltaket kan gjøres</li>
+<li>Etter alfabetet</li>
+<li>De som var gøyest å finne</li>
+<li>De som er billigst, uansett risiko</li>
+</ul>
+<p class="forklaring">En alvorlig svakhet som kan lukkes på fem minutter, bør nesten alltid gå først.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

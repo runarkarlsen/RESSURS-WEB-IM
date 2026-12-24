@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trådløse nettverk – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Trådløst nett er radio. Forstår du det, slipper du å sette opp flere aksesspunkter og håpe på det beste.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/wifi">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Trådløse nettverk</h1>
+<p class="ingress">Trådløst nett er radio. Forstår du det, slipper du å sette opp flere aksesspunkter og håpe på det beste.</p>
+
+<h2>Aksesspunktet</h2>
+
+<p>Et <strong>aksesspunkt</strong> gjør om signalene på kabelen til radiobølger, og tilbake. Hjemme sitter det ofte inni ruteren. På en skole henger det i taket.</p>
+
+<table>
+<thead><tr><th>Type</th><th>Slik styres det</th><th>Passer</th></tr></thead>
+<tbody>
+<tr><td>Frittstående</td><td>Hvert punkt stilles inn for seg</td><td>Hytte, liten butikk</td></tr>
+<tr><td>Med kontroller</td><td>Alle styres fra ett sted, i skap eller i skyen</td><td>Skole, sykehus, LAN</td></tr>
+</tbody>
+</table>
+
+<p><strong>SSID</strong> er navnet på det trådløse nettet. Ett aksesspunkt kan sende ut flere, og hvert navn kan høre til sitt eget <a href="segmentering.html">VLAN</a>. Hold deg til tre eller fire. Hvert navn annonseres hele tiden, og det stjeler sendetid.</p>
+
+<h2>Tre frekvensbånd</h2>
+
+<table>
+<thead><tr><th>Bånd</th><th>Fordel</th><th>Ulempe</th></tr></thead>
+<tbody>
+<tr><td>2,4 GHz</td><td>Når lengst og går best gjennom vegger</td><td>Tregt og trangt. Deles med Bluetooth og mikrobølgeovner</td></tr>
+<tr><td>5 GHz</td><td>Raskt, mange kanaler</td><td>Kortere rekkevidde</td></tr>
+<tr><td>6 GHz</td><td>Raskest, lite trafikk</td><td>Kortest rekkevidde, og krever nytt utstyr</td></tr>
+</tbody>
+</table>
+
+<p>På 2,4 GHz er det bare kanal <strong>1, 6 og 11</strong> som ikke overlapper når kanalene er 20 MHz brede. Naboer bør ha ulike kanaler.</p>
+
+<h2>Navnene</h2>
+
+<table>
+<thead><tr><th>Nytt navn</th><th>Standard</th><th>Bånd</th><th>Høyeste fart på papiret</th></tr></thead>
+<tbody>
+<tr><td></td><td>802.11b</td><td>2,4</td><td>11 Mbit/s</td></tr>
+<tr><td></td><td>802.11g</td><td>2,4</td><td>54 Mbit/s</td></tr>
+<tr><td>Wi-Fi 4</td><td>802.11n</td><td>2,4 og 5</td><td>600 Mbit/s</td></tr>
+<tr><td>Wi-Fi 5</td><td>802.11ac</td><td>5</td><td>6,9 Gbit/s</td></tr>
+<tr><td>Wi-Fi 6</td><td>802.11ax</td><td>2,4 og 5</td><td>9,6 Gbit/s</td></tr>
+<tr><td>Wi-Fi 6E</td><td>802.11ax</td><td>2,4, 5 og 6</td><td>9,6 Gbit/s</td></tr>
+<tr><td>Wi-Fi 7</td><td>802.11be</td><td>2,4, 5 og 6</td><td>46 Gbit/s</td></tr>
+</tbody>
+</table>
+
+<p>Farten på papiret får ingen. Den deles på alle som er koblet til, og krever at alt er perfekt.</p>
+
+<h2>Hva stopper signalet?</h2>
+
+<ul>
+<li><strong>Mest:</strong> armert betong, metall, heissjakter, vann og mange mennesker</li>
+<li><strong>En del:</strong> murvegger, og glass med metallbelegg</li>
+<li><strong>Lite:</strong> gips og treverk</li>
+</ul>
+
+<p>Inne er 20 til 40 meter en grov tommelfingerregel. I et betongbygg kan det være ett rom.</p>
+
+<h2>Signalstyrke</h2>
+
+<p>Styrken måles i <strong>dBm</strong>. Tallet er negativt, og nærmere null er sterkere.</p>
+
+<table>
+<thead><tr><th>dBm</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>-50</td><td>Svært godt</td></tr>
+<tr><td>-65</td><td>Godt nok til video og samtaler</td></tr>
+<tr><td>-75</td><td>Ustabilt</td></tr>
+<tr><td>-85</td><td>Nesten ingenting</td></tr>
+</tbody>
+</table>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# 3 dB mindre er omtrent halvparten av effekten
+def andel(fra_dbm, til_dbm):
+    # 10 opphøyd i forskjellen delt på 10 gir hvor stor del som er igjen
+    return 10 ** ((til_dbm - fra_dbm) / 10)
+
+# Ved siden av aksesspunktet måler vi -50 dBm
+start = -50
+for maalt in (-53, -60, -70, -80):
+    # Vis hvor mye svakere det er enn ved start
+    print(f"{maalt} dBm: 1/{round(1 / andel(start, maalt))} av effekten")
+</script>
+</div>
+
+<h2>Hvorfor ikke full styrke?</h2>
+
+<p>Et aksesspunkt på full styrke høres langt. Men mobilen klarer ikke å rope like høyt tilbake. Da ser brukeren full dekning, men ingenting virker. I tillegg forstyrrer punktene hverandre, og mobilen henger fast på et som er langt unna.</p>
+
+<p>Flere punkter med <strong>lavere</strong> styrke er nesten alltid bedre enn få med høy.</p>
+
+<h2>Sikkerhet</h2>
+
+<table>
+<thead><tr><th>Metode</th><th>Bruk</th></tr></thead>
+<tbody>
+<tr><td>Åpent nett</td><td>Bare til gjester, i eget VLAN</td></tr>
+<tr><td>WEP og WPA</td><td>Aldri. De er knekt</td></tr>
+<tr><td>WPA2 med passord</td><td>Greit hjemme, med langt passord</td></tr>
+<tr><td>WPA3</td><td>Best. Tåler bedre at noen prøver å gjette passordet</td></tr>
+<tr><td>WPA2 eller WPA3 Enterprise</td><td>Skole og jobb: Hver bruker logger inn med egen konto</td></tr>
+</tbody>
+</table>
+
+<p>Krypteringen gjelder bare <strong>fram til aksesspunktet</strong>. Den som driver nettet, kan fortsatt se hvor du surfer. HTTPS beskytter innholdet videre.</p>
+
+<div class="obs"><p><strong>Falske nett</strong> Hvem som helst kan kalle nettet sitt «Skolen gjest». Vær skeptisk hvis et nett du kjenner, plutselig ber om innlogging på en ny måte.</p></div>
+
+<h2>Oppgave: mål dekningen</h2>
+
+<p>Gå sammen to og to. Mål på åtte steder i ett bygg.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Viser nettet du er på, signalet i prosent, kanal og bånd
+netsh wlan show interfaces
+</script>
+
+<p>Får du beskjed om posisjon, må posisjonstjenester være slått på i Windows.</p>
+
+<table>
+<thead><tr><th>Sted</th><th>Signal</th><th>Kanal</th><th>Bånd</th><th>Hva er i veien?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn tallene inn på en skisse av bygget. Foreslå én endring: flytte et punkt, bytte kanal, senke styrken eller sette opp ett til. Begrunn med målingene. Bruk bare vanlige målinger, og prøv aldri å komme inn på andres nett.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Et klasserom har full dekning, men videoen hakker når alle 30 er inne. Hva er mest sannsynlig?</p>
+<ul>
+<li data-rett>Farten deles på for mange</li>
+<li>Passordet er feil</li>
+<li>DHCP er slått av</li>
+<li>Kabelen til skjermen er løs</li>
+</ul>
+<p class="forklaring">Dekning og kapasitet er to ulike ting.</p>
+</div>
+
+<div class="sporsmal">
+<p>Tre aksesspunkter står nær hverandre på 2,4 GHz. Hvilke kanaler velger du?</p>
+<ul>
+<li data-rett>1, 6 og 11</li>
+<li>1, 2 og 3</li>
+<li>6, 6 og 6</li>
+<li>5, 6 og 7</li>
+</ul>
+<p class="forklaring">De andre overlapper, og da må punktene vente på hverandre eller forstyrre.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>vurder(dbm)</code>. -65 eller sterkere gir <code>"Godt"</code>, fra -66 til -75 gir <code>"Ustabilt"</code>, og svakere gir <code>"For svakt"</code>.</p>
+<script type="text/plain" class="start">
+# dbm er et negativt tall. Nærmere null er sterkere
+def vurder(dbm):
+    
+
+print(vurder(-60))
+</script>
+<script type="text/plain" class="fasit">
+def vurder(dbm):
+    # -60 er større enn -65, og derfor sterkere
+    if dbm >= -65:
+        return "Godt"
+    # Hit kommer vi bare hvis signalet er svakere enn -65
+    if dbm >= -75:
+        return "Ustabilt"
+    return "For svakt"
+
+print(vurder(-60))
+</script>
+<script type="text/plain" class="sjekk">
+-60 gir Godt :: vurder(-60) == "Godt"
+-65 gir Godt :: vurder(-65) == "Godt"
+-70 gir Ustabilt :: vurder(-70) == "Ustabilt"
+-80 gir For svakt :: vurder(-80) == "For svakt"
+</script>
+<p class="hint">Tenk på en tallinje: -60 ligger til høyre for -65, så -60 er størst.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

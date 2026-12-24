@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1: Nettverk og brannmur – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Du bygger et lite bedriftsnett i Hyper-V: en brannmur, en server og en klient. Alle de neste labene bygger på dette, så gjør det ordentlig.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-nettverk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab 1: Nettverk og brannmur</h1>
+<p class="ingress">Du bygger et lite bedriftsnett i Hyper-V: en brannmur, en server og en klient. Alle de neste labene bygger på dette, så gjør det ordentlig.</p>
+
+<h2>Dette skal du ende opp med</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+        Skolenettet / internett
+                 |
+     IPFire-WAN-External (ekstern switch)
+                 |  RØD
+           [ IPFire ]
+                 |  GRØNN  192.168.1.1
+     IPFire-LAN-Internal (intern eller privat switch)
+          |                      |
+        DC1                 Win11-Klient
+   192.168.1.10            adresse fra DHCP
+</script>
+
+<table>
+<thead><tr><th>Hva</th><th>Verdi</th></tr></thead>
+<tbody>
+<tr><td>Brannmur, grønn side</td><td><code>192.168.1.1/24</code></td></tr>
+<tr><td>Server</td><td><code>DC1</code>, <code>192.168.1.10/24</code></td></tr>
+<tr><td>Klient</td><td><code>Win11-Klient</code></td></tr>
+<tr><td>DHCP-område</td><td><code>192.168.1.100</code> til <code>192.168.1.200</code></td></tr>
+<tr><td>Domene</td><td><code>lab.local</code></td></tr>
+</tbody>
+</table>
+
+<p>Skriv av tabellen. Du trenger den i alle labene. Labpassordet får du av læreren. Bruk det aldri andre steder.</p>
+
+<h2>Del 1: To virtuelle switcher</h2>
+
+<ol>
+<li>Søk etter Hyper-V Manager i Start, høyreklikk og velg Kjør som administrator.</li>
+<li>Åpne Virtual Switch Manager.</li>
+<li>Lag en <strong>External</strong> switch, <code>IPFire-WAN-External</code>, og velg det fysiske nettverkskortet.</li>
+<li>Lag en <strong>Internal</strong> eller <strong>Private</strong> switch, <code>IPFire-LAN-Internal</code>.</li>
+</ol>
+
+<h2>Del 2: Den virtuelle maskinen</h2>
+
+<ol>
+<li>Velg New og Virtual Machine. Kall den <code>IPFire-Firewall</code>.</li>
+<li>Velg Generation 1, 2048 MB minne og 20 GB disk.</li>
+<li>Koble det første nettverkskortet til <code>IPFire-WAN-External</code>.</li>
+<li>Velg ISO-fila til IPFire.</li>
+<li>Åpne Settings, velg Add Hardware og Network Adapter, og koble det nye kortet til <code>IPFire-LAN-Internal</code>.</li>
+</ol>
+
+<div class="obs"><p><strong>Noter MAC-adressene nå</strong> Start maskinen én gang og slå den av, så får kortene MAC-adresser. Finn dem under Settings, Network Adapter, Advanced Features. Du trenger dem for å vite hvilket kort som er rødt og hvilket som er grønt.</p></div>
+
+<h2>Del 3: Installer IPFire</h2>
+
+<ol>
+<li>Start maskinen, og velg Install IPFire. Bruk ext4, og start på nytt når den er ferdig.</li>
+<li>Velg norsk tastatur og tidssone Europe/Oslo.</li>
+<li>Vertsnavn <code>ipfire</code>, domenenavn <code>lab.local</code>.</li>
+<li>Lag passord for <code>root</code> (konsollet) og <code>admin</code> (nettsiden).</li>
+<li>Velg nettverkstype <strong>GREEN + RED</strong>.</li>
+<li>Tildel kortene etter <strong>MAC-adressen</strong>: Kortet på <code>IPFire-LAN-Internal</code> er GREEN, og kortet på <code>IPFire-WAN-External</code> er RED.</li>
+<li>GREEN får <code>192.168.1.1</code> med maske <code>255.255.255.0</code>. RED får DHCP, hvis ikke læreren sier noe annet.</li>
+<li><strong>Ikke</strong> slå på DHCP på GREEN. Det skal serveren gjøre i neste lab.</li>
+</ol>
+
+<div class="tips"><p><strong>Hvorfor ikke DHCP på IPFire?</strong> To DHCP-tjenere i samme nett svarer om kapp. Klienten kan få feil DNS-tjener, og da finner den ikke domenet.</p></div>
+
+<h2>Del 4: Kontroller</h2>
+
+<p>Du får testet skikkelig når serveren er på plass. Foreløpig sjekker du fra konsollet til IPFire:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Vis IP-adressene til maskinen
+ip addr
+# Send tre signaler til en adresse på internett
+ping -c 3 1.1.1.1
+</script>
+
+<p>Fra en maskin på det grønne nettet kan du senere åpne <code>https://192.168.1.1:444</code>.</p>
+
+<h2>Når det ikke virker</h2>
+
+<table>
+<thead><tr><th>Symptom</th><th>Undersøk</th></tr></thead>
+<tbody>
+<tr><td>Ingen internett fra IPFire</td><td>Er rødt og grønt byttet om? Sammenlign MAC-adressene</td></tr>
+<tr><td>Kan ikke lage ekstern switch</td><td>Kjører du Hyper-V som administrator?</td></tr>
+<tr><td>Maskinen starter fra ISO igjen</td><td>Ta ut ISO-fila under DVD Drive</td></tr>
+</tbody>
+</table>
+
+<p>Skal du levere labben? Last ned <a href="../filer/driftsstotte/labark/Lab_1_Nettverk.docx">innleveringsarket</a>, og se <a href="labrapport.html">hvordan du tar bilder som beviser noe</a>.</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>De to switchene er laget og har riktig navn</li>
+<li>IPFire har grønt kort med 192.168.1.1</li>
+<li>IPFire når internett fra det røde kortet</li>
+<li>DHCP på IPFire er av</li>
+<li>Jeg har tegnet nettverket med navn og adresser</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilket kort skal være RED?</p>
+<ul>
+<li data-rett>Det som er koblet til den eksterne switchen</li>
+<li>Det som er koblet til den interne switchen</li>
+<li>Det første i lista, alltid</li>
+<li>Det med lavest MAC-adresse</li>
+</ul>
+<p class="forklaring">Rekkefølgen i lista kan variere. Derfor bruker du MAC-adressen.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor går klientene gjennom IPFire og ikke rett ut på skolenettet?</p>
+<ul>
+<li data-rett>Labben blir skilt fra skolenettet, og du styrer trafikken</li>
+<li>Det gir raskere internett</li>
+<li>Windows krever det</li>
+<li>For å spare minne</li>
+</ul>
+<p class="forklaring">Da kan du trygt kjøre egen DHCP og eget domene bak brannmuren.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

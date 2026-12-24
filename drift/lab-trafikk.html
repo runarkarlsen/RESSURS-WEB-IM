@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Se trafikken med Wireshark – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Hva sier egentlig maskinene til hverandre? Med Wireshark fanger du pakkene og leser dem.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-trafikk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Se trafikken med Wireshark</h1>
+<p class="ingress">Hva sier egentlig maskinene til hverandre? Med Wireshark fanger du pakkene og leser dem.</p>
+
+<p>Du trenger DC1 og klienten. Har du gjort <a href="lab-web.html">Lab: Webserver</a>, får du med mer.</p>
+
+<div class="obs"><p><strong>Bare i din egen lab</strong> Fang trafikk bare på den virtuelle klienten din, på den <strong>interne</strong> switchen. Å lese andres trafikk på skolenettet kan være straffbart, også når du bare er nysgjerrig.</p></div>
+
+<h2>Del 1: Kom i gang</h2>
+
+<ol>
+<li>Installer Wireshark på klienten fra <a href="https://www.wireshark.org/">wireshark.org</a>. Godta Npcap, som gjør selve fangsten.</li>
+<li>Start Wireshark, og dobbeltklikk på Ethernet. Trykk den røde firkanten for å stoppe.</li>
+<li>Vent i 30 sekunder uten å gjøre noe. Hvor mange pakker kom likevel?</li>
+</ol>
+
+<p>Skriv et filter øverst, og trykk Enter:</p>
+
+<table>
+<thead><tr><th>Filter</th><th>Viser</th></tr></thead>
+<tbody>
+<tr><td><code>dns</code></td><td>Navneoppslag</td></tr>
+<tr><td><code>dhcp</code></td><td>Adresser som deles ut</td></tr>
+<tr><td><code>arp</code></td><td>Hvem har denne IP-adressen?</td></tr>
+<tr><td><code>http</code></td><td>Nettsider uten kryptering</td></tr>
+<tr><td><code>tcp.port == 443</code></td><td>Krypterte nettsider</td></tr>
+<tr><td><code>ip.addr == 192.168.1.10</code></td><td>Alt til og fra DC1</td></tr>
+</tbody>
+</table>
+
+<h2>Del 2: Finn DORA</h2>
+
+<p>Start fangsten, og kjør dette i Ledetekst som administrator:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Gi fra deg adressen, og be om en ny
+ipconfig /release
+ipconfig /renew
+</script>
+
+<p>Filtrer på <code>dhcp</code>. Finn de fire pakkene. Fyll ut:</p>
+
+<table>
+<thead><tr><th>Pakke</th><th>Fra IP</th><th>Til IP</th><th>Hva betyr det?</th></tr></thead>
+<tbody>
+<tr><td>Discover</td><td></td><td></td><td></td></tr>
+<tr><td>Offer</td><td></td><td></td><td></td></tr>
+<tr><td>Request</td><td></td><td></td><td></td></tr>
+<tr><td>Acknowledge</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Hvorfor er avsenderen <code>0.0.0.0</code> i den første?</p>
+
+<h2>Del 3: Navn og håndtrykk</h2>
+
+<ol>
+<li>Kjør <code>ipconfig /flushdns</code>. Hvorfor må du det?</li>
+<li>Åpne nettsiden på WEB1, eller en vanlig nettside.</li>
+<li>Finn DNS-spørsmålet og svaret. Hvor lang tid tok det?</li>
+<li>Finn SYN, SYN-ACK og ACK like etter. Se <a href="osi.html">OSI-modellen</a>.</li>
+</ol>
+
+<h2>Del 4: HTTP mot HTTPS</h2>
+
+<ol>
+<li>Åpne <code>http://intranett.lab.local</code>. Høyreklikk på en HTTP-pakke, og velg Follow og TCP Stream.</li>
+<li>Gjør det samme med <code>https://</code>.</li>
+</ol>
+
+<p>Hva kan du lese i den første? Hva kan du fortsatt se i den andre? Tenk på adresser, navn og mengde.</p>
+
+<h2>Del 5: Gjett hva jeg gjorde</h2>
+
+<p>Den ene fanger trafikk i ett minutt, mens den andre gjør én hemmelig ting på klienten: pinger, åpner en delt mappe, logger inn eller spør DNS. Hva var det? Hvordan vet du det?</p>
+
+<h2>Uvanlig trafikk</h2>
+
+<p>En vanlig klient spør noen få tjenester. Prøver én maskin mange porter på kort tid, er det en <strong>portskanning</strong>.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+from collections import defaultdict
+
+# Hver linje: hvem som spør, hvem som blir spurt, og hvilken port
+trafikk = [
+    ("192.168.1.101", "192.168.1.10", 53),
+    ("192.168.1.101", "192.168.1.20", 80),
+    ("192.168.1.102", "192.168.1.10", 53),
+    ("192.168.1.102", "192.168.1.10", 445),
+    ("192.168.1.150", "192.168.1.10", 21),
+    ("192.168.1.150", "192.168.1.10", 22),
+    ("192.168.1.150", "192.168.1.10", 23),
+    ("192.168.1.150", "192.168.1.10", 80),
+    ("192.168.1.150", "192.168.1.10", 3389),
+]
+
+# En mengde (set) teller hver port bare én gang
+porter = defaultdict(set)
+for fra, til, port in trafikk:
+    porter[(fra, til)].add(port)
+
+for (fra, til), p in porter.items():
+    # Grensen er et valg. Prøv andre tall
+    merke = "MISTENKELIG" if len(p) >= 4 else "ok"
+    print(f"{fra} -> {til}: {len(p)} porter  {merke}")
+</script>
+</div>
+
+<p>Hva gjør du hvis <code>.150</code> er maskinen til IT-avdelingen? Et mønster er et spor, ikke et bevis.</p>
+
+<h2>Uten Wireshark</h2>
+
+<p>Windows har et verktøy innebygd. Kjør som administrator:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Fang trafikk til en fil. Gjør det du vil undersøke, og stopp etterpå
+pktmon start --capture --file-name C:\Temp\fangst.etl
+pktmon stop
+# Gjør om fila, så den kan åpnes i Wireshark
+pktmon etl2pcap C:\Temp\fangst.etl
+</script>
+
+<p><strong>Resource Monitor</strong> viser hvilket <strong>program</strong> som bruker nettet. Det gjør ikke Wireshark.</p>
+
+<h2>Lever</h2>
+
+<p>Én side: tre pakker du fant, med bilde, hva de betyr, og hvordan du kan bruke det i feilsøking. Slett fangsten etterpå. Den kan inneholde mer enn du tror.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva kan den som driver nettet, fortsatt se når du bruker HTTPS?</p>
+<ul>
+<li data-rett>Hvilken adresse du snakker med, og hvor mye</li>
+<li>Passordet ditt</li>
+<li>Teksten på siden</li>
+<li>Ingenting</li>
+</ul>
+<p class="forklaring">Innholdet er kryptert, men ikke hvor pakkene skal.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du ser tre Discover på rad, men ingen Offer. Hva tyder det på?</p>
+<ul>
+<li data-rett>DHCP-tjeneren svarer ikke</li>
+<li>DNS er feil</li>
+<li>Nettsiden er nede</li>
+<li>Klienten har to skjermer</li>
+</ul>
+<p class="forklaring">Klienten roper, men ingen svarer. Sjekk tjenesten, scopet og switchen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

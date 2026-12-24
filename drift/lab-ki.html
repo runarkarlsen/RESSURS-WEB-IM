@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Kjør din egen KI – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En språkmodell er bare et program og en stor fil. Du kjører en på din egen maskin, uten konto, og uten at noe sendes ut.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-ki">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Kjør din egen KI</h1>
+<p class="ingress">En språkmodell er bare et program og en stor fil. Du kjører en på din egen maskin, uten konto, og uten at noe sendes ut.</p>
+
+<p>Du trenger en VM med Ubuntu, 8 GB minne og 20 GB ledig disk, eller en vanlig PC. Les <a href="../bruker/ki.html">Intelligente systemer</a> først.</p>
+
+<h2>Sky eller egen maskin?</h2>
+
+<p>De fleste KI-verktøy er <strong>skytjenester</strong>: Spørsmålet ditt sendes til et datasenter, og svaret kommer tilbake. Bedrifter bruker dem gjennom et <strong>API</strong>, og betaler for hvor mye tekst som går inn og ut. Teksten måles i <strong>tokens</strong>, som er små biter av ord.</p>
+
+<table>
+<thead><tr><th></th><th>Skytjeneste</th><th>Egen maskin</th></tr></thead>
+<tbody>
+<tr><td>Kvalitet</td><td>Svært god</td><td>Dårligere, særlig på norsk</td></tr>
+<tr><td>Pris</td><td>Per bruk</td><td>Maskin og strøm</td></tr>
+<tr><td>Hvor går dataene?</td><td>Til leverandøren</td><td>Ingen steder</td></tr>
+<tr><td>Uten internett</td><td>Virker ikke</td><td>Virker</td></tr>
+<tr><td>Hvem oppdaterer?</td><td>Leverandøren</td><td>Du</td></tr>
+</tbody>
+</table>
+
+<p>Azure, AWS og Google har alle slike tjenester. De krever konto og betaling. Prinsippet kan du prøve her.</p>
+
+<h2>Del 1: Installer</h2>
+
+<p>Vi bruker <strong>Ollama</strong>, som er gratis og åpen kildekode.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Hent skriptet, og les det før du kjører det
+curl -fsSL https://ollama.com/install.sh -o install.sh
+less install.sh
+# Kjør det når du har sett hva det gjør
+sh install.sh
+</script>
+
+<p>Mange veiledninger sender skriptet rett inn i <code>sh</code>. Hvorfor er det en dårlig vane?</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Last ned en liten modell, omtrent 1,3 GB, og start en samtale
+ollama run llama3.2:1b
+</script>
+
+<p>Still noen spørsmål. Avslutt med <code>/bye</code>.</p>
+
+<h2>Del 2: Test den</h2>
+
+<p>Bruk spørsmål du <strong>kan</strong> svaret på:</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Hva svarte den?</th><th>Riktig?</th><th>Hørtes den sikker ut?</th></tr></thead>
+<tbody>
+<tr><td>Hva gjør en DHCP-tjener?</td><td></td><td></td><td></td></tr>
+<tr><td>Hvem er rektor på skolen din?</td><td></td><td></td><td></td></tr>
+<tr><td>Hva er 17 · 23?</td><td></td><td></td><td></td></tr>
+<tr><td>Forklar RAID 5 på norsk</td><td></td><td></td><td></td></tr>
+<tr><td>Lag en kommando som sletter gamle brukere i AD</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Den siste skal du <strong>ikke</strong> kjøre. Finnes kommandoen? Slå den opp med <code>Get-Help</code>.</p>
+
+<h2>Del 3: Er den virkelig lokal?</h2>
+
+<ol>
+<li>Koble VM-en fra internett.</li>
+<li>Still et nytt spørsmål. Virker den?</li>
+<li>Følg med på prosessor og minne med <code>top</code> i et annet vindu. Hva skjer mens den svarer?</li>
+</ol>
+
+<h2>Del 4: Snakk med den fra et program</h2>
+
+<p>Et API lar andre programmer spørre. Slik ville en sakshåndterer på servicedesken brukt den:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Send et spørsmål til API-et. stream false betyr at hele svaret kommer på en gang
+curl -s http://localhost:11434/api/generate -d '{
+  "model": "llama3.2:1b",
+  "prompt": "Velg én kategori: Passord, Skriver eller Nettverk. Sak: Jeg får ikke skrevet ut.",
+  "stream": false
+}'
+</script>
+
+<p>I svaret finner du <code>eval_count</code>, som er antall tokens, og <code>eval_duration</code>, som er tiden i <strong>nanosekunder</strong>. Regn ut farten:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Bytt ut med tallene fra ditt eget svar
+eval_count = 120
+eval_duration = 8_000_000_000
+
+# Ett sekund er en milliard nanosekunder
+sekunder = eval_duration / 1_000_000_000
+print(f"{eval_count / sekunder:.1f} tokens i sekundet")
+</script>
+</div>
+
+<p>Send ti oppdiktede saker. Hvor mange sorterte den riktig? Er det godt nok til å slippe den løs alene?</p>
+
+<div class="obs"><p><strong>Ikke åpne den for alle</strong> API-et har ingen innlogging. Det svarer bare på maskinen selv, og slik skal det være. Åpnes det mot nettverket, kan hvem som helst bruke det.</p></div>
+
+<p>Vil du ha et vindu å skrive i, kan du legge <strong>Open WebUI</strong> oppå. Følg <a href="https://docs.openwebui.com/">dokumentasjonen</a>, og la det bare svare på din egen maskin.</p>
+
+<h3>Sammenlign</h3>
+
+<p>Still de samme fem spørsmålene til din modell og til verktøyet skolen har godkjent. Ikke se hvem som har skrevet hva: La en medelev lese opp svarene, og gi poeng først.</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar A</th><th>Svar B</th><th>Hvem var best, og hvorfor?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Lurer du på hva som skjer inni? Bygg en bitteliten selv i <a href="../python/sprakmodell.html">Lag din egen språkmodell</a>.</p>
+
+<p>Modellen kjenner ikke skolen eller firmaet ditt. Hvordan den kan svare fra egne dokumenter, ser du i <a href="rag.html">Slik svarer KI fra egne dokumenter</a>.</p>
+
+<h2>Del 5: Gi et råd</h2>
+
+<p>En tannlege vil ha KI til å skrive sammendrag av journaler. Skal det gå i skyen eller på egen maskin? Skriv åtte setninger. Ta med personvern, kvalitet, pris og hvem som har ansvaret når den tar feil.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Modellen kjører på din egen PC. Er svarene da til å stole på?</p>
+<ul>
+<li data-rett>Nei, den kan fortsatt finne på ting</li>
+<li>Ja, for ingen kan endre dem</li>
+<li>Ja, hvis PC-en er ny</li>
+<li>Bare på engelsk</li>
+</ul>
+<p class="forklaring">Lokal kjøring løser hvor dataene havner, ikke om svaret er riktig.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

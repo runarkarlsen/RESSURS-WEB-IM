@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Stopp smitten – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Nordvik Kraftlag er oppdiktet, men problemet er ekte: En PC på kontoret er smittet, og ingenting skiller den fra datamaskinen som styrer strømmen. Du bygger nettet, og så stenger du dørene.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-stopp">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Stopp smitten</h1>
+<p class="ingress">Nordvik Kraftlag er oppdiktet, men problemet er ekte: En PC på kontoret er smittet, og ingenting skiller den fra datamaskinen som styrer strømmen. Du bygger nettet, og så stenger du dørene.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3–4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="segmentering.html">VLAN og segmentering</a>, <a href="../teknologi/lab-nett.html">Lab: Ditt første nettverk</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer</dd></div>
+<div><dt>Lever</dt><dd><code>.pkt</code>-fil og <a href="../filer/driftsstotte/labark/Lab_Stopp_smitten.docx">innleveringsarket</a></dd></div>
+</dl>
+
+<h2>Dette skal du bygge</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+KONTOR1  Fa0/1  \
+IT-PC    Fa0/2   \
+STYRING  Fa0/11   [SW1] G0/1 ===trunk=== G0/0 [R1] G0/1 --- NETT
+GJEST    Fa0/21  /                                      (later som internett)
+</script>
+
+<table>
+<thead><tr><th>Enhet</th><th>VLAN</th><th>IP-adresse</th><th>Gateway</th></tr></thead>
+<tbody>
+<tr><td>KONTOR1 (PC)</td><td>10 Kontor</td><td><code>192.168.10.11</code></td><td><code>192.168.10.1</code></td></tr>
+<tr><td>IT-PC (PC)</td><td>10 Kontor</td><td><code>192.168.10.5</code></td><td><code>192.168.10.1</code></td></tr>
+<tr><td>STYRING (server)</td><td>20 Drift</td><td><code>192.168.20.10</code></td><td><code>192.168.20.1</code></td></tr>
+<tr><td>GJEST (PC)</td><td>30 Gjest</td><td>DHCP</td><td>DHCP</td></tr>
+<tr><td>NETT (server)</td><td>Ingen</td><td><code>203.0.113.10</code></td><td><code>203.0.113.1</code></td></tr>
+</tbody>
+</table>
+
+<p>Alle maskene er <code>255.255.255.0</code>. Bruk ruteren <strong>2911</strong> og switchen <strong>2960</strong>. La HTTP stå på hos begge serverne, og skriv navnet på serveren i <code>index.html</code>, så du ser hvem som svarer.</p>
+
+<h2>Del 1: Switchen</h2>
+
+<p>Åpne CLI på SW1. Skriv <code>enable</code> og <code>configure terminal</code>, og fortsett så med dette. Linjer som starter med <code>!</code>, er kommentarer. Switchen hopper over dem:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Gi switchen et navn
+hostname SW1
+! Lag de tre VLAN-ene, og gi dem navn
+vlan 10
+ name Kontor
+vlan 20
+ name Drift
+vlan 30
+ name Gjest
+! Port 1 til 10 hører til kontoret
+interface range fastEthernet 0/1 - 10
+ switchport mode access
+ switchport access vlan 10
+! Port 11 til 20 hører til driften
+interface range fastEthernet 0/11 - 20
+ switchport mode access
+ switchport access vlan 20
+! Port 21 til 24 er for gjester
+interface range fastEthernet 0/21 - 24
+ switchport mode access
+ switchport access vlan 30
+! Kabelen til ruteren bærer alle tre VLAN-ene
+interface gigabitEthernet 0/1
+ switchport mode trunk
+end
+</script>
+
+<p>Kontroller med <code>show vlan brief</code>. Står hver port i riktig VLAN?</p>
+
+<h2>Del 2: Ruteren</h2>
+
+<p><code>enable</code> og <code>configure terminal</code> på R1 først:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Gi ruteren et navn
+hostname R1
+! Slå på selve porten. Den får ingen adresse selv
+interface gigabitEthernet 0/0
+ no shutdown
+! Én virtuell port for hvert VLAN. Adressen blir gateway for PC-ene
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+interface gigabitEthernet 0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+! Porten ut mot internett
+interface gigabitEthernet 0/1
+ ip address 203.0.113.1 255.255.255.0
+ no shutdown
+exit
+! Hold av de ti første adressene
+ip dhcp excluded-address 192.168.30.1 192.168.30.10
+! Del ut adresser til gjestene
+ip dhcp pool GJEST
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+end
+copy running-config startup-config
+</script>
+
+<table>
+<thead><tr><th>Linje</th><th>Hva gjør den?</th></tr></thead>
+<tbody>
+<tr><td><code>encapsulation dot1Q 10</code></td><td>Sier hvilket VLAN denne delen av porten hører til. Må stå <strong>før</strong> adressen</td></tr>
+<tr><td><code>excluded-address</code></td><td>Adresser DHCP ikke får dele ut</td></tr>
+<tr><td><code>default-router</code></td><td>Gatewayen gjestene får</td></tr>
+</tbody>
+</table>
+
+<p>Sett GJEST til DHCP. Hvilken adresse fikk den, og hvorfor ikke <code>.1</code>?</p>
+
+<h2>Del 3: Hvor langt når smitten?</h2>
+
+<p>Later som om hver maskin er smittet. Hvem når den? Skriv <strong>ja</strong> eller <strong>nei</strong>, og fyll ut med <code>ping</code>:</p>
+
+<table>
+<thead><tr><th>Fra</th><th>KONTOR1</th><th>IT-PC</th><th>STYRING</th><th>NETT</th></tr></thead>
+<tbody>
+<tr><td>KONTOR1</td><td>–</td><td></td><td></td><td></td></tr>
+<tr><td>GJEST</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tell antall ja. Det er tallet du skal ned.</p>
+
+<p>Du har jo VLAN. Hvorfor når de hverandre likevel?</p>
+
+<h2>Del 4: Bestem reglene</h2>
+
+<p>Skriv dem på norsk før du skriver dem i ruteren:</p>
+
+<ol>
+<li>Gjester skal nå internett, og ingenting annet.</li>
+<li>IT-PC skal nå alt i Drift.</li>
+<li>Resten av kontoret skal bare få <strong>se nettsiden</strong> på STYRING. Den viser hvor mye strøm som produseres.</li>
+<li>Kontoret skal nå internett.</li>
+</ol>
+
+<p>Så på ruterens språk. En slik liste kalles <strong>ACL</strong> (access control list):</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Regler for alt som kommer fra gjestene
+ip access-list extended FRA-GJEST
+! La PC-en få fornye adressen sin (DHCP)
+ permit udp any eq 68 any eq 67
+! Stopp alt til de interne nettene
+ deny ip any 192.168.0.0 0.0.255.255
+ permit ip any any
+! Regler for alt som kommer fra kontoret
+ip access-list extended FRA-KONTOR
+! IT-PC får nå alt i Drift
+ permit ip host 192.168.10.5 192.168.20.0 0.0.0.255
+! Resten får bare se nettsiden
+ permit tcp 192.168.10.0 0.0.0.255 host 192.168.20.10 eq 80
+! Alt annet til Drift stoppes
+ deny ip any 192.168.20.0 0.0.0.255
+ permit ip any any
+! Heng listene på riktig port. Før det gjør de ingenting
+interface gigabitEthernet 0/0.30
+ ip access-group FRA-GJEST in
+interface gigabitEthernet 0/0.10
+ ip access-group FRA-KONTOR in
+end
+</script>
+
+<ul>
+<li><strong>Første treff gjelder.</strong> Ruteren leser ovenfra, og stopper ved den første linja som passer.</li>
+<li><strong>Nederst ligger en usynlig linje:</strong> <code>deny ip any any</code>. Uten <code>permit ip any any</code> stopper alt.</li>
+<li>**<code>0.0.0.255</code>** er en omvendt maske. Null betyr «må være likt», 255 betyr «spiller ingen rolle».</li>
+<li>**<code>in</code><strong> betyr trafikk som kommer </strong>inn til ruteren** fra det nettet.</li>
+<li>Linja med 68 og 67 er DHCP. En <strong>ny</strong> gjest roper til alle, og slipper gjennom uansett. Men når leieavtalen skal <strong>fornyes</strong>, spør PC-en <code>192.168.30.1</code> direkte. Hvilken linje ville stoppet det?</li>
+</ul>
+
+<h2>Del 5: Test på nytt</h2>
+
+<p>Fyll ut hva du <strong>forventer</strong> først:</p>
+
+<table>
+<thead><tr><th>Test</th><th>Forventet</th><th>Resultat</th></tr></thead>
+<tbody>
+<tr><td>KONTOR1: <code>ping 192.168.20.10</code></td><td></td><td></td></tr>
+<tr><td>KONTOR1: nettleser til <code>http://192.168.20.10</code></td><td></td><td></td></tr>
+<tr><td>IT-PC: <code>ping 192.168.20.10</code></td><td></td><td></td></tr>
+<tr><td>GJEST: <code>ping 192.168.20.10</code></td><td></td><td></td></tr>
+<tr><td>GJEST: <code>ping 192.168.10.11</code></td><td></td><td></td></tr>
+<tr><td>GJEST: nettleser til <code>http://203.0.113.10</code></td><td></td><td></td></tr>
+<tr><td>KONTOR1: <code>ping</code> til adressen GJEST har</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Den siste er lumsk. Pakken fra KONTOR1 har lov til å gå. Hva stopper svaret?</p>
+
+<p>Kjør <code>show access-lists</code> på ruteren. Tallene viser hvor mange pakker hver linje har truffet. Hvilken linje er aldri brukt?</p>
+
+<h3>Finn døra som står åpen</h3>
+
+<p>Ping STYRING fra <strong>NETT</strong>. Oi. Listene dine gjelder bare det som kommer fra kontoret og gjestene. Ingen passer på internett.</p>
+
+<p>Lag en liste til, som bare slipper inn <strong>svar</strong> på noe innsiden har spurt om:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+configure terminal
+! Regler for alt som kommer fra internett
+ip access-list extended FRA-NETT
+! Svar på forbindelser vi har startet selv
+ permit tcp any any established
+! Svar på ping vi har sendt
+ permit icmp any any echo-reply
+interface gigabitEthernet 0/1
+ ip access-group FRA-NETT in
+end
+</script>
+
+<p>Test fra NETT igjen. Test også at GJEST fortsatt når nettsiden på NETT. En ekte brannmur gjør dette av seg selv, fordi den husker hvem som spurte.</p>
+
+<h2>Del 6: Rekkefølgen er alt</h2>
+
+<p>Hva skjer hvis en kollega legger <code>permit ip any any</code> <strong>øverst</strong>? Gjett, og prøv her før du ødelegger ruteren:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hver regel: hva den gjør, hvem den gjelder for, og hva den gjelder til
+regler = [
+    ("deny",   "192.168.30.", "192.168."),   # gjester til alt internt
+    ("permit", "192.168.30.", ""),           # gjester til resten
+]
+
+def sjekk(fra, til):
+    for handling, r_fra, r_til in regler:
+        # startswith("") er alltid sant, så tom tekst betyr «alle»
+        if fra.startswith(r_fra) and til.startswith(r_til):
+            return handling                  # første treff bestemmer
+    return "deny"                            # den usynlige linja nederst
+
+print("Gjest til STYRING:", sjekk("192.168.30.11", "192.168.20.10"))
+print("Gjest til NETT:   ", sjekk("192.168.30.11", "203.0.113.10"))
+print("Kontor til NETT:  ", sjekk("192.168.10.11", "203.0.113.10"))
+</script>
+</div>
+
+<ol>
+<li>Bytt om på de to reglene. Hvem slipper inn nå?</li>
+<li>Kontoret stoppes. Hvilken linje stopper det, når den ikke står i lista?</li>
+</ol>
+
+<h2>Del 7: Krisemøtet</h2>
+
+<p>Smitten var ekte: KONTOR1 har låst filene sine, og noen krever penger. Dere er tre rundt bordet i ti minutter: IT, ledelse og kommunikasjon.</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Hva gjør dere de første fem minuttene?</td><td></td></tr>
+<tr><td>Hva kan KONTOR1 ha nådd <strong>før</strong> reglene kom på plass? Se på Del 3</td><td></td></tr>
+<tr><td>Hva kan den ha nådd <strong>etter</strong>?</td><td></td></tr>
+<tr><td>Skal dere betale? Hva sier NSM og politiet?</td><td></td></tr>
+<tr><td>Hvem må få vite det, og når?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Skriv én setning til styret: Hva var segmenteringen verdt?</p>
+
+<h2>Klarer du mer?</h2>
+
+<ul>
+<li>STYRING bør heller ikke kunne starte noe selv. Lag lista <code>FRA-DRIFT</code>, som bare slipper ut <strong>svar</strong>: <code>permit tcp any eq 80 192.168.10.0 0.0.0.255 established</code>. Hva må IT-PC ha i tillegg?</li>
+<li>Bruk <strong>port security</strong> på SW1, så porten til STYRING bare godtar én MAC-adresse. Hva skjer når du kobler til en annen maskin?</li>
+<li>Hvorfor er port 80 et dårlig valg i virkeligheten?</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Listen har <code>permit ip any any</code> øverst og <code>deny</code> under. Hva stoppes?</p>
+<ul>
+<li data-rett>Ingenting</li>
+<li>Alt</li>
+<li>Bare det som står i deny-linja</li>
+<li>Bare ping</li>
+</ul>
+<p class="forklaring">Alt treffer den første linja. Ruteren leser aldri videre.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du lager en liste med bare én linje: <code>deny ip any 192.168.20.0 0.0.0.255</code>. Etterpå er internett borte også. Hvorfor?</p>
+<ul>
+<li data-rett>Alle lister slutter med en usynlig linje som stopper alt</li>
+<li>Ruteren har startet på nytt</li>
+<li>DNS er nede</li>
+<li>Masken er skrevet feil vei</li>
+</ul>
+<p class="forklaring">Derfor trenger en slik liste <code>permit ip any any</code> til slutt.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greve-LAN: dokumenter nettverket – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Lag en video på høyst tre minutter som viser nettverket på Greve-LAN. En som ikke var med på oppkoblingen, skal forstå det og kunne rette enkle feil.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/greve-lan">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Greve-LAN: dokumenter nettverket</h1>
+<p class="ingress">Lag en video på høyst tre minutter som viser nettverket på Greve-LAN. En som ikke var med på oppkoblingen, skal forstå det og kunne rette enkle feil.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 til 6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på to til fire</dd></div>
+<div><dt>Les først</dt><dd><a href="segmentering.html">VLAN og segmenterte nettverk</a>, <a href="dokumentasjon.html">Planlegging og dokumentasjon</a></dd></div>
+<div><dt>Lever</dt><dd>Video på høyst 3 minutter, nettverkskart og enhetsliste</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Greve_LAN.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Dette skal være med</h2>
+
+<ul>
+<li>Utstyret: gateway, switch, aksesspunkt og klienter</li>
+<li>Hvordan det henger sammen, med porter og kabler</li>
+<li>IP-adressene til de viktigste enhetene</li>
+<li>Hvor dere bruker DHCP, og hvor adressen er fast</li>
+<li>VLAN og trådløse nett</li>
+<li>Hvordan dere bruker UniFi til å se utstyr, klienter og innstillinger</li>
+<li>Minst ett sikkerhetstiltak, for eksempel eget gjestenett</li>
+</ul>
+
+<h2>Steg 1: Skriv enhetslisten først</h2>
+
+<p>Da vet dere hva dere skal si. Tabellen er et eksempel. Bruk deres egne navn og adresser.</p>
+
+<table>
+<thead><tr><th>Enhet</th><th>Type</th><th>IP-adresse</th><th>VLAN</th><th>Port</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td>GREVE-GW-01</td><td>Gateway</td><td>10.10.10.1 (fast)</td><td>10, 20 og 30</td><td>WAN til internett, LAN til switch port 1</td><td>Ruting, brannmur og DHCP</td></tr>
+<tr><td>GREVE-SW-01</td><td>Switch</td><td>10.10.10.2 (fast)</td><td>10, 20 og 30</td><td>Port 1 til gateway</td><td>Kobler sammen utstyret</td></tr>
+<tr><td>GREVE-AP-01</td><td>Aksesspunkt</td><td>10.10.10.3 (fast)</td><td>10, 20 og 30</td><td>Port 5, med PoE</td><td>Wi-Fi for elever og gjester</td></tr>
+<tr><td>ELEV-PC-01</td><td>Klient</td><td>DHCP</td><td>20</td><td>Port 10</td><td>Spill-PC</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>VLAN</th><th>Navn</th><th>Nett</th><th>DHCP</th><th>Får nå</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>Drift</td><td>10.10.10.0/24</td><td>Nei</td><td>Alt</td></tr>
+<tr><td>20</td><td>Elev</td><td>10.10.20.0/24</td><td>Ja</td><td>Internett og spillserver</td></tr>
+<tr><td>30</td><td>Gjest</td><td>10.10.30.0/24</td><td>Ja</td><td>Bare internett</td></tr>
+</tbody>
+</table>
+
+<div class="tips"><p><strong>Porten til aksesspunktet</strong> Sender aksesspunktet ut flere trådløse nett, må porten bære alle VLAN-ene de hører til. Er den satt til bare VLAN 10, får ikke elevene og gjestene riktig adresse.</p></div>
+
+<h2>Steg 2: Tegn kartet</h2>
+
+<p>Bruk draw.io, Whiteboard eller papir. Tegn internett øverst og klientene nederst. Skriv navn, portnummer og VLAN på linjene.</p>
+
+<h2>Steg 3: Planlegg de tre minuttene</h2>
+
+<p>Tre minutter er kort. Skriv manus, og ta tiden før dere filmer.</p>
+
+<table>
+<thead><tr><th>Tid</th><th>Vis</th><th>Si</th></tr></thead>
+<tbody>
+<tr><td>0.00 til 0.15</td><td>Lokalet og utstyret</td><td>Hva Greve-LAN er, og hvem dere er</td></tr>
+<tr><td>0.15 til 0.45</td><td>Nettverkskartet</td><td>Veien fra internett til en PC</td></tr>
+<tr><td>0.45 til 1.15</td><td>Kabler og porter på nært hold</td><td>Hva som står i de viktigste portene</td></tr>
+<tr><td>1.15 til 1.40</td><td>Enhetslisten</td><td>Faste adresser, og hvor DHCP brukes</td></tr>
+<tr><td>1.40 til 2.30</td><td>UniFi på skjermen</td><td>VLAN, trådløse nett og én klient</td></tr>
+<tr><td>2.30 til 2.50</td><td>Sikkerhetstiltaket</td><td>Hva det beskytter mot</td></tr>
+<tr><td>2.50 til 3.00</td><td>Kartet igjen</td><td>Én ting å tenke på hvis nettet skal bli større</td></tr>
+</tbody>
+</table>
+
+<p>Ta opp skjermen i stedet for å filme den. Da blir teksten lesbar.</p>
+
+<div class="obs"><p><strong>Sjekk hva som er synlig</strong> Ingen passord, Wi-Fi-nøkler, offentlig IP-adresse eller navn på andres enheter skal være synlige. Alle som er med i bildet, må ha sagt ja. Lever i Teams, og ikke legg videoen åpent ut.</p></div>
+
+<h2>Steg 4: Test dokumentasjonen</h2>
+
+<p>Gi videoen, kartet og enhetslisten til en annen gruppe. De skal svare uten å spørre dere:</p>
+
+<ol>
+<li>Hvilken port står aksesspunktet i?</li>
+<li>En elev-PC har fått adressen <code>169.254.12.7</code>. Hva sjekker du først?</li>
+<li>En gjest når spillserveren. Hva er galt?</li>
+<li>Dere skal ha 60 deltakere til neste år. Hva må utvides?</li>
+</ol>
+
+<p>Klarer de ikke et spørsmål, retter dere dokumentasjonen.</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Videoen er på høyst tre minutter</li>
+<li>Enhetslisten stemmer med det som er koblet opp</li>
+<li>Teksten i skjermopptaket kan leses på en vanlig PC</li>
+<li>En annen gruppe har testet, og vi har rettet</li>
+</ul>
+
+<p>Skal dere arrangere hele LAN-et, fortsetter dere med <a href="../bruker/o-lan.html">oppdraget i Brukerstøtte</a>.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Innhold</td><td>Viser utstyr, kabling og adresser</td><td>Forklarer også VLAN, DHCP, Wi-Fi og sikkerhet</td><td>Forklarer hvorfor nettet er bygd slik, og hva som kan bli et problem</td></tr>
+<tr><td>UniFi</td><td>Finner fram i UniFi</td><td>Forklarer hva dere ser</td><td>Bruker det til å finne eller utelukke en feil</td></tr>
+<tr><td>Dokumentasjon</td><td>Har en enhetsliste</td><td>Listen og kartet er riktige og ryddige</td><td>En annen gruppe klarer å feilsøke med dem</td></tr>
+<tr><td>Formidling</td><td>Vi forstår videoen</td><td>Den har god rekkefølge, lyd og bilde</td><td>Den er lett å følge også for en som ikke kan nettverk</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Aksesspunktet lyser, men gjestene får adresse i drift-nettet. Hva er mest sannsynlig?</p>
+<ul>
+<li data-rett>Gjestenettet er ikke knyttet til riktig VLAN</li>
+<li>Passordet er for kort</li>
+<li>Kabelen er for lang</li>
+<li>Klientene er for gamle</li>
+</ul>
+<p class="forklaring">Hvert trådløst nett må knyttes til sitt VLAN, og porten må slippe det gjennom.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor har switchen fast adresse, mens elev-PC-ene bruker DHCP?</p>
+<ul>
+<li data-rett>Du må alltid finne switchen igjen, mens PC-ene kommer og går</li>
+<li>Switcher tåler ikke DHCP</li>
+<li>Det går raskere å spille</li>
+<li>Faste adresser er sikrere mot hackere</li>
+</ul>
+<p class="forklaring">En fast plan for driftsutstyret gjør det mye raskere å feilsøke.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

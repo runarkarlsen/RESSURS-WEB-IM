@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DHCP på dypet – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="DHCP virker så godt at ingen tenker på det, helt til det stopper. Her styrer du leieavtaler, låser en adresse til én maskin og finner ut hva som skjer når tjeneren er borte.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-dhcp">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: DHCP på dypet</h1>
+<p class="ingress">DHCP virker så godt at ingen tenker på det, helt til det stopper. Her styrer du leieavtaler, låser en adresse til én maskin og finner ut hva som skjer når tjeneren er borte.</p>
+
+<p>Du trenger DC1 og klienten fra <a href="lab-server.html">Lab 2: Server og klient</a>. Der laget du scopet <code>192.168.1.0</code>.</p>
+
+<div class="obs"><p><strong>Aldri på skolenettet</strong> En ekstra DHCP-tjener kan ta ned nettet for hele skolen. Sjekk at VM-ene står på den interne switchen før du begynner.</p></div>
+
+<h2>Del 1: Les leieavtalen</h2>
+
+<p>På klienten:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Se etter DHCP Server, Lease Obtained og Lease Expires
+ipconfig /all
+</script>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Hvilken adresse har klienten?</td><td></td></tr>
+<tr><td>Hvem ga den?</td><td></td></tr>
+<tr><td>Når går avtalen ut?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Klienten venter ikke til siste slutt. Når <strong>halve</strong> tida er gått, spør den om å få beholde adressen.</p>
+
+<h2>Del 2: Endre tida</h2>
+
+<p>På DC1:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Se hvordan scopet er satt opp nå
+Get-DhcpServerv4Scope
+# Sett leietida til åtte timer
+Set-DhcpServerv4Scope -ScopeId 192.168.1.0 -LeaseDuration 08:00:00
+# Se hvem som har fått adresse
+Get-DhcpServerv4Lease -ScopeId 192.168.1.0
+</script>
+
+<p>Kjør <code>ipconfig /renew</code> på klienten. Hva ble nytt, adressen eller tida?</p>
+
+<p><strong>Gjett først:</strong> Koble klienten fra nettet i fem minutter, og koble til igjen. Får den ny adresse? Prøv. Hvorfor ble det slik?</p>
+
+<table>
+<thead><tr><th>Sted</th><th>Kort eller lang leietid?</th><th>Hvorfor?</th></tr></thead>
+<tbody>
+<tr><td>Kafé med 300 gjester om dagen</td><td></td><td></td></tr>
+<tr><td>Kontor med faste PC-er</td><td></td><td></td></tr>
+<tr><td>Klasserom med 60 elever på skift</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Del 3: Hold av adresser</h2>
+
+<p>En skriver bør alltid ha samme adresse. Det er to måter å gjøre det på:</p>
+
+<ul>
+<li><strong>Reservasjon:</strong> DHCP gir alltid samme adresse til samme MAC-adresse. Alt styres fra ett sted.</li>
+<li><strong>Fast adresse:</strong> Du skriver den inn på maskinen. Da må adressen ligge utenfor scopet, eller holdes av.</li>
+</ul>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hold av de ti første adressene i scopet, så DHCP ikke deler dem ut
+Add-DhcpServerv4ExclusionRange -ScopeId 192.168.1.0 `
+    -StartRange 192.168.1.100 -EndRange 192.168.1.109
+
+# Bytt ut KLIENT01 med navnet på din klient. ClientId er MAC-adressen
+$leie = Get-DhcpServerv4Lease -ScopeId 192.168.1.0 |
+    Where-Object HostName -like "KLIENT01*"
+
+# Lås klienten til adressen .150
+Add-DhcpServerv4Reservation -ScopeId 192.168.1.0 -IPAddress 192.168.1.150 `
+    -ClientId $leie.ClientId -Name "KLIENT01" -Description "Lab"
+</script>
+
+<p>Kjør <code>ipconfig /release</code> og <code>ipconfig /renew</code> på klienten. Fikk den <code>.150</code>?</p>
+
+<h2>Del 4: Tjeneren er borte</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Stopp DHCP på DC1
+Stop-Service DHCPServer
+</script>
+
+<ol>
+<li>Virker klienten fortsatt? Hvor lenge?</li>
+<li>Kjør <code>ipconfig /release</code> og <code>ipconfig /renew</code>. Hvilken adresse får den nå? Se på tallene den starter med.</li>
+<li>Når klienten DC1 med <code>ping 192.168.1.10</code>? Hvorfor ikke?</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Start tjenesten igjen, og sjekk at den går
+Start-Service DHCPServer
+Get-Service DHCPServer
+</script>
+
+<h2>Del 5: Den falske tjeneren</h2>
+
+<p>En elev tar med en ruter hjemmefra og kobler den i veggen. Plutselig har halve klassen adresser som starter med <code>192.168.0</code>.</p>
+
+<ol>
+<li>Hvorfor bare halvparten?</li>
+<li>Hvor i <code>ipconfig /all</code> ser du hvem som er synderen?</li>
+<li>Hva kunne en <strong>ondsinnet</strong> person gjort ved å dele ut gateway og DNS?</li>
+<li>Søk på «DHCP snooping». Hva gjør switchen da?</li>
+</ol>
+
+<h2>Lever</h2>
+
+<p>En kort rapport med svarene, skjermbilde av reservasjonen, og tre linjer til kunnskapsbasen: «Mange får adresser som starter med 169.254. Slik finner du feilen.»</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Leietida er åtte timer. Du er borte fra nettet i fem minutter. Hva skjer?</p>
+<ul>
+<li data-rett>Du får som regel den samme adressen</li>
+<li>Du får alltid en ny</li>
+<li>Du får 169.254</li>
+<li>Du må ringe IT</li>
+</ul>
+<p class="forklaring">Avtalen gjelder fortsatt, så tjeneren har holdt av adressen.</p>
+</div>
+
+<div class="sporsmal">
+<p>To maskiner har fått samme faste adresse. Hva merker brukerne?</p>
+<ul>
+<li data-rett>Nettet faller ut av og til, hos én eller begge</li>
+<li>Begge får dobbel fart</li>
+<li>DHCP retter det selv</li>
+<li>Bare skriveren slutter å virke</li>
+</ul>
+<p class="forklaring">De andre maskinene vet ikke hvem av de to som er riktig. Derfor er feilen ofte ustabil og vanskelig å finne.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vis kompetansen din – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Det holder ikke å kunne det. Du må også kunne vise det, forklare det og begrunne valgene dine. Det gjelder i vurderinger nå, og på fagprøven senere.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/vis-kompetanse">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Vis kompetansen din</h1>
+<p class="ingress">Det holder ikke å kunne det. Du må også kunne vise det, forklare det og begrunne valgene dine. Det gjelder i vurderinger nå, og på fagprøven senere.</p>
+
+<h2>Fire deler, som på fagprøven</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Du viser</th><th>Spør deg selv</th></tr></thead>
+<tbody>
+<tr><td>Planlegging</td><td>At du forstår oppdraget og tenker før du gjør</td><td>Hva trengs, hvor lang tid tar det, hva kan gå galt?</td></tr>
+<tr><td>Gjennomføring</td><td>At du jobber ryddig, sikkert og selvstendig</td><td>Følger jeg planen? Hva gjør jeg når den ikke holder?</td></tr>
+<tr><td>Vurdering</td><td>At du ser hva som ble bra og ikke</td><td>Hva ville jeg gjort annerledes?</td></tr>
+<tr><td>Dokumentasjon</td><td>At andre kan bruke og etterprøve arbeidet</td><td>Klarer en annen å ta over i morgen?</td></tr>
+</tbody>
+</table>
+
+<h2>Fra «jeg gjorde» til «jeg forstår»</h2>
+
+<table>
+<thead><tr><th>Nivå</th><th>Eksempel om DHCP</th></tr></thead>
+<tbody>
+<tr><td>Beskriver</td><td>«Jeg installerte DHCP på serveren.»</td></tr>
+<tr><td>Forklarer</td><td>«DHCP deler ut adresser, så klientene slipper manuelt oppsett.»</td></tr>
+<tr><td>Begrunner og vurderer</td><td>«Jeg valgte 100 til 200 og holdt resten av til servere og skrivere. Med flere enn 100 klienter måtte jeg brukt et større subnett.»</td></tr>
+</tbody>
+</table>
+
+<p>Bruk <strong>fordi</strong>, <strong>derfor</strong> og <strong>alternativet var</strong>.</p>
+
+<h2>Samle dokumentasjon underveis</h2>
+
+<ul>
+<li>Skjermbilder med dato, som viser at det <strong>virker</strong>, ikke bare at det er installert</li>
+<li>Skisser og planer, også de du forkastet</li>
+<li>Feil du møtte, og hvordan du løste dem</li>
+<li>Skript og konfigurasjon, gjerne i <a href="../prosjekt/git.html">Git</a></li>
+<li>Kilder, og hva du brukte KI til</li>
+</ul>
+
+<h2>Forbered fagsamtalen</h2>
+
+<ol>
+<li>Velg to eller tre arbeider du er stolt av.</li>
+<li>Øv på å forklare hvert på to minutter uten manus.</li>
+<li>Be en medelev stille «hvorfor» tre ganger på rad.</li>
+<li>Tenk ut hva du ville gjort hvis noe var annerledes: dobbelt så mange brukere, halvt budsjett, ingen internettilgang.</li>
+</ol>
+
+<p>Vet du ikke svaret, sier du det, og forklarer hvordan du ville funnet det ut. Det er også kompetanse.</p>
+
+<h2>Øv: spørsmål å trekke fra</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import random
+
+sporsmal = [
+    "Hva skjer fra du slår på PC-en til du er logget inn i domenet?",
+    "Hvorfor deler vi nettverket i soner?",
+    "Hva er forskjellen på RAID og sikkerhetskopi?",
+    "En klient får ikke logget inn i domenet. Hva sjekker du, og i hvilken rekkefølge?",
+    "Når ville du valgt sky framfor lokal drift?",
+    "Forklar RPO og RTO for en butikkeier.",
+    "Hvordan gir du 200 elever tilgang til en mappe på en ryddig måte?",
+    "Hva gjør du de første ti minuttene etter et løsepengeangrep?",
+    "Hvordan kan drift gjøre IT mer bærekraftig?",
+    "Hva er forskjellen på en delingsrettighet og en NTFS-rettighet?",
+]
+
+# sample trekker tre ulike spørsmål, og enumerate nummererer dem fra 1
+for nr, s in enumerate(random.sample(sporsmal, 3), start=1):
+    print(f"{nr}. {s}")
+</script>
+</div>
+
+<p>Trekk tre spørsmål, og svar høyt til en medelev. Bruk to minutter på hvert. Legg gjerne til egne.</p>
+
+<p>Øv sammen med en medelev i <a href="fagsamtale.html">Fagsamtale to og to</a>.</p>
+
+<p>Klar for hele løpet, med oppdrag, plan, rapport og nemnd? Ta <a href="fagprove.html">Prøv en fagprøve</a>.</p>
+
+<h2>Egenvurdering</h2>
+
+<p>Kan du dette alene, med hjelp, eller ikke ennå?</p>
+
+<ul>
+<li>Tegne og forklare en driftsarkitektur</li>
+<li>Sette opp to VM-er i et eget nettverk</li>
+<li>Lage et domene med brukere, grupper og delte mapper</li>
+<li>Styre klienter med gruppepolicy</li>
+<li>Dele et nettverk i VLAN og teste reglene</li>
+<li>Gjennomføre og begrunne en risikovurdering</li>
+<li>Ta sikkerhetskopi og gjenopprette</li>
+<li>Rulle ut Windows til en ny maskin</li>
+<li>Automatisere en oppgave med PowerShell</li>
+<li>Foreslå tiltak for grønnere drift, med tall</li>
+</ul>
+
+<p>Velg to du ikke kan alene ennå, og lag en plan for hvordan du lærer dem.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilket utsagn viser høyest kompetanse?</p>
+<ul>
+<li data-rett>«Jeg valgte privat switch fordi labben har egen DHCP, og den må ikke nå skolenettet»</li>
+<li>«Jeg lagde en privat switch»</li>
+<li>«Læreren sa vi skulle bruke privat switch»</li>
+<li>«Privat switch er den beste»</li>
+</ul>
+<p class="forklaring">Her får du med valget, grunnen og hva som ellers kunne skjedd.</p>
+</div>
+
+<div class="sporsmal">
+<p>Noe gikk galt under oppdraget, men du løste det. Tar du det med i dokumentasjonen?</p>
+<ul>
+<li data-rett>Ja, for det viser feilsøking og hva jeg lærte</li>
+<li>Nei, for det ser dårlig ut</li>
+<li>Bare hvis læreren spør</li>
+<li>Bare hvis det tok over en time</li>
+</ul>
+<p class="forklaring">Feil hører til arbeidet. Hvordan du løser dem, viser fagkunnskap.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

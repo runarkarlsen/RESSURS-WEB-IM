@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedlikehold av Windows 11 – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En maskin som blir fulgt opp, varer lenger og feiler sjeldnere. Mål først, gjør én ting om gangen, og mål igjen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/vedlikehold">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Vedlikehold av Windows 11</h1>
+<p class="ingress">En maskin som blir fulgt opp, varer lenger og feiler sjeldnere. Mål først, gjør én ting om gangen, og mål igjen.</p>
+
+<h2>Fast rutine</h2>
+
+<table>
+<thead><tr><th>Hvor ofte</th><th>Hva</th></tr></thead>
+<tbody>
+<tr><td>Hver dag (automatisk)</td><td>Sikkerhetskopi, varsler, virussjekk</td></tr>
+<tr><td>Hver uke</td><td>Se på logger og ledig diskplass</td></tr>
+<tr><td>Hver måned</td><td>Oppdateringer, testet på noen maskiner først</td></tr>
+<tr><td>Hvert kvartal</td><td>Test gjenoppretting, rydd i brukere og tilganger</td></tr>
+<tr><td>Hvert år</td><td>Rens støv, gå gjennom utstyr, garanti og dokumentasjon</td></tr>
+</tbody>
+</table>
+
+<h2>Mål før du endrer</h2>
+
+<ul>
+<li><strong>Oppgavebehandling:</strong> Hva bruker prosessor, minne og disk?</li>
+<li><strong>Oppstartsapper:</strong> Hva starter av seg selv?</li>
+<li><strong>Pålitelighetsovervåking:</strong> Når begynte problemene? Søk etter «pålitelighet» i Start.</li>
+<li><strong>Hendelsesliste:</strong> Hvilke feil går igjen?</li>
+</ul>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hvor mye plass er ledig?
+Get-Volume
+# Er diskene friske?
+Get-PhysicalDisk | Select-Object FriendlyName, HealthStatus
+# Hvilke programmer starter sammen med Windows?
+Get-CimInstance Win32_StartupCommand | Select-Object Name, Command
+# Hvor lenge er det siden maskinen startet på nytt?
+(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+</script>
+
+<h2>Rydd og reparer</h2>
+
+<ol>
+<li><strong>Start på nytt.</strong> Det løser overraskende mye.</li>
+<li><strong>Slå av oppstartsapper</strong> du ikke trenger.</li>
+<li><strong>Rydd disken</strong> med Lagringssensor. Sikt mot minst 15 prosent ledig.</li>
+<li><strong>Avinstaller</strong> programmer ingen bruker.</li>
+<li><strong>Oppdater</strong> Windows, drivere og fastvare.</li>
+<li><strong>Reparer systemfiler:</strong></li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Reparer lageret Windows henter friske filer fra. Kjør som administrator
+DISM /Online /Cleanup-Image /RestoreHealth
+# Finn og bytt ut ødelagte systemfiler
+sfc /scannow
+# Let etter feil på disken mens maskinen er i bruk
+chkdsk C: /scan
+</script>
+
+<p>Kjør DISM først. Den reparerer kilden som <code>sfc</code> henter friske filer fra.</p>
+
+<div class="obs"><p><strong>Hold deg unna «PC-boostere»</strong> Programmer som lover å rense registeret og gjøre PC-en dobbelt så rask, gjør ofte skade og kan inneholde skadevare. Ikke defragmenter SSD-er heller. Windows optimaliserer dem riktig selv.</p></div>
+
+<h2>Oppdateringer i en virksomhet</h2>
+
+<p>Oppdater i <strong>ringer</strong>:</p>
+
+<ol>
+<li>IT-avdelingen</li>
+<li>En liten testgruppe fra ulike avdelinger</li>
+<li>Alle andre</li>
+</ol>
+
+<p>Vent noen dager mellom ringene. Oppdateringer mot hull som allerede utnyttes, må gå raskere.</p>
+
+<h2>Oppdrag: gi en PC nytt liv</h2>
+
+<ol>
+<li>Noter utgangspunktet: tid til oppstart, minne i bruk, ledig disk og antall oppstartsapper.</li>
+<li>Skriv en plan før du gjør noe. Hva tror du hjelper mest?</li>
+<li>Ta sikkerhetskopi eller et gjenopprettingspunkt.</li>
+<li>Gjør ett tiltak om gangen, og mål etter hvert.</li>
+<li>Lag en rapport med før og etter, og en anbefaling: beholde, oppgradere eller bytte ut?</li>
+</ol>
+
+<table>
+<thead><tr><th>Måling</th><th>Før</th><th>Etter</th></tr></thead>
+<tbody>
+<tr><td>Tid til oppstart</td><td>74 s</td><td>31 s</td></tr>
+<tr><td>Minne i bruk etter oppstart</td><td>6,8 GB</td><td>4,1 GB</td></tr>
+<tr><td>Ledig på C:</td><td>9 %</td><td>27 %</td></tr>
+</tbody>
+</table>
+
+<p>Vil du slippe å gjøre det for hånd? Lag <a href="ps-rapport.html">Helsesjekken</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>sfc /scannow</dt><dd>Sjekker og reparerer systemfiler</dd>
+<dt>DISM /RestoreHealth</dt><dd>Reparerer kilden som systemfilene hentes fra</dd>
+<dt>chkdsk</dt><dd>Sjekker filsystemet på disken</dd>
+<dt>Oppdateringsringer</dt><dd>Noen få får oppdateringen først</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du gjør fem endringer på en treg PC, og den blir verre. Hva burde du gjort annerledes?</p>
+<ul>
+<li data-rett>Endret én ting om gangen og målt etter hver</li>
+<li>Gjort ti endringer</li>
+<li>Startet med registeret</li>
+<li>Latt være å notere</li>
+</ul>
+<p class="forklaring">Da hadde du visst hvilken endring som var årsaken.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>trenger_rydding(maskiner)</code> som får en ordbok med navn og ledig plass i prosent, og returnerer en sortert liste med navnene på de som har under 15 prosent ledig.</p>
+<script type="text/plain" class="start">
+# Navnet på maskinen, og hvor mange prosent som er ledig
+maskiner = {"PC-03": 9, "PC-01": 42, "PC-02": 14.5, "PC-04": 15}
+
+def trenger_rydding(maskiner):
+    # Gir foreløpig en tom liste
+    return []
+
+print(trenger_rydding(maskiner))
+</script>
+<script type="text/plain" class="fasit">
+maskiner = {"PC-03": 9, "PC-01": 42, "PC-02": 14.5, "PC-04": 15}
+
+def trenger_rydding(maskiner):
+    # Her samler vi maskinene vi finner
+    funnet = []
+    # Gå gjennom både navn og ledig plass
+    for navn, ledig in maskiner.items():
+        # Under 15, ikke 15 eller mindre
+        if ledig < 15:
+            funnet.append(navn)
+    # Sorter navnene før de sendes tilbake
+    return sorted(funnet)
+
+print(trenger_rydding(maskiner))
+</script>
+<script type="text/plain" class="sjekk">
+PC-02 og PC-03 trenger rydding :: trenger_rydding({"PC-03": 9, "PC-01": 42, "PC-02": 14.5, "PC-04": 15}) == ["PC-02", "PC-03"]
+Akkurat 15 prosent er greit :: trenger_rydding({"A": 15}) == []
+Tom ordbok gir tom liste :: trenger_rydding({}) == []
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

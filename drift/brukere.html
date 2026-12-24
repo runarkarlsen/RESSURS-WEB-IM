@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brukere, grupper og delte områder – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Riktig person skal ha riktig tilgang til riktig tid. Her lærer du å gjøre det ryddig, også når det er hundrevis av brukere.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/brukere">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Brukere, grupper og delte områder</h1>
+<p class="ingress">Riktig person skal ha riktig tilgang til riktig tid. Her lærer du å gjøre det ryddig, også når det er hundrevis av brukere.</p>
+
+<h2>Ordne med OU-er</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+lab.local
+    Brukere
+        Ansatte
+        Praktikanter
+    Datamaskiner
+        Klienter
+</script>
+
+<p>Lag strukturen etter hva som skal <strong>styres likt</strong>, ikke nødvendigvis etter organisasjonskartet.</p>
+
+<h2>Lag brukere og grupper</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Lag en mappe (OU) for praktikantene
+New-ADOrganizationalUnit -Name "Praktikanter" -Path "OU=Brukere,DC=lab,DC=local"
+
+# Spør om passordet. Det vises ikke mens du skriver
+$passord = Read-Host "Startpassord" -AsSecureString
+# Lag brukeren. Hun må bytte passord første gang hun logger inn
+New-ADUser -Name "Leah Berg" -SamAccountName "leaber" `
+    -Path "OU=Praktikanter,OU=Brukere,DC=lab,DC=local" `
+    -AccountPassword $passord -ChangePasswordAtLogon $true -Enabled $true
+
+# Lag en gruppe. Tilgang gis til gruppen, ikke til hver person
+New-ADGroup -Name "GG-Praktikanter" -GroupScope Global `
+    -Path "OU=Brukere,DC=lab,DC=local"
+# Legg brukeren i gruppen
+Add-ADGroupMember -Identity "GG-Praktikanter" -Members "leaber"
+</script>
+
+<p>Skriv aldri passord rett inn i skriptet. Brukeren skal lage sitt eget ved første innlogging.</p>
+
+<h2>Mange brukere fra en liste</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Les fila, og gjør det samme for hver rad. $_ er raden vi er på
+Import-Csv "praktikanter.csv" | ForEach-Object {
+    # Navnene kommer fra kolonnene i fila
+    New-ADUser -Name "$($_.Fornavn) $($_.Etternavn)" `
+        -SamAccountName $_.Brukernavn -Enabled $true `
+        -Path "OU=Praktikanter,OU=Brukere,DC=lab,DC=local" `
+        -AccountPassword $passord -ChangePasswordAtLogon $true
+}
+</script>
+
+<h2>Grupper gir tilgang</h2>
+
+<p>Microsoft anbefaler mønsteret <strong>AGDLP</strong>:</p>
+
+<ol>
+<li><strong>A</strong> (Accounts): Brukerne legges i</li>
+<li><strong>G</strong> (Global group): en gruppe for hvem de er, <code>GG-Praktikanter</code>. Den legges i</li>
+<li><strong>DL</strong> (Domain Local group): en gruppe for hva den gir, <code>DL-Bedriftsdata-Les</code>. Den får</li>
+<li><strong>P</strong> (Permissions): rettigheten til mappa</li>
+</ol>
+
+<p>Skal praktikantene miste tilgangen, fjerner du én gruppe fra en annen. Du trenger aldri lete gjennom mappene.</p>
+
+<h2>Delte områder: to lag med rettigheter</h2>
+
+<table>
+<thead><tr><th>Lag</th><th>Gjelder</th><th>Settes under</th></tr></thead>
+<tbody>
+<tr><td>Delingsrettigheter (share)</td><td>Bare over nettverket</td><td>Deling</td></tr>
+<tr><td>NTFS-rettigheter</td><td>Alltid, også lokalt</td><td>Sikkerhet</td></tr>
+</tbody>
+</table>
+
+<p>Over nettverket må begge si ja. <strong>Den strengeste vinner.</strong> Den vanlige løsningen er å gi mye på delingen, og styre alt med NTFS.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Lag mappen
+New-Item "C:\Bedriftsdata" -ItemType Directory
+# Del den på nettet: ansatte kan endre, og administratorer kan alt
+New-SmbShare -Name "Bedriftsdata" -Path "C:\Bedriftsdata" `
+    -ChangeAccess "LAB\Domain Users" -FullAccess "LAB\Domain Admins"
+# Gi en gruppe lesetilgang. (OI)(CI) betyr at det også gjelder filer og mapper
+# inni
+icacls "C:\Bedriftsdata" /grant "LAB\DL-Bedriftsdata-Les:(OI)(CI)RX"
+</script>
+
+<p>En deling laget i Utforsker gir bare <strong>Read</strong> til Everyone. Husk å endre det under Permissions, ellers får ingen skrevet.</p>
+
+<p><code>(OI)(CI)</code> betyr at rettigheten arves av filer og undermapper. <code>RX</code> er lese og kjøre.</p>
+
+<p>Er en bruker med i flere grupper, legges rettighetene sammen. Unntaket er <strong>Nekt</strong>, som slår Tillat. Bruk Nekt så sjelden som mulig, for det er vanskelig å feilsøke.</p>
+
+<p>Nye mapper på C: arver ofte at alle brukere kan lage filer. Slå av arv og fjern <code>Users</code> når mappa skal være styrt. Prøv alt i <a href="lab-brukere.html">Lab 4</a>.</p>
+
+<p>Klar for hjemmeområder og avdelingsmapper? Gå til <a href="lab-stasjoner.html">Lab: Hjemmeområde og stasjoner</a>.</p>
+
+<h2>Når noen slutter</h2>
+
+<ol>
+<li><strong>Deaktiver</strong> kontoen samme dag. Ikke slett den.</li>
+<li>Ta vare på filer og e-post som virksomheten trenger, etter avtalt rutine.</li>
+<li>Fjern gruppemedlemskap og tilgang til skytjenester.</li>
+<li>Slett kontoen når fristen er ute.</li>
+</ol>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Delingen gir Lese, og NTFS gir Full kontroll. Hva kan brukeren gjøre over nettverket?</p>
+<ul>
+<li data-rett>Bare lese</li>
+<li>Alt</li>
+<li>Ingenting</li>
+<li>Skrive, men ikke slette</li>
+</ul>
+<p class="forklaring">Den strengeste av de to gjelder. Logger brukeren inn lokalt på serveren, gjelder bare NTFS.</p>
+</div>
+
+<div class="sporsmal">
+<p>Leah er i <code>DL-Prosjekt-Les</code> (lese) og <code>DL-Prosjekt-Skriv</code> (endre). Hva får hun?</p>
+<ul>
+<li data-rett>Endre</li>
+<li>Bare lese</li>
+<li>Ingenting, for de er i konflikt</li>
+<li>Full kontroll</li>
+</ul>
+<p class="forklaring">Tillatelser legges sammen, så lenge ingen gruppe har Nekt.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Skriptet får en liste med navn. Lag funksjonen <code>lag_brukere(navneliste)</code> som returnerer en liste med brukernavn: tre første bokstaver i fornavn og etternavn, med små bokstaver. To like skal ikke forekomme: Den andre får <code>2</code> til slutt, den tredje <code>3</code>.</p>
+<script type="text/plain" class="start">
+def lag_brukere(navneliste):
+    brukere = []
+    for navn in navneliste:
+        # Del navnet i to der mellomrommet er
+        fornavn, etternavn = navn.split()
+
+    # Sender lista tilbake, men den er fortsatt tom
+    return brukere
+
+print(lag_brukere(["Leah Berg", "Lea Bergan", "Jonas Lie"]))
+</script>
+<script type="text/plain" class="fasit">
+def lag_brukere(navneliste):
+    brukere = []
+    for navn in navneliste:
+        fornavn, etternavn = navn.split()
+        # Tre bokstaver fra hvert navn, med små bokstaver
+        grunn = (fornavn[:3] + etternavn[:3]).lower()
+        brukernavn = grunn
+        nummer = 2
+        # Er brukernavnet opptatt?
+        while brukernavn in brukere:
+            # Da legger vi til et tall på slutten, og prøver igjen
+            brukernavn = grunn + str(nummer)
+            nummer += 1
+        # Nå er det ledig, og kan tas i bruk
+        brukere.append(brukernavn)
+    return brukere
+
+print(lag_brukere(["Leah Berg", "Lea Bergan", "Jonas Lie"]))
+</script>
+<script type="text/plain" class="sjekk">
+Leah Berg gir leaber :: lag_brukere(["Leah Berg"]) == ["leaber"]
+To like gir leaber og leaber2 :: lag_brukere(["Leah Berg", "Lea Bergan"]) == ["leaber", "leaber2"]
+Tre like gir også leaber3 :: lag_brukere(["Leah Berg", "Lea Bergan", "Leander Bergli"]) == ["leaber", "leaber2", "leaber3"]
+</script>
+<p class="hint">Bruk en <code>while</code>-løkke som prøver nytt nummer så lenge brukernavnet finnes fra før.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

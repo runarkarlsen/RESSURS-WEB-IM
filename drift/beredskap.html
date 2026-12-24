@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sikkerhetskopi og beredskap – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Før eller siden går noe galt. Da er spørsmålet hvor fort dere er tilbake, og hvor mye som er tapt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/beredskap">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Sikkerhetskopi og beredskap</h1>
+<p class="ingress">Før eller siden går noe galt. Da er spørsmålet hvor fort dere er tilbake, og hvor mye som er tapt.</p>
+
+<h2>To tall som styrer alt</h2>
+
+<ul>
+<li><strong>RPO:</strong> Hvor mye arbeid har vi råd til å miste? Er svaret fire timer, må det tas kopi minst hver fjerde time.</li>
+<li><strong>RTO:</strong> Hvor lenge kan vi være nede?</li>
+</ul>
+
+<p>Tallene bestemmes av virksomheten, ikke av IT. IT forteller hva det koster.</p>
+
+<table>
+<thead><tr><th>System</th><th>RPO</th><th>RTO</th></tr></thead>
+<tbody>
+<tr><td>Kassesystem</td><td>15 minutter</td><td>1 time</td></tr>
+<tr><td>Fellesområde</td><td>1 døgn</td><td>1 dag</td></tr>
+<tr><td>Gammelt arkiv</td><td>1 uke</td><td>1 uke</td></tr>
+</tbody>
+</table>
+
+<h2>Typer sikkerhetskopi</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Kopierer</th><th>Gjenoppretting</th></tr></thead>
+<tbody>
+<tr><td>Full</td><td>Alt</td><td>Enkel, men tar mye plass</td></tr>
+<tr><td>Differensiell</td><td>Alt endret siden siste fulle</td><td>Full + siste differensielle</td></tr>
+<tr><td>Inkrementell</td><td>Alt endret siden forrige kopi</td><td>Full + alle inkrementelle etterpå</td></tr>
+</tbody>
+</table>
+
+<h3>Regn på forskjellen</h3>
+
+<p>En server har 100 GB. Den tar full kopi hver søndag. Hver dag endres 5 GB, og det er nye filer hver gang. Torsdag kveld ryker disken, rett etter at kopien er tatt.</p>
+
+<table>
+<thead><tr><th></th><th>Differensiell</th><th>Inkrementell</th></tr></thead>
+<tbody>
+<tr><td>Mandag</td><td>5 GB</td><td>5 GB</td></tr>
+<tr><td>Tirsdag</td><td>10 GB</td><td>5 GB</td></tr>
+<tr><td>Onsdag</td><td>15 GB</td><td>5 GB</td></tr>
+<tr><td>Torsdag</td><td>20 GB</td><td>5 GB</td></tr>
+<tr><td>Plass i tillegg til den fulle</td><td><strong>50 GB</strong></td><td><strong>20 GB</strong></td></tr>
+<tr><td>Kopier du må legge tilbake</td><td><strong>2</strong> (søndag og torsdag)</td><td><strong>5</strong> (alle)</td></tr>
+</tbody>
+</table>
+
+<p>Hva skjer med hver av dem hvis kopien fra tirsdag er ødelagt? Tenk først, og se så på kolonnene igjen.</p>
+
+<h2>3-2-1 og litt til</h2>
+
+<p>Tre utgaver, på to typer lagring, der én er et annet sted. I dag legger mange til: <strong>én frakoblet eller uforanderlig</strong>, og <strong>null feil ved test</strong>. Løsepengevirus leter etter sikkerhetskopier og prøver å ødelegge dem først.</p>
+
+<p>En sikkerhetskopi du ikke har testet, er bare et håp.</p>
+
+<p>Skal du lage en plan for en kunde? Gjør oppdraget <a href="kopiplan.html">Planlegg sikkerhetskopien</a>.</p>
+
+<h2>Lab: øv på gjenoppretting</h2>
+
+<ol>
+<li>Lag en filserver-VM med en mappe som inneholder 20 testfiler.</li>
+<li>Ta sikkerhetskopi til en egen virtuell disk, og <strong>koble den fra</strong> etterpå.</li>
+<li>Simuler uhellet: Slett filene, eller gi dem nye navn med et enkelt skript.</li>
+<li>Start klokka. Koble til kopien og hent tilbake filene.</li>
+<li>Kontroller at alle 20 er der, og at de kan åpnes.</li>
+<li>Skriv ned: Hva ble RPO og RTO i virkeligheten? Hva tok lengst tid?</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Speil D:\Data til E:\Backup. NB: /MIR sletter også filer i kopien når de er
+# slettet i originalen
+robocopy D:\Data E:\Backup /MIR /R:2 /W:5 /LOG:C:\Logg\backup.txt
+</script>
+
+<div class="obs"><p><strong>/MIR sletter også</strong> <code>/MIR</code> gjør kopien helt lik originalen. Er filene slettet i originalen, slettes de i kopien neste gang den kjøres. Behold derfor flere versjoner.</p></div>
+
+<p>Bruk aldri ekte skadevare i labben. Et skript som endrer navn på testfiler, gir samme læring.</p>
+
+<h2>Når det skjer: de første minuttene</h2>
+
+<ol>
+<li><strong>Hold hodet kaldt,</strong> og noter klokkeslett for alt dere gjør.</li>
+<li><strong>Koble fra nettverket.</strong> Trekk ut kabelen og slå av Wi-Fi på rammede maskiner. Ikke slå dem av uten avtale, for spor i minnet kan gå tapt.</li>
+<li><strong>Varsle</strong> etter planen: IT-ansvarlig, ledelsen og leverandøren.</li>
+<li><strong>Koble fra sikkerhetskopien</strong> før den også rammes.</li>
+<li><strong>Finn omfanget:</strong> Hvilke maskiner, kontoer og data?</li>
+<li><strong>Meld fra:</strong> politiet, Datatilsynet ved personopplysninger, og kunder ved behov.</li>
+<li><strong>Gjenopprett</strong> først når dere vet at angriperen er ute. Ellers skjer det igjen.</li>
+</ol>
+
+<p>Politiet fraråder å betale løsepenger. Du har ingen garanti for å få filene tilbake.</p>
+
+<h2>Beredskapsplan på én side</h2>
+
+<ul>
+<li>Hvem bestemmer? Hvem er reserve?</li>
+<li>Telefonnumre, <strong>på papir</strong></li>
+<li>Hvilke systemer skal opp først?</li>
+<li>Hvor ligger kopiene, og hvem har tilgang?</li>
+<li>Hvordan jobber vi uten IT?</li>
+</ul>
+
+<h2>Skrivebordsøvelse</h2>
+
+<p>Én elev er øvingsleder og leser opp hendelsene med noen minutters mellomrom. De andre har roller: IT, daglig leder, kommunikasjon og en ansatt.</p>
+
+<table>
+<thead><tr><th>Tid</th><th>Hendelse</th></tr></thead>
+<tbody>
+<tr><td>08.15</td><td>To ansatte får ikke åpnet filer på fellesområdet</td></tr>
+<tr><td>08.25</td><td>Et skjermbilde krever betaling innen 48 timer</td></tr>
+<tr><td>08.40</td><td>En journalist ringer og spør om dere er hacket</td></tr>
+<tr><td>09.00</td><td>Det viser seg at siste testede kopi er tre uker gammel</td></tr>
+<tr><td>09.20</td><td>En kunde spør om opplysningene deres er på avveie</td></tr>
+</tbody>
+</table>
+
+<p>Snakk sammen etterpå: Hva fungerte? Hva manglet dere? Hvilke tre ting må på plass først?</p>
+
+<p>Lag ditt eget kopiskript, og bevis at det virker, i <a href="ps-backup.html">Kopien som virker</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>RPO</dt><dd>Hvor mye data vi har råd til å miste</dd>
+<dt>RTO</dt><dd>Hvor lenge vi kan være nede</dd>
+<dt>Inkrementell</dt><dd>Bare endringer siden forrige kopi</dd>
+<dt>Uforanderlig kopi</dt><dd>Kan ikke endres eller slettes i en bestemt tid</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Full kopi tas søndag, og inkrementell hver natt. Serveren ryker torsdag formiddag. Hva trenger du?</p>
+<ul>
+<li data-rett>Søndagens fulle og alle inkrementelle fra mandag til og med natt til torsdag</li>
+<li>Bare natt til torsdag</li>
+<li>Bare søndagens</li>
+<li>Søndagens og natt til torsdag</li>
+</ul>
+<p class="forklaring">Hver inkrementelle kopi bygger på den forrige. Mangler én, stopper kjeden.</p>
+</div>
+
+<div class="sporsmal">
+<p>En maskin viser krav om løsepenger. Hva gjør du først?</p>
+<ul>
+<li data-rett>Kobler den fra nettverket</li>
+<li>Starter den på nytt</li>
+<li>Betaler</li>
+<li>Kobler til sikkerhetskopien</li>
+</ul>
+<p class="forklaring">Da stopper du spredningen. Sikkerhetskopien skal ikke i nærheten av en smittet maskin.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

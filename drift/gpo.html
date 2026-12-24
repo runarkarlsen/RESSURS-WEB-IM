@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gruppepolicy (GPO) – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Med gruppepolicy (GPO) setter du innstillinger på alle maskiner og brukere i domenet på en gang.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/gpo">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Gruppepolicy (GPO)</h1>
+<p class="ingress">Med gruppepolicy (GPO) setter du innstillinger på alle maskiner og brukere i domenet på en gang.</p>
+
+<h2>Hva kan du styre?</h2>
+
+<ul>
+<li>Krav til passord og låsing av konto</li>
+<li>Skrivebordsbakgrunn og startmeny</li>
+<li>Nettverksstasjoner og skrivere</li>
+<li>Tilgang til Kontrollpanel, USB-lagring og kommandolinje</li>
+<li>Brannmur, oppdateringer og sikkerhetsinnstillinger</li>
+</ul>
+
+<h2>To halvdeler</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Gjelder</th><th>Leses når</th></tr></thead>
+<tbody>
+<tr><td>Computer Configuration</td><td>Maskinen, uansett hvem som logger inn</td><td>Maskinen starter</td></tr>
+<tr><td>User Configuration</td><td>Brukeren, uansett maskin</td><td>Brukeren logger inn</td></tr>
+</tbody>
+</table>
+
+<p>I tillegg oppdateres de omtrent hvert 90. minutt.</p>
+
+<h2>Hvor policyen kobles</h2>
+
+<p>En GPO virker først når den er <strong>koblet</strong> (linked) til et domene, område eller en OU. Rekkefølgen er <strong>LSDOU</strong>: Local, Site, Domain, OU. Den siste vinner, så den nærmeste OU-en bestemmer ved konflikt.</p>
+
+<p>Passordregler for domenebrukere må settes på domenenivå.</p>
+
+<h2>Eksempler</h2>
+
+<table>
+<thead><tr><th>Mål</th><th>Hvor</th></tr></thead>
+<tbody>
+<tr><td>Koble opp fellesområdet som F:</td><td>User Configuration, Preferences, Windows Settings, Drive Maps</td></tr>
+<tr><td>Bakgrunnsbilde</td><td>User Configuration, Administrative Templates, Desktop, Desktop</td></tr>
+<tr><td>Sperre Kontrollpanel</td><td>User Configuration, Administrative Templates, Control Panel</td></tr>
+<tr><td>Låse skjermen etter fem minutter</td><td>Computer Configuration, Security Options, Machine inactivity limit</td></tr>
+</tbody>
+</table>
+
+<p>I <a href="lab-gpo.html">Lab 5</a> setter du opp tre av dem og beviser at de virker.</p>
+
+<h2>Kontroller</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hent reglene fra domenet med en gang
+gpupdate /force
+# Vis hvilke regler som gjelder for deg
+gpresult /r
+# Lag en rapport du kan åpne i nettleseren
+gpresult /h rapport.html
+</script>
+
+<p><code>gpresult</code> viser hvilke policyer som gjelder, og hvilke som ble filtrert bort og hvorfor.</p>
+
+<h2>Når policyen ikke virker</h2>
+
+<ol>
+<li>Ligger <strong>brukeren</strong> eller <strong>maskinen</strong> i OU-en som policyen er koblet til? Grupper teller ikke her.</li>
+<li>Er innstillingen i riktig halvdel? En brukerinnstilling på en OU med bare maskiner gjør ingenting.</li>
+<li>Har du kjørt <code>gpupdate /force</code> og logget ut og inn?</li>
+<li>Når klienten domenekontrolleren, og er DNS riktig?</li>
+<li>Hva sier <code>gpresult /r</code>?</li>
+</ol>
+
+<div class="tips"><p><strong>Gode vaner</strong> Gi policyene navn som forklarer hva de gjør, for eksempel <code>GPO-Klient-Sikkerhet</code> og <code>GPO-Praktikanter-Bakgrunn</code>. La én policy gjøre én ting. Ikke endre Default Domain Policy til annet enn passordregler. Test på en egen test-OU først.</p></div>
+
+<p>Vil du prøve å stramme inn klientene? Gå til <a href="lab-stramme.html">Lab: Stram inn klienten</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du setter bakgrunnsbilde under User Configuration og kobler policyen til en OU med bare PC-er. Hva skjer?</p>
+<ul>
+<li data-rett>Ingenting, for det er ingen brukere i OU-en</li>
+<li>Alle PC-ene får bildet</li>
+<li>Bare administratorer får bildet</li>
+<li>PC-ene starter på nytt</li>
+</ul>
+<p class="forklaring">Koble den til OU-en der brukerne ligger.</p>
+</div>
+
+<div class="sporsmal">
+<p>En policy på domenet skrur USB <strong>av</strong>. En policy på OU-en Lærere skrur USB <strong>på</strong>. Hva gjelder for en lærer?</p>
+<ul>
+<li data-rett>USB er på</li>
+<li>USB er av</li>
+<li>Den som ble laget først</li>
+<li>Ingen av dem</li>
+</ul>
+<p class="forklaring">OU leses sist, og den siste vinner.</p>
+</div>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>gpupdate /force</dt><dd>Henter policyene på nytt med en gang</dd>
+<dt>gpresult /r</dt><dd>Viser hvilke policyer som gjelder</dd>
+<dt>LSDOU</dt><dd>Rekkefølgen policyene leses i</dd>
+<dt>Link</dt><dd>Kobler policyen til en OU</dd>
+</dl>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

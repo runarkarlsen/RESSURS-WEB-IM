@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planlegging og dokumentasjon – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Det som ikke er dokumentert, må finnes ut på nytt hver gang noe går galt. Planen kommer før arbeidet, og dokumentasjonen underveis.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/dokumentasjon">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Planlegging og dokumentasjon</h1>
+<p class="ingress">Det som ikke er dokumentert, må finnes ut på nytt hver gang noe går galt. Planen kommer før arbeidet, og dokumentasjonen underveis.</p>
+
+<h2>Fra oppdrag til plan</h2>
+
+<ol>
+<li><strong>Behov:</strong> Hva er problemet, og hvem gjelder det?</li>
+<li><strong>Kartlegging:</strong> Hva finnes i dag?</li>
+<li><strong>Løsning:</strong> Hvilke alternativer finnes? Hva velger vi, og hvorfor?</li>
+<li><strong>Plan:</strong> Hvem gjør hva, når? Når merker brukerne det?</li>
+<li><strong>Test:</strong> Hvordan vet vi at det virker?</li>
+<li><strong>Tilbakerulling:</strong> Hva gjør vi hvis det ikke går?</li>
+</ol>
+
+<p>Steg 6 blir ofte glemt. Bestem på forhånd når dere gir opp og går tilbake.</p>
+
+<h2>Krav som kan testes</h2>
+
+<p>En <strong>kravspesifikasjon</strong> gjør ønsker om til noe du kan svare ja eller nei på.</p>
+
+<table>
+<thead><tr><th>Type</th><th>Svarer på</th><th>Dårlig</th><th>Bedre</th></tr></thead>
+<tbody>
+<tr><td>Funksjonelt krav</td><td>Hva skal løsningen <strong>gjøre</strong>?</td><td>«Skriveren skal virke»</td><td>«Elever og lærere kan skrive ut fra PC og mobil»</td></tr>
+<tr><td>Kvalitetskrav (ikke-funksjonelt)</td><td>Hvor <strong>godt</strong> skal den gjøre det?</td><td>«Nettet skal være raskt»</td><td>«60 enheter kan bruke nettet samtidig, og en nettside åpner på under tre sekunder»</td></tr>
+</tbody>
+</table>
+
+<p>Kan du ikke lage en test til kravet, er det ikke ferdig skrevet.</p>
+
+<h2>Tre lesere, tre dokumenter</h2>
+
+<table>
+<thead><tr><th>Hvem leser?</th><th>Hva trenger de?</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Ledelsen</td><td>Framdrift, pris og risiko</td><td>Statusrapport på én side</td></tr>
+<tr><td>Driftsfolk</td><td>Nøyaktige detaljer</td><td>Nettverkskart, IP-plan og konfigurasjon</td></tr>
+<tr><td>Brukerne</td><td>Få steg, og ingen fagord</td><td>«Slik kobler du til nettet»</td></tr>
+</tbody>
+</table>
+
+<p>Den vanligste feilen er å lage ett dokument til alle. Da passer det for ingen.</p>
+
+<h2>Hva skal dokumenteres?</h2>
+
+<table>
+<thead><tr><th>Dokument</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td>Nettverkskart</td><td>Utstyr, forbindelser, VLAN og subnett</td></tr>
+<tr><td>IP-plan</td><td>Hvilke adresser er i bruk, og til hva</td></tr>
+<tr><td>Utstyrsliste</td><td>Modell, serienummer, plassering, eier, garanti</td></tr>
+<tr><td>Serverdokumentasjon</td><td>Navn, rolle, operativsystem, ansvarlig</td></tr>
+<tr><td>Rutiner</td><td>Steg for steg, så en annen kan gjøre det</td></tr>
+<tr><td>Endringslogg</td><td>Hva, hvem, når og hvorfor</td></tr>
+</tbody>
+</table>
+
+<h2>IP-plan</h2>
+
+<table>
+<thead><tr><th>Område</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td><code>10.0.10.1</code></td><td>Gateway</td></tr>
+<tr><td><code>10.0.10.2</code> til <code>.19</code></td><td>Nettverksutstyr</td></tr>
+<tr><td><code>10.0.10.20</code> til <code>.49</code></td><td>Servere med fast adresse</td></tr>
+<tr><td><code>10.0.10.50</code> til <code>.99</code></td><td>Skrivere</td></tr>
+<tr><td><code>10.0.10.100</code> til <code>.250</code></td><td>DHCP til klienter</td></tr>
+</tbody>
+</table>
+
+<p>Skriv aldri passord i dokumentasjonen. Skriv hvor de ligger i passordhåndtereren.</p>
+
+<h2>Navn som gir mening</h2>
+
+<p>Bestem et mønster og hold dere til det. <code>GRV-DC-01</code> forteller sted, rolle og nummer. Navn fra Star Wars er gøy helt til noen skal finne filserveren klokka tre om natta.</p>
+
+<h2>En god rutine</h2>
+
+<p>Skriv den så en som ikke har gjort det før, klarer det:</p>
+
+<ul>
+<li>Tittel, dato, versjon og hvem som har ansvaret</li>
+<li>Når rutinen skal brukes</li>
+<li>Hva du trenger av tilganger og verktøy</li>
+<li>Nummererte steg, ett om gangen</li>
+<li>Hvordan du sjekker at det virket</li>
+<li>Hva du gjør hvis det ikke gjorde det</li>
+</ul>
+
+<p>Test rutinen ved å la en medelev følge den mens du er stille.</p>
+
+<h2>Arbeidslogg</h2>
+
+<table>
+<thead><tr><th>Tid</th><th>Gjort</th><th>Resultat</th></tr></thead>
+<tbody>
+<tr><td>09.00</td><td>Kontrollpunkt på DC1</td><td>OK</td></tr>
+<tr><td>09.10</td><td>Installerte DHCP-rollen</td><td>OK</td></tr>
+<tr><td>09.25</td><td>Opprettet scope 10.0.10.100-250</td><td>Klient fikk ikke adresse</td></tr>
+<tr><td>09.40</td><td>Aktiverte scope</td><td>Klient fikk 10.0.10.100</td></tr>
+</tbody>
+</table>
+
+<p>Skriv ned det som <strong>ikke</strong> virket også. Det sparer den neste for tid.</p>
+
+<p>Vil du ta hele veien fra bestilling til ferdig nett, gjør du <a href="klasserom.html">Nytt klasserom: fra krav til bruk</a>.</p>
+
+<p>Klar for å prøve? Gjør oppdraget <a href="serverdok.html">Dokumenter serveren</a>.</p>
+
+<p>Skal du levere en lab? Bruk arkene i <a href="labrapport.html">Lever labben</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er det viktigste kjennetegnet på en god rutine?</p>
+<ul>
+<li data-rett>En annen kan følge den og få samme resultat</li>
+<li>Den er så kort som mulig</li>
+<li>Den har mange skjermbilder</li>
+<li>Den er skrevet av sjefen</li>
+</ul>
+<p class="forklaring">Rutinen er til for den som ikke var der da løsningen ble laget.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skal oppgradere filserveren. Hva må være klart før du starter?</p>
+<ul>
+<li data-rett>En plan for å gå tilbake hvis det feiler</li>
+<li>Et nytt navn på serveren</li>
+<li>En presentasjon for de ansatte</li>
+<li>Et bilde av serveren</li>
+</ul>
+<p class="forklaring">Ha testet sikkerhetskopi, varsel til brukerne og en grense for når dere ruller tilbake.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Serverne skal hete <code>GRV-ROLLE-NN</code> med to siffer, for eksempel <code>GRV-DC-01</code>. Lag funksjonen <code>servernavn(rolle, nummer)</code>. Rollen skal alltid få store bokstaver.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+def servernavn(rolle, nummer):
+    # upper() gir store bokstaver, og :02d gir alltid to siffer, som 01
+    return f"GRV-{rolle.upper()}-{nummer:02d}"
+
+print(servernavn("dc", 1))
+</script>
+<script type="text/plain" class="sjekk">
+dc og 1 gir GRV-DC-01 :: servernavn("dc", 1) == "GRV-DC-01"
+fil og 12 gir GRV-FIL-12 :: servernavn("fil", 12) == "GRV-FIL-12"
+</script>
+<p class="hint"><code>f"{nummer:02d}"</code> skriver tallet med minst to siffer.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

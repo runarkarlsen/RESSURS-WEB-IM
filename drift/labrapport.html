@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lever labben: innleveringsark – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Labben virker. Nå skal en annen tro på det, uten å stå ved siden av deg. Her er arket du leverer, og hvordan du tar bilder som faktisk beviser noe.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/labrapport">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lever labben: innleveringsark</h1>
+<p class="ingress">Labben virker. Nå skal en annen tro på det, uten å stå ved siden av deg. Her er arket du leverer, og hvordan du tar bilder som faktisk beviser noe.</p>
+
+<h2>Last ned arket</h2>
+
+<table>
+<thead><tr><th>Lab</th><th>Innleveringsark</th></tr></thead>
+<tbody>
+<tr><td><a href="lab-nettverk.html">Lab 1: Nettverk og brannmur</a></td><td><a href="../filer/driftsstotte/labark/Lab_1_Nettverk.docx">Lab 1</a></td></tr>
+<tr><td><a href="lab-server.html">Lab 2: Server og klient</a></td><td><a href="../filer/driftsstotte/labark/Lab_2_Server_og_klient.docx">Lab 2</a></td></tr>
+<tr><td><a href="lab-domene.html">Lab 3: Active Directory</a></td><td><a href="../filer/driftsstotte/labark/Lab_3_Active_Directory.docx">Lab 3</a></td></tr>
+<tr><td><a href="lab-brukere.html">Lab 4: Brukere og delt mappe</a></td><td><a href="../filer/driftsstotte/labark/Lab_4_Brukere_og_mapper.docx">Lab 4</a></td></tr>
+<tr><td><a href="lab-gpo.html">Lab 5: Gruppepolicy</a></td><td><a href="../filer/driftsstotte/labark/Lab_5_Gruppepolicy.docx">Lab 5</a></td></tr>
+<tr><td><a href="lab-kontrollpunkt.html">Lab 6: Kontrollpunkter og krasj</a></td><td><a href="../filer/driftsstotte/labark/Lab_6_Kontrollpunkter.docx">Lab 6</a></td></tr>
+<tr><td><a href="lab-stasjoner.html">Lab: Hjemmeområde og stasjoner</a></td><td><a href="../filer/driftsstotte/labark/Lab_Stasjoner.docx">Stasjoner</a></td></tr>
+<tr><td><a href="lab-stopp.html">Lab: Stopp smitten</a> (Packet Tracer)</td><td><a href="../filer/driftsstotte/labark/Lab_Stopp_smitten.docx">Stopp smitten</a></td></tr>
+<tr><td><a href="lab-reservevei.html">Lab: Reserveveien</a> (Packet Tracer)</td><td><a href="../filer/driftsstotte/labark/Lab_Reservevei.docx">Reserveveien</a></td></tr>
+</tbody>
+</table>
+
+<p>Les arket <strong>før</strong> du starter. Noen bilder kan du bare ta underveis, for eksempel av en feil du retter rett etterpå.</p>
+
+<h2>Et bilde som beviser noe</h2>
+
+<table>
+<thead><tr><th>Bilde</th><th>Beviser det noe?</th></tr></thead>
+<tbody>
+<tr><td>En innstilling der det står «Enabled»</td><td>Bare at du klikket</td></tr>
+<tr><td>En klient der innstillingen er sperret, med <code>whoami</code> i samme bilde</td><td>Ja. Det virker, og for riktig bruker</td></tr>
+<tr><td><code>ping</code> med svar, men uten adressen til din egen maskin</td><td>Nesten. Hvem spurte?</td></tr>
+<tr><td>En bruker som får «Ingen tilgang»</td><td>Ja, og det er ofte det viktigste bildet</td></tr>
+</tbody>
+</table>
+
+<ol>
+<li>Ta med <strong>bare det som trengs</strong>. Win + Shift + S lar deg velge et utsnitt.</li>
+<li>Få med <strong>hvem og hvor</strong>: brukernavn, maskinnavn eller kommandoen.</li>
+<li>Skriv <strong>én setning</strong> under: Hva viser bildet at er i orden?</li>
+<li>Se over: Er det et passord, et navn eller en privat fane i bildet?</li>
+</ol>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>«Skjermbilde av DHCP»</dt><dd>Sier hva du ser, men ikke hva det betyr</dd>
+<dt>«Klienten fikk 192.168.1.100, så serveren deler ut adresser»</dt><dd>Sier hva bildet beviser</dd>
+<dt>«Alt fungerer»</dt><dd>Kan ikke etterprøves</dd>
+<dt>«studentv får ikke lagre, så leserettigheten virker»</dt><dd>Viser at sperren virker for riktig bruker</dd>
+</dl>
+
+<h2>Skriv om feilene</h2>
+
+<p>Ingen mister noe på å ha gjort feil. Tvert imot: Skriv hva du så, hva du trodde, hva du prøvde, og hva det var. Mangler feilloggen helt i en lang lab, lurer leseren mer enn om den er full.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Gjennomføring</td><td>Deler virker</td><td>Alt virker</td><td>Har også testet det som <strong>ikke</strong> skal virke</td></tr>
+<tr><td>Bevis</td><td>Bilder uten tekst</td><td>Hvert bilde har en setning</td><td>Noen som ikke var der, kan følge deg</td></tr>
+<tr><td>Forståelse</td><td>Sier hva du klikket på</td><td>Sier hvorfor</td><td>Kan si hva som ville skjedd uten</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du skal bevise at en policy virker for Ola. Hva er best?</p>
+<ul>
+<li data-rett>Et bilde fra klienten der han er logget inn og blir stoppet</li>
+<li>Et bilde av policyen på serveren</li>
+<li>Et bilde av OU-en</li>
+<li>At du skriver at den virker</li>
+</ul>
+<p class="forklaring">Innstillingen på serveren sier hva du ønsket. Klienten viser hva som skjedde.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

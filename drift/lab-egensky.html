@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Bygg din egen sky – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En sky er ikke magi. Det er servere, automatisering og en regning. Du bygger alle tre i Hyper-V, uten konto og uten kostnad.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-egensky">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Bygg din egen sky</h1>
+<p class="ingress">En sky er ikke magi. Det er servere, automatisering og en regning. Du bygger alle tre i Hyper-V, uten konto og uten kostnad.</p>
+
+<p>Du bør ha gjort <a href="lab-nettverk.html">Lab 1</a> og kunne litt <a href="powershell.html">PowerShell</a>. Verten bør ha minst 16 GB minne.</p>
+
+<h2>Fem kjennetegn på en sky</h2>
+
+<table>
+<thead><tr><th>Kjennetegn</th><th>Betyr</th><th>Slik lager vi det</th></tr></thead>
+<tbody>
+<tr><td>Selvbetjening</td><td>Du bestiller selv</td><td>En PowerShell-funksjon</td></tr>
+<tr><td>Nett</td><td>Du når den over nettverket</td><td>SSH og nettleser</td></tr>
+<tr><td>Felles ressurser</td><td>Mange deler maskinene</td><td>Én Hyper-V-vert</td></tr>
+<tr><td>Rask skalering</td><td>Mer eller mindre på minutter</td><td>Kopier av en mal</td></tr>
+<tr><td>Målt bruk</td><td>Du betaler for det du bruker</td><td>En regning</td></tr>
+</tbody>
+</table>
+
+<h2>Del 1: Lag malen</h2>
+
+<ol>
+<li>Installer Ubuntu Server på en VM med navnet <code>mal</code>: Generation 2, 2 GB minne og 20 GB disk. Koble den til <code>IPFire-LAN-Internal</code>.</li>
+<li>Under Settings og Security velger du malen <strong>Microsoft UEFI Certificate Authority</strong>, ellers starter ikke Linux.</li>
+<li>Huk av for OpenSSH under installasjonen. Bruk et eget passord for labben.</li>
+<li>Gjør malen klar til å kopieres:</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Hent oppdateringer, så alle kopiene starter friske
+sudo apt update && sudo apt upgrade -y
+# Tøm ID-en til maskinen. Ellers tror nettet at alle kopiene er den samme
+sudo truncate -s 0 /etc/machine-id
+# Slå av. Ikke start malen igjen etterpå
+sudo poweroff
+</script>
+
+<ol start="5">
+<li>Slå av kontrollpunkter på malen. Kopier <code>.vhdx</code>-fila til <code>D:\VM\mal.vhdx</code>, og gjør den skrivebeskyttet.</li>
+</ol>
+
+<h2>Del 2: Bestillingsportalen</h2>
+
+<p>Lagre dette som <code>sky.ps1</code> på verten. Les hver linje før du kjører noe som administrator.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Prislista. Tallene er oppdiktet, i kroner per time
+$katalog = @{
+    Liten   = @{ Kjerner = 1; Minne = 1GB; Pris = 0.20 }
+    Middels = @{ Kjerner = 2; Minne = 2GB; Pris = 0.45 }
+    Stor    = @{ Kjerner = 4; Minne = 4GB; Pris = 0.90 }
+}
+
+function New-Skyserver {
+    param(
+        [Parameter(Mandatory)][string]$Navn,
+        [Parameter(Mandatory)][string]$Eier,
+        # Bare disse tre er lov. Alt annet blir avvist
+        [ValidateSet("Liten", "Middels", "Stor")][string]$Storrelse = "Liten"
+    )
+    $valg = $katalog[$Storrelse]
+    $disk = "D:\VM\$Navn.vhdx"
+
+    # En forskjellsdisk lagrer bare det som er ulikt malen. Derfor går det fort
+    New-VHD -Path $disk -ParentPath "D:\VM\mal.vhdx" -Differencing | Out-Null
+    New-VM -Name $Navn -Generation 2 -MemoryStartupBytes $valg.Minne `
+        -VHDPath $disk -SwitchName "IPFire-LAN-Internal" | Out-Null
+    Set-VMProcessor -VMName $Navn -Count $valg.Kjerner
+    # Linux trenger denne malen for Secure Boot
+    Set-VMFirmware -VMName $Navn -SecureBootTemplate MicrosoftUEFICertificateAuthority
+    # Skriv eier og størrelse i notatfeltet, så regningen finner det igjen
+    Set-VM -Name $Navn -Notes (@{ Eier = $Eier; Storrelse = $Storrelse } | ConvertTo-Json -Compress)
+    Start-VM -Name $Navn
+    "$Navn er bestilt til $Eier"
+}
+
+function Get-Skyregning {
+    # Ta bare med maskinene som er bestilt gjennom portalen
+    Get-VM | Where-Object Notes -like '*"Eier"*' | ForEach-Object {
+        $info = $_.Notes | ConvertFrom-Json
+        # Påbegynt time teller som en hel, som hos mange leverandører
+        $timer = [math]::Ceiling($_.Uptime.TotalHours)
+        [pscustomobject]@{
+            Eier   = $info.Eier
+            Server = $_.Name
+            Timer  = $timer
+            Kroner = [math]::Round($timer * $katalog[$info.Storrelse].Pris, 2)
+        }
+    }
+}
+</script>
+
+<p>Bestill tre servere til to oppdiktede kunder:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Tillat egne skript, men bare i dette vinduet
+Set-ExecutionPolicy -Scope Process RemoteSigned
+# Punktum først laster funksjonene inn i vinduet ditt
+. .\sky.ps1
+New-Skyserver -Navn "web-a" -Eier "Bakeriet"
+New-Skyserver -Navn "web-b" -Eier "Bakeriet" -Storrelse Middels
+New-Skyserver -Navn "db-a" -Eier "Tannlegen"
+Get-Skyregning | Format-Table
+</script>
+
+<p>Ta tiden på den andre bestillingen. Gi så hver maskin sitt eget navn med <code>sudo hostnamectl set-hostname web-a</code>.</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Hvor store er de nye <code>.vhdx</code>-filene? Hvorfor?</td><td></td></tr>
+<tr><td>Hva skjer med alle hvis malen blir slettet?</td><td></td></tr>
+<tr><td>Regningen bruker oppetiden siden siste start. Hvordan kan en kunde lure den?</td><td></td></tr>
+<tr><td>Hva mangler før du kunne solgt dette?</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Del 3: Din egen SaaS</h2>
+
+<p><strong>Nextcloud</strong> er et åpent alternativ til OneDrive. Bestill en Middels, logg inn med SSH, og kjør:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Installer Nextcloud med alt den trenger. Det tar noen minutter
+sudo snap install nextcloud
+# Finn adressen til maskinen
+hostname -I
+</script>
+
+<p>Åpne <code>http://ADRESSEN</code> på en klient i labnettet. Lag en administrator, og så en vanlig bruker. Last opp en fil, og del den med en annen.</p>
+
+<table>
+<thead><tr><th>Hvem passer på …</th><th>OneDrive</th><th>Din Nextcloud</th></tr></thead>
+<tbody>
+<tr><td>strøm og maskinvare</td><td></td><td></td></tr>
+<tr><td>oppdateringer</td><td></td><td></td></tr>
+<tr><td>sikkerhetskopi</td><td></td><td></td></tr>
+<tr><td>hvem som har tilgang</td><td></td><td></td></tr>
+<tr><td>hvilket land dataene er i</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Ville du anbefalt skolen å bytte? Skriv tre setninger for og tre mot.</p>
+
+<h2>Rydd</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Stopp og slett bare maskinene som er bestilt gjennom portalen
+Get-VM | Where-Object Notes -like '*"Eier"*' | ForEach-Object {
+    Stop-VM -Name $_.Name -TurnOff -Force
+    # Disken blir liggende når VM-en fjernes, så den må slettes for seg
+    $disk = (Get-VMHardDiskDrive -VMName $_.Name).Path
+    Remove-VM -Name $_.Name -Force
+    Remove-Item $disk
+}
+</script>
+
+<p>Les det en gang til før du kjører det. Hvorfor er <code>Where-Object</code> den viktigste linja?</p>
+
+<h2>Kryss av når det er gjort</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>En ny server er klar på under to minutter</li>
+<li>Regningen viser riktig eier</li>
+<li>To brukere kan dele filer i Nextcloud</li>
+<li>Jeg kan forklare de fem kjennetegnene med min egen sky</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er forskjellen på en server i kjelleren og en privat sky?</p>
+<ul>
+<li data-rett>I skyen kan brukerne bestille selv, og bruken måles</li>
+<li>Skyen har finere farger</li>
+<li>Skyen må ligge i utlandet</li>
+<li>En server i kjelleren kan ikke være virtuell</li>
+</ul>
+<p class="forklaring">Det er måten den drives på som gjør den til en sky.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

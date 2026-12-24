@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skytjenester – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En skytjeneste er IT du leier over internett. Du betaler for det du bruker, og andre passer på maskinene.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/sky">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Skytjenester</h1>
+<p class="ingress">En skytjeneste er IT du leier over internett. Du betaler for det du bruker, og andre passer på maskinene.</p>
+
+<h2>Tre typer</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Du får</th><th>Du passer på</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>IaaS</td><td>Virtuelle maskiner, nett og lagring</td><td>Operativsystem, programmer og data</td><td>Azure VM</td></tr>
+<tr><td>PaaS</td><td>Et ferdig sted å kjøre koden</td><td>Koden og dataene</td><td>Azure App Service</td></tr>
+<tr><td>SaaS</td><td>Et ferdig program</td><td>Brukere, innstillinger og data</td><td>Microsoft 365</td></tr>
+</tbody>
+</table>
+
+<p>Tenk på pizza: Lage alt selv er lokal drift. Kjøpe bunn er IaaS, ta med hjem er PaaS, og spise på restaurant er SaaS.</p>
+
+<h2>Delt ansvar</h2>
+
+<p>Leverandøren passer på bygninger, strøm, maskiner og det fysiske nettet. <strong>Du</strong> har alltid ansvar for dataene, brukerne og tilgangene. De fleste datalekkasjer i skyen skyldes feil innstillinger hos kunden.</p>
+
+<h2>Offentlig, privat og hybrid</h2>
+
+<ul>
+<li><strong>Offentlig sky:</strong> Mange kunder deler utstyret, som i Azure, AWS og Google Cloud.</li>
+<li><strong>Privat sky:</strong> Bare for én virksomhet.</li>
+<li><strong>Hybrid:</strong> Lokalt og sky koblet sammen.</li>
+</ul>
+
+<h2>Hvorfor er skyen annerledes?</h2>
+
+<table>
+<thead><tr><th>Egenskap</th><th>Betyr</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Selvbetjening</td><td>Du bestiller på minutter, uten å snakke med noen</td><td>Ny server på ett minutt</td></tr>
+<tr><td>Skalering</td><td>Mer eller mindre etter behov</td><td>Nettbutikk før jul</td></tr>
+<tr><td>Målt bruk</td><td>Du betaler for timer, gigabyte og trafikk</td><td>Som strøm</td></tr>
+<tr><td>Redundans</td><td>Dataene finnes i flere kopier</td><td>En disk ryker uten at du merker det</td></tr>
+</tbody>
+</table>
+
+<p><strong>Skalere opp</strong> betyr en større maskin. <strong>Skalere ut</strong> betyr flere maskiner som deler på jobben. Å skalere ut tåler feil bedre, men programmet må være laget for det.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import math
+
+# Besøkende per time gjennom en travel dag (oppdiktede tall)
+besok = [20, 40, 300, 900, 1200, 400, 60]
+per_server = 250     # så mange klarer én server
+pris = 0.45          # kroner per server i timen
+
+# Fast løsning: nok servere til den verste timen, hele dagen
+fast = math.ceil(max(besok) / per_server)
+print("Fast:", fast, "servere,", round(fast * len(besok) * pris, 2), "kr")
+
+# Skalering: akkurat nok servere i hver time, men alltid minst én
+timer = 0
+for b in besok:
+    servere = max(1, math.ceil(b / per_server))
+    timer += servere
+    print(b, "besøkende gir", servere, "server(e)")
+print("Skalert:", round(timer * pris, 2), "kr")
+</script>
+</div>
+
+<p>Hva skjer med regnestykket hvis besøket er likt hele dagen?</p>
+
+<h2>Kopier er ikke sikkerhetskopi</h2>
+
+<p>Skyen lagrer dataene flere steder. Men sletter <strong>du</strong> en fil, slettes den fra alle kopiene. Du må fortsatt ha en <a href="beredskap.html">sikkerhetskopi</a>, også av Microsoft 365.</p>
+
+<h2>Hvem bestemmer over dataene?</h2>
+
+<ul>
+<li><strong>Hvor?</strong> Velg en region i Norge eller EU/EØS når det gjelder personopplysninger.</li>
+<li><strong>Hvem?</strong> Et selskap fra et annet land må også følge lovene der. Derfor diskuterer mange om sensitive data bør ligge hos utenlandske leverandører.</li>
+<li><strong>Avtale:</strong> Leverandøren er <strong>databehandler</strong>. Dere må ha en databehandleravtale.</li>
+<li><strong>Ut igjen:</strong> Hva koster det å flytte? Blir dere sittende fast, kalles det <strong>leverandørlåsing</strong>.</li>
+</ul>
+
+<h2>Regn på kostnaden</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+pris_per_time = 0.45     # kroner, oppdiktet eksempel
+timer_alltid_paa = 24 * 30
+timer_arbeidstid = 8 * 21
+
+print(f"Alltid på:  {pris_per_time * timer_alltid_paa:.0f} kr i måneden")
+print(f"Arbeidstid: {pris_per_time * timer_arbeidstid:.0f} kr i måneden")
+</script>
+</div>
+
+<p>Leverandørene har åpne priskalkulatorer. Du bruker en av dem i <a href="azure.html">Azure uten konto</a>.</p>
+
+<h2>Når passer skyen?</h2>
+
+<table>
+<thead><tr><th>Taler for</th><th>Taler mot</th></tr></thead>
+<tbody>
+<tr><td>Behovet varierer mye</td><td>Jevn bruk hele døgnet i mange år</td></tr>
+<tr><td>Dere trenger det raskt</td><td>Strenge krav til hvor data ligger</td></tr>
+<tr><td>Dere har ikke eget serverrom</td><td>Dårlig eller ustabilt nett</td></tr>
+<tr><td>Dere vil prøve noe nytt</td><td>Vanskelig å flytte ut igjen</td></tr>
+</tbody>
+</table>
+
+<h2>Prøv det selv</h2>
+
+<ul>
+<li><a href="skylab.html">Skyen uten bankkort</a>: Du bestiller en ekte maskin i et datasenter.</li>
+<li><a href="lab-egensky.html">Lab: Bygg din egen sky</a>: Du bygger alt i Hyper-V, uten konto.</li>
+<li><a href="lab-ki.html">Lab: Kjør din egen KI</a>: Du sammenligner skytjeneste og egen maskin.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>IaaS</dt><dd>Du leier virtuelle maskiner og passer på operativsystemet</dd>
+<dt>PaaS</dt><dd>Du leverer koden, og resten er klart</dd>
+<dt>SaaS</dt><dd>Du bruker et ferdig program i nettleseren</dd>
+<dt>Skalere ut</dt><dd>Flere maskiner deler på jobben</dd>
+<dt>Leverandørlåsing</dt><dd>Det er dyrt eller vanskelig å flytte ut igjen</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Skolen bruker Microsoft 365. Hvem har ansvaret for at eks-ansatte ikke lenger har tilgang?</p>
+<ul>
+<li data-rett>Skolen</li>
+<li>Microsoft</li>
+<li>Internettleverandøren</li>
+<li>Datatilsynet</li>
+</ul>
+<p class="forklaring">Brukere og tilganger er alltid kundens ansvar, også i SaaS.</p>
+</div>
+
+<div class="sporsmal">
+<p>Alle filene ligger i tre kopier i skyen. En ansatt sletter en mappe. Hva hjelper kopiene?</p>
+<ul>
+<li data-rett>Ingenting, for slettingen gjelder alle tre</li>
+<li>Mappa hentes fra kopi nummer to</li>
+<li>Leverandøren ringer og spør</li>
+<li>Bare den nyeste blir borte</li>
+</ul>
+<p class="forklaring">Kopiene beskytter mot at utstyr ryker, ikke mot feil og angrep.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

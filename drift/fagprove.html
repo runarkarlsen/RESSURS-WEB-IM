@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prøv en fagprøve – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En fagprøve er ikke en skriftlig prøve. Du får et oppdrag, noen dager på deg, og en nemnd som vil vite hvorfor du valgte som du gjorde. Her tar du en i liten skala.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/fagprove">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Prøv en fagprøve</h1>
+<p class="ingress">En fagprøve er ikke en skriftlig prøve. Du får et oppdrag, noen dager på deg, og en nemnd som vil vite <strong>hvorfor</strong> du valgte som du gjorde. Her tar du en i liten skala.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>10–12 timer, gjerne på tre dager</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene. Fagsamtalen tar dere tre sammen</dd></div>
+<div><dt>Les først</dt><dd><a href="vis-kompetanse.html">Vis kompetansen din</a>, <a href="arkitektur.html">Driftsarkitektur</a></dd></div>
+<div><dt>Trenger</dt><dd>Labben i Hyper-V, eller Packet Tracer</dd></div>
+<div><dt>Lever</dt><dd>Arbeidsplan, dokumentasjon og rapport som PDF</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Proev_en_fagproeve.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<div class="obs"><p><strong>Dette er en øvelse</strong> Den ekte fagprøven kommer etter læretiden. Prøvenemnda lager oppgaven, og fylket bestemmer rammene. Formen er likevel ganske lik.</p></div>
+
+<h2>Oppdraget</h2>
+
+<p>Lysthus Regnskap har 10 ansatte og fører regnskap for 80 små bedrifter. De flytter til nye lokaler, og vil ha orden:</p>
+
+<ul>
+<li>et lokalt nettverk med kabel til hver pult, og trådløst til gjester</li>
+<li>én server med en mappe til hver avdeling: Regnskap (7), Lønn (2) og Ledelse (1)</li>
+<li>sikkerhetskopi som går av seg selv hver natt</li>
+<li>en kort opplæring, så de ansatte vet hva de skal gjøre når noe virker mistenkelig</li>
+</ul>
+
+<p><strong>Dette har de fra før:</strong> ti PC-er fra 2021 med Windows 11, tre fra 2015 med Windows 10, en ruter fra nettleverandøren, en svitsj med 8 porter, og en ekstern disk som står fast koblet til den gamle serveren.</p>
+
+<p><strong>Rammen</strong> er 60 000 kroner. Arbeidstiden din regnes ikke med.</p>
+
+<p>Daglig leder skriver til slutt: <em>«Vi er så få at vi kan vel bruke samme passord alle sammen? Det er enklest.»</em></p>
+
+<h2>Dag 1: Planlegg</h2>
+
+<p>Lever planen <strong>før</strong> du setter i gang. I en fagprøve blir du vurdert på om du følger den, og på hva du gjør når den sprekker.</p>
+
+<table>
+<thead><tr><th>Når</th><th>Hva skal jeg gjøre?</th><th>Hvordan vet jeg at det virker?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Planen skal også ha:</p>
+
+<ol>
+<li><strong>Behov:</strong> Hva ba kunden om? Hva trenger de <strong>uten</strong> å ha bedt om det?</li>
+<li><strong>Skisse</strong> av nettverket, med adresser og soner.</li>
+<li><strong>Utstyr:</strong> Hva brukes om igjen, hva kjøpes, og hva koster det?</li>
+<li><strong>To alternativer</strong> til den viktigste løsningen, og hvorfor du valgte bort det ene.</li>
+<li><strong>Risiko:</strong> Hva kan stoppe deg?</li>
+</ol>
+
+<table>
+<thead><tr><th>Utstyr</th><th>Bruke om igjen eller kjøpe?</th><th>Pris</th><th>Hvorfor?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Dag 2: Gjennomfør</h2>
+
+<p>Du trenger ikke bygge alt. Velg det viktigste, og vis at det virker i labben:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Server og klient i samme nett</li>
+<li>Tre grupper med riktig tilgang til mappene</li>
+<li>Test: En fra Regnskap prøver å åpne mappa til Lønn</li>
+<li>Sikkerhetskopi som starter av seg selv</li>
+<li>Test: Slett en fil, og hent den tilbake</li>
+<li>Gjestene når ikke serveren</li>
+</ul>
+
+<p>Før logg mens du jobber. Den er halve rapporten:</p>
+
+<table>
+<thead><tr><th>Klokka</th><th>Hva gjorde jeg?</th><th>Hva skjedde?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<div class="tips"><p><strong>Noe går galt. Bra!</strong> En feil du finner og løser på en ryddig måte, viser mer enn et oppsett som virket på første forsøk. Ta skjermbildet av feilen <strong>før</strong> du retter den.</p></div>
+
+<h2>Dag 3: Rapport</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td>Slik gjorde jeg det</td><td>Kort. Vis til loggen</td></tr>
+<tr><td>Plan og virkelighet</td><td>Hva ble annerledes, og hvorfor?</td></tr>
+<tr><td>Sikkerhet</td><td>Hvilke tiltak, og hva skjer med <strong>kundene</strong> til Lysthus hvis dataene lekker?</td></tr>
+<tr><td>Personvern</td><td>Hvilke opplysninger er dette? Hva gjør dere ved et avvik?</td></tr>
+<tr><td>Bærekraft</td><td>Hva ble brukt om igjen, og hva skjer med resten?</td></tr>
+<tr><td>Egen vurdering</td><td>To ting jeg er fornøyd med, og to jeg ville gjort annerledes</td></tr>
+</tbody>
+</table>
+
+<p>Skriv også svaret til daglig leder om passordet. Høyst fem setninger, og uten å få noen til å føle seg dum.</p>
+
+<h2>Fagsamtalen</h2>
+
+<p>Vær prøvenemnd for hverandre: én kandidat og to i nemnda. Kandidaten viser løsningen på ti minutter. Nemnda spør i ti:</p>
+
+<ul>
+<li>Hvorfor ikke bare bruke OneDrive?</li>
+<li>Hva skjer hvis serveren tar fyr?</li>
+<li>Bedriften ansetter 15 til. Hva ryker først?</li>
+<li>Hvem ringer de når du er på ferie?</li>
+<li>Vis meg i loggen din at du testet dette.</li>
+</ul>
+
+<p>Nemnda skriver ned <strong>ett</strong> svar som var godt og <strong>ett</strong> som manglet en grunn.</p>
+
+<h2>Vurdering</h2>
+
+<p>I en ekte fagprøve er karakterene <em>ikke bestått</em>, <em>bestått</em> og <em>bestått meget godt</em>. Vurder deg selv:</p>
+
+<table>
+<thead><tr><th>Område</th><th>Ikke ennå</th><th>Bestått</th><th>Bestått meget godt</th></tr></thead>
+<tbody>
+<tr><td>Planlegging</td><td>Plan uten tid eller tester</td><td>En annen kunne fulgt planen</td><td>Alternativer er vurdert, også det kunden ikke ba om</td></tr>
+<tr><td>Gjennomføring</td><td>Det meste mangler</td><td>Virker, og er testet</td><td>Testet også det som <strong>ikke</strong> skal være mulig</td></tr>
+<tr><td>Dokumentasjon</td><td>Skjermbilder uten forklaring</td><td>Ryddig og fullstendig</td><td>En annen kan drifte det i morgen</td></tr>
+<tr><td>Refleksjon</td><td>«Alt gikk bra»</td><td>Sier hva som kunne vært bedre</td><td>Forklarer hva det betyr for kunden</td></tr>
+</tbody>
+</table>
+
+<p>Øv på fagordene i <a href="../begreper.html">Begrepstreneren</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du blir forsinket fordi serveren ikke starter. Hva gjør du med planen?</p>
+<ul>
+<li data-rett>Endrer den, og skriver hva som skjedde og hvorfor</li>
+<li>Later som ingenting</li>
+<li>Sletter den</li>
+<li>Gir opp oppdraget</li>
+</ul>
+<p class="forklaring">Nemnda vet at planer sprekker. De ser etter hvordan du håndterer det.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva sier mest om en løsning for tilgang?</p>
+<ul>
+<li data-rett>At en som ikke skal ha tilgang, prøvde og ble stoppet</li>
+<li>At administratoren kommer inn</li>
+<li>At mappa finnes</li>
+<li>At du har skjermbilde av innstillingene</li>
+</ul>
+<p class="forklaring">Test alltid begge veier: Den som skal inn, kommer inn. Den som ikke skal, blir stoppet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protokoller, porter og serverroller – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En tjeneste lytter på en port og snakker en protokoll. Kjenner du de vanligste, kan du sette opp brannmurer og finne feil.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/protokoller">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Protokoller, porter og serverroller</h1>
+<p class="ingress">En tjeneste lytter på en port og snakker en protokoll. Kjenner du de vanligste, kan du sette opp brannmurer og finne feil.</p>
+
+<h2>Lagene</h2>
+
+<p>Nettverk forklares ofte i lag. Hvert lag bruker det under.</p>
+
+<table>
+<thead><tr><th>Lag (TCP/IP)</th><th>Oppgave</th><th>Eksempler</th></tr></thead>
+<tbody>
+<tr><td>Applikasjon</td><td>Det programmene snakker</td><td>HTTP, DNS, SMB</td></tr>
+<tr><td>Transport</td><td>Deler opp og leverer til riktig port</td><td>TCP, UDP</td></tr>
+<tr><td>Internett</td><td>Finner veien mellom nettverk</td><td>IP, ICMP (ping)</td></tr>
+<tr><td>Nettverkstilgang</td><td>Sender på kabel eller trådløst</td><td>Ethernet, Wi-Fi, ARP</td></tr>
+</tbody>
+</table>
+
+<p>En <strong>switch</strong> jobber med MAC-adresser i det nederste laget. En <strong>ruter</strong> jobber med IP-adresser i laget over.</p>
+
+<p>Trenger du alle sju lagene? Se <a href="osi.html">OSI-modellen</a>.</p>
+
+<h2>Porter du bør kunne</h2>
+
+<table>
+<thead><tr><th>Port</th><th>Protokoll</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td>22</td><td>SSH</td><td>Kryptert fjernstyring av Linux og nettverksutstyr</td></tr>
+<tr><td>53</td><td>DNS</td><td>Navneoppslag</td></tr>
+<tr><td>67 og 68</td><td>DHCP</td><td>Dele ut IP-adresser</td></tr>
+<tr><td>69</td><td>TFTP</td><td>Enkle filer, for eksempel oppstart over nettverk</td></tr>
+<tr><td>80</td><td>HTTP</td><td>Nettsider uten kryptering</td></tr>
+<tr><td>88</td><td>Kerberos</td><td>Innlogging i Windows-domene</td></tr>
+<tr><td>389 og 636</td><td>LDAP og LDAPS</td><td>Spørre katalogen om brukere</td></tr>
+<tr><td>443</td><td>HTTPS</td><td>Nettsider med kryptering</td></tr>
+<tr><td>445</td><td>SMB</td><td>Fildeling i Windows</td></tr>
+<tr><td>3389</td><td>RDP</td><td>Eksternt skrivebord</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Aldri RDP eller SMB rett ut på internett</strong> De er blant det første angripere leter etter. Bruk VPN eller en annen sikker inngang.</p></div>
+
+<h2>DHCP i fire steg</h2>
+
+<p>Huskeregel: <strong>DORA</strong>.</p>
+
+<ol>
+<li><strong>Discover:</strong> Klienten roper ut: «Er det en DHCP-tjener her?»</li>
+<li><strong>Offer:</strong> Tjeneren svarer: «Du kan få 192.168.20.45.»</li>
+<li><strong>Request:</strong> Klienten: «Ja takk, den vil jeg ha.»</li>
+<li><strong>Acknowledge:</strong> Tjeneren: «Den er din i åtte timer.»</li>
+</ol>
+
+<p>Klienten har ingen adresse i starten, og må derfor sende til alle (kringkasting). Kringkasting går ikke gjennom rutere. Skal én DHCP-tjener betjene flere subnett, trenger ruteren en <strong>relay</strong> (IP helper).</p>
+
+<h2>Serverroller</h2>
+
+<table>
+<thead><tr><th>Rolle</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td>Domenekontroller (AD DS)</td><td>Brukere, maskiner og innlogging</td></tr>
+<tr><td>DNS</td><td>Oversetter navn til adresser</td></tr>
+<tr><td>DHCP</td><td>Deler ut adresser</td></tr>
+<tr><td>Filserver</td><td>Delte mapper med tilgangsstyring</td></tr>
+<tr><td>Utskriftsserver</td><td>Deler skrivere</td></tr>
+<tr><td>Webserver (IIS, nginx)</td><td>Leverer nettsider</td></tr>
+<tr><td>Databaseserver</td><td>Lagrer strukturerte data</td></tr>
+<tr><td>Hyper-V</td><td>Kjører virtuelle maskiner</td></tr>
+</tbody>
+</table>
+
+<h2>DNS begge veier</h2>
+
+<table>
+<thead><tr><th>Oppslag</th><th>Spør om</th><th>Sone på serveren</th><th>Prøv</th></tr></thead>
+<tbody>
+<tr><td>Forover (forward)</td><td>Hvilken adresse har dette navnet?</td><td>Forward Lookup Zone, med A-poster</td><td><code>nslookup dc1.lab.local</code></td></tr>
+<tr><td>Bakover (reverse)</td><td>Hvilket navn har denne adressen?</td><td>Reverse Lookup Zone, med PTR-poster</td><td><code>nslookup 192.168.1.10</code></td></tr>
+</tbody>
+</table>
+
+<p><strong>Hvorfor egen DNS når det finnes gratis på nettet?</strong> Fordi <code>1.1.1.1</code> ikke vet at DC1 finnes. I et domene finner klientene domenekontrolleren med DNS. Egen DNS svarer på interne navn, og sender resten videre.</p>
+
+<p><strong>Norid</strong> styrer alle navn som slutter på <code>.no</code>. Du kjøper navnet hos en forhandler, men avtalen er registrert hos Norid.</p>
+
+<h2>NTP: alle må være enige om klokka</h2>
+
+<p><strong>NTP</strong> (port 123) stiller klokka på alle maskinene i nettet. Det høres uviktig ut, men:</p>
+
+<ul>
+<li>Innlogging i et domene godtar som standard høyst <strong>fem minutters</strong> forskjell. Går klokka seks minutter feil, kommer du ikke inn, selv om passordet er riktig.</li>
+<li>Sertifikater har en dato. Tror PC-en at det er 2019, varsler nettleseren på alle sider.</li>
+<li>Logger fra to maskiner kan ikke sammenlignes hvis klokkene er ulike.</li>
+</ul>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hvor henter maskinen tida fra, og når skjedde det sist?
+w32tm /query /status
+</script>
+
+<h2>Telnet: gammel, men lærerik</h2>
+
+<p><strong>Telnet</strong> (port 23) var måten å fjernstyre maskiner på. Alt sendes i klartekst, også passordet. Bruk <strong>SSH</strong> (port 22) i stedet. Vil du bare teste om en port er åpen, trenger du ikke Telnet:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Svarer DC1 på port 445? Se etter TcpTestSucceeded nederst
+Test-NetConnection dc1 -Port 445
+</script>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>443</dt><dd>Kryptert nettside</dd>
+<dt>53</dt><dd>Navneoppslag</dd>
+<dt>3389</dt><dd>Eksternt skrivebord</dd>
+<dt>445</dt><dd>Fildeling i Windows</dd>
+<dt>22</dt><dd>Kryptert fjernstyring av Linux</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor virker DHCP uten at klienten har en IP-adresse?</p>
+<ul>
+<li data-rett>Klienten sender til alle på det lokale nettverket</li>
+<li>Klienten gjetter adressen til tjeneren</li>
+<li>Ruteren svarer alltid først</li>
+<li>Adressen ligger lagret i nettverkskortet</li>
+</ul>
+<p class="forklaring">Discover er en kringkasting. Derfor må DHCP-tjeneren eller en relay være på samme nettverk.</p>
+</div>
+
+<div class="sporsmal">
+<p>Ansatte når nettsiden til serveren på port 80, men ikke på 443. Ping virker. Hva sjekker du?</p>
+<ul>
+<li data-rett>Om brannmuren og webserveren er satt opp for port 443</li>
+<li>Om serveren er slått på</li>
+<li>Om nettverkskabelen er i</li>
+<li>Om DHCP deler ut adresser</li>
+</ul>
+<p class="forklaring">Maskinen er oppe og nettet virker. Da ligger feilen i den ene tjenesten eller i brannmuren.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

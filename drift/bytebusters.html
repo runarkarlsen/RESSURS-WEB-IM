@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte Busters VR – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Byte Busters VR lager spill og kurs i virtuell virkelighet. Ledelsen har lest den siste rapporten fra NSM, og lurer på: Er vi trygge? Du er sikkerhetsrådgiveren.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/bytebusters">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Byte Busters VR</h1>
+<p class="ingress">Byte Busters VR lager spill og kurs i virtuell virkelighet. Ledelsen har lest den siste rapporten fra NSM, og lurer på: Er vi trygge? Du er sikkerhetsrådgiveren.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>12 til 15 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Risikovurderingen er individuell. Podkasten kan lages to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="risiko.html">Risikovurdering</a>, <a href="sikkerhet.html">Datasikkerhet og trusselbilde</a></dd></div>
+<div><dt>Lever</dt><dd>Risikoskjema, rapport til ledelsen, podkast og kildeliste</dd></div>
+<div><dt>Skjema</dt><dd><a href="../filer/driftsstotte/Risikoskjema.xlsx">Last ned risikoskjemaet (Excel)</a></dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Byte_Busters_VR.docx">Last ned oppgaven</a></dd></div>
+</dl>
+
+<h2>Se oppdraget</h2>
+
+<!-- Film som ligger i mappa filer -->
+<video controls preload="metadata" poster="../filer/driftsstotte/byte-busters.jpg" width="1280" height="722" src="../filer/driftsstotte/byte-busters.mp4" aria-label="Animert film på fire minutter. Cyber Bob jobber i Byte Busters VR, og får i oppdrag å vurdere risiko, legge det fram for ledelsen og lage en podkast."></video>
+
+<p>Filmen ble laget til den første utgaven, i 2023. Er noe ulikt, gjelder teksten på denne siden.</p>
+
+<h2>Bedriften</h2>
+
+<p>Byte Busters VR er oppdiktet. Dette vet du:</p>
+
+<ul>
+<li>35 ansatte, og 12 av dem jobber mye hjemmefra</li>
+<li>En nettbutikk med 40 000 kunder. Mange er under 18 år</li>
+<li>VR-brillene lagrer bevegelser, og noen spill bruker mikrofon</li>
+<li>Et nytt spill skal ut om tre måneder. Kildekoden er bedriftens viktigste verdi</li>
+<li>Alt ligger på to servere i kontorbygget. Noe kopieres til skyen, men ingen vet helt hva</li>
+<li>Et lite firma i utlandet lager grafikk, og har tilgang til filserveren</li>
+<li>To ansatte driver IT «ved siden av»</li>
+</ul>
+
+<h2>Del 1: Risikovurdering</h2>
+
+<h3>Steg 1: Befaring</h3>
+
+<p>Du går en runde etter arbeidstid. Se nøye på tegningen. Hva reagerer du på?</p>
+
+<img class="tegning" src="../assets/bilder/befaring.svg" alt="Tegning av to rom. Serverrommet: Døra holdes åpen av et brannslukningsapparat. Et rør i taket drypper over serverskapet. En kaffekopp og en disk merket Backup står oppå skapet. Pappesker er stablet inntil. Alle kabler går til én skjøteledning på gulvet. Kontoret: Vinduet er åpent. En skjerm er pålogget uten at noen sitter der, og har en gul lapp. På tavla står passordet til Wi-Fi. En minnepenn ligger på pulten. I skriveren ligger et ark merket Lønn. Nøkkelen står i skapet.">
+
+<p>Se etter mer enn datatrusler. Vann, brann og åpne dører kan stoppe en bedrift like godt som en hacker.</p>
+
+<h3>Steg 2: Finn ti hendelser</h3>
+
+<p>Skriv minst <strong>ti</strong> uønskede hendelser. Minst tre skal være fysiske, og minst tre skal komme fra opplysningene om bedriften. Ta med minst én hendelse der ingen har gjort noe med vilje.</p>
+
+<p>Bruk mønsteret: <strong>årsak</strong>, <strong>hendelse</strong>, <strong>følge</strong>.</p>
+
+<blockquote>
+<p>En leverandør får passordet sitt stjålet (årsak), angriperen kopierer kildekoden (hendelse), og spillet lekker før lansering (følge).</p>
+</blockquote>
+
+<h3>Steg 3: Fyll ut skjemaet</h3>
+
+<p>Skjemaet regner ut risikoen og farger rutene. Du må selv begrunne tallene.</p>
+
+<table>
+<thead><tr><th>Kolonne</th><th>Husk</th></tr></thead>
+<tbody>
+<tr><td>Sannsynlighet og konsekvens</td><td>Bruk skalaen i arket, ikke magefølelsen</td></tr>
+<tr><td>Tiltak</td><td>Skriv hva som skal gjøres, ikke «bedre sikkerhet»</td></tr>
+<tr><td>Ansvarlig og frist</td><td>En rolle og en dato</td></tr>
+<tr><td>Etter tiltak</td><td>Vurder på nytt. Tror du at alt blir grønt?</td></tr>
+<tr><td>NSM</td><td>Hvilket av de fire hovedområdene hører tiltaket til?</td></tr>
+</tbody>
+</table>
+
+<p>Prinsippene ligger på <a href="https://nsm.no/grunnprinsipper-ikt">nsm.no/grunnprinsipper-ikt</a>. Bruk den nyeste versjonen.</p>
+
+<h3>Steg 4: Rapport til ledelsen</h3>
+
+<p>Lederne har ti minutter og kan ikke fagordene. Lag høyst <strong>to sider</strong> eller <strong>seks lysbilder</strong>:</p>
+
+<ol>
+<li>Svaret på spørsmålet: Er vi trygge?</li>
+<li>De tre største risikoene, med bilde eller graf</li>
+<li>Hva dere bør gjøre denne uka, denne måneden og dette året</li>
+<li>Hva det koster, omtrent, og hva det koster å la være</li>
+<li>Hva du er usikker på</li>
+</ol>
+
+<p>Ledelsen har penger til <strong>fire</strong> tiltak før lanseringen. Hvilke velger du bort, og hvorfor?</p>
+
+<h2>Del 2: Podkast</h2>
+
+<p>Lag en episode på høyst <strong>fem minutter</strong> om trusselbildet i Norge. Målgruppa er folk uten IT-bakgrunn.</p>
+
+<h3>Steg 5: Les og velg</h3>
+
+<p>Finn den nyeste utgaven av <strong>Risiko</strong> fra NSM. Den kommer i første kvartal hvert år. <a href="https://nsm.no/risiko2026">Risiko 2026</a> er et sted å begynne. Velg ett eller to punkter. Du trenger ikke lese alt, men du skal lese sammendraget og kapitlet du velger.</p>
+
+<h3>Steg 6: Lag episoden</h3>
+
+<table>
+<thead><tr><th>Tid</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td>0.00 til 0.30</td><td>Et spørsmål eller en liten historie som fanger</td></tr>
+<tr><td>0.30 til 1.15</td><td>Hva er NSM, og hva sier rapporten?</td></tr>
+<tr><td>1.15 til 3.30</td><td>Punktet du valgte: Hva kan skje, og hvem rammes?</td></tr>
+<tr><td>3.30 til 4.30</td><td>Hva betyr det for tilliten i samfunnet? Hva kan lytteren gjøre?</td></tr>
+<tr><td>4.30 til 5.00</td><td>Avslutning</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Ikke røp svakhetene</strong> Podkasten er for alle. Risikovurderingen er <strong>bare</strong> for ledelsen. En bedrift som forteller åpent hvor den er svak, hjelper angriperen. Snakk om trusselbildet, ikke om hullene hos Byte Busters.</p></div>
+
+<p>Lag øret klart med <a href="../produksjon/p-podkast.html">Podkast om KI</a> hvis du trenger hjelp med opptak. Lever lydfila til læreren. Den legges bare ut åpent hvis alle som høres, har sagt ja.</p>
+
+<h2>Kryss av før du leverer</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Skjemaet har minst ti hendelser, med begrunnelse</li>
+<li>Alle tiltak har ansvarlig og frist</li>
+<li>Risikoen er vurdert på nytt etter tiltakene</li>
+<li>Rapporten er forståelig for en som ikke kan IT</li>
+<li>Podkasten er høyst fem minutter</li>
+<li>Podkasten røper ingen svakheter i bedriften</li>
+<li>Kildelista har rapportens navn, årstall og lenke</li>
+<li>Har jeg brukt KI, står det til hva</li>
+</ul>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Risikovurdering</td><td>Mangler sannsynlighet, konsekvens eller tiltak</td><td>Alt er med og begrunnet</td><td>Vurderer hva som er igjen etter tiltakene, og er åpen om usikkerhet</td></tr>
+<tr><td>Trusselbilde</td><td>Nevner noen trusler</td><td>Forklarer trusler og følger med støtte i rapporten</td><td>Viser sammenhengen mellom bedrift, samfunn og tillit</td></tr>
+<tr><td>Rapport</td><td>Uklart hva som er viktigst</td><td>Tydelig prioritering og plan</td><td>Ledelsen kan ta en beslutning med en gang</td></tr>
+<tr><td>Podkast</td><td>Vanskelig å følge</td><td>God struktur og klar lyd</td><td>Engasjerer og forklarer uten fagord</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du finner en løs strømkabel over gulvet i serverrommet. Er det en IKT-risiko?</p>
+<ul>
+<li data-rett>Ja, en som snubler, kan ta ned serverne</li>
+<li>Nei, det er bare et rotete rom</li>
+<li>Nei, risiko handler om hackere</li>
+<li>Bare hvis den er rød</li>
+</ul>
+<p class="forklaring">Tilgjengelighet er en del av informasjonssikkerheten. Årsaken spiller ingen rolle for den som mister tjenesten.</p>
+</div>
+
+<div class="sporsmal">
+<p>Etter tiltaket er risikoen fortsatt middels. Hva gjør du?</p>
+<ul>
+<li data-rett>Skriver det ned, og lar ledelsen bestemme om det er godt nok</li>
+<li>Endrer tallene til de blir grønne</li>
+<li>Sletter hendelsen</li>
+<li>Sier at alt er trygt</li>
+</ul>
+<p class="forklaring">Ingen fjerner all risiko. Det viktige er at noen med ansvar har godtatt det som er igjen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

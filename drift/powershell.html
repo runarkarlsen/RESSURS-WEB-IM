@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatisering med PowerShell – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Det du gjør mer enn to ganger, bør et skript gjøre. PowerShell er verktøyet for å automatisere drift i Windows.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/powershell">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Automatisering med PowerShell</h1>
+<p class="ingress">Det du gjør mer enn to ganger, bør et skript gjøre. PowerShell er verktøyet for å automatisere drift i Windows.</p>
+
+<h2>Slik er kommandoene bygd opp</h2>
+
+<p>Alle heter <strong>verb-substantiv</strong>: <code>Get-Service</code>, <code>Stop-Process</code>, <code>New-ADUser</code>. Kan du mønsteret, kan du gjette deg fram.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Finn alle kommandoer med «disk» i navnet
+Get-Command *disk*
+# Vis eksempler på hvordan kommandoen brukes
+Get-Help Get-Volume -Examples
+# Vis hvilke opplysninger en tjeneste har
+Get-Service | Get-Member
+</script>
+
+<p>De tre finner kommandoer, viser eksempler, og viser hvilke egenskaper noe har.</p>
+
+<h3>Slå opp i stedet for å pugge</h3>
+
+<p>Ingen husker alle kommandoene. De flinke er bare raske til å slå opp:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hent hjelpetekstene én gang. Start PowerShell som administrator.
+# Hjelpen finnes på engelsk, derfor en-US
+Update-Help -UICulture en-US -ErrorAction SilentlyContinue
+
+# Bare eksemplene. Begynn alltid her
+Get-Help Get-Process -Examples
+# Hva betyr akkurat dette valget?
+Get-Help Get-Process -Parameter Name
+# Alt som handler om et verb. * betyr «hva som helst»
+Get-Command -Verb Restart
+# Den nyeste utgaven, i nettleseren
+Get-Help Get-Process -Online
+</script>
+
+<h3>Ting, ikke tekst</h3>
+
+<p>Kommandoer i <code>cmd</code> skriver ut <strong>tekst</strong>. PowerShell sender <strong>objekter</strong>, altså ting med egenskaper. Derfor kan du sortere på minne uten å telle mellomrom:</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Ta vare på én tjeneste, og spør den om egenskaper med punktum
+$tjeneste = Get-Service | Select-Object -First 1
+$tjeneste.Name
+$tjeneste.Status
+# Get-Member viser alt du kan spørre om
+$tjeneste | Get-Member -MemberType Property
+</script>
+
+<p>Møter du gamle <code>.bat</code>-filer, hjelper <a href="batch.html">Kommandofiler: .bat</a> deg å lese dem.</p>
+
+<h2>Røret: send resultatet videre</h2>
+
+<p><code>|</code> sender resultatet av én kommando inn i den neste.</p>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Hent alle tjenester, behold de stoppede, og sorter etter navn. | sender
+# resultatet videre
+Get-Service | Where-Object Status -eq "Stopped" | Sort-Object Name
+
+# De fem programmene som bruker mest minne
+Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 5 Name, Id
+
+# Finn filer over 100 MB, også i undermapper, og lagre lista i en fil
+Get-ChildItem C:\Temp -Recurse | Where-Object Length -gt 100MB |
+    Export-Csv store-filer.csv -NoTypeInformation
+</script>
+
+<h2>Variabler, løkker og valg</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# En liste med servere
+$servere = "DC1", "FIL01", "WEB01"
+
+# Ta én server om gangen
+foreach ($server in $servere) {
+    # Send ett signal. -Quiet gir bare sant eller usant
+    if (Test-Connection $server -Count 1 -Quiet) {
+        Write-Host "$server svarer" -ForegroundColor Green
+    } else {
+        # Serveren svarte ikke. Rødt er lett å få øye på
+        Write-Host "$server svarer IKKE" -ForegroundColor Red
+    }
+}
+</script>
+
+<table>
+<thead><tr><th>Python</th><th>PowerShell</th></tr></thead>
+<tbody>
+<tr><td><code>navn = "Leah"</code></td><td><code>$navn = "Leah"</code></td></tr>
+<tr><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code></td><td><code>-eq</code>, <code>-ne</code>, <code>-lt</code>, <code>-gt</code></td></tr>
+<tr><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>-and</code>, <code>-or</code>, <code>-not</code></td></tr>
+<tr><td><code>print(navn)</code></td><td><code>Write-Output $navn</code></td></tr>
+<tr><td><code>for s in liste:</code></td><td><code>foreach ($s in $liste) { }</code></td></tr>
+<tr><td><code>def hils(navn):</code></td><td><code>function Hils { param($Navn) }</code></td></tr>
+</tbody>
+</table>
+
+<h2>Et nyttig skript: varsel om full disk</h2>
+
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Varsle når det er mindre enn 15 prosent ledig
+$grense = 15
+
+# Bare stasjoner som har en bokstav og en størrelse
+Get-Volume | Where-Object { $_.DriveLetter -and $_.Size -gt 0 } | ForEach-Object {
+    # Regn ut hvor mange prosent som er ledig, med én desimal
+    $ledig = [math]::Round($_.SizeRemaining / $_.Size * 100, 1)
+    # -lt betyr «mindre enn»
+    if ($ledig -lt $grense) {
+        # Lag en linje med dato, og legg den til nederst i loggfila
+        "$(Get-Date -Format 'yyyy-MM-dd HH:mm') Stasjon $($_.DriveLetter): bare $ledig % ledig" |
+            Add-Content C:\Logg\disk.txt
+    }
+}
+</script>
+
+<p>Lag en oppgave i Oppgaveplanlegging som kjører det hver morgen, så har du enkel overvåking.</p>
+
+<p>Hvordan du lagrer, starter og feilsøker et skript, og får Windows til å kjøre det hver dag, står i <a href="skript.html">Fra kommando til skript</a>.</p>
+
+<h2>Trygg bruk</h2>
+
+<ul>
+<li>Test med <code>-WhatIf</code> først. Da viser kommandoen hva den <strong>ville</strong> gjort: <code>Remove-Item C:\Temp\* -Recurse -WhatIf</code></li>
+<li>Kjør aldri et skript du ikke forstår, heller ikke fra KI eller et forum.</li>
+<li>Skriv en kommentar øverst: hva gjør skriptet, hvem laget det, og når?</li>
+<li>Ingen passord i skriptet. Bruk <code>Get-Credential</code>.</li>
+<li>Start med én maskin, så fem, så alle.</li>
+</ul>
+
+<h2>Oppgaver i labben</h2>
+
+<ol>
+<li>Lag en liste over alle tjenester som er stoppet, men har automatisk start.</li>
+<li>Lag ti testbrukere fra en CSV-fil.</li>
+<li>Skriv et skript som lager en rapport om maskinen: navn, IP, ledig disk og sist startet.</li>
+</ol>
+
+<p>Fem oppdrag bygger på hverandre: <a href="ps-forste.html">Ditt første skript</a>, <a href="ps-disk.html">Diskrapporten</a>, <a href="ps-installer.html">Installer uten å klikke</a>, <a href="ps-backup.html">Kopien som virker</a> og <a href="ps-rapport.html">Helsesjekken</a>.</p>
+
+<p>Er du klar for et ordentlig skript? Gjør oppdraget <a href="psbrukere.html">Brukere fra en liste, med KI</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Where-Object</dt><dd>Beholder bare det som passer</dd>
+<dt>Sort-Object</dt><dd>Sorterer</dd>
+<dt>Select-Object</dt><dd>Velger kolonner eller de første</dd>
+<dt>Export-Csv</dt><dd>Lagrer til en fil som kan åpnes i Excel</dd>
+<dt>-WhatIf</dt><dd>Viser hva som ville skjedd uten å gjøre det</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva gjør <code>Get-Service | Where-Object Status -eq "Running"</code>?</p>
+<ul>
+<li data-rett>Viser tjenestene som kjører</li>
+<li>Starter alle tjenester</li>
+<li>Stopper tjenestene som kjører</li>
+<li>Teller tjenestene</li>
+</ul>
+<p class="forklaring"><code>Get</code> henter bare informasjon. Verbet forteller hva som skjer.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skal slette gamle brukere med et skript. Hva gjør du først?</p>
+<ul>
+<li data-rett>Kjører det med <code>-WhatIf</code> og leser resultatet</li>
+<li>Kjører det på hele domenet</li>
+<li>Sletter sikkerhetskopien for å få plass</li>
+<li>Slår av domenekontrolleren</li>
+</ul>
+<p class="forklaring">Da ser du hvilke brukere som ville blitt slettet, før det er for sent.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

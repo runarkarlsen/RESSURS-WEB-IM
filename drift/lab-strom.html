@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Din egen strømmeserver – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="YouTube og Twitch gjør dette for deg. Nå bygger du det selv: en server som tar imot en direktesending og sender den videre til alle i nettet.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/lab-strom">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lab: Din egen strømmeserver</h1>
+<p class="ingress">YouTube og Twitch gjør dette for deg. Nå bygger du det selv: en server som tar imot en direktesending og sender den videre til alle i nettet.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="lab-egensky.html">Lab: Din egen sky</a>, <a href="../teknologi/sanntid.html">Sanntidsproduksjoner</a></dd></div>
+<div><dt>Trenger</dt><dd>Hyper-V, Ubuntu Server 24.04, OBS Studio og VLC</dd></div>
+<div><dt>Lever</dt><dd>Skjermbilde av sendingen, konfigurasjonen og svarene fra del 5</dd></div>
+</dl>
+
+<h2>Laste ned eller strømme?</h2>
+
+<p>Når du <strong>laster ned</strong>, må hele fila være framme før du kan bruke den. Når du <strong>strømmer</strong>, får du små biter og ser på dem mens de neste er på vei. I en direktesending finnes ikke resten av fila ennå.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+OBS  ---- RTMP, port 1935 ---->  STROM1  ---- HLS, port 80 ---->  seerne
+kamera   én strøm inn            nginx     mange kopier ut        VLC eller nettleser
+</script>
+
+<ul>
+<li><strong>RTMP</strong> frakter sendingen fra deg til serveren.</li>
+<li><strong>HLS</strong> klipper den i biter på noen sekunder. Seerne henter dem over HTTP, som en vanlig nettside. En liten tekstfil, <code>.m3u8</code>, forteller hvilke biter som finnes.</li>
+</ul>
+
+<h2>Del 1: Lag serveren</h2>
+
+<ol>
+<li>Lag en VM med navnet <code>STROM1</code>: Generation 2, 2 GB minne og 20 GB disk. Koble den til <code>IPFire-LAN-Internal</code>.</li>
+<li>Velg malen <strong>Microsoft UEFI Certificate Authority</strong> under Settings og Security.</li>
+<li>Installer Ubuntu Server med OpenSSH. Gi den adressen <code>192.168.1.30</code>.</li>
+<li>Installer webserveren og tillegget for video:</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Hent lista over nye pakker
+sudo apt update
+# nginx er webserveren. Tillegget lar den ta imot video
+sudo apt install -y nginx libnginx-mod-rtmp
+# Mappa der videobitene skal ligge
+sudo mkdir -p /var/www/hls
+# Webserveren kjører som brukeren www-data, og må få lov til å skrive hit
+sudo chown www-data:www-data /var/www/hls
+</script>
+
+<p>Åpne <code>http://192.168.1.30</code> i en nettleser. Du skal se «Welcome to nginx!».</p>
+
+<h2>Del 2: Ta imot sendingen</h2>
+
+<p>Ta en kopi av fila før du endrer den. Åpne den så, og lim inn blokken <strong>helt nederst</strong>, utenfor alle klammene:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.original
+sudo nano /etc/nginx/nginx.conf
+</script>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+rtmp {
+    server {
+        listen 1935;                       # porten OBS sender til
+        application direkte {              # navnet på kanalen
+            live on;                       # dette er direkte video
+            record off;                    # ikke lagre sendingen
+            allow publish 192.168.1.0/24;  # bare labnettet får sende
+            deny publish all;              # alle andre blir avvist
+            deny play all;                 # seerne skal bruke HLS, ikke RTMP
+            hls on;                        # klipp videoen i biter
+            hls_path /var/www/hls;         # legg bitene her
+            hls_fragment 3s;               # omtrent så lang er hver bit
+            hls_playlist_length 30s;       # så mye ligger klart om gangen
+        }
+    }
+}
+</script>
+
+<div class="obs"><p><strong>Hvem får sende?</strong> Mange oppskrifter mangler linjene med <code>allow</code> og <code>deny</code>. Da kan hvem som helst i nettet sende hva som helst på kanalen deres.</p></div>
+
+<h2>Del 3: Vis den fram</h2>
+
+<p>Åpne <code>/etc/nginx/sites-available/default</code> med <code>sudo nano</code>, og bytt ut hele innholdet:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+server {
+    listen 80 default_server;              # vanlig port for nettsider
+    root /var/www/html;                    # her ligger nettsiden
+
+    location /hls {
+        root /var/www;                     # /hls betyr da /var/www/hls
+        types {
+            application/vnd.apple.mpegurl m3u8;   # spillelista
+            video/mp2t ts;                        # videobitene
+        }
+        add_header Cache-Control no-cache; # hent alltid den nyeste lista
+    }
+}
+</script>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Let etter skrivefeil. Gjør dette ALLTID før du starter på nytt
+sudo nginx -t
+# Ta i bruk den nye konfigurasjonen
+sudo systemctl restart nginx
+</script>
+
+<p>Sier testen noe annet enn <code>test is successful</code>? Den forteller hvilken linje som er feil.</p>
+
+<h2>Del 4: Send</h2>
+
+<p>Kjør OBS på en maskin i labnettet, eller på verten hvis <code>ipconfig</code> viser at den har en adresse som starter med <code>192.168.1</code>.</p>
+
+<ol>
+<li>I OBS velger du <strong>Innstillinger</strong> og <strong>Strøm</strong>, og tjenesten <strong>Egendefinert</strong>.</li>
+<li>Server: <code>rtmp://192.168.1.30/direkte</code>. Strømmenøkkel: <code>skolen</code>.</li>
+<li>Under <strong>Utdata</strong> setter du bithastigheten til 2500 kbit/s og nøkkelbilder hvert 2. sekund.</li>
+<li>Legg til en klokke med sekunder i bildet. Du trenger den i del 5.</li>
+<li>Start sendingen, og vent ti sekunder.</li>
+<li>Åpne VLC på en annen maskin, og velg <strong>Media</strong> og <strong>Åpne nettverksstrøm</strong>. Skriv <code>http://192.168.1.30/hls/skolen.m3u8</code>.</li>
+</ol>
+
+<table>
+<thead><tr><th>Problem</th><th>Sjekk først</th></tr></thead>
+<tbody>
+<tr><td>OBS får ikke kontakt</td><td><code>ping 192.168.1.30</code>. Er du i labnettet? Er adressen din tillatt?</td></tr>
+<tr><td>OBS sender, men VLC finner ingenting</td><td><code>ls /var/www/hls</code>. Er den tom, mangler tilgangen fra del 1</td></tr>
+<tr><td>VLC får 404</td><td>Er strømmenøkkelen lik filnavnet?</td></tr>
+<tr><td>Bildet hakker</td><td>Senk bithastigheten i OBS</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Send bare det du har lov til</strong> Bruk en klokke, et spill dere har laget, eller deres egen scene. Film ingen som ikke har sagt ja, og bruk ikke musikk andre eier.</p></div>
+
+<h2>Del 5: Mål den</h2>
+
+<ol>
+<li><strong>Forsinkelse:</strong> Hold klokka på skjermen ved siden av klokka i VLC. Hvor mange sekunder ligger seerne etter? Hvorfor?</li>
+<li><strong>Bitene:</strong> Kjør <code>watch ls -l /var/www/hls</code>. Hva skjer med de gamle filene?</li>
+<li><strong>Belastning:</strong> Kjør <code>htop</code>, og la fem maskiner se på. Stiger prosessorbruken mye? Hvorfor ikke?</li>
+<li><strong>Avbrudd:</strong> Stopp OBS midt i. Hvor lenge fortsetter bildet hos seerne?</li>
+<li><strong>Tilgang:</strong> Prøv å sende fra en adresse som ikke er tillatt. Finn avslaget i <code>/var/log/nginx/error.log</code>.</li>
+</ol>
+
+<h2>Hvor mange kan se på?</h2>
+
+<p>Du sender <strong>én</strong> strøm, men serveren sender én kopi til <strong>hver</strong> seer. Derfor er det linja ut fra serveren som bestemmer.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>maks_seere(linje, strom)</code>. Den får farten på linja og på strømmen, begge i Mbit/s. Bruk bare 80 prosent av linja, og rund ned til hele seere.</p>
+<script type="text/plain" class="start">
+# linje er farten ut fra serveren, og strom er det hver seer bruker
+def maks_seere(linje, strom):
+    
+
+# En linje på 100 Mbit/s og en strøm på 2,5 Mbit/s
+print(maks_seere(100, 2.5))
+</script>
+<script type="text/plain" class="fasit">
+def maks_seere(linje, strom):
+    # La 20 prosent av linja være ledig til andre ting
+    ledig = linje * 0.8
+    # int() kutter desimalene, for en halv seer finnes ikke
+    return int(ledig / strom)
+
+print(maks_seere(100, 2.5))
+</script>
+<script type="text/plain" class="sjekk">
+assert maks_seere(100, 2.5) == 32
+assert maks_seere(1000, 5) == 160
+assert maks_seere(10, 6) == 1
+</script>
+<p class="hint">Gang linja med 0.8 først. Del så på strømmen, og bruk <code>int()</code>.</p>
+</div>
+
+<p>Store tjenester løser dette med <strong>CDN</strong>: mange servere rundt i verden, så du henter bitene fra en i nærheten. De har også en <strong>transkoder</strong> som lager flere utgaver av bildet, så den på dårlig mobilnett får en mindre.</p>
+
+<h2>Egen server eller YouTube?</h2>
+
+<table>
+<thead><tr><th></th><th>Egen server</th><th>Stor tjeneste</th></tr></thead>
+<tbody>
+<tr><td>Antall seere</td><td>Så mange linja tåler</td><td>Svært mange</td></tr>
+<tr><td>Hvem ser på?</td><td>Bare de i nettet ditt</td><td>Alle, om du ikke begrenser det</td></tr>
+<tr><td>Reklame og regler</td><td>Dine</td><td>Deres</td></tr>
+<tr><td>Når noe ryker</td><td>Du må fikse det</td><td>De må fikse det</td></tr>
+</tbody>
+</table>
+
+<p><strong>Oppgave:</strong> Skolen skal sende julekonserten til foreldrene. Et sykehus skal vise en operasjon for studentene i rommet ved siden av. Hva velger dere til hver, og hvorfor?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Oppsettet</td><td>Serveren svarer</td><td>Sendingen vises i VLC</td><td>Avslag og feil er testet og dokumentert</td></tr>
+<tr><td>Målingene</td><td>Ett tall</td><td>Tall til alle fem</td><td>Forklarer tallene med biter og kopier</td></tr>
+<tr><td>Valget</td><td>Nevner en tjeneste</td><td>Begrunner begge</td><td>Tar med personvern, drift og linje</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor ligger seerne flere sekunder etter?</p>
+<ul>
+<li data-rett>Videoen klippes i biter, og avspilleren venter til den har noen på lager</li>
+<li>Nettverkskabelen er for lang</li>
+<li>VLC er tregere enn OBS</li>
+<li>RTMP sender bare én gang i minuttet</li>
+</ul>
+<p class="forklaring">Lageret gjør at bildet tåler små hopp i nettet. Kortere biter gir mindre forsinkelse, men mer hakking.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er lurt å gjøre før du starter nginx på nytt?</p>
+<ul>
+<li data-rett>Kjøre <code>sudo nginx -t</code></li>
+<li>Slette <code>/var/www/html</code></li>
+<li>Slå av brannmuren</li>
+<li>Installere nginx en gang til</li>
+</ul>
+<p class="forklaring">Er det en skrivefeil i fila, stopper hele webserveren. Testen finner feilen først.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du sender 4 Mbit/s, og 50 ser på. Hva trenger serveren ut?</p>
+<ul>
+<li data-rett>200 Mbit/s</li>
+<li>4 Mbit/s</li>
+<li>54 Mbit/s</li>
+<li>12,5 Mbit/s</li>
+</ul>
+<p class="forklaring">Hver seer får sin egen kopi: 50 × 4.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diskrapporten – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Rektor spør: «Hvor full er PC-ene våre?» Du kan svare for én maskin nå, eller lage noe som svarer for alle.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/ps-disk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Diskrapporten</h1>
+<p class="ingress">Rektor spør: «Hvor full er PC-ene våre?» Du kan svare for én maskin nå, eller lage noe som svarer for alle.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>2 til 3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene</dd></div>
+<div><dt>Les først</dt><dd><a href="skript.html">Fra kommando til skript</a></dd></div>
+<div><dt>Lever</dt><dd>Skriptet (.ps1), to rapporter og en testlogg</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Diskrapporten.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Gjør det for hånd</h2>
+
+<p>Finn svaret i konsollen før du skriver et eneste skript.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Vis alle egenskapene til C:, ikke bare de vanlige. Tallene er i byte
+Get-Volume -DriveLetter C | Format-List *
+</script>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th><th>Kommando eller regnestykke</th></tr></thead>
+<tbody>
+<tr><td>Hvor stor er C: i GB?</td><td></td><td></td></tr>
+<tr><td>Hvor mye er ledig, i GB og prosent?</td><td></td><td></td></tr>
+<tr><td>Hva viser Filutforsker? Er det likt?</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h3>Hvorfor er disken på 500 GB bare 465?</h3>
+
+<p>Produsenten regner 1 GB som 1 000 000 000 byte. Windows og PowerShell regner 1024 · 1024 · 1024. Ingen har stjålet noe.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>ledig_prosent(storrelse, ledig)</code>. Den får to tall i byte, og svarer med prosent ledig, avrundet til én desimal.</p>
+<script type="text/plain" class="start">
+# disken: 500 GB fra butikken, der 50 GB er ledig
+storrelse = 500_000_000_000
+ledig = 50_000_000_000
+
+# Så mange GB viser Windows
+print(round(storrelse / 1024**3, 1))
+
+def ledig_prosent(storrelse, ledig):
+    
+
+print(ledig_prosent(storrelse, ledig))
+</script>
+<script type="text/plain" class="fasit">
+# disken: 500 GB fra butikken, der 50 GB er ledig
+storrelse = 500_000_000_000
+ledig = 50_000_000_000
+
+# Så mange GB viser Windows
+print(round(storrelse / 1024**3, 1))
+
+def ledig_prosent(storrelse, ledig):
+    # Del på det hele, gang med 100, og rund av helt til slutt
+    return round(ledig / storrelse * 100, 1)
+
+print(ledig_prosent(storrelse, ledig))
+</script>
+<script type="text/plain" class="sjekk">
+50 av 500 GB er 10 prosent :: ledig_prosent(500, 50) == 10.0
+Runder av til én desimal :: ledig_prosent(3, 1) == 33.3
+En tom disk har 100 prosent ledig :: ledig_prosent(200, 200) == 100.0
+</script>
+<p class="hint">Del ledig på størrelse, og gang med 100. <code>round(tall, 1)</code> gir én desimal.</p>
+</div>
+
+<h2>Steg 2: Tegn før du skriver</h2>
+
+<p>Skriv skriptet på norsk først, høyst åtte linjer. «Hent disken. Regn ut …»</p>
+
+<h2>Steg 3: Lag skriptet</h2>
+
+<p>Rapporten skal vise tid, maskinnavn, stasjon, totalt, ledig og brukt i prosent.</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Lager <code>C:\Temp</code> hvis den mangler</li>
+<li>Bruker variabler, ikke tall midt i koden</li>
+<li>Har kommentarer som forklarer <strong>hvorfor</strong></li>
+<li>Legger dato i filnavnet, som <code>Diskrapport_2027-01-15.txt</code></li>
+<li>Kan brukes på andre stasjoner med <code>-Stasjon D</code></li>
+<li>Skriver en tydelig advarsel når det er lite plass</li>
+<li>Sier fra på en ordentlig måte når stasjonen ikke finnes</li>
+</ul>
+
+<p><strong>Hvor går grensen?</strong> Den gamle regelen var «under 10 GB». Sammenlign en disk på 128 GB med en på 4 TB. Velg GB, prosent eller begge, og forsvar valget.</p>
+
+<div class="tips"><p><strong>Hvorfor året først i datoen?</strong> Sorter disse etter navn: <code>05-11-2026</code>, <code>12-01-2026</code>, <code>2026-01-12</code>, <code>2026-11-05</code>. Hvilken skrivemåte kommer i riktig rekkefølge?</p></div>
+
+<h2>Steg 4: Prøv å ødelegge det</h2>
+
+<table>
+<thead><tr><th>Test</th><th>Forventet</th><th>Hva skjedde?</th><th>Rettet?</th></tr></thead>
+<tbody>
+<tr><td>Slett <code>C:\Temp</code>, og kjør</td><td></td><td></td><td></td></tr>
+<tr><td>Kjør to ganger på rad</td><td></td><td></td><td></td></tr>
+<tr><td>Stasjonen <code>Q</code>, som ikke finnes</td><td></td><td></td><td></td></tr>
+<tr><td>Sett grensen til 99 prosent</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Den siste testen er viktig. En advarsel du aldri har sett, vet du ikke om virker.</p>
+
+<h2>Steg 5: La det gå av seg selv</h2>
+
+<p>På en virtuell maskin: Lag en planlagt oppgave som kjører skriptet hver morgen. Start den med en gang, og vis at svaret er <code>0</code>.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Skriptet</td><td>Viser noen tall</td><td>Lager riktig rapport</td><td>Virker på andre stasjoner, og tåler feil</td></tr>
+<tr><td>Testing</td><td>«Det virket»</td><td>Har fylt ut testloggen</td><td>Fant en feil selv, og rettet den</td></tr>
+<tr><td>Forståelse</td><td>Leser opp koden</td><td>Forklarer omregningen</td><td>Begrunner grensen for advarsel</td></tr>
+</tbody>
+</table>
+
+<h2>Klarer du mer?</h2>
+
+<p>Kjør skriptet mot en annen maskin i labben med <code>Invoke-Command -ComputerName</code>. Da nærmer du deg det rektor egentlig spurte om.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>To PC-er har 12 GB ledig. Den ene har 128 GB disk, den andre 2 TB. Hvem trenger hjelp?</p>
+<ul>
+<li data-rett>Begge. 12 GB er lite uansett hvor stor disken er</li>
+<li>Bare den på 2 TB, for der er prosenten lavest</li>
+<li>Bare den på 128 GB, for den er minst</li>
+<li>Ingen, for ingen av dem er helt fulle</li>
+</ul>
+<p class="forklaring">12 GB er 9 prosent av 128 GB, og under 1 prosent av 2 TB. Men en stor Windows-oppdatering trenger plass i GB, ikke i prosent. Derfor er det lurt å sjekke begge deler.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

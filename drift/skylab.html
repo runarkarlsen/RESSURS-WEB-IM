@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyen uten bankkort – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Du trenger verken bankkort eller Azure for å prøve skyen. Her får du en Linux-maskin i et datasenter på under ett minutt, og en nettside på internett.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/skylab">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Skyen uten bankkort</h1>
+<p class="ingress">Du trenger verken bankkort eller Azure for å prøve skyen. Her får du en Linux-maskin i et datasenter på under ett minutt, og en nettside på internett.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3 til 4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="sky.html">Skytjenester</a>, <a href="linux.html">Linux i terminalen</a></dd></div>
+<div><dt>Trenger</dt><dd>En gratis konto hos GitHub, hvis læreren sier det er greit</dd></div>
+<div><dt>Lever</dt><dd>Svarene i tabellene, og to bilder</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Skyen_uten_bankkort.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<div class="obs"><p><strong>Konto er frivillig</strong> En konto hos GitHub er en avtale mellom deg og dem. Bruk et brukernavn som ikke er ditt fulle navn, og slå på totrinnsbekreftelse. Legg <strong>aldri</strong> inn bankkort. Vil du ikke ha konto, jobber du sammen med en som har, eller tar <a href="lab-egensky.html">Lab: Bygg din egen sky</a>.</p></div>
+
+<h2>Del 1: Bestill en maskin</h2>
+
+<p>GitHub Codespaces gir deg en Linux-maskin i nettleseren. Private kontoer får 120 kjernetimer i måneden gratis. En maskin med to kjerner bruker to kjernetimer i timen, så det blir 60 timer. Uten betalingskort <strong>stopper</strong> den bare når kvoten er brukt opp.</p>
+
+<ol>
+<li>Logg inn på GitHub, og gå til <a href="https://github.com/codespaces">github.com/codespaces</a>.</li>
+<li>Velg malen <strong>Blank</strong>. Vent til editoren åpner seg.</li>
+<li>Finn terminalen nederst. Er den borte, trykker du Ctrl + ø, eller velger Terminal i menyen.</li>
+</ol>
+
+<p>Ta tiden. Hvor lang tid ville det tatt å kjøpe en server, få den levert og installere den?</p>
+
+<h2>Del 2: Hvor er du nå?</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Hvilket operativsystem er dette?
+cat /etc/os-release
+# Hvor mange kjerner har du?
+nproc
+# Hvor mye minne? -h betyr at tallene er lette å lese
+free -h
+# Hvor mye diskplass?
+df -h /
+# Hvem er du, og hvor?
+whoami; pwd
+</script>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Kjerner, minne og disk</td><td></td></tr>
+<tr><td>Hvilken Linux?</td><td></td></tr>
+<tr><td>Hvem eier maskinen?</td><td></td></tr>
+<tr><td>Hvem har ansvaret for sikkerhetsoppdateringene?</td><td></td></tr>
+<tr><td>Er dette IaaS, PaaS eller SaaS? Begrunn</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Del 3: Kjør en tjeneste</h2>
+
+<p>Lag en nettside, og start en webserver:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Lag en mappe og gå inn i den
+mkdir side && cd side
+# Skriv en liten nettside til fila index.html
+echo '<h1>Hei fra skyen!</h1>' > index.html
+# Start en webserver på port 8000. Stopp den med Ctrl + C
+python3 -m http.server 8000
+</script>
+
+<p>Åpne fanen <strong>Ports</strong>. Trykk på adressen til port 8000. Den er <strong>privat</strong>: Bare du kan se den.</p>
+
+<ol>
+<li>Send adressen til en medelev. Hva skjer?</li>
+<li>Høyreklikk på porten, og sett Port Visibility til <strong>Public</strong>. Prøv igjen.</li>
+<li>Sett den tilbake til Private.</li>
+</ol>
+
+<p>Du åpnet akkurat en tjeneste mot hele verden med to klikk. Hva kunne gått galt hvis det var en database?</p>
+
+<h2>Del 4: Rydd opp</h2>
+
+<p>En sky du glemmer, koster penger. Her koster den kvoten din.</p>
+
+<ol>
+<li>Gå til <a href="https://github.com/codespaces">github.com/codespaces</a>. Maskinen lever, selv om du lukket fanen.</li>
+<li>Velg <strong>Stop codespace</strong>. Hva bruker du fortsatt av nå?</li>
+<li>Hent ut det du vil beholde. Velg så <strong>Delete</strong>.</li>
+</ol>
+
+<h2>Del 5: Nettside uten server</h2>
+
+<p>Legg den samme siden ut med <a href="../prosjekt/git.html">GitHub Pages</a>.</p>
+
+<table>
+<thead><tr><th></th><th>Codespaces</th><th>GitHub Pages</th></tr></thead>
+<tbody>
+<tr><td>Hva passer du på selv?</td><td></td><td></td></tr>
+<tr><td>Kan den kjøre Python?</td><td></td><td></td></tr>
+<tr><td>Hva skjer om natta?</td><td></td><td></td></tr>
+<tr><td>Type tjeneste</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Vil du ha mer?</h2>
+
+<p><strong>AWS Educate</strong> er Amazons gratis opplæring i sky. Den har laber i ekte AWS, er åpen fra 13 år og krever ikke bankkort. Er du under 18, kan en foresatt måtte si ja. Kursene er på engelsk. Søk etter «AWS Educate» og velg et kurs for nybegynnere. Det er <strong>ikke</strong> det samme som en vanlig AWS-konto, som krever kort.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du lukker fanen med codespacet. Hva skjer?</p>
+<ul>
+<li data-rett>Maskinen går videre en stund, og bruker av kvoten</li>
+<li>Alt blir slettet</li>
+<li>Den går gratis for alltid</li>
+<li>Den flyttes til PC-en din</li>
+</ul>
+<p class="forklaring">Den stopper av seg selv etter en tid uten aktivitet. Lagringen teller til du sletter den.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er port 8000 privat fra starten?</p>
+<ul>
+<li data-rett>Det trygge valget bør være det du får når du ikke gjør noe</li>
+<li>Python tillater ikke noe annet</li>
+<li>Port 8000 er ulovlig</li>
+<li>GitHub liker ikke nettsider</li>
+</ul>
+<p class="forklaring">Det kalles «sikker som standard». De fleste lekkasjer i skyen kommer av noe som ble åpnet, og glemt.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

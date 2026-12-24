@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSI-modellen – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="OSI-modellen deler nettverket i sju lag. Den hjelper deg å finne ut hvor en feil sitter, i stedet for å gjette.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/osi">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>OSI-modellen</h1>
+<p class="ingress">OSI-modellen deler nettverket i sju lag. Den hjelper deg å finne ut <strong>hvor</strong> en feil sitter, i stedet for å gjette.</p>
+
+<h2>De sju lagene</h2>
+
+<table>
+<thead><tr><th>Lag</th><th>Navn</th><th>Oppgave</th><th>Eksempler</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>Applikasjon</td><td>Tjenesten programmet bruker</td><td>HTTP, DNS, SMTP</td></tr>
+<tr><td>6</td><td>Presentasjon</td><td>Format, komprimering og kryptering</td><td>JPEG, UTF-8</td></tr>
+<tr><td>5</td><td>Sesjon</td><td>Starter, holder og avslutter en samtale</td><td>Innlogget økt</td></tr>
+<tr><td>4</td><td>Transport</td><td>Leverer til riktig program, med portnummer</td><td>TCP, UDP</td></tr>
+<tr><td>3</td><td>Nettverk</td><td>Finner veien mellom nettverk</td><td>IP, ruter</td></tr>
+<tr><td>2</td><td>Datalink</td><td>Leverer innenfor ett nettverk</td><td>Ethernet, MAC-adresse, switch</td></tr>
+<tr><td>1</td><td>Fysisk</td><td>Biter som strøm, lys eller radio</td><td>Kabel, fiber, Wi-Fi-signal</td></tr>
+</tbody>
+</table>
+
+<p>I praksis brukes <strong>TCP/IP-modellen</strong>, som slår sammen lag 5 til 7. Den står i <a href="protokoller.html">Protokoller, porter og serverroller</a>. Tallene fra OSI lever videre i dagligtalen: En «lag 3-switch» kan rute.</p>
+
+<div class="tips"><p><strong>Ikke alt passer i én boks</strong> TLS, som krypterer nettsider, ligger mellom transport og applikasjon. Fagfolk er uenige om lagnummeret. Forklar heller hva det gjør.</p></div>
+
+<h2>Pakker inni pakker</h2>
+
+<p>Når du sender noe, legger hvert lag på sin egen informasjon foran. Mottakeren pakker ut i motsatt rekkefølge.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Lag 7                            [ HTTP: Kan jeg få forsiden? ]
+Lag 4                    [ porter | ......................... ]   segment
+Lag 3         [ IP-adresser | ............................... ]   pakke
+Lag 2   [ MAC | ............................................. ]   ramme
+Lag 1    1011000101001110010110...                                biter
+</script>
+
+<ul>
+<li><strong>IP-adressen</strong> til mottakeren er den samme hele veien, bortsett fra når NAT bytter den ut.</li>
+<li><strong>MAC-adressen</strong> byttes for hvert hopp. Den gjelder bare fram til neste ruter.</li>
+</ul>
+
+<p>Prøv selv:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hvert lag legger sin egen informasjon foran det som kommer ovenfra
+melding = "GET /"
+
+# Lag 4: Hvilket program skal ha svaret? Porten forteller det
+segment = "[port 51514 -> 443]" + melding
+
+# Lag 3: Hvilken maskin i verden?
+pakke = "[10.0.30.25 -> 203.0.113.10]" + segment
+
+# Lag 2: Hvilken enhet er neste stopp? Her er det ruteren, ikke nettsiden
+ramme = "[PC-mac -> ruter-mac]" + pakke
+
+print("Ut fra PC-en: ", ramme)
+
+# Ruteren tar av rammen, leser IP-adressen og lager en ny ramme
+ny_ramme = "[ruter-mac -> neste-mac]" + pakke
+print("Ut fra ruteren:", ny_ramme)
+</script>
+</div>
+
+<p>Hva er likt i de to linjene, og hva er byttet ut?</p>
+
+<h2>TCP hilser først</h2>
+
+<p>Før TCP sender data, blir maskinene enige i tre steg:</p>
+
+<ol>
+<li><strong>SYN:</strong> «Kan vi snakke sammen?»</li>
+<li><strong>SYN-ACK:</strong> «Ja. Hører du meg?»</li>
+<li><strong>ACK:</strong> «Ja. Da begynner vi.»</li>
+</ol>
+
+<p>UDP hopper over dette. Derfor er det raskere, men uten kvittering.</p>
+
+<div class="obs"><p><strong>Nyere nettsider kan bruke UDP</strong> HTTP/3 går over QUIC, som bruker UDP på port 443. «Nettsider bruker alltid TCP» stemmer ikke lenger.</p></div>
+
+<h2>Feilsøk nedenfra</h2>
+
+<table>
+<thead><tr><th>Lag</th><th>Spør</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Lyser det på porten?</td><td>Se på kabelen, eller bytt den</td></tr>
+<tr><td>2</td><td>Er vi på riktig nett?</td><td>VLAN på porten, riktig Wi-Fi</td></tr>
+<tr><td>3</td><td>Har vi adresse, og når vi ruteren?</td><td><code>ipconfig</code>, <code>ping</code></td></tr>
+<tr><td>4</td><td>Er porten åpen?</td><td><code>Test-NetConnection nrk.no -Port 443</code></td></tr>
+<tr><td>7</td><td>Svarer tjenesten?</td><td><code>nslookup</code>, nettleseren</td></tr>
+</tbody>
+</table>
+
+<p>Virker lag 3, trenger du ikke bytte kabel.</p>
+
+<h2>Hva hører ikke hjemme?</h2>
+
+<table>
+<thead><tr><th>Ting</th><th>Hvor?</th></tr></thead>
+<tbody>
+<tr><td>Hub</td><td>Lag 1. Den gjentar bare signalet</td></tr>
+<tr><td>Switch</td><td>Lag 2</td></tr>
+<tr><td>Ruter</td><td>Lag 3</td></tr>
+<tr><td>BitTorrent</td><td>Lag 7. Det er en protokoll programmene snakker</td></tr>
+<tr><td>Word</td><td><strong>Utenfor.</strong> Det er et program, ikke en del av nettverket</td></tr>
+<tr><td>Windows</td><td><strong>Utenfor.</strong> Men Windows inneholder kode for flere av lagene</td></tr>
+</tbody>
+</table>
+
+<p>OSI er et kart, ikke en oppskrift. Det ble utgitt som standard i 1984, men internett ble bygd på TCP/IP. Vi bruker kartet fordi det er lett å si «feilen er på lag 2», og bli forstått.</p>
+
+<p>Kan du få alt dette ned på én side, og finne feilene i arket til Noah? Prøv <a href="nettark.html">Nettverk på ett ark</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Lag 1</dt><dd>Kabelen er ødelagt</dd>
+<dt>Lag 2</dt><dd>Porten står i feil VLAN</dd>
+<dt>Lag 3</dt><dd>PC-en har feil gateway</dd>
+<dt>Lag 4</dt><dd>Brannmuren stopper port 443</dd>
+<dt>Lag 7</dt><dd>DNS-tjeneren har feil adresse for navnet</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En ramme går fra PC-en din til en nettside i et annet land. Hvilken MAC-adresse står som mottaker når den forlater PC-en?</p>
+<ul>
+<li data-rett>Ruteren din</li>
+<li>Nettsiden</li>
+<li>DNS-tjeneren</li>
+<li>Din egen</li>
+</ul>
+<p class="forklaring">MAC-adresser gjelder bare i det lokale nettet. Neste stopp er ruteren.</p>
+</div>
+
+<div class="sporsmal">
+<p><code>ping</code> til serveren virker, men <code>Test-NetConnection</code> på port 443 feiler. Hvor leter du?</p>
+<ul>
+<li data-rett>Lag 4 og oppover: brannmur eller tjeneste</li>
+<li>Lag 1: kabelen</li>
+<li>Lag 2: switchen</li>
+<li>Lag 3: ruteren</li>
+</ul>
+<p class="forklaring">Ping viser at lag 1 til 3 virker.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

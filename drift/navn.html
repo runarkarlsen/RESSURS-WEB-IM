@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvem svarer på navnet? – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Et domenenavn er mer enn en adresse. Det har en eier, en plass i et hierarki og et sett med poster. Her følger du et navn helt til den som faktisk vet svaret.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/navn">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Hvem svarer på navnet?</h1>
+<p class="ingress">Et domenenavn er mer enn en adresse. Det har en eier, en plass i et hierarki og et sett med poster. Her følger du et navn helt til den som faktisk vet svaret.</p>
+
+<p>Les <a href="../teknologi/internett.html">Slik virker internett</a> og «DNS begge veier» på siden <a href="protokoller.html">Protokoller, porter og serverroller</a> først.</p>
+
+<h2>Les navnet bakfra</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+www  .  butikken  .  no  .
+vert    domene       toppdomene   rota (usynlig punktum)
+</script>
+
+<table>
+<thead><tr><th>Toppdomene</th><th>Type</th><th>Eksempler</th></tr></thead>
+<tbody>
+<tr><td>Nasjonale</td><td>To bokstaver, ett per land</td><td><code>.no</code>, <code>.se</code>, <code>.de</code></td></tr>
+<tr><td>Generiske</td><td>For alle, eller for en bransje</td><td><code>.com</code>, <code>.org</code>, <code>.museum</code></td></tr>
+<tr><td>Satt av</td><td>Kan aldri kjøpes. Til test og eksempler</td><td><code>.test</code>, <code>.example</code>, <code>.invalid</code>, <code>.localhost</code></td></tr>
+</tbody>
+</table>
+
+<p><code>.local</code> er satt av til enheter som finner hverandre selv, som skrivere hjemme. Mange labnett bruker det likevel, og det gjør vi også. I en ekte bedrift er det bedre med et underdomene av noe dere eier, som <code>ad.butikken.no</code>. Navnet <code>.internal</code> er også satt av til bruk på innsiden.</p>
+
+<h2>Postene</h2>
+
+<table>
+<thead><tr><th>Post</th><th>Svarer på</th></tr></thead>
+<tbody>
+<tr><td><code>A</code></td><td>Hvilken IPv4-adresse?</td></tr>
+<tr><td><code>AAAA</code></td><td>Hvilken IPv6-adresse?</td></tr>
+<tr><td><code>CNAME</code></td><td>Dette er et kallenavn. Spør heller etter …</td></tr>
+<tr><td><code>MX</code></td><td>Hvem tar imot e-posten?</td></tr>
+<tr><td><code>NS</code></td><td>Hvilke DNS-tjenere har fasiten?</td></tr>
+<tr><td><code>TXT</code></td><td>Fri tekst, for eksempel hvem som får sende e-post i vårt navn</td></tr>
+<tr><td><code>PTR</code></td><td>Hvilket navn har denne adressen?</td></tr>
+</tbody>
+</table>
+
+<h2>Hvem svarer egentlig?</h2>
+
+<p>Når du kjører <code>nslookup</code>, snakker du bare med <strong>én</strong> tjener: den som står i nettinnstillingene dine. Den gjør resten av jobben:</p>
+
+<ol>
+<li>Den spør <strong>rota</strong>: Hvem har <code>.no</code>?</li>
+<li>Den spør tjenerne til <code>.no</code>: Hvem har <code>butikken.no</code>?</li>
+<li>Den spør tjenerne til butikken: Hva er adressen til <code>www</code>?</li>
+<li>Den husker svaret så lenge <strong>TTL</strong> sier, og gir det til deg.</li>
+</ol>
+
+<p>Sier <code>nslookup</code> «Non-authoritative answer», betyr det at svaret kommer fra hukommelsen til mellomleddet.</p>
+
+<h3>Se det skje</h3>
+
+<!-- Film som ligger i mappa filer -->
+<video controls preload="metadata" poster="../filer/driftsstotte/dns-oppslag.jpg" width="960" height="540" src="../filer/driftsstotte/dns-oppslag.mp4" aria-label="Animasjon på knappe to minutter. Nettleseren spør etter www.ndla.no. Spørsmålet går fra PC-en til nettleverandøren, videre til rotserveren, toppdomeneserveren og domeneserveren, og svaret kommer tilbake."></video>
+
+<p><em>Animasjon av DNS-oppslag. Tron Bårdgård og Klipp og Lim AS, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.no">CC BY-SA 4.0</a>. Komprimert for dette nettstedet.</em></p>
+
+<p>Filmen viser to måter å spørre på:</p>
+
+<ul>
+<li><strong>Rekursivt:</strong> «Finn svaret for meg.» Slik spør PC-en din.</li>
+<li><strong>Iterativt:</strong> «Vet du det, eller vet du hvem jeg kan spørre?» Slik spør mellomleddet, ett steg om gangen.</li>
+</ul>
+
+<p><strong>Finn feilen:</strong> Rotserveren viser vei til en adresse. Følg tallene nøye. Er det den samme adressen som dukker opp i neste boks? Hva ville skjedd i virkeligheten?</p>
+
+<h2>Oppgave 1: Følg navnet</h2>
+
+<p>Du leker mellomleddet, og går veien selv:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# 1. Hvem har fasiten for hele .no?
+nslookup -type=ns no.
+# 2. Spør en av dem om hvem som har norid.no. Bytt ut med et navn du fikk
+nslookup -type=ns norid.no x.nic.no
+# 3. Spør så en av tjenerne du fikk, om selve adressen
+nslookup www.norid.no TJENEREN-DU-FIKK
+</script>
+
+<table>
+<thead><tr><th>Steg</th><th>Hvem spurte du?</th><th>Hva svarte den?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Oppgave 2: Samme spørsmål, flere svar</h2>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Spør tjeneren du bruker til vanlig, og så to andre
+nslookup www.google.com
+nslookup www.google.com 8.8.8.8
+nslookup www.google.com 9.9.9.9
+# Hvem tar imot e-posten til skolen?
+nslookup -type=mx DOMENET-TIL-SKOLEN
+</script>
+
+<ol>
+<li>Store tjenester kan gi ulike svar til ulike folk. Hvorfor er det lurt?</li>
+<li>Hva skjer hvis du spør <code>0.0.0.0</code>?</li>
+<li>Skolens nett stopper kanskje <code>8.8.8.8</code>. Hvorfor vil en IT-avdeling det?</li>
+</ol>
+
+<h2>Oppgave 3: Hvem eier navnet?</h2>
+
+<p>Søk opp tre norske domener hos <a href="https://www.norid.no/">Norid</a>.</p>
+
+<table>
+<thead><tr><th>Domene</th><th>Hvem har det?</th><th>Hvor lenge?</th><th>Er det DNSSEC?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>En nettbutikk heter <code>billigesko-no.com</code>, og er registrert for ni dager siden. Hva tenker du? Hva sier <code>.no</code> deg, og hva sier det <strong>ikke</strong>?</p>
+
+<h2>Når noen lyver</h2>
+
+<p><strong>Forfalsket DNS</strong> betyr at du får feil adresse. Du skriver riktig navn, men havner på siden til angriperen. Det kan skje i ruteren hjemme, i en tjener som er lurt til å huske feil svar, eller i <code>hosts</code>-fila på PC-en.</p>
+
+<table>
+<thead><tr><th>Vern</th><th>Hva gjør det?</th><th>Hva gjør det ikke?</th></tr></thead>
+<tbody>
+<tr><td><strong>DNSSEC</strong></td><td>Signerer svarene, så en forfalskning kan oppdages</td><td>Skjuler ikke hva du spør om</td></tr>
+<tr><td><strong>DNS over HTTPS</strong></td><td>Krypterer spørsmålet på veien</td><td>Beviser ikke at svaret er sant</td></tr>
+<tr><td><strong>HTTPS</strong></td><td>Nettleseren varsler når sertifikatet ikke passer til navnet</td><td>Hjelper ikke hvis du klikker deg forbi</td></tr>
+</tbody>
+</table>
+
+<p>Prøv i labben: Legg linja <code>192.168.1.10 www.butikken.example</code> nederst i <code>C:\Windows\System32\drivers\etc\hosts</code> på klient-VM-en. Bruk <code>ping www.butikken.example</code>. Fjern den etterpå. Hvorfor viser <code>nslookup</code> noe annet enn <code>ping</code>?</p>
+
+<h2>Skriv</h2>
+
+<p>Hele skolen mister DNS klokka ti på en eksamensdag. Internettlinja virker fint. Skriv ti setninger: Hva merker elevene? Hva virker fortsatt? Hvordan finner du feilen, og hvordan kunne den vært unngått?</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>MX</dt><dd>Hvem tar imot e-posten?</dd>
+<dt>CNAME</dt><dd>Et kallenavn som peker på et annet navn</dd>
+<dt>NS</dt><dd>Hvilke tjenere har fasiten</dd>
+<dt>AAAA</dt><dd>Adressen i IPv6</dd>
+<dt>TTL</dt><dd>Hvor lenge svaret kan huskes</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du har flyttet nettsiden til en ny adresse. Noen ser fortsatt den gamle. Hvorfor?</p>
+<ul>
+<li data-rett>Det gamle svaret huskes til TTL er gått ut</li>
+<li>De må kjøpe domenet på nytt</li>
+<li>DNSSEC er slått på</li>
+<li>De bruker Wi-Fi</li>
+</ul>
+<p class="forklaring">Senk TTL dagen før du flytter. Da glemmer alle det gamle svaret fortere.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

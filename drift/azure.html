@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure uten konto – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Mange bedrifter bruker Azure, så du bør kjenne igjen ordene. Du trenger ingen konto for å lære dem, og heller ikke for å planlegge en løsning.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/azure">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Azure uten konto</h1>
+<p class="ingress">Mange bedrifter bruker Azure, så du bør kjenne igjen ordene. Du trenger ingen konto for å lære dem, og heller ikke for å planlegge en løsning.</p>
+
+<h2>Du kan det meste fra før</h2>
+
+<p>Azure er i stor grad det samme som i Hyper-V-laben, med andre navn:</p>
+
+<table>
+<thead><tr><th>I labben</th><th>I Azure</th><th>Forskjellen</th></tr></thead>
+<tbody>
+<tr><td>Hyper-V-vert</td><td>Region og datasenter</td><td>Du ser den aldri</td></tr>
+<tr><td>VM</td><td>Virtual Machine</td><td>Du velger størrelse fra en liste</td></tr>
+<tr><td>VHDX</td><td>Managed Disk</td><td>Du betaler for størrelsen, også når VM-en er av</td></tr>
+<tr><td>Virtuell svitsj</td><td>Virtual Network (VNet)</td><td>Delt opp i subnett</td></tr>
+<tr><td>Regler i IPFire</td><td>Network Security Group (NSG)</td><td>Står på subnettet eller nettverkskortet</td></tr>
+<tr><td>Delt mappe</td><td>Azure Files</td><td>Kan kobles til som en stasjon</td></tr>
+<tr><td>Kontrollpunkt</td><td>Snapshot</td><td>Tas av disken</td></tr>
+<tr><td>DC1 med Active Directory</td><td>Entra ID</td><td><strong>Ikke</strong> det samme. Se under</td></tr>
+</tbody>
+</table>
+
+<h2>Slik er Azure organisert</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Leietaker (tenant)       virksomheten, med brukere i Entra ID
+    Abonnement           regningen
+        Ressursgruppe    mappe for ting som hører sammen
+            Ressurser    VM, disk, nettverk, lagring
+</script>
+
+<p><strong>Region</strong> er hvor datasentrene ligger. Norge har <code>Norway East</code>. Noen regioner er delt i <strong>soner</strong>, med egen strøm og kjøling. Står to servere i hver sin sone, tåler dere at et helt bygg faller ut.</p>
+
+<h2>Active Directory og Entra ID</h2>
+
+<table>
+<thead><tr><th></th><th>Active Directory</th><th>Entra ID</th></tr></thead>
+<tbody>
+<tr><td>Laget for</td><td>PC-er og servere i et lokalt nett</td><td>Innlogging på nettjenester</td></tr>
+<tr><td>Snakker</td><td>Kerberos og LDAP</td><td>Nettprotokoller, som OAuth</td></tr>
+<tr><td>Styrer PC-er med</td><td>Gruppepolicy</td><td>Intune</td></tr>
+<tr><td>OU-er</td><td>Ja</td><td>Nei</td></tr>
+</tbody>
+</table>
+
+<p>Mange bruker begge. Da kopieres brukerne fra AD til Entra ID, så folk har ett passord.</p>
+
+<h2>Slik lages en webserver</h2>
+
+<p>Les stegene, eller følg med når læreren viser det. Etter hvert steg: Hva heter det samme i Hyper-V?</p>
+
+<ol>
+<li>Lag ressursgruppa <code>rg-bakeriet</code>. Alt som hører til, legges der.</li>
+<li>Lag et VNet med adressene <code>10.20.0.0/16</code>, og et subnett <code>10.20.1.0/24</code>.</li>
+<li>Lag en liten VM med Ubuntu i subnettet, og logg inn med SSH-nøkkel.</li>
+<li>Åpne port 443 for alle. Port 22 åpnes <strong>bare</strong> for administratoren sin adresse.</li>
+<li>Installer webserveren, akkurat som på en lokal maskin.</li>
+<li>Sett opp et budsjettvarsel.</li>
+<li>Når prosjektet er over, sletter du <strong>hele ressursgruppa</strong>. Da følger alt med.</li>
+</ol>
+
+<p>Det samme kan skrives som kommandoer. Du skal ikke kjøre dem, men finn igjen stegene:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Lag ressursgruppa i Norge
+az group create --name rg-bakeriet --location norwayeast
+# Lag nettverket med ett subnett
+az network vnet create --resource-group rg-bakeriet --name vnet-bakeriet \
+  --address-prefix 10.20.0.0/16 --subnet-name web --subnet-prefix 10.20.1.0/24
+# Lag en liten Linux-maskin i subnettet
+az vm create --resource-group rg-bakeriet --name web1 --image Ubuntu2204 \
+  --size Standard_B1s --vnet-name vnet-bakeriet --subnet web --generate-ssh-keys
+# Rydd: slett gruppa og alt som ligger i den
+az group delete --name rg-bakeriet
+</script>
+
+<p>Hvorfor lagrer bedrifter heller slike kommandoer enn en oppskrift med skjermbilder?</p>
+
+<div class="obs"><p><strong>Skyen koster også når du sover</strong> Å slå av maskinen inne i Linux er ikke nok. Den må stoppes i portalen, så den blir «Stopped (deallocated)». Disken koster fortsatt penger.</p></div>
+
+<h2>Oppgave: Bakeriet flytter ut</h2>
+
+<p>Bakeriet har 12 ansatte og en gammel server på bakrommet. Den har nettbutikken, 200 GB filer og regnskapet. Nettbutikken har ti ganger så mange kunder før jul.</p>
+
+<ol>
+<li><strong>Velg type.</strong> Hva bør bli IaaS, PaaS og SaaS?</li>
+<li><strong>Tegn</strong> løsningen med region, VNet, subnett og NSG.</li>
+<li><strong>Skriv reglene:</strong></li>
+</ol>
+
+<table>
+<thead><tr><th>Fra</th><th>Til</th><th>Port</th><th>Tillat?</th><th>Hvorfor?</th></tr></thead>
+<tbody>
+<tr><td>Internett</td><td>Nettbutikken</td><td></td><td></td><td></td></tr>
+<tr><td>Administrator</td><td>Nettbutikken</td><td></td><td></td><td></td></tr>
+<tr><td>Internett</td><td>Databasen</td><td></td><td></td><td></td></tr>
+<tr><td>Nettbutikken</td><td>Databasen</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<ol start="4">
+<li><strong>Regn ut prisen</strong> i <a href="https://azure.microsoft.com/pricing/calculator/">priskalkulatoren til Azure</a>. Den virker uten innlogging. Velg region, valuta og timer. Hva koster løsningen i mars, og hva i desember?</li>
+<li><strong>Sammenlign</strong> med en ny server som skal vare i fem år. Husk strøm, sikkerhetskopi og tiden noen bruker på den.</li>
+<li><strong>Gi et råd</strong> på åtte setninger. Bakeren kan ikke fagordene.</li>
+</ol>
+
+<h2>Les videre</h2>
+
+<p><a href="https://learn.microsoft.com/training/">Microsoft Learn</a> er gratis å lese, også uten konto. Søk etter <em>Azure Fundamentals</em>. Øvelsene der krever et eget abonnement, så hopp over dem.</p>
+
+<p>Vil du <strong>prøve</strong> noe selv, tar du <a href="skylab.html">Skyen uten bankkort</a> eller <a href="lab-egensky.html">Bygg din egen sky</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Ressursgruppe</dt><dd>Samler ressurser som hører sammen</dd>
+<dt>NSG</dt><dd>Bestemmer hvilken trafikk som slipper inn</dd>
+<dt>VNet</dt><dd>Ditt eget nettverk i skyen</dd>
+<dt>Region</dt><dd>Stedet der datasentrene ligger</dd>
+<dt>Entra ID</dt><dd>Brukere og innlogging til nettjenester</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du har slått av VM-en med <code>sudo shutdown</code>, men betaler fortsatt. Hvorfor?</p>
+<ul>
+<li data-rett>Maskinen er reservert til deg til den stoppes i portalen</li>
+<li>Azure har gjort en feil</li>
+<li>Nettleseren er åpen</li>
+<li>Du må slette kontoen</li>
+</ul>
+<p class="forklaring">Bare «deallocated» frigjør prosessor og minne. Disken koster til den slettes.</p>
+</div>
+
+<div class="sporsmal">
+<p>Noen har åpnet port 22 for hele internett «bare til vi er ferdige». Hva er problemet?</p>
+<ul>
+<li data-rett>Roboter finner den fort og prøver passord</li>
+<li>Port 22 er ulovlig</li>
+<li>Nettsiden blir treg</li>
+<li>Ingenting, SSH er kryptert</li>
+</ul>
+<p class="forklaring">Kryptering hindrer avlytting, ikke gjetting. Åpne bare for adressen du kommer fra.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

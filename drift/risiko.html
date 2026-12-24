@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risikovurdering – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="En risikovurdering hjelper deg å bruke tid og penger der det trengs mest. Den svarer på: Hva kan gå galt, hvor ille er det, og hva gjør vi med det?">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/risiko">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Risikovurdering</h1>
+<p class="ingress">En risikovurdering hjelper deg å bruke tid og penger der det trengs mest. Den svarer på: Hva kan gå galt, hvor ille er det, og hva gjør vi med det?</p>
+
+<h2>Framgangsmåten</h2>
+
+<ol>
+<li><strong>Avgrens.</strong> Hva vurderer vi, og hva er utenfor?</li>
+<li><strong>Kartlegg verdier.</strong> Hva er viktigst for virksomheten?</li>
+<li><strong>Finn trusler og sårbarheter.</strong></li>
+<li><strong>Beskriv uønskede hendelser</strong> med årsak og følge.</li>
+<li><strong>Vurder</strong> sannsynlighet og konsekvens, og begrunn.</li>
+<li><strong>Velg tiltak,</strong> ansvarlig og frist.</li>
+<li><strong>Vurder på nytt</strong> hva som er igjen (restrisiko), og følg opp.</li>
+</ol>
+
+<h2>Skriv hendelsen tydelig</h2>
+
+<p>«Hacking» er for vagt. Bruk dette mønsteret:</p>
+
+<blockquote>
+<p><strong>Noen lurer passordet fra en ansatt</strong> (årsak), <strong>logger inn og sletter fellesområdet</strong> (hendelse), slik at <strong>kontoret ikke kan jobbe på to dager</strong> (følge).</p>
+</blockquote>
+
+<h2>Skala</h2>
+
+<table>
+<thead><tr><th>Tall</th><th>Sannsynlighet</th><th>Konsekvens</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Sjeldnere enn hvert tiende år</td><td>Merkes knapt</td></tr>
+<tr><td>2</td><td>Omtrent hvert femte år</td><td>Noen timer ekstra arbeid</td></tr>
+<tr><td>3</td><td>Omtrent hvert år</td><td>Én dag uten viktige systemer</td></tr>
+<tr><td>4</td><td>Flere ganger i året</td><td>Flere dager, eller personopplysninger på avveie</td></tr>
+<tr><td>5</td><td>Hver måned</td><td>Virksomheten eller liv og helse er truet</td></tr>
+</tbody>
+</table>
+
+<h2>Risikomatrise</h2>
+
+<p>Sannsynlighet ganger konsekvens gir et tall fra 1 til 25. Endre lista og kjør på nytt.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Navn, sannsynlighet og konsekvens fra 1 til 5
+hendelser = {
+    "A": ("Phishing gir tilgang til e-post", 4, 4),
+    "B": ("Filserveren får diskfeil", 2, 3),
+    "C": ("Løsepengevirus uten testet kopi", 3, 5),
+    "D": ("Gjest når skriveren", 3, 1),
+}
+
+print("Konsekvens:    1    2    3    4    5")
+# Fra 5 og ned til 1, så høyest sannsynlighet står øverst
+for s in range(5, 0, -1):
+    rad = f"Sanns. {s}      "
+    for k in range(1, 6):
+        # Finn hendelsene som hører hjemme i denne ruten
+        her = "".join(b for b, (_, hs, hk) in hendelser.items() if (hs, hk) == (s, k))
+        # Tomme ruter får et punktum. :<5 fyller ut til fem tegn, så kolonnene
+        # blir rette
+        rad += f"{her or '.':<5}"
+    print(rad)
+
+print()
+# Sorter etter risiko, høyest først. Minus snur rekkefølgen
+for b, (navn, s, k) in sorted(hendelser.items(), key=lambda h: -h[1][1] * h[1][2]):
+    # Risiko er sannsynlighet ganger konsekvens
+    print(f"{s * k:>2}  {b}  {navn}")
+</script>
+</div>
+
+<p>Tallet er en hjelp til å sortere, ikke en fasit. Begrunnelsen er viktigere. En sjelden hendelse med konsekvens 5 må alltid diskuteres.</p>
+
+<div class="tips"><p><strong>Samme tall, ulik risiko</strong> 5 × 1 og 1 × 5 blir begge 5. Men en skriver som krøller papir hver uke, er noe helt annet enn en brann i serverrommet. Se derfor alltid på <strong>hvor</strong> i matrisen hendelsen ligger, ikke bare på tallet.</p></div>
+
+<h2>Fire måter å håndtere risiko på</h2>
+
+<table>
+<thead><tr><th>Valg</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Redusere</td><td>Slå på tofaktor</td></tr>
+<tr><td>Unngå</td><td>Slutte å lagre fødselsnummer</td></tr>
+<tr><td>Overføre</td><td>Forsikring, eller sette bort driften</td></tr>
+<tr><td>Akseptere</td><td>Leve med at gjester kan se skriveren. Skal skrives ned og godkjennes av ledelsen</td></tr>
+</tbody>
+</table>
+
+<h3>Hva gjør tiltaket mindre?</h3>
+
+<p>En syklist kan velte. Hjelmen gjør ikke at hun velter sjeldnere. Den gjør <strong>skaden</strong> mindre. En sykkelvei gjør at det skjer <strong>sjeldnere</strong>.</p>
+
+<table>
+<thead><tr><th>Tiltak</th><th>Sannsynlighet</th><th>Konsekvens</th></tr></thead>
+<tbody>
+<tr><td>Opplæring om phishing</td><td>Ned</td><td>Samme</td></tr>
+<tr><td>Sikkerhetskopi</td><td>Samme</td><td>Ned</td></tr>
+<tr><td>Reservestrøm (UPS)</td><td></td><td></td></tr>
+<tr><td>Tofaktor</td><td></td><td></td></tr>
+<tr><td>Kryptert disk i bærbar PC</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Fyll ut resten. Når du skal flytte en rød rute, må du vite hvilken vei tiltaket flytter den.</p>
+
+<h2>Risikoregister og tiltaksplan</h2>
+
+<table>
+<thead><tr><th>ID</th><th>Hendelse</th><th>S</th><th>K</th><th>Risiko</th><th>Tiltak</th><th>Ansvarlig</th><th>Frist</th><th>Etterpå</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Phishing gir tilgang til e-post</td><td>4</td><td>4</td><td>16</td><td>Tofaktor for alle</td><td>IT-leder</td><td>1. mars</td><td>2 x 4 = 8</td></tr>
+<tr><td>C</td><td>Løsepengevirus uten testet kopi</td><td>3</td><td>5</td><td>15</td><td>Frakoblet kopi, test hvert kvartal</td><td>Drift</td><td>15. mars</td><td>3 x 3 = 9</td></tr>
+</tbody>
+</table>
+
+<p>Legg merke til at de to tiltakene virker ulikt. Tofaktor gjør hendelsen mindre <strong>sannsynlig</strong>. Sikkerhetskopi gjør <strong>konsekvensen</strong> mindre.</p>
+
+<h2>Koble til NSMs grunnprinsipper</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Spør</th></tr></thead>
+<tbody>
+<tr><td>Identifisere og kartlegge</td><td>Vet vi hva vi har?</td></tr>
+<tr><td>Beskytte og opprettholde</td><td>Er det sikret?</td></tr>
+<tr><td>Oppdage</td><td>Ville vi merket det?</td></tr>
+<tr><td>Håndtere og gjenopprette</td><td>Vet vi hva vi gjør?</td></tr>
+</tbody>
+</table>
+
+<p>Har dere tiltak bare i én av delene, er noe glemt.</p>
+
+<p>Lag registeret i det ferdige <a href="../filer/driftsstotte/Risikoskjema.xlsx">risikoskjemaet i Excel</a>. Det regner ut risikoen og farger rutene.</p>
+
+<h2>Oppgave: Tannlegene på Torget</h2>
+
+<p>Et oppdiktet tannlegekontor har åtte ansatte. Dette vet dere:</p>
+
+<ul>
+<li>Pasientjournalene ligger på én server i et ulåst rom ved venterommet.</li>
+<li>Alle ansatte bruker samme innlogging i resepsjonen.</li>
+<li>Sikkerhetskopien går til en ekstern disk som alltid står i serveren.</li>
+<li>Wi-Fi-passordet til gjestene er det samme som på kontoret.</li>
+<li>To av PC-ene kjører Windows 10 uten sikkerhetsoppdateringer.</li>
+</ul>
+
+<p>Lag et risikoregister med minst fem hendelser. Begrunn tallene, velg tiltak for de tre viktigste, og vurder risikoen etterpå. Kontoret har råd til bare to tiltak i år. Hvilke velger dere, og hvorfor?</p>
+
+<h3>Ta sjekken for tannlegene</h3>
+
+<p><a href="https://cybersjekk.no/">Cybersjekk</a> er et gratis verktøy fra NSM, der virksomheter svarer på spørsmål om sikkerheten sin og får forslag til tiltak. Velg én av kategoriene, og svar som om dere var tannlegekontoret.</p>
+
+<ol>
+<li>Hvilke spørsmål kunne dere <strong>ikke</strong> svare på? Det er også et funn.</li>
+<li>Foreslår verktøyet de samme to tiltakene som dere valgte?</li>
+</ol>
+
+<p>Ikke svar på vegne av skolen eller en ekte bedrift. Det er ledelsen sin jobb.</p>
+
+<p>Klar for å gjøre det med noe du kjenner? Ta <a href="skolerisiko.html">Hva står i fare på skolen?</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er forskjellen på en trussel og en sårbarhet?</p>
+<ul>
+<li data-rett>Trusselen kan skade oss, sårbarheten er svakheten den utnytter</li>
+<li>Det er det samme</li>
+<li>Sårbarheten kommer utenfra, trusselen innenfra</li>
+<li>Trusselen er alltid et menneske</li>
+</ul>
+<p class="forklaring">En innbruddstyv er en trussel. Et ulåst vindu er en sårbarhet.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvilket tiltak senker konsekvensen, men ikke sannsynligheten?</p>
+<ul>
+<li data-rett>Testet sikkerhetskopi</li>
+<li>Opplæring mot phishing</li>
+<li>Oppdatering av programvare</li>
+<li>Sterkere passord</li>
+</ul>
+<p class="forklaring">Angrepet kan skje like ofte, men dere er raskere tilbake.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>niva(s, k)</code>. Risiko (s ganger k) på 15 eller mer gir <code>"Høy"</code>, 6 til 14 gir <code>"Middels"</code>, og under 6 gir <code>"Lav"</code>. Men: Konsekvens 5 skal aldri gi lavere enn <code>"Middels"</code>.</p>
+<script type="text/plain" class="start">
+# s er sannsynlighet og k er konsekvens, begge fra 1 til 5
+def niva(s, k):
+    
+
+print(niva(3, 5))
+</script>
+<script type="text/plain" class="fasit">
+def niva(s, k):
+    # Risiko er sannsynlighet ganger konsekvens
+    risiko = s * k
+    # Begynn med det mest alvorlige
+    if risiko >= 15:
+        return "Høy"
+    # Den største konsekvensen skal aldri regnes som lav
+    if risiko >= 6 or k == 5:
+        return "Middels"
+    # Alt annet
+    return "Lav"
+
+print(niva(3, 5))
+</script>
+<script type="text/plain" class="sjekk">
+3 og 5 gir Høy :: niva(3, 5) == "Høy"
+2 og 3 gir Middels :: niva(2, 3) == "Middels"
+2 og 2 gir Lav :: niva(2, 2) == "Lav"
+5 og 1 gir Lav :: niva(5, 1) == "Lav"
+1 og 5 gir Middels :: niva(1, 5) == "Middels"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

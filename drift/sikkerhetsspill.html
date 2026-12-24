@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lag et sikkerhetsspill – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Ingen husker en definisjon av phishing. Men du husker den gangen du tapte et spill på det. Lag et spill som gjør folk flinkere til å velge riktig.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/sikkerhetsspill">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lag et sikkerhetsspill</h1>
+<p class="ingress">Ingen husker en definisjon av phishing. Men du husker den gangen du tapte et spill på det. Lag et spill som gjør folk flinkere til å velge riktig.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>8 til 10 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på to til fire</dd></div>
+<div><dt>Les først</dt><dd><a href="../teknologi/trusler.html">Verdier, trusler og sårbarheter</a>, <a href="../teknologi/tiltak.html">Sikkerhetstiltak</a></dd></div>
+<div><dt>Lever</dt><dd>Spillet, regler på én side, fasit med kilder og en testrapport</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Lag_et_sikkerhetsspill.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Hvem skal spille?</h2>
+
+<p>Velg én målgruppe: niendeklassinger, foreldre, ansatte på et sykehjem eller en håndballklubb. Hva gjør de på nett, og hva kan gå galt?</p>
+
+<p>Skriv <strong>tre ting</strong> de skal gjøre annerledes etterpå. Alt i spillet skal øve på dem.</p>
+
+<h2>Steg 2: Velg form</h2>
+
+<table>
+<thead><tr><th>Form</th><th>Passer når</th><th>Pass på</th></tr></thead>
+<tbody>
+<tr><td>Quiz med lag</td><td>Dere har kort tid</td><td>Blir lett bare pugging</td></tr>
+<tr><td>Kortspill</td><td>Dere vil ha diskusjon</td><td>Reglene må være korte</td></tr>
+<tr><td>Brettspill</td><td>Dere liker å bygge</td><td>Tar lang tid å lage</td></tr>
+<tr><td>Digitalt spill</td><td>Dere kan programmere</td><td>Start med noe som virker, og utvid</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Skriv situasjoner, ikke spørsmål</h2>
+
+<table>
+<thead><tr><th>Svakt</th><th>Bedre</th></tr></thead>
+<tbody>
+<tr><td>Hva er phishing?</td><td>Sjefen skriver kl. 16.55: «Kjøp fem gavekort nå, jeg sitter i møte.» Hva gjør du?</td></tr>
+<tr><td>Er det lurt med tofaktor?</td><td>Du får en kode på SMS som du ikke har bedt om. Hva betyr det?</td></tr>
+</tbody>
+</table>
+
+<p>Lag minst <strong>tolv</strong> situasjoner. Minst fire skal være slik at det finnes flere mulige svar, og spilleren må begrunne.</p>
+
+<table>
+<thead><tr><th>Situasjon</th><th>Valg</th><th>Hva skjer?</th><th>Kilde</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Et valg skal ha en <strong>følge</strong> i spillet, ikke bare gi poeng. Og: Den som sier fra om en feil, skal alltid belønnes.</p>
+
+<div class="obs"><p><strong>Hold det oppdiktet</strong> Bruk fantasifirmaer, ikke ekte logoer. Ikke bruk noen i klassen som eksempel. Lager dere falske e-poster, skal de bare finnes i spillet, og aldri sendes til noen.</p></div>
+
+<h2>Steg 4: Lag en prototype på én time</h2>
+
+<p>Papir, tusj og lapper er nok. Spill det selv. Er det gøy? Er det for lett? Kast det som ikke virker.</p>
+
+<p>Skal dere lage det digitalt, kan dere begynne her:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hver situasjon har en tekst, noen valg, og hva som skjer etterpå
+situasjoner = [
+    {
+        "tekst": "En ukjent minnepenn ligger på parkeringsplassen.",
+        "valg": {"a": "Sett den i PC-en", "b": "Lever den til IT"},
+        "folger": {"a": (-2, "Den hadde skadevare."), "b": (2, "IT takker deg!")},
+    },
+]
+
+# Her svarer programmet selv, så du ser hvordan det virker.
+# I VS Code bytter du ut lista med input("Hva gjør du? ")
+svar = ["b"]
+poeng = 10
+
+for situasjon, valgt in zip(situasjoner, svar):
+    print(situasjon["tekst"])
+    for bokstav, tekst in situasjon["valg"].items():
+        print(f"  {bokstav}: {tekst}")
+    # Hent både poengene og forklaringen for valget
+    endring, forklaring = situasjon["folger"][valgt]
+    poeng = poeng + endring
+    print(f"Du valgte {valgt}. {forklaring} Poeng: {poeng}")
+</script>
+</div>
+
+<p>Dere kan også lage det som nettside. Se <a href="../prosjekt/prototype.html">Prototype og brukertest</a>.</p>
+
+<h2>Steg 5: Test på andre</h2>
+
+<p>La to grupper spille <strong>uten</strong> at dere forklarer noe. Se og noter.</p>
+
+<table>
+<thead><tr><th>Hva skjedde?</th><th>Hvorfor?</th><th>Hva endrer dere?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Spør etterpå: Hva vil du gjøre annerledes i morgen? Passer svaret med de tre tingene fra steg 1?</p>
+
+<h2>Steg 6: Spilledag</h2>
+
+<p>Alle prøver spillene til hverandre. Gi hvert spill én ting som er bra, og ett forslag.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Faglig innhold</td><td>Definisjoner</td><td>Riktige situasjoner med kilder</td><td>Vanskelige valg som krever begrunnelse</td></tr>
+<tr><td>Målgruppe</td><td>Passer for alle</td><td>Tilpasset én gruppe</td><td>Øver på det gruppa faktisk trenger</td></tr>
+<tr><td>Spillet</td><td>Reglene er uklare</td><td>Kan spilles uten hjelp</td><td>Valg får følger, og folk vil spille igjen</td></tr>
+<tr><td>Utvikling</td><td>Ingen test</td><td>Testet og endret</td><td>Viser hva testen lærte dere</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En spiller klikker på en falsk lenke, og sier fra med en gang. Hva bør skje i spillet?</p>
+<ul>
+<li data-rett>Skaden blir mindre, og hun får ros for å si fra</li>
+<li>Hun er ute av spillet</li>
+<li>Alle ler</li>
+<li>Ingenting</li>
+</ul>
+<p class="forklaring">Spillet lærer bort en kultur. Er det flaut å si fra, tier folk neste gang.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
