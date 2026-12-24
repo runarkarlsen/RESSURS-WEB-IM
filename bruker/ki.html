@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligente systemer – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Intelligente systemer svarer på henvendelser, sorterer saker og foreslår løsninger. Du må kunne bruke dem, og vite når du ikke skal stole på dem.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/ki">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Intelligente systemer</h1>
+<p class="ingress">Intelligente systemer svarer på henvendelser, sorterer saker og foreslår løsninger. Du må kunne bruke dem, og vite når du ikke skal stole på dem.</p>
+
+<h2>Hvor møter du KI på brukerstøtte?</h2>
+
+<table>
+<thead><tr><th>System</th><th>Gjør</th><th>Styrke</th><th>Svakhet</th></tr></thead>
+<tbody>
+<tr><td>Chatbot</td><td>Svarer på vanlige spørsmål</td><td>Alltid åpen</td><td>Misforstår og kan finne på svar</td></tr>
+<tr><td>Sortering av saker</td><td>Foreslår kategori og prioritet</td><td>Raskt</td><td>Lærer av gamle feil</td></tr>
+<tr><td>Skriveassistent</td><td>Lager utkast til svar og veiledninger</td><td>Sparer tid</td><td>Høres riktig ut også når det er galt</td></tr>
+<tr><td>Overvåking</td><td>Varsler om uvanlig aktivitet</td><td>Ser mønstre i store mengder data</td><td>Falske alarmer</td></tr>
+</tbody>
+</table>
+
+<h2>Hvordan virker en språkmodell?</h2>
+
+<p>Den er trent på enorme mengder tekst, og regner ut hva som passer å si videre. Den slår ikke nødvendigvis opp fakta. Derfor kan den svare selvsikkert på noe som er feil. Det kalles ofte å <strong>hallusinere</strong>.</p>
+
+<p>Du kan bygge en bitteliten språkmodell selv, og se alt den kan: <a href="../python/sprakmodell.html">Lag din egen språkmodell</a>.</p>
+
+<p>Hvordan den lærer, kan du prøve selv i <a href="../teknologi/maskinlaering.html">Slik lærer en maskin</a>.</p>
+
+<h2>Slik sorterer en maskin</h2>
+
+<p>Her er en veldig enkel utgave. Skriv en ny melding og se hva den velger.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Ord som hører til hver kategori
+ord = {
+    "Passord": ["passord", "innlogging", "låst"],
+    "Skriver": ["skriver", "papir", "utskrift"],
+    "Nettverk": ["nett", "wifi", "tilkobling"],
+}
+
+melding = "Jeg får ikke skrevet inn passordet på nettsiden"
+
+# Sjekk én kategori om gangen
+for kategori, liste in ord.items():
+    # Tell hvor mange av ordene som finnes i meldingen
+    treff = sum(o in melding.lower() for o in liste)
+    print(kategori, treff)
+</script>
+</div>
+
+<p>Meldingen gir treff i mer enn én kategori. Et menneske skjønner hva som er ment. Hva kan skje hvis systemet tar feil og ingen sjekker?</p>
+
+<p>Har du en oppgave en maskin burde tatt? Prøv <a href="o-automatiser.html">Automatiser noe kjedelig</a>.</p>
+
+<p>Vil du se hvordan en KI-assistent finner svar i firmaets egne dokumenter? Les <a href="../drift/rag.html">Slik svarer KI fra egne dokumenter</a>.</p>
+
+<h2>Regler for deg</h2>
+
+<ol>
+<li><strong>Ikke lim inn</strong> personopplysninger, passord eller interne dokumenter i verktøy som ikke er godkjent.</li>
+<li><strong>Kontroller</strong> svaret før du sender det. Du har ansvaret, ikke verktøyet.</li>
+<li><strong>Test</strong> kommandoer og skript i en lab først.</li>
+<li><strong>Si fra</strong> når en kunde snakker med en maskin.</li>
+<li><strong>Gi alltid en vei</strong> til et menneske.</li>
+</ol>
+
+<h2>Hva gjør KI med bransjen og samfunnet?</h2>
+
+<table>
+<thead><tr><th>Muligheter</th><th>Bekymringer</th></tr></thead>
+<tbody>
+<tr><td>Raskere hjelp, også om natta</td><td>Noen oppgaver forsvinner</td></tr>
+<tr><td>Mer tid til vanskelige saker</td><td>Færre enkle saker å lære av for nye</td></tr>
+<tr><td>Hjelp på flere språk</td><td>Skjevheter kan ramme noen grupper</td></tr>
+<tr><td>Oppdager feil tidligere</td><td>Hvem har ansvaret når det går galt?</td></tr>
+</tbody>
+</table>
+
+<p>EU har egne regler for KI. Tanken er at kravene blir strengere jo større skade systemet kan gjøre.</p>
+
+<p>Hva med systemer som vurderer <strong>mennesker</strong>? Prøv en i <a href="o-varselmaskin.html">Varselmaskinen</a>. Vil du kjøre en språkmodell selv, tar du <a href="../drift/lab-ki.html">Lab: Kjør din egen KI</a>.</p>
+
+<h2>Diskuter</h2>
+
+<ul>
+<li>En chatbot gir en kunde feil råd, og kunden mister filene sine. Hvem har ansvaret?</li>
+<li>Bør et system få bestemme hvem som får hjelp først?</li>
+<li>Hvilke deler av brukerstøtte tror du mennesker gjør om ti år?</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>KI-assistenten foreslår en kommando du ikke kjenner. Hva gjør du?</p>
+<ul>
+<li data-rett>Finner ut hva den gjør, og tester den i en lab</li>
+<li>Kjører den på kundens PC</li>
+<li>Sender den til brukeren</li>
+<li>Spør assistenten om den er sikker, og stoler på svaret</li>
+</ul>
+<p class="forklaring">En språkmodell kan svare «ja, helt sikker» og ta feil. Sjekk i dokumentasjonen.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er greit å lime inn i en åpen KI-tjeneste?</p>
+<ul>
+<li data-rett>En feilmelding uten navn eller adresser</li>
+<li>En liste med elever og fravær</li>
+<li>Et bilde av et passord</li>
+<li>En kundes kontrakt</li>
+</ul>
+<p class="forklaring">Fjern alt som kan knyttes til personer eller virksomheten.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

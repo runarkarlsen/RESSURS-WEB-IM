@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arranger LAN – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Klassen skal arrangere LAN. Dere planlegger det sammen digitalt, holder nettet oppe mens det varer, og finner ut hva som kan bli bedre til neste år.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-lan">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Arranger LAN</h1>
+<p class="ingress">Klassen skal arrangere LAN. Dere planlegger det sammen digitalt, holder nettet oppe mens det varer, og finner ut hva som kan bli bedre til neste år.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 timer planlegging, selve LAN-et og 2 timer etterpå</dd></div>
+<div><dt>Arbeidsform</dt><dd>Hele klassen, delt i lag</dd></div>
+<div><dt>Les først</dt><dd><a href="samhandling.html">Samhandlingsverktøy</a>, <a href="kvalitet.html">Kvalitet i IT-drift</a></dd></div>
+<div><dt>Lever</dt><dd>Laget sin del av planen, vaktloggen og egen evaluering</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Arranger_LAN.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Del 1: Fordel ansvaret</h2>
+
+<table>
+<thead><tr><th>Lag</th><th>Ansvar</th><th>Ansvarlig</th></tr></thead>
+<tbody>
+<tr><td>Nett</td><td>Oppkobling, IP-plan, Wi-Fi og test. Se <a href="../drift/greve-lan.html">Greve-LAN</a></td><td></td></tr>
+<tr><td>Strøm og rom</td><td>Bord, kabler, skjøteledninger, rømningsveier</td><td></td></tr>
+<tr><td>Spill og turnering</td><td>Spilliste, regler, oppsett og aldersgrenser</td><td></td></tr>
+<tr><td>Påmelding og informasjon</td><td>Skjema, plakat, beskjeder og regler for bilder</td><td></td></tr>
+<tr><td>Mat og økonomi</td><td>Budsjett, allergier og innkjøp</td><td></td></tr>
+<tr><td>Brukerstøtte</td><td>Vaktliste, veiledning og logg</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Del 2: Samarbeid på ett sted</h2>
+
+<ol>
+<li>Lag et felles område med en kanal til hvert lag.</li>
+<li>Lag en oppgavetavle. Hver oppgave har én ansvarlig og en frist.</li>
+<li>Lag påmeldingen som et skjema. Spør bare om det dere trenger. Hvem ser svarene, og når slettes de?</li>
+<li>Lag en kjøreplan alle kan se. Den skal ha tider, og navn på den som gjør det.</li>
+<li>Hold et kort møte hver uke: Hva er gjort? Hva står fast?</li>
+</ol>
+
+<h2>Del 3: Holder strømmen?</h2>
+
+<p>En sikring som går, tar med seg alle på samme kurs. Regn på det, og avklar med driftslederen på skolen før dere kobler til noe.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# math trengs for å runde oppover
+import math
+
+# Hvor mange som kommer, og hvor mye strøm hver PC bruker
+antall_pc = 40
+watt_per_pc = 400
+# Vanlig spenning, og størrelsen på sikringen
+volt = 230
+sikring = 16
+
+# Volt ganger ampere gir watt. Vi bruker bare 80 prosent
+watt_per_kurs = volt * sikring * 0.8
+# ceil runder opp, for du kan ikke ha en halv kurs
+kurser = math.ceil(antall_pc * watt_per_pc / watt_per_kurs)
+print(f"Dere trenger minst {kurser} kurser.")
+# // deler og runder ned
+print(f"Høyst {int(watt_per_kurs // watt_per_pc)} PC-er på hver.")
+</script>
+</div>
+
+<p>Vi bruker bare 80 prosent av sikringen, for å ha noe å gå på. Ikke koble skjøteledninger etter hverandre, og hold rømningsveiene åpne.</p>
+
+<h2>Del 4: Før dørene åpner</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Nettet er testet med mange maskiner samtidig</li>
+<li>IP-plan og nettverkskart henger ved utstyret</li>
+<li>Kabler ligger slik at ingen snubler</li>
+<li>Alle kjenner rømningsveiene og møteplassen</li>
+<li>Ett ark forklarer hvordan man kommer på nett</li>
+<li>Deltakerne vet om det blir tatt bilder, og kan si nei</li>
+<li>Vi har en plan B hvis internett faller ut</li>
+</ul>
+
+<h2>Del 5: Brukerstøtte underveis</h2>
+
+<p>Ha alltid minst to på vakt, og skriv ned <strong>alle</strong> saker, også de små.</p>
+
+<table>
+<thead><tr><th>Tid</th><th>Hvem</th><th>Problem</th><th>Årsak</th><th>Løsning</th><th>Minutter</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Del 6: Hvordan gikk det?</h2>
+
+<p><strong>Skjema til deltakerne.</strong> Høyst seks spørsmål, for eksempel:</p>
+
+<ol>
+<li>Hvor fornøyd er du, fra 1 til 5?</li>
+<li>Hvor lett var det å komme på nett, fra 1 til 5?</li>
+<li>Fikk du hjelp da du trengte det?</li>
+<li>Følte du deg velkommen?</li>
+<li>Hva må vi beholde?</li>
+<li>Hva må vi endre?</li>
+</ol>
+
+<p><strong>Din egen evaluering:</strong></p>
+
+<ol>
+<li>Hva var ditt ansvar, og hva gjorde du?</li>
+<li>Velg den viktigste saken fra loggen. Hvordan fant dere årsaken?</li>
+<li>Hvordan virket samarbeidet, både i laget og mellom lagene?</li>
+<li>Hva sier tallene fra skjemaet og loggen?</li>
+<li>Foreslå <strong>tre</strong> forbedringer. Hvem bør gjøre hva, og når?</li>
+</ol>
+
+<p>Samle det beste på én side til neste års arrangører. Det er den viktigste delen av hele oppgaven.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Samarbeid</td><td>Gjør det du blir bedt om</td><td>Bruker de felles verktøyene, og holder frister</td><td>Sørger for at laget lykkes, og sier fra tidlig når noe glipper</td></tr>
+<tr><td>Brukerstøtte</td><td>Hjelper når noen spør</td><td>Finner årsaken, og logger saken</td><td>Ser mønstre i sakene, og hindrer nye</td></tr>
+<tr><td>Evaluering</td><td>Forteller hva som skjedde</td><td>Begrunner hva som virket</td><td>Bruker tall, og foreslår endringer som kan gjennomføres</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Ti deltakere mister nettet samtidig, og alle sitter på samme bordrad. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Switchen og kabelen til den raden</li>
+<li>Hver enkelt PC</li>
+<li>Internettleverandøren</li>
+<li>Spillserveren</li>
+</ul>
+<p class="forklaring">Finn det de har felles. Da slipper du å feilsøke ti maskiner.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva hører <strong>ikke</strong> hjemme i påmeldingsskjemaet?</p>
+<ul>
+<li data-rett>Fødselsnummer</li>
+<li>Navn og klasse</li>
+<li>Matallergi</li>
+<li>Om du tar med egen PC</li>
+</ul>
+<p class="forklaring">Allergier er også følsomme opplysninger. Spør bare hvis dere serverer mat, og slett svarene etterpå.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

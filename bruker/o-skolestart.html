@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skolestart for 90 elever – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Mandag kommer 90 nye elever, og du er alene på IT. Du rekker ikke å hjelpe én og én. Lag en plan som gjør at de fleste klarer seg selv.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-skolestart">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Skolestart for 90 elever</h1>
+<p class="ingress">Mandag kommer 90 nye elever, og du er alene på IT. Du rekker ikke å hjelpe én og én. Lag en plan som gjør at de fleste klarer seg selv.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>5 til 6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="proaktiv.html">Proaktiv brukerstøtte</a>, <a href="veiledning.html">Lag en veiledning</a></dd></div>
+<div><dt>Lever</dt><dd>Plan for uka, ett ferdig stykke informasjon og begrunnelse</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Skolestart.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Situasjonen</h2>
+
+<p>Du er lærling på Nordlia videregående. Kollegaen din er på en annen skole hele uka. Du har <strong>fem arbeidsdager</strong> på å forberede deg, og <strong>seks timer</strong> til å hjelpe elever den første uka.</p>
+
+<p>I løpet av uka skal alle elevene</p>
+
+<ul>
+<li>logge inn og lage sitt eget passord</li>
+<li>slå på totrinnsbekreftelse</li>
+<li>koble PC og mobil til det trådløse nettet</li>
+<li>finne timeplan, fag og innleveringer i Teams</li>
+<li>kunne skrive ut</li>
+<li>lese og godta reglene for bruk av IT</li>
+</ul>
+
+<p>30 av elevene går på en linje med et eget program som også må installeres. Fire elever begynte i Norge i sommer, og leser lite norsk. Én elev bruker skjermleser.</p>
+
+<h2>Del 1: Regn på det</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+elever = 90
+minutter_per_elev = 10
+timer_til_raadighet = 6
+
+# Alle elevene ganger minuttene, gjort om til timer
+behov = elever * minutter_per_elev / 60
+print(f"Du trenger {behov} timer, men har {timer_til_raadighet}.")
+# Tiden du har, delt likt på alle
+print(f"Høyst {timer_til_raadighet * 60 / elever:.0f} minutter per elev.")
+</script>
+</div>
+
+<p>Hvor stor del må klare seg uten deg for at det skal gå opp?</p>
+
+<h2>Del 2: Fordel oppgavene</h2>
+
+<table>
+<thead><tr><th>Oppgave</th><th>Kan de gjøre selv</th><th>Trenger de deg</th><th>Hva kan gå galt?</th></tr></thead>
+<tbody>
+<tr><td>Lage passord</td><td></td><td></td><td></td></tr>
+<tr><td>Totrinnsbekreftelse</td><td></td><td></td><td></td></tr>
+<tr><td>Trådløst nett</td><td></td><td></td><td></td></tr>
+<tr><td>Teams</td><td></td><td></td><td></td></tr>
+<tr><td>Utskrift</td><td></td><td></td><td></td></tr>
+<tr><td>Eget program</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Hvem andre kan hjelpe? Tenk på kontaktlærere og elever på vg2.</p>
+
+<h2>Del 3: Lag planen</h2>
+
+<ol>
+<li>Hva gjør du de fem dagene før?</li>
+<li>Når bruker du de seks timene? Hvor er du, og hvordan finner elevene deg?</li>
+<li>I hvilken rekkefølge må ting skje? Noe virker ikke før noe annet er på plass.</li>
+<li>Hva gjør du hvis nettet er nede mandag morgen?</li>
+<li>Hvordan får de fem elevene med ekstra behov god hjelp?</li>
+</ol>
+
+<h2>Del 4: Lag materiellet</h2>
+
+<p>Lag <strong>ett</strong> ferdig produkt: et ark til første dag, en plakat med QR-kode, en video på ett minutt eller en side i Teams. Test det på noen som ikke går i klassen din.</p>
+
+<p>Bruk oppdiktede navn og brukere i skjermbildene.</p>
+
+<h2>Del 5: Vis og sammenlign</h2>
+
+<p>Legg fram planen på tre minutter for en annen gruppe. Svar på dette sammen:</p>
+
+<ul>
+<li>Er planene realistiske?</li>
+<li>Hva har den andre gruppa tenkt på som dere glemte?</li>
+<li>Hvilken ene endring gjør størst forskjell i din plan?</li>
+</ul>
+
+<p><em>Ideen er hentet fra en oppgave i <a href="https://ndla.no/f/brukerstotte-im-itk-vg2/b678ae6a074d">Brukerstøtte på NDLA</a>. Situasjonen og oppgavene er skrevet på nytt.</em></p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Har en liste over hva som skal skje</td><td>Planen går opp i tid, og materiellet er testet</td><td>Planen tar høyde for feil og ulike behov, og valgene er begrunnet med tid og nytte</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva må elevene ha på plass først?</p>
+<ul>
+<li data-rett>Brukernavn og passord</li>
+<li>Utskrift</li>
+<li>Teams</li>
+<li>Det egne programmet</li>
+</ul>
+<p class="forklaring">De andre oppgavene krever at eleven kan logge inn.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

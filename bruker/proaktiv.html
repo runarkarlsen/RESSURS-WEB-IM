@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proaktiv brukerstøtte – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Den beste supportsaken er den som aldri kommer. Proaktiv brukerstøtte betyr at du hjelper folk før de står fast.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/proaktiv">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Proaktiv brukerstøtte</h1>
+<p class="ingress">Den beste supportsaken er den som aldri kommer. Proaktiv brukerstøtte betyr at du hjelper folk før de står fast.</p>
+
+<h2>Reaktiv eller proaktiv?</h2>
+
+<table>
+<thead><tr><th>Reaktiv</th><th>Proaktiv</th></tr></thead>
+<tbody>
+<tr><td>Brukeren ringer når passordet er utløpt</td><td>Brukeren får varsel en uke før</td></tr>
+<tr><td>Du forklarer det samme tjue ganger</td><td>Du lager en veiledning og deler den</td></tr>
+<tr><td>Skriveren stopper midt i eksamen</td><td>Du ser at toneren er lav, og bytter den dagen før</td></tr>
+<tr><td>Alle spør etter en oppdatering</td><td>Alle fikk vite hva som ville endre seg</td></tr>
+</tbody>
+</table>
+
+<p>Du trenger begge deler. Noe går alltid galt, men mye kan du se komme.</p>
+
+<h2>Finn det som kommer igjen</h2>
+
+<ol>
+<li>Se på sakene fra de siste ukene. Hvilke fem går igjen?</li>
+<li>Snakk med noen brukere. Hva irriterer dem, men blir aldri meldt inn?</li>
+<li>Se i kalenderen. Skolestart, eksamen, nye ansatte og store oppdateringer gir alltid flere saker.</li>
+<li>Overvåk det som kan måles: diskplass, toner, sertifikater og sikkerhetskopier.</li>
+</ol>
+
+<h2>Velg riktig tiltak</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Mange glemmer passordet</dt><dd>La brukerne nullstille det selv på en trygg måte</dd>
+<dt>Nye ansatte spør om det samme</dt><dd>En startpakke med veiledning og sjekkliste</dd>
+<dt>Diskene på serveren fylles opp</dt><dd>Automatisk varsel ved 80 prosent</dd>
+<dt>Et program får nytt utseende</dt><dd>Kort melding med bilder før endringen kommer</dd>
+</dl>
+
+<h2>Lønner det seg?</h2>
+
+<p>Regn på det. Endre tallene til din egen skole eller bedrift.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Bytt ut tallene med dine egne
+saker_per_uke = 30
+minutter_per_sak = 8
+timer_paa_veiledning = 5
+# 0.6 betyr 60 prosent
+andel_som_forsvinner = 0.6
+
+# Minutter vi slipper å bruke, delt på 60 for å få timer
+spart = saker_per_uke * andel_som_forsvinner * minutter_per_sak / 60
+print(f"Spart per uke: {spart:.1f} timer")
+# Hvor mange uker går det før tiden er spart inn?
+print(f"Veiledningen er tjent inn etter {timer_paa_veiledning / spart:.1f} uker")
+</script>
+</div>
+
+<h2>Gjør det lett å finne hjelpen</h2>
+
+<p>En veiledning ingen finner, hjelper ingen. Legg den der folk står fast: en QR-kode på skriveren, en lenke i påloggingsbildet eller et fast sted i Teams. Skriv dato, og rydd bort gamle utgaver.</p>
+
+<p>Prøv deg på <a href="o-skolestart.html">oppdraget om skolestart</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilket tiltak er proaktivt?</p>
+<ul>
+<li data-rett>Du sender ut en kort veiledning før det nye systemet tas i bruk</li>
+<li>Du svarer raskt på telefonen</li>
+<li>Du setter flere på vakt når køen er lang</li>
+<li>Du beklager ventetiden</li>
+</ul>
+<p class="forklaring">De andre er nyttige, men kommer etter at brukeren har fått et problem.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du har laget en veiledning, men får like mange saker som før. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Om brukerne finner den og forstår den</li>
+<li>Om den er lang nok</li>
+<li>Om fargene er riktige</li>
+<li>Om brukerne er late</li>
+</ul>
+<p class="forklaring">Se på en bruker som prøver å finne og følge den. Da får du svaret.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

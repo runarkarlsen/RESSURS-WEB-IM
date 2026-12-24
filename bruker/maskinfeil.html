@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feil på maskinvare – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="PC-en er svart, piper eller slår seg av. Da gjelder det å finne delen som svikter, uten å bytte alt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/maskinfeil">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Feil på maskinvare</h1>
+<p class="ingress">PC-en er svart, piper eller slår seg av. Da gjelder det å finne delen som svikter, uten å bytte alt.</p>
+
+<h2>Maskinvare eller programvare?</h2>
+
+<table>
+<thead><tr><th>Test</th><th>Virker det, er feilen trolig i</th></tr></thead>
+<tbody>
+<tr><td>Prøv en annen kabel</td><td>Kabelen</td></tr>
+<tr><td>Prøv en annen skjerm, mus eller lader</td><td>Utstyret du byttet ut</td></tr>
+<tr><td>Start i sikkermodus</td><td>En driver eller et program</td></tr>
+<tr><td>Se om feilen kommer før Windows starter</td><td>Kommer den der også, er det trolig maskinvare</td></tr>
+</tbody>
+</table>
+
+<p>Bytt <strong>én ting om gangen</strong>. Bytter du kabel og skjerm samtidig, vet du ikke hva som hjalp.</p>
+
+<h2>Fra symptom til årsak</h2>
+
+<table>
+<thead><tr><th>Symptom</th><th>Sjekk først</th><th>Så</th></tr></thead>
+<tbody>
+<tr><td>Ingenting skjer, ingen lys</td><td>Stikkontakt, strømkabel, bryteren bak</td><td>Prøv en annen strømkabel</td></tr>
+<tr><td>Lys og vifter, men svart skjerm</td><td>Er skjermen på, og på riktig inngang? Sitter kabelen i skjermkortet?</td><td>Annen kabel, så annen skjerm</td></tr>
+<tr><td>Piper, eller viser en lyskode</td><td>Slå opp koden for akkurat dette hovedkortet</td><td>Ofte minnet: Ta det ut, og sett det inn igjen</td></tr>
+<tr><td>Blå skjerm av og til</td><td>Skriv ned <strong>stoppkoden</strong></td><td>Ny driver? Test minnet med Windows Minnediagnose</td></tr>
+<tr><td>Slår seg av under spill</td><td>Vifter og støv</td><td>Temperatur, så strømforsyning</td></tr>
+<tr><td>Disken klikker eller skraper</td><td><strong>Ta kopi av filene med en gang</strong></td><td>Bytt disken</td></tr>
+<tr><td>Feil klokke etter hver omstart</td><td>Batteriet på hovedkortet</td><td>Bytt det</td></tr>
+</tbody>
+</table>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Klokka er feil hver morgen</dt><dd>Batteriet på hovedkortet</dd>
+<dt>PC-en slår seg av etter ti minutter med spill</dt><dd>Varme</dd>
+<dt>Disken klikker</dt><dd>Ta kopi av filene først</dd>
+<dt>Skjermen virker på en annen PC</dt><dd>Feilen er i kabelen, porten eller PC-en</dd>
+</dl>
+
+<h2>Minnet</h2>
+
+<p>Løst minne er en vanlig feil etter at noen har bygget om eller flyttet en PC. Sett brikkene inn til det klikker. Har du to brikker, starter du med én om gangen. Da finner du ut hvilken som er feil.</p>
+
+<p>Brikkene skal stå i sporene som håndboka viser. Ulike brikker kan fungere sammen, men et likt par er tryggest.</p>
+
+<h2>Disken</h2>
+
+<p>Alle disker blir slitt. <strong>SMART</strong> er en funksjon der disken selv sier fra om helsa si.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Vis alle disker, hva slags type de er, og om de melder at de er friske
+Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, Size
+</script>
+
+<p><code>Healthy</code> er bra, men ingen garanti. En disk kan svikte uten varsel. Derfor er sikkerhetskopi viktigere enn overvåking.</p>
+
+<h2>Nettverket: gå nedenfra og opp</h2>
+
+<ol>
+<li><strong>Kabel og strøm:</strong> Lyser det på nettverkskontakten? Er flymodus av?</li>
+<li><strong>Adresse:</strong> Gir <code>ipconfig</code> en adresse? Begynner den på 169.254, fikk ikke PC-en svar fra DHCP.</li>
+<li><strong>Nær:</strong> Svarer ruteren på <code>ping</code>?</li>
+<li><strong>Fjern:</strong> Svarer <code>ping 8.8.8.8</code>?</li>
+<li><strong>Navn:</strong> Virker <code>nslookup vg.no</code>?</li>
+</ol>
+
+<p>Stopp der det første steget feiler. Der er feilen. Øv i <a href="../drift/kommandoer.html">Kommandoer for drift</a>.</p>
+
+<h2>Før du åpner maskinen</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Brukeren har kopi av filene sine</li>
+<li>Garantien gjelder fortsatt når maskinen blir åpnet</li>
+<li>Strømmen er av, og kabelen er trukket ut</li>
+<li>Jeg har tatt bilde av koblingene</li>
+<li>Jeg har ladet meg ut: tatt på bart metall i kabinettet, eller brukt armbånd</li>
+</ul>
+
+<div class="obs"><p><strong>Aldri åpne disse</strong> En <strong>strømforsyning</strong> kan ha farlig spenning lenge etter at kontakten er trukket ut. Åpne den aldri. Bytt hele. Er et <strong>batteri</strong> bulet eller varmt, slutter du å lade, lar det ligge på et underlag som ikke brenner, og sier fra med en gang.</p></div>
+
+<h2>Finn feilen</h2>
+
+<!-- Samtale: # starter en scene, +> er et godt svar, og -> er et svakere svar -->
+<div class="samtale" data-hvem="PC-en som er svart">
+<script type="text/plain" class="scener">
+# start
+En PC ble flyttet i helga. Nå er viftene i gang, men skjermen er svart. Hva gjør du først?
++> Sjekker at skjermen er på, og at kabelen sitter i begge ender. => kabel | Det er raskt, og flytting løsner ofte kabler.
+-> Bytter skjermkort. => dyrt | Det er dyrt og tidkrevende, og du vet ikke om det er feil.
+
+# dyrt
+Nytt kort, samme svarte skjerm. Hva nå?
++> Begynner forfra med kabelen. => kabel | Det enkle først.
+
+# kabel
+Kabelen sitter godt, og skjermen sier «Ingen signal». Hvor sitter kabelen på PC-en?
++> Jeg ser etter om den står i hovedkortet eller i skjermkortet. => port | PC-er med eget skjermkort sender vanligvis bilde bare derfra.
+-> Jeg antar at skjermen er ødelagt. => skjerm | «Ingen signal» betyr at skjermen virker, men ikke får bilde.
+
+# skjerm
+Skjermen virker fint på PC-en ved siden av. Da er ikke den problemet.
++> Ser hvor kabelen står på PC-en. => port | Nå har du utelukket skjermen.
+
+# port
+Kabelen står i hovedkortet, og PC-en har et eget skjermkort.
++> Flytter den til skjermkortet. => ferdig_ | Der kommer bildet fra.
+
+# ferdig_ ferdig
+Bildet kom. Du skriver i saken: Kabelen ble satt i feil port etter flytting. Løsning: flyttet til skjermkortet. Neste gang noen flytter PC-er, får de et bilde av riktig kobling.
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>PC-en ble bygget om i går. Nå piper den tre ganger og starter ikke. Hva gjør du?</p>
+<ul>
+<li data-rett>Slår opp pipekoden for hovedkortet, og sjekker at minnet sitter</li>
+<li>Installerer Windows på nytt</li>
+<li>Åpner strømforsyningen</li>
+<li>Bytter skjermen</li>
+</ul>
+<p class="forklaring">Kodene er forskjellige fra hovedkort til hovedkort. Feilen kommer før Windows starter.</p>
+</div>
+
+<div class="sporsmal">
+<p>En bruker sier at disken lager klikkelyder, men alt virker. Hva er viktigst?</p>
+<ul>
+<li data-rett>Ta kopi av filene nå</li>
+<li>Vente til den slutter å virke</li>
+<li>Defragmentere disken</li>
+<li>Skru opp lyden på PC-en</li>
+</ul>
+<p class="forklaring">En disk som klikker, kan stoppe når som helst. Bruk den minst mulig.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

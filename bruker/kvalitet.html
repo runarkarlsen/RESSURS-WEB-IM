@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvalitet i IT-drift – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="God drift skjer ikke av seg selv. Rammeverk er oppskrifter som mange har prøvd ut, så dere slipper å finne opp alt på nytt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/kvalitet">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kvalitet i IT-drift</h1>
+<p class="ingress">God drift skjer ikke av seg selv. Rammeverk er oppskrifter som mange har prøvd ut, så dere slipper å finne opp alt på nytt.</p>
+
+<h2>ITIL</h2>
+
+<p>ITIL er et mye brukt rammeverk for IT-tjenester. Den nyeste utgaven heter ITIL (Version 5) og kom i 2026. Den bygger videre på ITIL 4 fra 2019. Disse begrepene bør du kunne:</p>
+
+<table>
+<thead><tr><th>Begrep</th><th>Betyr</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Hendelse (incident)</td><td>Noe virker ikke. Få brukeren i gang igjen</td><td>E-posten er nede</td></tr>
+<tr><td>Problem</td><td>Årsaken bak én eller flere hendelser</td><td>Disken på e-postserveren går full hver måned</td></tr>
+<tr><td>Endring (change)</td><td>En planlagt endring, vurdert på forhånd</td><td>Bytte til større disk</td></tr>
+<tr><td>Forespørsel (request)</td><td>En vanlig bestilling</td><td>Ny ansatt trenger PC</td></tr>
+<tr><td>Kjent feil</td><td>Årsaken er funnet, og det finnes en vei rundt</td><td>«Start tjenesten på nytt til vi får fikset den»</td></tr>
+</tbody>
+</table>
+
+<p>Tenk på en lekkasje: <strong>Hendelsen</strong> er vann på gulvet. Du tørker opp. <strong>Problemet</strong> er røret. <strong>Endringen</strong> er å bytte det.</p>
+
+<h2>Endringer på en trygg måte</h2>
+
+<ol>
+<li>Hva skal endres, og hvorfor?</li>
+<li>Hvem blir berørt, og når passer det?</li>
+<li>Hva kan gå galt?</li>
+<li>Hvordan går vi tilbake?</li>
+<li>Hvem godkjenner?</li>
+<li>Virket det? Skriv ned resultatet.</li>
+</ol>
+
+<h2>Alltid litt bedre: PDCA</h2>
+
+<ul>
+<li><strong>Plan:</strong> Finn noe som kan bli bedre, og lag en plan.</li>
+<li><strong>Do:</strong> Prøv det i liten skala.</li>
+<li><strong>Check:</strong> Mål. Ble det bedre?</li>
+<li><strong>Act:</strong> Innfør det for alle, eller prøv noe annet.</li>
+</ul>
+
+<h2>Andre rammeverk</h2>
+
+<table>
+<thead><tr><th>Navn</th><th>Handler om</th></tr></thead>
+<tbody>
+<tr><td>ISO/IEC 20000</td><td>Krav til styring av IT-tjenester</td></tr>
+<tr><td>ISO/IEC 27001</td><td>Krav til styring av informasjonssikkerhet</td></tr>
+<tr><td>NSMs grunnprinsipper</td><td>Norske råd for IKT-sikkerhet</td></tr>
+</tbody>
+</table>
+
+<p>En virksomhet kan bli sertifisert etter ISO-standardene. Da kommer noen utenfra og sjekker at rutinene følges.</p>
+
+<h2>Mål kvaliteten</h2>
+
+<table>
+<thead><tr><th>Mål</th><th>Sier noe om</th><th>Pass på</th></tr></thead>
+<tbody>
+<tr><td>Løst i første samtale</td><td>Kunnskap i 1. linje</td><td>Saker kan bli lukket for tidlig</td></tr>
+<tr><td>Tid til løsning</td><td>Fart</td><td>Vanskelige saker trenger tid</td></tr>
+<tr><td>Fornøydhet</td><td>Opplevelsen</td><td>Bare de sinteste og gladeste svarer</td></tr>
+</tbody>
+</table>
+
+<p>Velger du feil mål, får du feil oppførsel. Måler du bare antall saker, blir ingen glad i de vanskelige.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hver sak er en ordbok med tid, om den ble løst med en gang, og poeng fra
+# brukeren
+saker = [
+    {"min": 5, "forste_samtale": True, "score": 5},
+    {"min": 40, "forste_samtale": False, "score": 3},
+    {"min": 12, "forste_samtale": True, "score": 4},
+    {"min": 180, "forste_samtale": False, "score": 5},
+]
+
+# Antall saker, som vi deler på for å få snittet
+n = len(saker)
+print("Snittid:", sum(s["min"] for s in saker) / n, "minutter")
+# True teller som 1, så vi kan legge dem sammen
+print("Løst i første samtale:", sum(s["forste_samtale"] for s in saker) / n * 100, "%")
+print("Fornøydhet:", sum(s["score"] for s in saker) / n)
+</script>
+</div>
+
+<p>Se på den lengste saken. Hva forteller den om å bare måle tid?</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Hendelse</dt><dd>Trådløst nett er borte i tredje etasje</dd>
+<dt>Problem</dt><dd>Aksesspunktet overopphetes når sola skinner</dd>
+<dt>Endring</dt><dd>Flytte aksesspunktet til en skyggefull vegg</dd>
+<dt>Forespørsel</dt><dd>En ny lærer trenger tilgang til Wi-Fi</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Tolv brukere melder at samme program krasjer. Du får alle i gang igjen med omstart. Hva mangler?</p>
+<ul>
+<li data-rett>Å finne og rette årsaken</li>
+<li>Å lukke sakene</li>
+<li>Å be dem slutte å ringe</li>
+<li>Ingenting</li>
+</ul>
+<p class="forklaring">Hendelsene er løst, men problemet er der fortsatt.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Den gode samtalen – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="En god samtale løser saken raskere. Når brukeren føler seg hørt, får du også bedre informasjon.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/samtalen">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Den gode samtalen</h1>
+<p class="ingress">En god samtale løser saken raskere. Når brukeren føler seg hørt, får du også bedre informasjon.</p>
+
+<h2>Fem steg</h2>
+
+<ol>
+<li><strong>Hils</strong> og si hvem du er.</li>
+<li><strong>Lytt.</strong> La brukeren snakke ferdig, også når du tror du vet svaret.</li>
+<li><strong>Gjenta</strong> med egne ord: «Så skriveren virket i går, men i dag skjer det ingenting?»</li>
+<li><strong>Løs</strong> sammen. Si hva du gjør, og hvorfor.</li>
+<li><strong>Avslutt.</strong> Sjekk at det virker, og spør om det var noe mer.</li>
+</ol>
+
+<h2>Spør riktig</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Eksempel</th><th>Bruk den når</th></tr></thead>
+<tbody>
+<tr><td>Åpent spørsmål</td><td>«Hva skjer når du prøver?»</td><td>Du skal forstå problemet</td></tr>
+<tr><td>Lukket spørsmål</td><td>«Lyser lampen grønt?»</td><td>Du skal sjekke én ting</td></tr>
+<tr><td>Kontrollspørsmål</td><td>«Er dette den samme PC-en som i går?»</td><td>Du er usikker på om dere snakker om det samme</td></tr>
+</tbody>
+</table>
+
+<p>Unngå «Hva har du gjort?». Det høres ut som en anklage. Spør heller «Hva skjedde rett før?»</p>
+
+<h2>Snakk så brukeren forstår</h2>
+
+<table>
+<thead><tr><th>Fagspråk</th><th>Si heller</th></tr></thead>
+<tbody>
+<tr><td>«Tøm cachen»</td><td>«Vi ber nettleseren glemme den gamle utgaven av siden»</td></tr>
+<tr><td>«Du har feil DNS»</td><td>«PC-en spør på feil sted når den leter etter nettsider»</td></tr>
+<tr><td>«Restart klienten»</td><td>«Start PC-en på nytt»</td></tr>
+</tbody>
+</table>
+
+<p>Med en kollega er fagordene raskest. Med brukeren er de et hinder. Tilpass deg den du snakker med.</p>
+
+<h2>Prøv samtalen</h2>
+
+<p>Du sitter på brukerstøtte. Velg hva du sier, og se hvordan det går.</p>
+
+<!-- Samtale: # starter en scene, +> er et godt svar, og -> er et svakere svar -->
+<div class="samtale" data-hvem="Ingrid, lærer">
+<script type="text/plain" class="scener">
+# start
+Hei! Nå er alt borte på PC-en min, og jeg har time om ti minutter!
++> Det forstår jeg er stressende. Hva ser du på skjermen nå? => ser | Du viser at du har hørt henne, og spør åpent.
+-> Har du prøvd å slå den av og på? => stress | Rådet kan være godt, men du vet ikke hva problemet er ennå.
+-> Ingenting er borte. Du har sikkert trykket feil. => sur | Nå må hun forsvare seg i stedet for å få hjelp.
+
+# sur
+Unnskyld? Jeg har brukt PC i tjue år. Kan du hjelpe meg eller ikke?
++> Beklager, det var dårlig sagt av meg. Hva ser du på skjermen nå? => ser | En kort og ekte unnskyldning får samtalen på sporet igjen.
+-> Ja, hvis du roer deg ned. => slutt_darlig | Å be noen roe seg ned virker nesten alltid motsatt.
+
+# stress
+Det rekker jeg ikke! Den bruker fem minutter på å starte.
++> Greit, da gjør vi noe annet først. Hva ser du på skjermen? => ser | Du tilpasser deg situasjonen hennes.
+-> Da får du klare deg uten i dag. => slutt_darlig | Du gir opp før du har undersøkt noe.
+
+# ser
+Skrivebordet er helt tomt. Alle mappene mine er vekk. Bakgrunnsbildet er også feil.
++> Så både mappene og bakgrunnen er annerledes. Hvilket navn står det øverst når du trykker på Start? => navn | Du gjentar det hun sa, og tester en teori: feil bruker.
+-> Da er harddisken ødelagt. => panikk | Du skremmer henne uten å ha sjekket noe.
+
+# panikk
+Hva?! Alle prøvene til elevene mine ligger der!
++> Beklager, jeg var for rask. Vi sjekker noe enkelt først: Hvilket navn står det når du trykker på Start? => navn | Du retter opp, og går over til å undersøke.
+-> Du skulle hatt sikkerhetskopi. => slutt_darlig | Det hjelper henne ikke nå, og høres ut som en anklage.
+
+# navn
+Der står det «Gjest». Rart!
++> Da er filene dine trygge. Du er bare logget inn med feil bruker. Vil du at vi skal bytte sammen? => bytte | Du beroliger, forklarer enkelt og lar henne være med.
+-> Du er logget på en lokal konto uten roaming-profil. => fag | Riktig nok, men hun trenger ikke de ordene.
+
+# fag
+Eh … og det betyr?
++> At PC-en tror du er gjest. Filene dine er trygge. Skal vi logge inn med din bruker? => bytte | Samme svar, men nå er det forståelig.
+
+# bytte
+Der kom alt tilbake! Tusen takk. Jeg rekker timen!
++> Så bra! Sjekk gjerne at prøvene er der. Ring om det skjer igjen, så finner vi ut hvorfor. => slutt_god | Du kontrollerer at det virker, og åpner for oppfølging.
+-> Fint. Ha det. => slutt_ok | Saken er løst, men du vet ikke om alt er på plass.
+
+# slutt_god ferdig
+Ingrid er fornøyd, og du vet at problemet er løst. Husk å registrere saken: Hvem logget inn som gjest, og hvorfor?
+
+# slutt_ok ferdig
+Saken er løst. Neste gang kan du be brukeren sjekke at alt virker før dere legger på.
+
+# slutt_darlig
+Ingrid legger på og spør en kollega i stedet. Prøv igjen, og se hva som skjer når du lytter først.
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Brukeren sier «ingenting virker». Hva er det beste svaret?</p>
+<ul>
+<li data-rett>«Hva er det du prøver å få gjort akkurat nå?»</li>
+<li>«Det kan ikke stemme.»</li>
+<li>«Har du oppdatert BIOS?»</li>
+<li>«Send en e-post.»</li>
+</ul>
+<p class="forklaring">Spørsmålet gjør et vagt problem konkret, og viser at du vil hjelpe.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor gjentar du problemet med egne ord?</p>
+<ul>
+<li data-rett>For å sjekke at dere er enige om hva som er galt</li>
+<li>For å vinne tid</li>
+<li>For å vise at du kan faget</li>
+<li>Fordi samtalen blir tatt opp</li>
+</ul>
+<p class="forklaring">Mange saker tar lang tid fordi dere løser hvert deres problem.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kan en maskin avsløre KI? – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="«Teksten din er 87 prosent KI.» Hvor kommer tallet fra, og hva skjer hvis det er feil? Dere skal ikke lure en detektor. Dere skal finne ut om den fortjener tillit.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-detektor">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kan en maskin avsløre KI?</h1>
+<p class="ingress">«Teksten din er 87 prosent KI.» Hvor kommer tallet fra, og hva skjer hvis det er feil? Dere skal ikke lure en detektor. Dere skal finne ut om den fortjener tillit.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på tre. Steg 5 er individuelt</dd></div>
+<div><dt>Les først</dt><dd><a href="ki.html">Intelligente systemer</a>, <a href="../teknologi/maskinlaering.html">Slik lærer en maskin</a></dd></div>
+<div><dt>Lever</dt><dd>Testloggen, regnestykket og ett råd til skolen</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Kan_en_maskin_avsloere_KI.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<div class="obs"><p><strong>Hva du kan lime inn</strong> Bruk bare KI-verktøy skolen har godkjent. Detektoren bruker dere uten innlogging, og med tekster <strong>uten</strong> navn og private opplysninger. Aldri lim inn noe en annen har skrevet uten å spørre. Læreren kan også kjøre den på storskjerm for alle.</p></div>
+
+<h2>Steg 1: Gjett først</h2>
+
+<p>Læreren viser fire korte tekster. Hvem skrev dem?</p>
+
+<table>
+<thead><tr><th>Tekst</th><th>Menneske eller KI?</th><th>Hvor sikker, 1–5?</th><th>Hva så du etter?</th></tr></thead>
+<tbody>
+<tr><td>A</td><td></td><td></td><td></td></tr>
+<tr><td>B</td><td></td><td></td><td></td></tr>
+<tr><td>C</td><td></td><td></td><td></td></tr>
+<tr><td>D</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Etter fasiten: Hvor mange var <strong>sikre og tok feil</strong>?</p>
+
+<h2>Steg 2: Bygg en dårlig detektor</h2>
+
+<p>En vanlig idé er at mennesker varierer setningslengden, mens KI skriver jevnt. Prøv den:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# detektor: gjetter ut fra hvor ulike setningene er i lengde
+tekster = {
+    "Elev, fri stil":  "Jeg løp. Bussen gikk rett foran nesa på meg, og sjåføren så meg faktisk i øynene. Typisk. Så da gikk jeg hjem.",
+    "Elev, labrapport": "Vi koblet til kabelen. Vi startet begge maskinene. Vi testet nettet med ping. Vi skrev ned alle svarene.",
+    "KI, vanlig svar": "Nettverk er viktig for alle bedrifter. God sikkerhet beskytter data og brukere. Rutiner hjelper ansatte i en travel hverdag.",
+}
+
+for navn, tekst in tekster.items():
+    setninger = [s for s in tekst.split(".") if s.strip()]
+    lengder = [len(s.split()) for s in setninger]        # antall ord i hver setning
+    forskjell = max(lengder) - min(lengder)
+    dom = "menneske" if forskjell > 5 else "KI"
+    print(f"{navn:18} lengder {lengder} -> {dom}")
+</script>
+</div>
+
+<ol>
+<li>Hvem ble dømt uskyldig, og hvem ble dømt feil?</li>
+<li>Hvem skriver ofte jevne, enkle setninger? Tenk på fagtekst, og på folk som skriver norsk som andrespråk.</li>
+<li>Endre <code>5</code> til et annet tall. Kan du få alle tre riktige? Hva skjer med den <strong>neste</strong> teksten?</li>
+</ol>
+
+<p>Ekte detektorer er mer avanserte, men gjør det samme: De ser etter <strong>mønster</strong>, ikke etter bevis.</p>
+
+<h2>Steg 3: Test en ekte detektor</h2>
+
+<p>Velg fire tekster der dere <strong>vet</strong> svaret. Skriv dem inn, og ta bilde av resultatet:</p>
+
+<table>
+<thead><tr><th>Tekst</th><th>Hvem skrev den?</th><th>Detektoren sier</th><th>Riktig?</th></tr></thead>
+<tbody>
+<tr><td>Noe en av dere skrev selv på skolen</td><td></td><td></td><td></td></tr>
+<tr><td>En labrapport eller punktliste</td><td></td><td></td><td></td></tr>
+<tr><td>Svar fra en KI</td><td></td><td></td><td></td></tr>
+<tr><td>Første avsnitt av et norsk eventyr fra 1800-tallet</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Kjør den <strong>samme</strong> teksten to ganger. Fikk dere samme tall? Prøv så bare halve teksten.</p>
+
+<h2>Steg 4: Regn på en skole</h2>
+
+<p>En detektor blir solgt som «90 prosent sikker». Det høres bra ut. Se hva det betyr:</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# skolen: hvor mange blir anklaget med urette?
+elever = 500
+brukte_ki = 50            # så mange leverte KI-tekst som sin egen
+finner = 0.90             # andelen KI-tekster den oppdager
+feilalarm = 0.10          # andelen ærlige tekster den likevel stempler
+
+tatt = brukte_ki * finner
+uskyldige = (elever - brukte_ki) * feilalarm
+
+print("Stemplet og brukte KI:   ", round(tatt))
+print("Stemplet, men uskyldige: ", round(uskyldige))
+print("Sjanse for at en stemplet elev er skyldig:", round(100 * tatt / (tatt + uskyldige)), "prosent")
+</script>
+</div>
+
+<ol>
+<li>Hva ville <strong>du</strong> gjort som rektor med dette tallet?</li>
+<li>Sett <code>feilalarm</code> til 0.01. Hvor mange uskyldige er det nå? Er det greit?</li>
+<li>Hvordan kan en elev <strong>bevise</strong> at hun skrev noe selv?</li>
+</ol>
+
+<p>Et norsk utvalg som så på KI i høyere utdanning i 2026, frarådet KI-detektorer i vurdering og fuskesaker. En grunn er at ingen kan forklare hvordan tallet ble til. OpenAI, som lager ChatGPT, sier også at slike verktøy ikke er pålitelige nok.</p>
+
+<h2>Steg 5: Bedre enn en detektor</h2>
+
+<p>Svar med egne ord, omtrent 200 til sammen:</p>
+
+<ol>
+<li>Når hjelper KI deg å <strong>lære</strong>, og når hopper du over det du skulle lære?</li>
+<li>Hva vil du skrive i en oppgave når du har brukt KI? Skriv setningen.</li>
+<li>Hva kan en lærer spørre om for å se at du forstår det du leverte?</li>
+</ol>
+
+<p>Gruppa skriver så <strong>ett råd</strong> til skolen på tre setninger.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Testen</td><td>Prøvde noen tekster</td><td>Kjente svaret på forhånd, og førte logg</td><td>Testet også når den blir usikker</td></tr>
+<tr><td>Regnestykket</td><td>Gjengir tallet</td><td>Forklarer feilalarmer</td><td>Bruker det til å gi råd</td></tr>
+<tr><td>Drøftingen</td><td>For eller mot KI</td><td>Skiller mellom hjelp og snarvei</td><td>Ser saken fra den som blir feil stemplet</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En detektor sier at en tekst er 95 prosent KI. Hva vet du?</p>
+<ul>
+<li data-rett>At teksten har mønstre detektoren forbinder med KI</li>
+<li>At eleven har jukset</li>
+<li>At 95 av 100 ord er laget av KI</li>
+<li>At teksten er dårlig</li>
+</ul>
+<p class="forklaring">Tallet er en gjetning, ikke et bevis.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor blir mange uskyldige stemplet selv om feilalarmen bare er 10 prosent?</p>
+<ul>
+<li data-rett>Fordi det er mange flere ærlige enn uærlige</li>
+<li>Fordi detektoren er slått av</li>
+<li>Fordi KI skriver bedre</li>
+<li>Fordi prosentregning ikke virker her</li>
+</ul>
+<p class="forklaring">Ti prosent av en stor gruppe kan være flere enn nitti prosent av en liten.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

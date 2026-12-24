@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feilsøkingsmetoden – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="God feilsøking er en metode, ikke flaks. Med en fast framgangsmåte finner du også feil du aldri har sett før.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/feilsoking">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Feilsøkingsmetoden</h1>
+<p class="ingress">God feilsøking er en metode, ikke flaks. Med en fast framgangsmåte finner du også feil du aldri har sett før.</p>
+
+<h2>Seks steg</h2>
+
+<ol>
+<li><strong>Forstå problemet.</strong> Hva skjer, og hva skulle skjedd? Når begynte det?</li>
+<li><strong>Avgrens.</strong> Gjelder det én bruker, én maskin, ett program eller alle?</li>
+<li><strong>Lag en teori.</strong> Hva er mest sannsynlig? Begynn med det enkle.</li>
+<li><strong>Test teorien.</strong> Endre én ting om gangen.</li>
+<li><strong>Løs og kontroller.</strong> Virker det for brukeren, ikke bare for deg?</li>
+<li><strong>Dokumenter.</strong> Skriv årsak og løsning.</li>
+</ol>
+
+<h2>Avgrens med tre spørsmål</h2>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Ja betyr</th><th>Nei betyr</th></tr></thead>
+<tbody>
+<tr><td>Skjer det for andre også?</td><td>Feilen ligger i tjenesten eller nettet</td><td>Feilen ligger hos brukeren</td></tr>
+<tr><td>Skjer det på en annen PC?</td><td>Feilen følger kontoen</td><td>Feilen ligger i PC-en</td></tr>
+<tr><td>Skjer det i et annet program?</td><td>Feilen ligger i systemet</td><td>Feilen ligger i programmet</td></tr>
+</tbody>
+</table>
+
+<h2>Få feilen til å skje igjen</h2>
+
+<table>
+<thead><tr><th>Type feil</th><th>Kjennetegn</th><th>Slik går du fram</th></tr></thead>
+<tbody>
+<tr><td><strong>Fast</strong></td><td>Den er der hele tiden</td><td>Lettest. Test deg fram</td></tr>
+<tr><td><strong>Utløst</strong></td><td>Kommer hver gang brukeren gjør en bestemt ting</td><td>Gjør det samme, steg for steg</td></tr>
+<tr><td><strong>Av og til</strong></td><td>Kommer uten mønster</td><td>Vanskeligst. Be brukeren notere tid, program og hva som skjedde rett før</td></tr>
+</tbody>
+</table>
+
+<p>Målet er å gjøre en feil som kommer av og til, om til en som kommer hver gang. Da kan du teste om løsningen virker.</p>
+
+<h2>Spørsmål som gir svar</h2>
+
+<ul>
+<li>Kan du vise meg hva du gjør?</li>
+<li>Hva står det i feilmeldingen, ord for ord?</li>
+<li>Har det virket før? Når sist?</li>
+<li>Er det kommet noe nytt, eller er noe flyttet?</li>
+<li>Har du eller andre prøvd å fikse det? Hva gjorde dere?</li>
+<li>Hva tror du selv det er?</li>
+</ul>
+
+<p>Det siste er lett å glemme. Noen brukere vet svaret, men har ikke rettigheter til å rette det.</p>
+
+<h2>Hva er endret?</h2>
+
+<p>Når noe har virket lenge og plutselig stopper, har nesten alltid noe blitt endret. Spør om oppdateringer, nytt utstyr, nytt passord eller flytting.</p>
+
+<h2>Halver problemet</h2>
+
+<p>Har du en lang kjede, tester du i midten. En PC når ikke internett: Test ruteren først. Virker den, er feilen lenger ut. Virker den ikke, er feilen nærmere PC-en. Slik halverer du antall mulige feil for hver test.</p>
+
+<h2>Når du står fast</h2>
+
+<ol>
+<li><strong>Se i kunnskapsbasen.</strong> Har noen løst det før?</li>
+<li><strong>Gå til produsenten.</strong> Søk på feilkoden i anførselstegn, og sammen med navnet på programmet.</li>
+<li><strong>Les datoen.</strong> Et råd fra 2016 kan gjøre skade i dag.</li>
+<li><strong>Test på din egen maskin først</strong> når løsningen kommer fra et forum. Kjør aldri kommandoer du ikke forstår.</li>
+<li><strong>Ring leverandøren.</strong> Ha dette klart: modell, serienummer, versjon, feilmelding og hva du har prøvd.</li>
+</ol>
+
+<p>Angre én endring før du prøver den neste. Fem endringer på en gang kan løse feilen, men lage to nye.</p>
+
+<p>Er det noe galt med selve maskinen? Gå til <a href="maskinfeil.html">Feil på maskinvare</a>.</p>
+
+<p>Tren på ekte maskiner i <a href="o-odelegg.html">Ødelegg og finn</a>.</p>
+
+<h2>Prøv å finne feilen</h2>
+
+<p>Leah får ikke logget inn i et nettprogram. Kollegaene hennes har ingen problemer.</p>
+
+<!-- Samtale: # starter en scene, +> er et godt svar, og -> er et svakere svar -->
+<div class="samtale" data-hvem="Feilsøkingen">
+<script type="text/plain" class="scener">
+# start
+«Det står bare *Feil brukernavn eller passord*. Men jeg er helt sikker på at passordet er riktig!» Hva sjekker du først?
++> Om hun får logget inn på andre tjenester med samme konto. => andre | God avgrensning: Er det kontoen eller programmet?
+-> Du reinstallerer Windows. => stort | Et stort inngrep før du vet noe om årsaken.
+-> Du starter serveren på nytt. => stort | Kollegaene bruker den uten problemer, så feilen er neppe der.
+
+# stort
+Det tok lang tid, og feilen er der fortsatt. Hva nå?
++> Går tilbake til start, og sjekker om kontoen virker andre steder. => andre | Begynn med det enkle og det du kan sjekke raskt.
+
+# andre
+E-post og Teams virker fint med samme passord.
++> Da er kontoen i orden. Jeg ber henne prøve i et privat nettleservindu. => privat | Du går videre til neste ledd: nettleseren.
+-> Jeg gir henne et nytt passord. => passord | Du vet allerede at passordet er riktig.
+
+# passord
+Nå virker ikke e-posten på mobilen heller, og programmet gir samme feil.
++> Beklager og ordner mobilen. Så prøver vi et privat nettleservindu. => privat | En unødvendig endring laget et nytt problem. Det skjer lett.
+
+# privat
+Der kom hun inn med en gang!
++> Da har nettleseren lagret noe gammelt. Jeg sletter det lagrede passordet for denne siden. => los | Teorien stemmer med alle testene.
+-> Fint, da kan hun alltid bruke privat vindu. => omvei | Det virker, men årsaken er der fortsatt.
+
+# omvei
+Neste dag ringer hun igjen. Hun hadde glemt å åpne privat vindu.
++> Sletter det gamle passordet som nettleseren fyller inn. => los | Nå retter du årsaken, ikke bare symptomet.
+
+# los ferdig
+Nettleseren fylte inn det gamle passordet av seg selv. Leah er inne. Du skriver i saken: symptom, hva du testet, årsak og løsning.
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Symptom</dt><dd>Skriveren skriver ikke ut</dd>
+<dt>Årsak</dt><dd>Skriverkøen har stoppet</dd>
+<dt>Midlertidig løsning</dt><dd>Bruk skriveren i andre etasje</dd>
+<dt>Varig løsning</dt><dd>Oppdater driveren så køen ikke stopper</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Programmet krasjer for én bruker, men virker når kollegaen logger inn på samme PC. Hvor er feilen trolig?</p>
+<ul>
+<li data-rett>I brukerens profil eller innstillinger</li>
+<li>I skjermkortet</li>
+<li>I nettverkskabelen</li>
+<li>I programmet på serveren</li>
+</ul>
+<p class="forklaring">PC-en og programmet virker for andre. Da er det noe som følger brukeren.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

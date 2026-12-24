@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fjernhjelp og trygg identitet – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Du kan hjelpe noen uten å være i samme rom. Da må både du og brukeren være sikre på hvem dere snakker med.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/fjernhjelp">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Fjernhjelp og trygg identitet</h1>
+<p class="ingress">Du kan hjelpe noen uten å være i samme rom. Da må både du og brukeren være sikre på hvem dere snakker med.</p>
+
+<h2>Er dette riktig person?</h2>
+
+<p>En angriper kan ringe brukerstøtte, late som hen er ansatt og be om nytt passord. Følg derfor en fast rutine, også når det haster.</p>
+
+<ul>
+<li>Ring tilbake på nummeret som står i systemet.</li>
+<li>Be om bekreftelse i en app eller gjennom lederen.</li>
+<li>Send aldri et nytt passord til en privat e-post noen oppgir på telefonen.</li>
+</ul>
+
+<p>Fødselsdato og klasse er ikke bevis. Slikt er lett å finne ut.</p>
+
+<div class="obs"><p><strong>Hastverk er et varseltegn</strong> «Jeg står i et møte med direktøren og MÅ ha tilgang nå!» Ekte brukere forstår at du følger rutinen. Det er for å beskytte dem.</p></div>
+
+<h2>Slik fjernstyrer du ryddig</h2>
+
+<ol>
+<li><strong>Spør</strong> om lov før du kobler til.</li>
+<li>Be brukeren <strong>lukke</strong> private vinduer og dokumenter.</li>
+<li><strong>Forklar</strong> hva du gjør mens du gjør det.</li>
+<li>La <strong>brukeren</strong> skrive inn passord selv. Se bort eller skru av visningen.</li>
+<li><strong>Ikke åpne</strong> filer eller meldinger du ikke trenger.</li>
+<li><strong>Koble fra</strong>, og si at du har gjort det.</li>
+</ol>
+
+<h2>Verktøy</h2>
+
+<table>
+<thead><tr><th>Verktøy</th><th>Passer til</th></tr></thead>
+<tbody>
+<tr><td>Hurtighjelp (Windows)</td><td>Enkel hjelp med kode, uten installasjon</td></tr>
+<tr><td>Skjermdeling i Teams</td><td>Når brukeren skal gjøre det selv og lære</td></tr>
+<tr><td>Eksternt skrivebord</td><td>Servere og PC-er i eget nett</td></tr>
+<tr><td>Intune og lignende</td><td>Mange enheter, uten å forstyrre brukeren</td></tr>
+</tbody>
+</table>
+
+<p>Bruk bare verktøyene virksomheten har godkjent.</p>
+
+<h2>Lær brukerne dette</h2>
+
+<p>IT ringer aldri og ber om passordet eller koden på mobilen. Får du en slik telefon, legger du på og ringer IT selv.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Samtale: # starter en scene, +> er et godt svar, og -> er et svakere svar -->
+<div class="samtale" data-hvem="Ukjent på telefonen">
+<script type="text/plain" class="scener">
+# start
+Hei, dette er Kristian i økonomi. Jeg har fått ny mobil og er låst ute av alt. Kan du nullstille passordet mitt? Det haster veldig!
++> Det ordner vi. Jeg ringer deg tilbake på nummeret som står på deg i systemet. => nummer | Du følger rutinen, og er fortsatt hjelpsom.
+-> Selvfølgelig! Det nye passordet er Sommer123. => slutt_darlig | Du vet ikke hvem du snakker med.
+-> Hva er fødselsdatoen din? => dato | Lett å finne på nettet. Det beviser ingenting.
+
+# dato
+14. mars 1984. Kan vi få fart på dette?
++> Takk. Jeg må likevel ringe deg tilbake på nummeret vi har registrert. => nummer | Du lar deg ikke stresse.
+-> Det stemmer! Her er det nye passordet. => slutt_darlig | Datoen sto på en åpen profil.
+
+# nummer
+Nei, det nummeret virker ikke, det er jo den gamle mobilen! Bruk dette nummeret i stedet.
++> Da ber jeg lederen din bekrefte at det er deg. Så ordner vi det med en gang. => slutt_god | En ny vei for å bekrefte, som angriperen ikke styrer.
+-> Greit, jeg ringer det nye nummeret. => slutt_darlig | Da er det innringeren selv som bestemmer hvem du når.
+
+# slutt_god ferdig
+Innringeren legger på. Den ekte Kristian sitter i kantina og har ikke ringt noen. Du melder fra som en sikkerhetshendelse.
+
+# slutt_darlig
+Ti minutter senere sendes det falske fakturaer fra kontoen til Kristian. Prøv igjen, og følg rutinen.
+</script>
+</div>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du skal hjelpe en bruker via skjermdeling. Hva gjør du før du kobler til?</p>
+<ul>
+<li data-rett>Spør om lov, og ber brukeren lukke private ting</li>
+<li>Kobler til mens brukeren er på lunsj</li>
+<li>Ber om passordet</li>
+<li>Slår av brannmuren</li>
+</ul>
+<p class="forklaring">Brukeren skal vite når noen ser skjermen, og ha kontroll på hva du ser.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

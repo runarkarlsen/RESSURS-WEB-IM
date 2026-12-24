@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spør klassen – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Hvor trygge er vi egentlig på nett? Klassen lager en undersøkelse sammen. Det vanskelige er ikke skjemaet, men å stille spørsmål folk tør å svare ærlig på.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-sporsmal">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Spør klassen</h1>
+<p class="ingress">Hvor trygge er vi egentlig på nett? Klassen lager en undersøkelse sammen. Det vanskelige er ikke skjemaet, men å stille spørsmål folk tør å svare ærlig på.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>2–3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Hele klassen, i grupper på tre</dd></div>
+<div><dt>Les først</dt><dd><a href="etikk.html">Etikk, lovverk og taushetsplikt</a>, <a href="../teknologi/tiltak.html">Sikkerhetstiltak</a></dd></div>
+<div><dt>Lever</dt><dd>Tre spørsmål, ett diagram og ett forslag til skolen</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Spoer_klassen.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Hva vil dere finne ut?</h2>
+
+<p>Skriv <strong>én</strong> setning: «Vi vil vite … slik at skolen kan …». Får dere ikke til slutten, er spørsmålet bare nysgjerrighet.</p>
+
+<h2>Steg 2: Reparer spørsmålene</h2>
+
+<p>Alle disse har et problem. Skriv en bedre utgave:</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Hva er galt?</th><th>Bedre</th></tr></thead>
+<tbody>
+<tr><td>Bruker du dårlige passord?</td><td></td><td></td></tr>
+<tr><td>Er du enig i at tofaktor er viktig og enkelt?</td><td></td><td></td></tr>
+<tr><td>Hvilket passord bruker du oftest?</td><td></td><td></td></tr>
+<tr><td>Har du åpnet en mistenkelig e-post? Ja/Nei</td><td></td><td></td></tr>
+<tr><td>Hvor mye bruker du mobilen? Mye / Litt</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Lag så tre egne. Hvert spørsmål skal:</p>
+
+<ul>
+<li>handle om <strong>én</strong> ting</li>
+<li>ha svar som dekker alle, også «vet ikke» og «vil ikke svare»</li>
+<li>kunne besvares uten at noen blir flau</li>
+</ul>
+
+<h2>Steg 3: Er den virkelig anonym?</h2>
+
+<p>Et skjema uten navn er ikke alltid anonymt. Se på svarene fra en oppdiktet klasse:</p>
+
+<table>
+<thead><tr><th>Kjønn</th><th>Buss eller sykkel</th><th>Språk hjemme</th><th>Har mistet kontoen sin</th></tr></thead>
+<tbody>
+<tr><td>Gutt</td><td>Buss</td><td>Norsk</td><td>Nei</td></tr>
+<tr><td>Jente</td><td>Sykkel</td><td>Polsk</td><td>Ja</td></tr>
+<tr><td>Gutt</td><td>Buss</td><td>Norsk</td><td>Ja</td></tr>
+</tbody>
+</table>
+
+<p>Er det bare én jente som sykler, vet alle hvem rad to er.</p>
+
+<ol>
+<li>Hvilke kolonner trenger dere <strong>ikke</strong>?</li>
+<li>Lar dere folk logge inn, kan skjemaet lagre navnet. Hvor ser dere det i innstillingene?</li>
+<li>Hvor få svar kan dere ha før et diagram røper noen? Bestem en grense.</li>
+<li>Når slettes svarene, og hvem gjør det?</li>
+</ol>
+
+<div class="obs"><p><strong>Aldri i skjemaet</strong> Ikke spør om passord, om noen har gjort noe ulovlig, eller om helse. Fritekst er også risikabelt: Folk skriver navn på seg selv og andre. Les gjennom <strong>før</strong> noe vises på storskjerm.</p></div>
+
+<h2>Steg 4: Test på tre</h2>
+
+<p>La tre personer svare mens dere ser på, uten å hjelpe. Hvor stopper de? Rett det, og send ut til resten. En QR-kode er grei, men skriv også lenken under.</p>
+
+<h2>Steg 5: Fra tall til forslag</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# undersokelse: oppdiktede svar fra 24 elever
+svar = {"Samme passord flere steder": 15, "Ulike passord": 6, "Vil ikke svare": 3}
+antall = sum(svar.values())
+
+for tekst, n in svar.items():
+    prosent = n / antall * 100
+    # Én strek for hver person gir et enkelt stolpediagram
+    print(f"{tekst:28}{'#' * n} {n} ({prosent:.0f} %)")
+
+print("Hver elev utgjør", round(100 / antall, 1), "prosent")
+</script>
+</div>
+
+<ol>
+<li>Neste år er tallet 13 av 24. Er det blitt bedre, eller er det to tilfeldige elever?</li>
+<li>Kan dere si noe om <strong>hele</strong> skolen ut fra én klasse? Hvorfor ikke?</li>
+<li>Hva kan «Vil ikke svare» fortelle?</li>
+</ol>
+
+<p>Lag ett diagram, og skriv overskriften som et <strong>funn</strong>: ikke «Passord», men «Seks av ti bruker samme passord flere steder».</p>
+
+<h2>Steg 6: Gjør noe med det</h2>
+
+<p>Skriv ett forslag til skolen på høyst fem setninger: Hva fant dere, hva foreslår dere, hvem må gjøre det, og hva koster det?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Spørsmålene</td><td>Kan misforstås</td><td>Klare, med dekkende svar</td><td>Har testet og endret dem</td></tr>
+<tr><td>Personvernet</td><td>Uten navn</td><td>Spør bare om det som trengs</td><td>Finner det som likevel kan røpe noen</td></tr>
+<tr><td>Funnet</td><td>Gjengir tall</td><td>Diagram med tydelig funn</td><td>Sier hva tallene <strong>ikke</strong> kan vise</td></tr>
+<tr><td>Forslaget</td><td>Et ønske</td><td>Hvem gjør hva</td><td>Noen kunne sagt ja til det i morgen</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>«Er du enig i at tofaktor er viktig og enkelt?» Hva er galt?</p>
+<ul>
+<li data-rett>Det spør om to ting, og leder til ja</li>
+<li>Det er for kort</li>
+<li>Det mangler navn</li>
+<li>Det bruker et fagord</li>
+</ul>
+<p class="forklaring">Noen synes det er viktig, men tungvint. De har ikke noe riktig svar å velge.</p>
+</div>
+
+<div class="sporsmal">
+<p>14 svarte, og bare én valgte «25 år eller eldre». Hva gjør du med diagrammet?</p>
+<ul>
+<li data-rett>Slår sammen eller fjerner aldersgruppene</li>
+<li>Viser det som det er</li>
+<li>Skriver navnet ved siden av</li>
+<li>Sletter hele undersøkelsen</li>
+</ul>
+<p class="forklaring">Én person i en gruppe er lett å kjenne igjen, og da ser alle hva hun svarte på resten.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

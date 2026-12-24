@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samhandlingsverktøy – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Gode verktøy hjelper ikke hvis alle bruker dem forskjellig. Du skal både kunne verktøyene og hjelpe andre å bli enige om reglene.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/samhandling">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Samhandlingsverktøy</h1>
+<p class="ingress">Gode verktøy hjelper ikke hvis alle bruker dem forskjellig. Du skal både kunne verktøyene og hjelpe andre å bli enige om reglene.</p>
+
+<h2>Hva brukes til hva?</h2>
+
+<table>
+<thead><tr><th>Behov</th><th>Verktøy</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Rask avklaring</td><td>Chat</td><td>«Er du på vei?»</td></tr>
+<tr><td>Diskusjon mange skal følge</td><td>Kanal i et team</td><td>«Forslag til ny rutine»</td></tr>
+<tr><td>Filer flere jobber i</td><td>Team eller SharePoint</td><td>Felles rapport</td></tr>
+<tr><td>Egne utkast</td><td>OneDrive</td><td>Notater</td></tr>
+<tr><td>Hvem gjør hva</td><td>Planner, Trello eller lignende</td><td>Oppgaver med frist</td></tr>
+<tr><td>Formell beskjed ut av huset</td><td>E-post</td><td>Svar til en kunde</td></tr>
+</tbody>
+</table>
+
+<h2>Privat eller felles?</h2>
+
+<p>Spør: «Hvem trenger denne filen hvis jeg slutter i morgen?» Er svaret «alle», skal den ligge i teamet, ikke i din OneDrive.</p>
+
+<h2>Sett opp et team</h2>
+
+<ol>
+<li><strong>Hvorfor</strong> trenger vi det? Finnes det et fra før?</li>
+<li><strong>Eiere:</strong> minst to, så det ikke stopper når én er borte</li>
+<li><strong>Medlemmer:</strong> bare de som trenger det</li>
+<li><strong>Kanaler:</strong> få, med tydelige navn</li>
+<li><strong>Spillregler:</strong> hva skriver vi hvor, og hvor raskt svarer vi?</li>
+<li><strong>Slutt:</strong> når skal teamet arkiveres?</li>
+</ol>
+
+<h2>Deling</h2>
+
+<table>
+<thead><tr><th>Innstilling</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>Bestemte personer</td><td>Bare de du velger. Tryggest</td></tr>
+<tr><td>Alle i organisasjonen</td><td>Alle ansatte og elever med lenken</td></tr>
+<tr><td>Alle med lenken</td><td>Hvem som helst. Sjelden riktig</td></tr>
+</tbody>
+</table>
+
+<p>Velg også om de skal kunne <strong>redigere</strong> eller bare <strong>vise</strong>.</p>
+
+<div class="obs"><p><strong>Gjester</strong> En gjest kan se mer enn du tror: gamle meldinger, filer og medlemslista. Lag heller en egen kanal eller et eget team når noen utenfra skal være med.</p></div>
+
+<h2>Samarbeid i samme dokument</h2>
+
+<ul>
+<li>Skriv samtidig i stedet for å sende versjoner på e-post.</li>
+<li>Bruk kommentarer og @navn når du trenger svar fra noen.</li>
+<li>Bruk versjonshistorikken i stedet for «rapport_endelig_v3_NY».</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Gruppa har lagret prosjektet i OneDrive hos Jonas. Hva er faren?</p>
+<ul>
+<li data-rett>De andre mister tilgangen når kontoen hans avsluttes</li>
+<li>Filen blir for stor</li>
+<li>Jonas får all æren</li>
+<li>OneDrive kan ikke lagre dokumenter</li>
+</ul>
+<p class="forklaring">Felles arbeid skal ligge et felles sted.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skal dele et dokument med karakterer med to lærere. Hva velger du?</p>
+<ul>
+<li data-rett>Bestemte personer</li>
+<li>Alle med lenken</li>
+<li>Alle i organisasjonen</li>
+<li>Legge det i en åpen kanal</li>
+</ul>
+<p class="forklaring">Bare de som trenger opplysningene, skal ha tilgang.</p>
+</div>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Kanal</dt><dd>Diskusjon som hele teamet kan finne igjen</dd>
+<dt>Chat</dt><dd>Kort beskjed til én person</dd>
+<dt>OneDrive</dt><dd>Egne utkast</dd>
+<dt>Planner</dt><dd>Hvem gjør hva, og når er fristen</dd>
+</dl>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

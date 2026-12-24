@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krevende situasjoner – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Noen ganger er brukeren sint, redd eller fortvilet. Det handler sjelden om deg, og du kan lære deg hvordan du møter det.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/krevende">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Krevende situasjoner</h1>
+<p class="ingress">Noen ganger er brukeren sint, redd eller fortvilet. Det handler sjelden om deg, og du kan lære deg hvordan du møter det.</p>
+
+<h2>Hvorfor blir folk sinte på IT?</h2>
+
+<p>De har et problem de ikke kan løse selv, ofte med dårlig tid. Kanskje har de ventet lenge eller måttet forklare seg mange ganger. Bak sinnet ligger det ofte stress eller frykt for å virke dum.</p>
+
+<h2>LØFT-metoden</h2>
+
+<ul>
+<li><strong>L</strong>ytt uten å avbryte.</li>
+<li><strong>Ø</strong>nsk å forstå: «Jeg hører at dette har ødelagt hele dagen din.»</li>
+<li><strong>F</strong>orklar hva du kan gjøre, og når.</li>
+<li><strong>T</strong>a ansvar for neste steg, og hold det du lover.</li>
+</ul>
+
+<p>Du trenger ikke være enig for å vise at du forstår.</p>
+
+<h2>Ord som roer og ord som tenner</h2>
+
+<table>
+<thead><tr><th>Unngå</th><th>Prøv</th></tr></thead>
+<tbody>
+<tr><td>«Du må …»</td><td>«Det vi kan gjøre, er …»</td></tr>
+<tr><td>«Det er ikke min jobb»</td><td>«Jeg finner den som kan hjelpe deg»</td></tr>
+<tr><td>«Slapp av»</td><td>«Jeg skjønner at dette haster»</td></tr>
+<tr><td>«Som jeg sa …»</td><td>«Jeg kan forklare det på en annen måte»</td></tr>
+<tr><td>«Det er umulig»</td><td>«Det får vi ikke til i dag. Men jeg kan …»</td></tr>
+</tbody>
+</table>
+
+<h2>Når går det for langt?</h2>
+
+<p>Du skal tåle at noen er irritert. Du skal <strong>ikke</strong> tåle trusler, trakassering eller hets.</p>
+
+<ol>
+<li>Si tydelig fra: «Jeg vil gjerne hjelpe deg, men jeg vil ikke bli snakket til på den måten.»</li>
+<li>Fortsetter det, sier du at du avslutter, og gjør det rolig.</li>
+<li>Skriv ned hva som ble sagt, og når.</li>
+<li>Snakk med lederen din. Arbeidsgiver har plikt til å ta vare på deg.</li>
+</ol>
+
+<p>Det er lov å trenge en pause etterpå. Snakk gjerne med en kollega.</p>
+
+<h2>Prøv en vanskelig samtale</h2>
+
+<!-- Samtale: # starter en scene, +> er et godt svar, og -> er et svakere svar -->
+<div class="samtale" data-hvem="Per, avdelingsleder">
+<script type="text/plain" class="scener">
+# start
+Dette er TREDJE gangen jeg ringer om den skriveren! Skjønner dere ikke at vi har et firma å drive?
++> Tre ganger er for mye. Det beklager jeg. Kan du fortelle hva som skjer når dere skriver ut? => forklar | Du anerkjenner, beklager og går mot en løsning.
+-> Jeg har bare fått saken nå, så det er ikke min feil. => verre | Kanskje sant, men for Per er du hele IT-avdelingen.
+-> Du trenger ikke rope. => verre | Det flytter samtalen fra skriveren til oppførselen hans.
+
+# verre
+Nå skylder du på andre også! Jeg vil snakke med sjefen din!
++> Det skal du få. Får jeg prøve å løse det først, så ringer jeg henne selv om jeg ikke klarer det på ti minutter? => forklar | Du respekterer ønsket, og gir et konkret løfte.
+-> Vær så god. Hun sier det samme. => slutt_darlig | Du sender problemet videre uten å prøve.
+
+# forklar
+Halvparten av sidene kommer ut blanke. Sist sa dere at det var ordnet.
++> Så den virket en stund, og så kom feilen tilbake. Gjelder det alle, eller bare din PC? => alle | Du viser at du har hørt, og avgrenser feilen.
+-> Da har dere sikkert tomt for toner. => toner | En gjetning. Per har trolig sjekket det for lenge siden.
+
+# toner
+Tror du ikke vi har sjekket toneren?!
++> Selvsagt, beklager. Gjelder det alle, eller bare din PC? => alle | Du tar det til deg og går videre.
+-> Alle sier det, og så er det toneren likevel. => slutt_darlig | Du sier i praksis at han lyver.
+
+# alle
+Alle på avdelingen. Vi har en anbudsfrist klokka tre!
++> Da løser vi fristen først. Jeg kobler dere til skriveren i andre etasje nå, og sender en tekniker til deres i dag. Går det? => avslutt | Midlertidig løsning først, varig løsning etterpå. Og du spør om det passer.
+-> En tekniker kan komme på torsdag. => torsdag | Sant, men det løser ikke det som haster.
+
+# torsdag
+På TORSDAG? Fristen er i DAG!
++> Du har rett, det hjelper dere ikke. Jeg kobler dere til skriveren i andre etasje nå, og ber om at teknikeren kommer i dag. => avslutt | Du lytter til hva som faktisk er viktig.
+-> Det er dessverre det beste jeg kan tilby. => slutt_darlig | Finnes det virkelig ingen annen vei rundt problemet?
+
+# avslutt
+Hm. Ja, det går. Når vet jeg om teknikeren kommer?
++> Jeg ringer deg før klokka tolv, uansett hva svaret er. Saken har nummer 4821. => slutt_god | Et konkret løfte med klokkeslett, og et saksnummer.
+-> Så snart som mulig. => slutt_ok | Vagt. Per kommer til å ringe for fjerde gang.
+
+# slutt_god ferdig
+Per er fortsatt irritert på skriveren, men ikke på deg. Nå er det viktigste å ringe før klokka tolv, også hvis du ikke har noe nytt.
+
+# slutt_ok ferdig
+Fristen er reddet. Neste gang gir du et klokkeslett. Det bygger tillit.
+
+# slutt_darlig
+Per ringer daglig leder. Prøv igjen, og se hva som skjer når du anerkjenner problemet først.
+</script>
+</div>
+
+<h2>Diskuter</h2>
+
+<ul>
+<li>Når bør du beklage noe som ikke er din feil?</li>
+<li>Hvordan ville samtalen vært annerledes i en chat?</li>
+<li>Hva trenger du selv etter en slik samtale?</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En bruker er sint, men ikke truende. Hva gjør du først?</p>
+<ul>
+<li data-rett>Lar personen snakke ferdig, og viser at du har forstått</li>
+<li>Legger på</li>
+<li>Forklarer at det ikke er din feil</li>
+<li>Ber personen skrive en klage</li>
+</ul>
+<p class="forklaring">Sinne går ofte ned når noen føler seg hørt. Da kan dere begynne på løsningen.</p>
+</div>
+
+<div class="sporsmal">
+<p>En bruker truer deg. Hva er riktig?</p>
+<ul>
+<li data-rett>Si fra, avslutt samtalen, skriv det ned og meld det til lederen</li>
+<li>Le det bort</li>
+<li>Svare med samme mynt</li>
+<li>Holde det for deg selv</li>
+</ul>
+<p class="forklaring">Trusler er ikke en del av jobben, og arbeidsgiver må vite om dem for å kunne beskytte deg.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

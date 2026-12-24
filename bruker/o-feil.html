@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tre saker i køen – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Tre saker venter i køen. Du får spor, ikke svar. Finn årsaken, og vis hvordan du tenkte.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-feil">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Tre saker i køen</h1>
+<p class="ingress">Tre saker venter i køen. Du får spor, ikke svar. Finn årsaken, og vis hvordan du tenkte.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="feilsoking.html">Feilsøkingsmetoden</a>, <a href="vanlige-saker.html">Vanlige saker</a></dd></div>
+<div><dt>Lever</dt><dd>En rapport for hver sak</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Tre_saker.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Sak 1: Bare én PC er uten nett</h2>
+
+<blockquote>
+<p>Hei! Jeg får ikke opp noen nettsider. Hun ved siden av meg har ingen problemer. Jeg prøvde noe jeg fant på nettet i går, for å få bedre fart.</p>
+</blockquote>
+
+<p>Prøv kommandoene: <code>ipconfig /all</code>, <code>ping 10.20.0.1</code>, <code>ping 8.8.8.8</code>, <code>nslookup vg.no</code> og <code>nslookup vg.no 10.20.0.10</code>.</p>
+
+<!-- Øvingsterminal: linjer med > er kommandoer, og svaret står under -->
+<div class="terminal">
+<script type="text/plain" class="svar">
+> ipconfig /all
+Ethernet adapter Ethernet:
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 10.20.0.87(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.20.0.1
+   DHCP Server . . . . . . . . . . . : 10.20.0.10
+   DNS Servers . . . . . . . . . . . : 10.99.99.99
+> ping 10.20.0.1
+Reply from 10.20.0.1: bytes=32 time<1ms TTL=64
+> ping 8.8.8.8
+Reply from 8.8.8.8: bytes=32 time=9ms TTL=117
+> nslookup vg.no
+DNS request timed out.
+    timeout was 2 seconds.
+*** Request to UnKnown timed-out
+> nslookup vg.no 10.20.0.10
+Server:  dc1.nordlia.local
+Address:  10.20.0.10
+
+Non-authoritative answer:
+Name:    vg.no
+</script>
+</div>
+
+<ol>
+<li>Hva virker, og hva virker ikke?</li>
+<li>Hvilken linje i <code>ipconfig /all</code> er mistenkelig?</li>
+<li>Hvordan retter du det, og hvordan sjekker du at det virker?</li>
+</ol>
+
+<h2>Sak 2: PC-en er helt død</h2>
+
+<p>En stasjonær PC i et klasserom starter ikke. Ingen lys, ingen lyd. Dette vet du:</p>
+
+<ul>
+<li>Den virket fredag.</li>
+<li>Rommet ble vasket i helga, og pultene ble flyttet.</li>
+<li>Skjermen på samme pult lyser.</li>
+<li>PC-en og skjermen har hver sin stikkontakt.</li>
+</ul>
+
+<p>Skriv de seks første tingene du sjekker, i rekkefølge. Begynn med det som er raskest og enklest. Hva forteller hvert svar deg?</p>
+
+<div class="obs"><p><strong>Aldri åpne strømforsyningen</strong> Den kan holde på farlig spenning også etter at støpselet er ute. En strømforsyning du mistenker, skal byttes hel. Trekk ut støpselet før du åpner kabinettet, og følg <a href="../teknologi/hms.html">HMS-reglene</a>.</p></div>
+
+<h2>Sak 3: Programmet krasjer på noen maskiner</h2>
+
+<p>Tegneprogrammet lukker seg med en gang det åpnes, men bare på noen PC-er.</p>
+
+<table>
+<thead><tr><th>PC</th><th>Windows</th><th>Program</th><th>Skjermdriver</th><th>Krasjer</th></tr></thead>
+<tbody>
+<tr><td>A01</td><td>25H2</td><td>5.2</td><td>31.1</td><td>Ja</td></tr>
+<tr><td>A02</td><td>25H2</td><td>5.2</td><td>30.8</td><td>Nei</td></tr>
+<tr><td>A03</td><td>24H2</td><td>5.2</td><td>31.1</td><td>Ja</td></tr>
+<tr><td>A04</td><td>24H2</td><td>5.1</td><td>30.8</td><td>Nei</td></tr>
+<tr><td>A05</td><td>25H2</td><td>5.1</td><td>31.1</td><td>Nei</td></tr>
+<tr><td>A06</td><td>24H2</td><td>5.2</td><td>30.8</td><td>Nei</td></tr>
+</tbody>
+</table>
+
+<ol>
+<li>Hvilke årsaker kan du utelukke?</li>
+<li>Hva har maskinene som krasjer, felles?</li>
+<li>Hva endrer du først, og på hvor mange maskiner?</li>
+<li>Hvor i Windows kan du finne mer informasjon om krasjet?</li>
+</ol>
+
+<h2>Rapporten</h2>
+
+<p>Bruk dette oppsettet for hver sak:</p>
+
+<table>
+<thead><tr><th>Del</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td>Problem</td><td>Hva brukeren opplever, og hvem det gjelder</td></tr>
+<tr><td>Undersøkt</td><td>Hva du sjekket, i rekkefølge, og hva du fant</td></tr>
+<tr><td>Årsak</td><td>Hva du mener er feil, og hva du bygger det på</td></tr>
+<tr><td>Løsning</td><td>Hva du gjorde, eller ville gjort</td></tr>
+<tr><td>Kontroll</td><td>Hvordan du vet at det virker</td></tr>
+<tr><td>Forebygging</td><td>Hva som kan hindre at det skjer igjen</td></tr>
+</tbody>
+</table>
+
+<p>Er du ikke sikker, skriver du det. «Sannsynligvis, fordi …» er bedre enn å late som.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Foreslår løsninger</td><td>Går fram i en fornuftig rekkefølge, og finner årsaken</td><td>Bruker sporene til å utelukke årsaker, tester én ting om gangen og foreslår forebygging</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>ping 8.8.8.8</code> virker, men nettsider åpner seg ikke. Hvor leter du?</p>
+<ul>
+<li data-rett>DNS</li>
+<li>Nettverkskabelen</li>
+<li>Strømforsyningen</li>
+<li>Skjermdriveren</li>
+</ul>
+<p class="forklaring">Maskinen når internett, men får ikke gjort om navn til adresser.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor prøver du løsningen på én maskin først?</p>
+<ul>
+<li data-rett>Hvis den er feil, har du ikke ødelagt flere</li>
+<li>Fordi det går fortere å rette alle</li>
+<li>Fordi loven krever det</li>
+<li>For å spare strøm</li>
+</ul>
+<p class="forklaring">Da vet du også sikkert hva som hjalp.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

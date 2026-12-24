@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatiser noe kjedelig – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Finn den kjedeligste jobben du vet om, og la en maskin ta den. Men først må du finne ut om det lønner seg, og hva som skjer når maskinen tar feil.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-automatiser">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Automatiser noe kjedelig</h1>
+<p class="ingress">Finn den kjedeligste jobben du vet om, og la en maskin ta den. Men først må du finne ut om det lønner seg, og hva som skjer når maskinen tar feil.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>3–4 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på tre</dd></div>
+<div><dt>Les først</dt><dd><a href="ki.html">Intelligente systemer</a>, <a href="etikk.html">Etikk, lovverk og taushetsplikt</a></dd></div>
+<div><dt>Lever</dt><dd>Flytskjema, regnestykke og en pitch på to minutter</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Automatiser_noe_kjedelig.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Let etter kjedsomhet</h2>
+
+<p>En god kandidat er en oppgave som skjer <strong>ofte</strong>, gjøres <strong>likt</strong> hver gang, og følger <strong>regler</strong> du kan skrive ned.</p>
+
+<table>
+<thead><tr><th>Oppgave</th><th>Hvor ofte?</th><th>Hvor lang tid?</th><th>Kan reglene skrives ned?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Trenger dere ideer? Purring på utlånt utstyr, navn på filer fra kamera, innkjøpsliste til kantina, brukere til nye elever, daglig sjekk av diskplass.</p>
+
+<h2>Steg 2: Bør den automatiseres?</h2>
+
+<p>At noe <strong>kan</strong> gjøres av en maskin, betyr ikke at det bør det. Sett grønt, gult eller rødt på disse, og si hvorfor:</p>
+
+<table>
+<thead><tr><th>Idé</th><th>Farge</th><th>Begrunnelse</th></tr></thead>
+<tbody>
+<tr><td>Lyset slås av i tomme rom</td><td></td><td></td></tr>
+<tr><td>Purring sendes når en kamera-lånetid er ute</td><td></td><td></td></tr>
+<tr><td>En chatbot svarer på når innleveringen er</td><td></td><td></td></tr>
+<tr><td>En maskin setter karakterene</td><td></td><td></td></tr>
+<tr><td>Et kamera leser om elevene kjeder seg</td><td></td><td></td></tr>
+<tr><td>En klokke varsler læreren når en elev har sovet dårlig</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Den femte er <strong>forbudt</strong> i EU siden 2025, med få unntak: KI som leser følelser på skole og jobb. Norge arbeider med en egen KI-lov. Finn ut hva som gjelder når du leser dette.</p>
+
+<h2>Steg 3: Lønner det seg?</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# lonnsomt: når har vi spart inn tiden vi brukte?
+minutter_per_gang = 5
+ganger_per_uke = 5
+lage_timer = 12             # tid på å lage og teste løsningen
+vedlikehold_uke = 5         # minutter i uka på å passe på den
+
+spart_per_uke = minutter_per_gang * ganger_per_uke - vedlikehold_uke
+
+if spart_per_uke <= 0:
+    print("Den koster mer enn den sparer.")
+else:
+    uker = lage_timer * 60 / spart_per_uke
+    print(f"Sparer {spart_per_uke} minutter i uka.")
+    print(f"Tjent inn etter {uker:.0f} skoleuker. Et skoleår har 38.")
+</script>
+</div>
+
+<p>Bytt til tallene deres. Hva har løsningen verdt <strong>utenom</strong> tid? Færre feil, at det skjer i helga, at noen slipper å mase?</p>
+
+<h2>Steg 4: Tegn flyten</h2>
+
+<p>Hver automatisering har fire deler:</p>
+
+<table>
+<thead><tr><th>Del</th><th>Eksempel: purring på utstyr</th><th>Deres løsning</th></tr></thead>
+<tbody>
+<tr><td><strong>Utløser</strong></td><td>Klokka er 08.00</td><td></td></tr>
+<tr><td><strong>Data</strong></td><td>Lista over utlån</td><td></td></tr>
+<tr><td><strong>Regel</strong></td><td>Er fristen ute, og er det ikke levert?</td><td></td></tr>
+<tr><td><strong>Handling</strong></td><td>Send en vennlig melding</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn den med piler. Legg inn en rute for <strong>«noe er galt»</strong>. Hvor går den, og hvem får vite det?</p>
+
+<h2>Steg 5: Hva skjer når det går galt?</h2>
+
+<p>Her er purringen. Lista har en feil, og programmet stopper halvveis. Kjør, og se hvem som <strong>ikke</strong> får melding:</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Endre funksjonen <code>purr</code>, så en feil i én rad ikke stopper resten. Rader uten gyldig tall skal gi teksten <code>"SJEKK: "</code> og navnet.</p>
+<script type="text/plain" class="start">
+# Hver rad: navn, hva som er lånt, og dager over fristen
+utlan = [("Ada", "kamera", "3"), ("Bo", "stativ", "ukjent"), ("Cato", "mikrofon", "5"), ("Dina", "lampe", "-2")]
+
+def purr(rader):
+    meldinger = []
+    for navn, ting, dager in rader:
+        # int() krasjer når teksten ikke er et tall
+        if int(dager) > 0:
+            meldinger.append(f"Hei {navn}! Kan du levere {ting} i dag?")
+    return meldinger
+
+for m in purr(utlan):
+    print(m)
+</script>
+<script type="text/plain" class="fasit">
+utlan = [("Ada", "kamera", "3"), ("Bo", "stativ", "ukjent"), ("Cato", "mikrofon", "5"), ("Dina", "lampe", "-2")]
+
+def purr(rader):
+    meldinger = []
+    for navn, ting, dager in rader:
+        try:
+            # Prøv å gjøre teksten om til et tall
+            antall = int(dager)
+        except ValueError:
+            # Gikk det ikke, må et menneske se på raden
+            meldinger.append(f"SJEKK: {navn}")
+            continue                      # gå videre til neste rad
+        if antall > 0:
+            meldinger.append(f"Hei {navn}! Kan du levere {ting} i dag?")
+    return meldinger
+
+for m in purr(utlan):
+    print(m)
+</script>
+<script type="text/plain" class="sjekk">
+svar = purr([("Ada", "kamera", "3"), ("Bo", "stativ", "ukjent"), ("Cato", "mikrofon", "5"), ("Dina", "lampe", "-2")])
+assert len(svar) == 3
+assert svar[1] == "SJEKK: Bo"
+assert "Cato" in svar[2]
+</script>
+<p class="hint">Pakk <code>int(dager)</code> inn i <code>try</code>. I <code>except ValueError</code> legger du til «SJEKK» og bruker <code>continue</code>.</p>
+</div>
+
+<table>
+<thead><tr><th>Hva kan gå galt hos dere?</th><th>Hvem merker det?</th><th>Hva gjør løsningen da?</th></tr></thead>
+<tbody>
+<tr><td>Dataene er feil</td><td></td><td></td></tr>
+<tr><td>Den kjører to ganger</td><td></td><td></td></tr>
+<tr><td>Den stopper, og ingen vet det</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>En automatisering som stopper i stillhet, er verre enn ingen. Da tror alle at noen gjør jobben.</p>
+
+<h2>Steg 6: Pitch og avstemning</h2>
+
+<p>To minutter: problemet, flyten, regnestykket og hva som skjer når det går galt. Resten av klassen har 100 kroner hver, og «investerer» dem i ideene. Man kan ikke satse på sin egen.</p>
+
+<p>Etterpå: Fikk den <strong>morsomste</strong> eller den <strong>nyttigste</strong> ideen mest penger?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Valget</td><td>Noe kult</td><td>En oppgave som passer</td><td>Sier også hvorfor den <strong>bør</strong> automatiseres</td></tr>
+<tr><td>Flyten</td><td>Beskrevet med ord</td><td>Alle fire delene</td><td>Har en vei for feil, og en som får beskjed</td></tr>
+<tr><td>Regnestykket</td><td>Gjetter</td><td>Regnet ut</td><td>Tar med vedlikehold og verdi utenom tid</td></tr>
+<tr><td>Ansvar</td><td>Nevner personvern</td><td>Bare data som trengs</td><td>Vet hvem som har ansvaret når den bommer</td></tr>
+</tbody>
+</table>
+
+<p>Vil du lage noe som virker på ordentlig? Begynn med <a href="../drift/ps-forste.html">Ditt første skript</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er den beste kandidaten for automatisering?</p>
+<ul>
+<li data-rett>En jobb som gjøres likt hver dag etter klare regler</li>
+<li>En vanskelig samtale med en bruker</li>
+<li>Noe som skjer én gang i året</li>
+<li>Noe ingen forstår reglene for</li>
+</ul>
+<p class="forklaring">Ofte, likt og med regler. De andre trenger et menneske, eller lønner seg ikke.</p>
+</div>
+
+<div class="sporsmal">
+<p>Purringen stoppet for tre uker siden, og ingen har merket det. Hva manglet?</p>
+<ul>
+<li data-rett>Et varsel når den ikke kjører</li>
+<li>En raskere PC</li>
+<li>Flere farger</li>
+<li>Mer data</li>
+</ul>
+<p class="forklaring">Lag alltid et livstegn: en daglig melding, eller et varsel når den uteblir.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

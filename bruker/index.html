@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Teknikken er halve jobben. Den andre halvparten er å forstå folk. Øv på samtaler, løs saker og lær bort. Vg2.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<body data-side="oversikt/bruker">
+<main class="forside">
+<div class="fagtopp">
+  <!-- Skjoldet tegnes av assets/nettsted.js -->
+  <div id="vapen"></div>
+  <div><h1>Brukerstøtte</h1><p class="ingress">Teknikken er halve jobben. Den andre halvparten er å forstå folk. Øv på samtaler, løs saker og lær bort. Vg2.</p></div>
+</div>
+<!-- Lista tegnes fra assets/innhold.js -->
+<div id="oversikt"></div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

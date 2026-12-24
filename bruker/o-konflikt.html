@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Når det koker – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Du skal trene på å roe ned en samtale før den tar av. Det læres ikke ved å lese om det, så her må dere spille situasjonene.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-konflikt">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Når det koker</h1>
+<p class="ingress">Du skal trene på å roe ned en samtale før den tar av. Det læres ikke ved å lese om det, så her må dere spille situasjonene.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>2 til 3 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Grupper på tre</dd></div>
+<div><dt>Les først</dt><dd><a href="krevende.html">Krevende situasjoner</a></dd></div>
+<div><dt>Lever</dt><dd>Skjemaet fra del 3, og svar på del 4</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Nar_det_koker.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Fem trinn når noe er i ferd med å bli en konflikt</h2>
+
+<p>Vektere og andre i serviceyrker trener på en modell med fem trinn. Slik kan den brukes på en servicedesk:</p>
+
+<table>
+<thead><tr><th>Trinn</th><th>Du</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>1. Ta kontakt</td><td>Ser personen, hilser rolig og sier hvem du er</td><td>«Hei, jeg heter Nora og jobber på IT.»</td></tr>
+<tr><td>2. Forklar</td><td>Sier hva som skjer, og hvorfor</td><td>«Jeg kan ikke åpne kontoen før jeg vet at det er deg.»</td></tr>
+<tr><td>3. Gi valg</td><td>Tilbyr to ting som begge er mulige</td><td>«Du kan vise legitimasjon her, eller jeg kan ringe lederen din.»</td></tr>
+<tr><td>4. Bekreft</td><td>Gjentar det dere er blitt enige om</td><td>«Fint, da ringer jeg henne nå.»</td></tr>
+<tr><td>5. Gjør det</td><td>Følger opp med en gang</td><td>«Hun bekreftet. Nå kan du lage nytt passord.»</td></tr>
+</tbody>
+</table>
+
+<p>Går det i lås, begynner du på nytt fra trinn 1. <em>Les mer om <a href="https://ndla.no/nb/r/kultur-og-samhandling-sr-ssr-vg1/konfliktlosningsmetoden---en-femtrinnsmodell/7a554aeb53">femtrinnsmodellen på NDLA</a>.</em></p>
+
+<h2>Del 1: Samme ord, ulik kropp</h2>
+
+<p>Si «Det skal vi finne ut av» på fire måter: oppgitt, stresset, likegyldig og oppriktig. De andre gjetter hvilken det er.</p>
+
+<p>Snakk om hva som avslørte deg: stemmen, blikket, tempoet, hendene eller avstanden? Hva er igjen når dere snakker på telefon?</p>
+
+<h2>Del 2: Prøv en samtale alene</h2>
+
+<p>Kjør denne før dere spiller. Se hva svarene dine gjør med Morten.</p>
+
+<!-- Samtale: # starter en scene, +> er et godt svar, og -> er et svakere svar -->
+<div class="samtale" data-hvem="Morten, far til en elev">
+<script type="text/plain" class="scener">
+# start
+Datteren min har eksamen om tjue minutter, og dere har STENGT PC-en hennes! Hva slags skole er dette?
++> Hei, jeg heter Nora og jobber på IT. Tjue minutter er knapt, så vi begynner med en gang. Er hun her? => arsak | Du tar kontakt, viser at du har forstått hva som haster, og går mot en løsning.
+-> Du får ta det med rektor. Jeg lager ikke reglene. => sintere | Kanskje sant, men det hjelper ikke datteren hans.
+-> Rolig nå. Det er ingen grunn til å rope. => sintere | Få blir roligere av å bli bedt om det.
+
+# sintere
+Ikke snakk til meg sånn! Hun sitter og GRÅTER der ute!
++> Det skjønner jeg er vondt å se. La oss få henne i gang. Kan hun komme inn hit? => arsak | Du anerkjenner følelsen og flytter blikket til det viktigste.
+-> Da burde hun kommet før. => slutt_darlig | Nå har du lagt skylden på en som gråter.
+
+# arsak
+Hun står i gangen. Skjermen sier at maskinen er sperret. Hvorfor gjør dere sånt?
++> Den sperres når den har vært lenge uten oppdatering, for å beskytte prøvene. Det tar for lang tid å rette nå, men hun kan få en lånemaskin. => valg | Du forklarer kort, uten å unnskylde deg bort.
+-> Det er en compliance-policy i Intune. => fagord | Riktig, men det hjelper ikke Morten.
+
+# fagord
+Jeg aner ikke hva det betyr. Kan du hjelpe henne eller ikke?
++> Ja. Maskinen mangler oppdateringer. Hun kan få en lånemaskin med en gang. => valg | Et klart ja, og en forklaring han forstår.
+-> Jeg prøver jo å forklare det! => slutt_darlig | Du forsvarer deg selv i stedet for å løse saken.
+
+# valg
+En lånemaskin? Hun har alle notatene sine på sin egen!
++> Ligger de i OneDrive, finner hun dem på lånemaskinen. Hvis ikke, henter vi dem over på en minnepinne hvis eksamensreglene tillater det. Hva passer? => bekreft | To mulige valg, og du husker på reglene.
+-> Notater får hun klare seg uten. => slutt_ok | Hun får gjort eksamen, men du undersøkte ikke hva som var mulig.
+
+# bekreft
+Hun sier de ligger i OneDrive.
++> Bra. Da logger hun inn her nå, og jeg blir til hun ser notatene. Maskinen hennes ordner vi etter eksamen. => slutt_god | Du bekrefter avtalen, og sier hva som skjer etterpå.
+-> Fint, da ordner det seg. => slutt_ok | Kanskje. Men du vet det ikke før hun har logget inn.
+
+# slutt_god ferdig
+Hun er i gang med ti minutter til gode. Morten puster ut: «Beklager at jeg ropte.» Du skriver saken, og setter opp en påminnelse om maskinen.
+
+# slutt_ok ferdig
+Hun kom i gang, men med mer stress enn nødvendig. Prøv igjen, og bekreft hvert steg.
+
+# slutt_darlig
+Morten går rett til rektor, og datteren har fortsatt ingen maskin. Hva trengte de egentlig?
+</script>
+</div>
+
+<h2>Del 3: Spill det</h2>
+
+<p>En er bruker, en er support, og en fører skjemaet. Brukeren starter på <strong>3</strong> på en skala fra 1 (rolig) til 5 (rasende).</p>
+
+<ul>
+<li>Gå <strong>ett trinn ned</strong> når support lytter, viser at hen forstår, eller gir deg et valg.</li>
+<li>Gå <strong>ett trinn opp</strong> når support avbryter, skylder på andre, bruker fagord eller lover noe vagt.</li>
+<li>På trinn 5 stopper support samtalen på en rolig måte.</li>
+</ul>
+
+<!-- Kort som åpnes når eleven klikker på det -->
+<details class="kort"><summary>Kort 1: Tapt arbeid</summary><p><strong>Du er:</strong> elev. PC-en startet på nytt og du mistet to timer med arbeid.</p><p><strong>Du vil:</strong> ha noen som tar det på alvor. Du har ikke sjekket om filen ble lagret automatisk.</p></details>
+
+<details class="kort"><summary>Kort 2: Tredje gang</summary><p><strong>Du er:</strong> lærer. Projektoren svikter for tredje gang denne uka, og 28 elever venter.</p><p><strong>Du vil:</strong> kunne undervise nå. Hvorfor den svikter, bryr du deg ikke om før etter timen.</p></details>
+
+<details class="kort"><summary>Kort 3: Får ikke lov</summary><p><strong>Du er:</strong> ansatt, og vil ha installert et program. Svaret er nei, fordi det ikke er godkjent.</p><p><strong>Du vil:</strong> få gjort jobben. Får du et annet program som kan det samme, er du fornøyd.</p></details>
+
+<details class="kort"><summary>Kort 4: Føler seg dum</summary><p><strong>Du er:</strong> vikar, og har spurt om det samme før. Du forventer at de sukker av deg.</p><p><strong>Du vil:</strong> få vist det i ditt tempo. Du blir sur hvis noen tar over musa.</p></details>
+
+<table>
+<thead><tr><th>Hva sa eller gjorde support?</th><th>Trinn før</th><th>Trinn etter</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Det er lov å stoppe</strong> Rollespill kan bli ubehagelig. Alle kan si «stopp», uten å forklare hvorfor. Ikke bruk personlige ting dere vet om hverandre. Gå ut av rollen når dere er ferdige.</p></div>
+
+<h2>Del 4: Etterpå</h2>
+
+<ol>
+<li>Hva fikk brukeren raskest ned? Hva fikk hen opp?</li>
+<li>Hvilket av de fem trinnene er vanskeligst for deg?</li>
+<li>Hvor går <strong>din</strong> grense? Skriv setningen du vil bruke for å si fra.</li>
+<li>Hvem snakker du med etter en vanskelig samtale på jobb?</li>
+</ol>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Holder seg rolig</td><td>Bruker flere av trinnene, og får brukeren ned</td><td>Tilpasser ord og kroppsspråk underveis, setter grenser og forklarer hva som virket</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor virker det å gi to valg?</p>
+<ul>
+<li data-rett>Personen får tilbake litt kontroll</li>
+<li>Det tar lengre tid</li>
+<li>Da kan du velge for dem</li>
+<li>Det høres høflig ut</li>
+</ul>
+<p class="forklaring">Mange blir sinte fordi de føler seg maktesløse. Men begge valgene må være noe du faktisk kan gjennomføre.</p>
+</div>
+
+<div class="sporsmal">
+<p>Brukeren går fra irritert til truende. Hva gjør du?</p>
+<ul>
+<li data-rett>Setter grense, avslutter rolig og melder fra</li>
+<li>Fortsetter til saken er løst</li>
+<li>Hever stemmen</li>
+<li>Lover det hen ber om</li>
+</ul>
+<p class="forklaring">Metodene er til for å dempe sinne. Trusler skal du ikke stå i alene.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saker og prioritering – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Alt som ikke blir registrert, er glemt i morgen. Et sakssystem gir oversikt, og viser hva som går igjen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/saker">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Saker og prioritering</h1>
+<p class="ingress">Alt som ikke blir registrert, er glemt i morgen. Et sakssystem gir oversikt, og viser hva som går igjen.</p>
+
+<h2>En god sak inneholder</h2>
+
+<table>
+<thead><tr><th>Felt</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Hvem</td><td>Amina Yusuf, 2ITA, telefon 1234</td></tr>
+<tr><td>Hva</td><td>Får ikke åpnet delt mappe <code>\\DC1\Bedriftsdata</code></td></tr>
+<tr><td>Siden når</td><td>I dag kl. 08.30. Virket i går</td></tr>
+<tr><td>Omfang</td><td>Gjelder bare Amina</td></tr>
+<tr><td>Forsøkt</td><td>Startet PC på nytt, andre mapper virker</td></tr>
+<tr><td>Haster det?</td><td>Skal levere kl. 14</td></tr>
+</tbody>
+</table>
+
+<p>Tittelen skal si hva saken gjelder. «Hjelp!!» sier ingenting. «Får ikke åpnet Bedriftsdata» sier alt.</p>
+
+<h2>Prioriter</h2>
+
+<p>Prioritet handler om <strong>konsekvens</strong> (hvor mange og hvor viktig) og <strong>hast</strong> (hvor fort må det løses).</p>
+
+<table>
+<thead><tr><th></th><th>Haster</th><th>Kan vente</th></tr></thead>
+<tbody>
+<tr><td>Rammer mange</td><td>Kritisk</td><td>Høy</td></tr>
+<tr><td>Rammer én</td><td>Høy</td><td>Normal</td></tr>
+</tbody>
+</table>
+
+<p>Den som roper høyest, har ikke alltid det viktigste problemet.</p>
+
+<h2>Livet til en sak</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Ny  ->  Tildelt  ->  Under arbeid  ->  Løst  ->  Lukket
+                         |   ^
+                         v   |
+                     Venter på bruker
+</script>
+
+<p>Sett saken til <strong>Løst</strong> når du tror den er løst, og <strong>Lukket</strong> når brukeren har bekreftet det.</p>
+
+<h2>Kunnskapsbasen</h2>
+
+<p>En løst sak hjelper én bruker. En artikkel i kunnskapsbasen hjelper alle som får samme feil.</p>
+
+<ul>
+<li>Bruk ordene <strong>brukeren</strong> søker med: «Får ikke skrevet ut», ikke «Spooler-feil».</li>
+<li>Skriv symptom, årsak og løsning hver for seg.</li>
+<li>Sett på dato, og hvem som sjekket den sist. Slett det som er utdatert.</li>
+<li>Ikke skriv passord eller navn på brukere.</li>
+</ul>
+
+<h2>Bruk tallene</h2>
+
+<p>Når 40 saker på en måned handler om det samme, er det bedre å fjerne årsaken enn å løse dem én og én.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Sakene som kom inn denne uka
+saker = ["passord", "skriver", "passord", "wifi", "passord", "skriver", "teams", "passord"]
+
+# Tell hvor mange det er av hver type
+antall = {}
+for sak in saker:
+    # get gir 0 første gang vi møter en type
+    antall[sak] = antall.get(sak, 0) + 1
+
+# Vis den vanligste først, med én # for hver sak
+for type_, n in sorted(antall.items(), key=lambda x: -x[1]):
+    print(f"{type_:<10}{'#' * n} {n}")
+</script>
+</div>
+
+<p>Hva ville du gjort med passordsakene?</p>
+
+<p>Et sakssystem kan også svare på: Når på dagen kommer sakene? Hvor lenge må folk vente? Hvor mange løses i 1. linje? Prøv selv med 150 saker i <a href="o-regneark.html">Regneark for IT</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva har høyest prioritet?</p>
+<ul>
+<li data-rett>Ingen på skolen får logget inn, og eksamen starter om en time</li>
+<li>Rektor vil ha større skjerm</li>
+<li>En elev har glemt laderen</li>
+<li>En lærer lurer på hvordan man lager en tabell</li>
+</ul>
+<p class="forklaring">Mange er rammet, og det haster mye.</p>
+</div>
+
+<div class="sporsmal">
+<p>Når skal en sak lukkes?</p>
+<ul>
+<li data-rett>Når brukeren har bekreftet at det virker</li>
+<li>Når du har svart</li>
+<li>Etter en uke, uansett</li>
+<li>Når du går hjem</li>
+</ul>
+<p class="forklaring">Lukker du for tidlig, må brukeren melde den på nytt og blir irritert.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>prioritet(antall_rammet, haster)</code>. Er minst 10 rammet og det haster, er svaret <code>"Kritisk"</code>. Stemmer bare én av de to, er svaret <code>"Høy"</code>. Ellers <code>"Normal"</code>.</p>
+<script type="text/plain" class="start">
+# antall_rammet er et tall, og haster er True eller False
+def prioritet(antall_rammet, haster):
+    
+
+print(prioritet(30, True))
+</script>
+<script type="text/plain" class="fasit">
+def prioritet(antall_rammet, haster):
+    # True når minst ti er rammet
+    mange = antall_rammet >= 10
+    # Begge deler: det mest alvorlige sjekkes først
+    if mange and haster:
+        return "Kritisk"
+    # Bare én av delene
+    if mange or haster:
+        return "Høy"
+    # Ingen av delene
+    return "Normal"
+
+print(prioritet(30, True))
+</script>
+<script type="text/plain" class="sjekk">
+30 rammet og haster gir Kritisk :: prioritet(30, True) == "Kritisk"
+30 rammet uten hast gir Høy :: prioritet(30, False) == "Høy"
+1 rammet og haster gir Høy :: prioritet(1, True) == "Høy"
+1 rammet uten hast gir Normal :: prioritet(1, False) == "Normal"
+Akkurat 10 regnes som mange :: prioritet(10, True) == "Kritisk"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

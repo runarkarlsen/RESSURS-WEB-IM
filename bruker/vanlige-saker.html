@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanlige saker og løsninger – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="De samme problemene kommer igjen og igjen. Kan du disse, løser du en stor del av sakene i 1. linje.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/vanlige-saker">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Vanlige saker og løsninger</h1>
+<p class="ingress">De samme problemene kommer igjen og igjen. Kan du disse, løser du en stor del av sakene i 1. linje.</p>
+
+<h2>Innlogging</h2>
+
+<table>
+<thead><tr><th>Problem</th><th>Sjekk</th></tr></thead>
+<tbody>
+<tr><td>Feil passord</td><td>Caps Lock, norsk tastatur, riktig brukernavn</td></tr>
+<tr><td>Kontoen er låst</td><td>For mange forsøk. Finnes det en mobil med gammelt passord?</td></tr>
+<tr><td>Tofaktor virker ikke</td><td>Ny telefon? Riktig klokke på telefonen?</td></tr>
+</tbody>
+</table>
+
+<p>Nullstill aldri et passord før du vet hvem du snakker med. Se <a href="fjernhjelp.html">Fjernhjelp</a>.</p>
+
+<h2>Skriver</h2>
+
+<ol>
+<li>Er den på, og har den papir og toner?</li>
+<li>Er det riktig skriver som er valgt?</li>
+<li>Står det gamle jobber i køen? Slett dem.</li>
+<li>Start utskriftskøen på nytt:</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="powershell">
+# Start utskriftstjenesten på nytt. Det fjerner ofte det som har hengt seg opp
+Restart-Service Spooler
+</script>
+
+<h2>Nettverk</h2>
+
+<ol>
+<li>Er flymodus av, og er maskinen på riktig nett?</li>
+<li>Virker det for andre i rommet?</li>
+<li>Glem nettverket, og koble til på nytt.</li>
+<li>Gå videre med <a href="../drift/kommandoer.html">kommandoene</a>.</li>
+</ol>
+
+<h2>Treg PC</h2>
+
+<ol>
+<li>Når ble den sist startet på nytt? «Avslutt» i Windows er ofte bare en dyp dvale. Velg <strong>Start på nytt</strong>.</li>
+<li>Se i Oppgavebehandling: prosessor, minne eller disk?</li>
+<li>Er disken nesten full?</li>
+<li>Kjører det en oppdatering i bakgrunnen?</li>
+</ol>
+
+<h2>Filer som er borte</h2>
+
+<table>
+<thead><tr><th>Hvor</th><th>Finn dem</th></tr></thead>
+<tbody>
+<tr><td>Slettet på PC-en</td><td>Papirkurven</td></tr>
+<tr><td>Slettet i OneDrive eller Teams</td><td>Papirkurven på nettet</td></tr>
+<tr><td>Overskrevet</td><td>Versjonshistorikk: Høyreklikk på fila</td></tr>
+<tr><td>Lagret et ukjent sted</td><td>Siste filer i programmet, eller søk etter filtypen</td></tr>
+</tbody>
+</table>
+
+<h2>Møter på nett</h2>
+
+<ul>
+<li><strong>Ingen hører meg:</strong> Riktig mikrofon valgt? Er den dempet i programmet eller på hodesettet?</li>
+<li><strong>Ekko:</strong> To enheter med lyd i samme rom. Demp den ene.</li>
+<li><strong>Bildet hakker:</strong> Slå av kameraet, eller bytt til kabel.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Versjonshistorikk</dt><dd>Fila er overskrevet</dd>
+<dt>Papirkurven på nettet</dt><dd>Fila er slettet fra Teams</dd>
+<dt>Start på nytt</dt><dd>PC-en er treg etter tre uker i dvale</dd>
+<dt>Glem nettverket</dt><dd>Wi-Fi-passordet er byttet</dd>
+<dt>Tøm skriverkøen</dt><dd>En gammel utskrift står fast</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Kontoen til en bruker låses på nytt hver dag, selv om hen skriver riktig passord. Hva er en vanlig årsak?</p>
+<ul>
+<li data-rett>En mobil eller PC prøver med det gamle passordet</li>
+<li>Skjermen er for gammel</li>
+<li>Brukeren har for mange filer</li>
+<li>Tastaturet er tomt for batteri</li>
+</ul>
+<p class="forklaring">Finn enheten, og oppdater passordet der.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

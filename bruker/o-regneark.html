@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regneark for IT – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Lederen spør: «Hva bruker vi egentlig tiden på?» Svaret ligger i 150 saker. Du skal finne det.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-regneark">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Regneark for IT</h1>
+<p class="ingress">Lederen spør: «Hva bruker vi egentlig tiden på?» Svaret ligger i 150 saker. Du skal finne det.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>5 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="saker.html">Saker og prioritering</a>, <a href="proaktiv.html">Proaktiv brukerstøtte</a></dd></div>
+<div><dt>Lever</dt><dd>Regneark med fire ark, og et råd til lederen på én side</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Regneark_for_IT.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Hent dataene</h2>
+
+<p><a href="../filer/brukerstotte/supportsaker.csv">Last ned supportsaker.csv</a>. Alle sakene er oppdiktet.</p>
+
+<ol>
+<li>Åpne Excel først. Velg <strong>Data</strong>, og hent fra tekst/CSV.</li>
+<li>Sjekk at æ, ø og å er riktige, og at datoene er datoer.</li>
+<li>Gjør området om til en <strong>tabell</strong>, og kall arket <code>Saker</code>.</li>
+<li>Lagre som <code>.xlsx</code>. En CSV-fil mister formler, farger og ark.</li>
+</ol>
+
+<table>
+<thead><tr><th>Kolonne</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>Kategori</td><td>Hva saken gjelder</td></tr>
+<tr><td>Bygg</td><td>A, B eller C</td></tr>
+<tr><td>Minutter</td><td>Tid brukt på saken</td></tr>
+<tr><td>Linje</td><td>1 eller 2. Hvem løste den?</td></tr>
+<tr><td>Fornøyd</td><td>1 til 5. Tomt felt betyr at brukeren ikke svarte</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Tell og regn</h2>
+
+<p>Lag arket <code>Oversikt</code>. Bruk formler, ikke skriv inn svarene.</p>
+
+<table>
+<thead><tr><th>Kategori</th><th>Antall</th><th>Minutter til sammen</th><th>Gjennomsnitt</th></tr></thead>
+<tbody>
+<tr><td>Passord</td><td></td><td></td><td></td></tr>
+<tr><td>Skriver</td><td></td><td></td><td></td></tr>
+<tr><td>Wifi</td><td></td><td></td><td></td></tr>
+<tr><td>Programvare</td><td></td><td></td><td></td></tr>
+<tr><td>Utstyr</td><td></td><td></td><td></td></tr>
+<tr><td>Tilgang</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Antall saker om passord:      =ANTALL.HVIS(Saker!D:D;"Passord")
+Minutter på passord:          =SUMMERHVIS(Saker!D:D;"Passord";Saker!F:F)
+</script>
+
+<p>Første del er området det letes i. Andre del er det du leter etter. I <code>SUMMERHVIS</code> er siste del tallene som skal legges sammen. Pek på en celle i stedet for å skrive <code>"Passord"</code>, så kan formelen kopieres nedover.</p>
+
+<p>Er Excel på engelsk, heter de <code>COUNTIF</code> og <code>SUMIF</code>, og du bruker ofte komma i stedet for semikolon.</p>
+
+<p>Hvilken kategori har <strong>flest</strong> saker? Hvilken tar <strong>mest tid</strong>? Er det den samme?</p>
+
+<h2>Steg 3: Finn tre mønstre</h2>
+
+<p>Lag en <strong>pivottabell</strong> på arket <code>Funn</code>. Sett for eksempel ukedag i rader, kategori i kolonner og antall i verdier. Let etter:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Én kategori som kommer mest på én bestemt ukedag</li>
+<li>Én kategori som tar mye lengre tid i ett av byggene</li>
+<li>Én kategori som plutselig øker i én uke</li>
+</ul>
+
+<p>Lag ett diagram som viser <strong>ett</strong> av funnene. Tittelen skal si hva vi ser, for eksempel «Skriveren i …», ikke bare «Diagram 1».</p>
+
+<table>
+<thead><tr><th>Mønster</th><th>Hva kan årsaken være?</th><th>Hvordan sjekker du det?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tallene viser <strong>hva</strong> som skjer, ikke <strong>hvorfor</strong>. En årsak er en teori til du har sjekket den.</p>
+
+<h2>Steg 4: Kjøp riktig PC</h2>
+
+<p>Skolen trenger 30 PC-er. Budsjettet i år er 200 000 kroner. Lag arket <code>Innkjøp</code>.</p>
+
+<table>
+<thead><tr><th></th><th>A: Rimelig</th><th>B: Solid</th><th>C: Brukt</th></tr></thead>
+<tbody>
+<tr><td>Pris per stk.</td><td>7500</td><td>10 500</td><td>3900</td></tr>
+<tr><td>Varer i</td><td>3 år</td><td>5 år</td><td>2 år</td></tr>
+<tr><td>Reparasjoner per år per stk.</td><td>600</td><td>400</td><td>700</td></tr>
+</tbody>
+</table>
+
+<p>Regn ut for hver:</p>
+
+<ol>
+<li>Hva koster 30 PC-er i år?</li>
+<li>Hva koster én PC <strong>per år</strong>? Del prisen på antall år, og legg til reparasjoner.</li>
+<li>Hva blir det for 30 PC-er per år?</li>
+<li>Lag en celle som skriver «OK» eller «For dyrt» mot budsjettet:</li>
+</ol>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+=HVIS(B8<=B1;"OK";"For dyrt")
+</script>
+
+<p>Hva er billigst i år? Hva er billigst over tid? Hva gjør du når svaret ikke er det samme? Ta med strøm, garanti, tid på oppsett og miljø i vurderingen, også det du ikke kan regne på.</p>
+
+<h2>Steg 5: Gi råd</h2>
+
+<p>Skriv én side til lederen. Start med rådet, og vis ett tall som støtter hvert punkt.</p>
+
+<ol>
+<li>Hva bruker vi mest tid på?</li>
+<li>Hvilke <strong>to</strong> tiltak vil du begynne med?</li>
+<li>Hvilke PC-er bør vi kjøpe, og hvorfor?</li>
+<li>Hva er du usikker på?</li>
+</ol>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Regneark</td><td>Tallene er riktige</td><td>Formler med cellereferanser</td><td>En annen kan bytte data, og alt regner seg selv ut</td></tr>
+<tr><td>Analyse</td><td>Finner hva det er mest av</td><td>Finner de tre mønstrene</td><td>Skiller funn fra teori, og foreslår hvordan det kan sjekkes</td></tr>
+<tr><td>Innkjøp</td><td>Sammenligner pris</td><td>Regner kostnad per år</td><td>Veier økonomi, miljø og budsjett mot hverandre</td></tr>
+<tr><td>Råd</td><td>Forteller hva du gjorde</td><td>Tydelig råd med tall</td><td>Kort, etterprøvbart og ærlig om usikkerhet</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En kategori har flest saker, en annen tar mest tid. Hva bør du si til lederen?</p>
+<ul>
+<li data-rett>Begge deler, og at de trenger ulike tiltak</li>
+<li>Bare den med flest saker</li>
+<li>Bare den som tar mest tid</li>
+<li>At tallene motsier hverandre</li>
+</ul>
+<p class="forklaring">Mange korte saker og få lange er to ulike problemer.</p>
+</div>
+
+<div class="sporsmal">
+<p>98 av 150 svarte på hvor fornøyde de var. Hva må du huske?</p>
+<ul>
+<li data-rett>De som ikke svarte, kan mene noe annet</li>
+<li>At alle var fornøyde</li>
+<li>At du skal fylle inn 3 der det er tomt</li>
+<li>At tomme felt betyr 0</li>
+</ul>
+<p class="forklaring">Skriv alltid hvor mange som svarte ved siden av gjennomsnittet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

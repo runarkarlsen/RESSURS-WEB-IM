@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skriv så folk forstår – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Mye brukerstøtte skjer skriftlig. En god melding blir forstått første gang, og sparer dere begge for tid.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/skriftlig">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Skriv så folk forstår</h1>
+<p class="ingress">Mye brukerstøtte skjer skriftlig. En god melding blir forstått første gang, og sparer dere begge for tid.</p>
+
+<h2>Fem råd</h2>
+
+<ol>
+<li><strong>Start med det viktigste.</strong> Leseren skal forstå poenget etter første linje.</li>
+<li><strong>Skriv til «du».</strong></li>
+<li><strong>Én ting per setning.</strong> Korte setninger er ikke barnslige.</li>
+<li><strong>Bruk nummererte steg</strong> når rekkefølgen er viktig.</li>
+<li><strong>Si hva som skjer videre,</strong> og når.</li>
+</ol>
+
+<h2>Før og etter</h2>
+
+<blockquote>
+<p>Hei. Viser til din henvendelse. Problemet skyldes at passordpolicyen har trådt i kraft, hvorpå kontoen er sperret grunnet inaktivitet. Vennligst foreta reset via portalen.</p>
+</blockquote>
+
+<blockquote>
+<p>Hei, Amina!</p>
+<p>Kontoen din er låst fordi den ikke har vært brukt på en stund. Slik åpner du den:</p>
+<p>1. Gå til innloggingssiden, og klikk «Glemt passord».<br>
+2. Følg stegene, og lag et nytt passord.</p>
+<p>Virker det ikke innen i morgen, ringer du oss på 1234 og oppgir saksnummer 5120.</p>
+<p>Hilsen Jonas på IT</p>
+</blockquote>
+
+<h2>Driftsmelding til mange</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Hva</td><td>E-posten virker ikke</td></tr>
+<tr><td>Hvem</td><td>Alle på skolen</td></tr>
+<tr><td>Siden</td><td>Kl. 08.10</td></tr>
+<tr><td>Hva du kan gjøre</td><td>Bruk Teams så lenge</td></tr>
+<tr><td>Neste oppdatering</td><td>Kl. 10.00</td></tr>
+</tbody>
+</table>
+
+<p>Send oppdateringen til avtalt tid selv om du ikke har noe nytt. Stillhet gjør folk usikre, og da ringer alle.</p>
+
+<h2>Tilpass til mottakeren</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Til en ny ansatt</dt><dd>Klikk på det blå ikonet nede til venstre</dd>
+<dt>Til en IT-kollega</dt><dd>Tjenesten stoppet etter oppdateringen, se logg vedlagt</dd>
+<dt>Til ledelsen</dt><dd>Feilen rammet 40 ansatte i to timer. Tiltak er på plass</dd>
+<dt>Til alle ansatte</dt><dd>E-posten er nede. Ny melding kommer klokka ti</dd>
+</dl>
+
+<h2>Vær forsiktig med hva du skriver</h2>
+
+<ul>
+<li>Skriv aldri passord i e-post eller sakssystem.</li>
+<li>Ikke del andres saker eller opplysninger.</li>
+<li>Skriv om brukeren som om hen leser det. Det har hen rett til.</li>
+</ul>
+
+<h2>Prøv selv</h2>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Gjør svaret om til en ryddig melding: Start med en hilsen i et avsnitt, bruk en nummerert liste med minst tre steg, og avslutt med et avsnitt som sier når brukeren kan forvente hjelp.</p>
+<script type="text/plain" class="start">
+<!-- Alt står i én lang setning. Hva skal brukeren gjøre først? -->
+<p>Hei du må restarte skriveren og så slette køen og så prøve igjen og hvis ikke det går så ring</p>
+</script>
+<script type="text/plain" class="fasit">
+<!-- Navn, og hva veiledningen hjelper med -->
+<p>Hei, Leah! Slik får du skriveren i gang igjen:</p>
+<!-- Nummerert liste, fordi rekkefølgen betyr noe -->
+<ol>
+    <!-- Hvert punkt har bare én handling -->
+    <li>Slå av skriveren, og vent i ti sekunder.</li>
+    <li>Slå den på igjen.</li>
+    <li>Prøv å skrive ut én side.</li>
+</ol>
+<!-- Hva brukeren gjør hvis det ikke virker -->
+<p>Virker det ikke, ringer du oss på 1234. Vi svarer til klokka 16 i dag.</p>
+</script>
+<script type="text/plain" class="sjekk">
+Meldingen starter med et avsnitt :: document.body.firstElementChild.tagName === "P"
+Det er en nummerert liste med minst tre steg :: $$("ol li").length >= 3
+Hvert steg er på høyst 15 ord :: $$("ol li").length > 0 && $$("ol li").every(l => l.textContent.trim().split(/\s+/).length <= 15)
+Meldingen avsluttes med et avsnitt etter lista :: $("ol + p").textContent.trim().length > 10
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva bør stå først i en driftsmelding?</p>
+<ul>
+<li data-rett>Hva som ikke virker, og hvem det gjelder</li>
+<li>En beklagelse på tre linjer</li>
+<li>Den tekniske årsaken</li>
+<li>Navnet på leverandøren</li>
+</ul>
+<p class="forklaring">Folk vil vite om det gjelder dem. Årsaken kan komme senere.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
