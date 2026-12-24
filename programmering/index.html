@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmering – Greve-IM</title>
+<meta name="description" content="Velg et språk, eller prøv kode fritt i Lekeplass.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<body data-side="oversikt/programmering">
+<main class="forside">
+<div class="fagtopp">
+  <!-- Skjoldet tegnes av assets/nettsted.js -->
+  <div id="vapen"></div>
+  <div><h1>Programmering</h1><p class="ingress">Velg et språk, eller prøv kode fritt i Lekeplass.</p></div>
+</div>
+<!-- Lista tegnes fra assets/innhold.js -->
+<div id="oversikt"></div>
+<h2>Hvor passer det i fagene?</h2>
+<div class="fagene">
+    <div>
+      <h3>Konseptutvikling og programmering</h3>
+      <p class="trinn">Vg1 informasjonsteknologi og medieproduksjon</p>
+      <ol>
+        <li><a href="../html/kom-i-gang.html">HTML</a> og <a href="../css/kom-i-gang.html">CSS</a>: lær det grunnleggende</li>
+        <li><a href="../prosjekt/konsept.html">Fra idé til konsept</a>, og <a href="../prosjekt/bygg-nettside.html">bygg en nettside</a></li>
+        <li><a href="../python/kom-i-gang.html">Python</a>, og lag en <a href="../python/interaktiv-historie.html">interaktiv historie</a></li>
+        <li><a href="../sql/kom-i-gang.html">SQL</a>: hent data og lag enkle tabeller</li>
+        <li>Litt <a href="../javascript/kom-i-gang.html">JavaScript</a>, hvis du vil videre</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Utvikling</h3>
+      <p class="trinn">Vg2 informasjonsteknologi. Bruk sidene som oppslagsverk i prosjektene.</p>
+      <ol>
+        <li><a href="../prosjekt/planlegging.html">Krav og planlegging</a> og <a href="../prosjekt/git.html">Git og GitHub</a></li>
+        <li><a href="../sql/lage-tabeller.html">Modeller data</a> og <a href="../python/database.html">koble Python til databasen</a></li>
+        <li><a href="../javascript/data.html">Hent data med fetch</a> og <a href="../javascript/dom.html">vis dem på siden</a></li>
+        <li><a href="../sql/sikkerhet.html">Sikkerhet og personvern</a>, <a href="../prosjekt/feilsoking.html">testing</a> og <a href="../prosjekt/dokumentasjon.html">dokumentasjon</a></li>
+      </ol>
+    </div>
+</div>
+<p class="kommer">Vil du bare prøve noe raskt? Gå til <a href="../lekeplass.html">Lekeplass</a>.</p>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

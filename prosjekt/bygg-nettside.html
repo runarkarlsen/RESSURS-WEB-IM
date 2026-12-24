@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bygg en nettside steg for steg – Prosjekt – Greve-IM</title>
+<meta name="description" content="Her bygger du en hel nettside i seks steg. Du kan jobbe i feltene her, men lag helst filene i VS Code, så har du en ekte nettside til slutt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/bygg-nettside">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Bygg en nettside steg for steg</h1>
+<p class="ingress">Her bygger du en hel nettside i seks steg. Du kan jobbe i feltene her, men lag helst filene i VS Code, så har du en ekte nettside til slutt.</p>
+
+<p>Eksempelet er en side for et band. Bytt gjerne ut med din egen idé: et spill, en klubb, en kafé eller deg selv.</p>
+
+<h2>Steg 1: Bestem hva siden skal gjøre</h2>
+
+<p>Svar på dette før du koder:</p>
+
+<ul>
+<li>Hvem er siden for?</li>
+<li>Hva skal de finne eller gjøre der?</li>
+<li>Hvilke tre ting må være med?</li>
+</ul>
+
+<p>Tegn siden på papir, både for mobil og PC.</p>
+
+<h2>Steg 2: Lag mappa</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+bandside/
+    index.html
+    stil.css
+    bilder/
+</script>
+
+<p>Åpne hele mappa i VS Code med Fil og Åpne mappe. Da virker lenkene mellom filene.</p>
+
+<h2>Steg 3: Skriv innholdet</h2>
+
+<p>Ikke tenk på utseendet ennå. Siden skal kunne leses uten CSS.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Skriv innholdet til siden: <code>header</code> med bandnavnet i en <code>h1</code>, og <code>main</code> med minst to <code>section</code>. Hver <code>section</code> skal ha en <code>h2</code>. Avslutt med en <code>footer</code>.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+<!-- Navnet på bandet, og hva slags musikk de spiller -->
+<header>
+    <h1>Fjordstøy</h1>
+    <p>Rock fra Vestfold</p>
+</header>
+<main>
+    <!-- Hver del av innholdet får sin egen section med overskrift -->
+    <section>
+        <h2>Neste konsert</h2>
+        <p>Fredag klokka 20 på ungdomshuset.</p>
+    </section>
+    <section>
+        <h2>Bandet</h2>
+        <ul>
+            <li>Leah, vokal</li>
+            <li>Jonas, trommer</li>
+        </ul>
+    </section>
+</main>
+<!-- Slik når du dem -->
+<footer>
+    <p>Kontakt: band@example.com</p>
+</footer>
+</script>
+<script type="text/plain" class="sjekk">
+header har en h1 :: $("header h1").textContent.trim().length > 0
+main har minst to section :: $$("main section").length >= 2
+Hver section har en h2 :: $$("section").length > 0 && $$("section").every(s => s.querySelector("h2"))
+Siden har en footer :: !!$("footer")
+</script>
+</div>
+
+<h2>Steg 4: Velg farger og skrift</h2>
+
+<p>Velg én hovedfarge, én mørk og én lys. Legg dem i variabler.</p>
+
+<div class="oppgave" data-sprak="css">
+<p>Lag variablene <code>--hoved</code>, <code>--mork</code> og <code>--lys</code> i <code>:root</code>. Bruk minst to av dem med <code>var()</code>. Velg fargene selv.</p>
+<script type="text/plain" class="start">
+/* Her skal fargene samles, mellom { og } */
+:root {
+    
+}
+</script>
+<script type="text/plain" class="html">
+<header><h1>Fjordstøy</h1><p>Rock fra Vestfold</p></header>
+<main><section><h2>Neste konsert</h2><p>Fredag klokka 20.</p></section></main>
+</script>
+<script type="text/plain" class="fasit">
+:root {
+    /* Farger med navn. Endrer du dem her, endres hele siden */
+    --hoved: #c4213a;
+    --mork: #15233b;
+    --lys: #f2f5fa;
+}
+body {
+    /* var() henter fargen */
+    background: var(--lys);
+    color: var(--mork);
+    font-family: sans-serif;
+}
+/* Toppen skiller seg ut med hovedfargen */
+header {
+    background: var(--hoved);
+    color: white;
+    padding: 24px;
+}
+</script>
+<script type="text/plain" class="sjekk">
+De tre variablene finnes :: ["--hoved", "--mork", "--lys"].every(v => stil("html", v).trim())
+Du bruker minst to av dem :: new Set(KODE.match(/var\(\s*--(hoved|mork|lys)/g)).size >= 2
+</script>
+</div>
+
+<h2>Steg 5: Plasser innholdet</h2>
+
+<div class="oppgave" data-sprak="css">
+<p>Gjør siden lett å lese på stor skjerm: <code>main</code> skal være høyst 800 piksler bred og stå i midten. De to delene skal ligge ved siden av hverandre i et <code>grid</code> når det er plass.</p>
+<script type="text/plain" class="start">
+/* Innholdet har ingen stil ennå */
+main {
+    
+}
+</script>
+<script type="text/plain" class="html">
+<main>
+    <section><h2>Neste konsert</h2><p>Fredag klokka 20.</p></section>
+    <section><h2>Bandet</h2><p>Leah og Jonas</p></section>
+</main>
+</script>
+<script type="text/plain" class="fasit">
+main {
+    /* Ikke for bredt på store skjermer */
+    max-width: 800px;
+    /* Midt på siden */
+    margin: 0 auto;
+    display: grid;
+    /* Så mange kolonner som det er plass til, hver minst 200 piksler */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+</script>
+<script type="text/plain" class="sjekk">
+main er høyst 800px bred :: stil("main", "max-width") === "800px"
+main står i midten :: Math.abs($("main").getBoundingClientRect().left - (innerWidth - $("main").getBoundingClientRect().right)) < 40 && /margin[^;]*auto/.test(KODE)
+main bruker grid :: stil("main", "display") === "grid"
+</script>
+</div>
+
+<h2>Steg 6: Test og legg ut</h2>
+
+<ol>
+<li>Gjør vinduet smalt. Er alt lett å lese?</li>
+<li>Bruk bare Tab og Enter. Kommer du til alle lenkene?</li>
+<li>Kjør HTML-en gjennom validator.w3.org.</li>
+<li>La en medelev prøve siden uten at du forklarer noe.</li>
+<li>Legg den ut med <a href="git.html">GitHub Pages</a>.</li>
+</ol>
+
+<h2>Bygg videre</h2>
+
+<ul>
+<li>En side til, med meny på begge sidene</li>
+<li>Bildegalleri med <a href="../css/grid.html">Grid</a></li>
+<li>En knapp som gjør noe, med <a href="../javascript/dom.html">JavaScript</a></li>
+<li>Et <a href="../html/skjemaer.html">skjema</a> for bestilling av billetter</li>
+</ul>
+
+<p>Klar for et større prosjekt? Velg <a href="uten-ki.html">Nettside fra bunnen, uten KI</a> eller <a href="forklar-internett.html">Forklar internett</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor skriver du HTML-en ferdig før du begynner på CSS?</p>
+<ul>
+<li data-rett>Da er det tydelig hva som er innhold, og strukturen blir god</li>
+<li>Nettleseren krever det</li>
+<li>CSS virker ikke uten bilder</li>
+<li>Da slipper du å teste</li>
+</ul>
+<p class="forklaring">God struktur gjør både CSS, tilgjengelighet og videre arbeid lettere.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

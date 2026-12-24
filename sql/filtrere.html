@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtrere og sortere – SQL – Greve-IM</title>
+<meta name="description" content="Med WHERE velger du hvilke rader du vil ha. Med ORDER BY bestemmer du rekkefølgen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/filtrere">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Filtrere og sortere</h1>
+<p class="ingress">Med WHERE velger du hvilke rader du vil ha. Med ORDER BY bestemmer du rekkefølgen.</p>
+
+<details class="database"><summary>Se tabellene i databasen</summary></details>
+
+<h2>WHERE</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT tittel, pris
+FROM spill
+-- WHERE beholder bare radene som passer
+WHERE pris < 200;
+</script>
+</div>
+
+<p>Tekst skal ha enkle anførselstegn. Tall skal ikke ha det.</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT navn
+FROM kunde
+-- Tekst må ha enkle anførselstegn
+WHERE by = 'Tønsberg';
+</script>
+</div>
+
+<table>
+<thead><tr><th>Skriv</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>=</code></td><td>er lik (bare ett likhetstegn i SQL)</td></tr>
+<tr><td><code>&lt;&gt;</code></td><td>er ikke lik</td></tr>
+<tr><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td><td>mindre og større</td></tr>
+<tr><td><code>BETWEEN 100 AND 200</code></td><td>fra og med 100 til og med 200</td></tr>
+<tr><td><code>IN ('Racing', 'Skrekk')</code></td><td>en av disse</td></tr>
+<tr><td><code>LIKE 'P%'</code></td><td>starter med P</td></tr>
+<tr><td><code>IS NULL</code></td><td>mangler verdi</td></tr>
+</tbody>
+</table>
+
+<h2>AND, OR og NOT</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT tittel, sjanger, pris
+FROM spill
+-- Første krav
+WHERE sjanger = 'Simulator'
+  -- AND betyr at begge kravene må stemme
+  AND pris < 180;
+</script>
+</div>
+
+<p>Når du blander AND og OR, bruker du parenteser for å vise hva som hører sammen.</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT tittel, sjanger, aar
+FROM spill
+-- OR betyr at det holder med ett av dem. Parentesen gjør at de to regnes sammen
+WHERE (sjanger = 'Eventyr' OR sjanger = 'Skrekk')
+  -- Og i tillegg må spillet være fra 2023 eller senere
+  AND aar >= 2023;
+</script>
+</div>
+
+<h2>Søk i tekst med LIKE</h2>
+
+<p><code>%</code> står for hva som helst, også ingenting.</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT tittel
+FROM spill
+-- % betyr «hva som helst». Her finner vi titler som slutter på «en»
+WHERE tittel LIKE '%en';
+</script>
+</div>
+
+<h2>Sorter og begrens</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT tittel, pris
+FROM spill
+-- DESC betyr synkende: dyrest først
+ORDER BY pris DESC
+-- Vis bare de tre første
+LIMIT 3;
+</script>
+</div>
+
+<p><code>DESC</code> er synkende, størst først. Uten det er rekkefølgen stigende. Delene må stå i denne rekkefølgen: SELECT, FROM, WHERE, ORDER BY, LIMIT.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva finner <code>WHERE tittel LIKE '%troll%'</code>?</p>
+<ul>
+<li data-rett>Titler som har «troll» et sted i teksten</li>
+<li>Bare titler som er nøyaktig «troll»</li>
+<li>Titler som starter med «troll»</li>
+<li>Titler uten «troll»</li>
+</ul>
+<p class="forklaring"><code>%</code> på begge sider betyr at det kan stå hva som helst foran og bak.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="sql">
+<p>Hent tittel og år for alle spill fra 2022 eller senere, med det nyeste først. Er året likt, skal de sorteres på tittel.</p>
+<script type="text/plain" class="start">
+-- Viser alle spillene, uten å velge ut eller sortere
+SELECT tittel, aar
+FROM spill
+</script>
+<script type="text/plain" class="fasit">
+SELECT tittel, aar
+FROM spill
+-- Bare spill fra 2022 eller nyere
+WHERE aar >= 2022
+-- Nyest først. Er årstallet likt, sorteres de etter tittel
+ORDER BY aar DESC, tittel;
+</script>
+<p class="hint">Du kan sortere på flere kolonner med komma mellom.</p>
+</div>
+
+<div class="oppgave" data-sprak="sql">
+<p>Finn tittel og pris på spill som koster mellom 100 og 200 kr og ikke er en simulator.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+SELECT tittel, pris
+FROM spill
+-- BETWEEN tar med både 100 og 200
+WHERE pris BETWEEN 100 AND 200
+  -- <> betyr «ikke lik»
+  AND sjanger <> 'Simulator';
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

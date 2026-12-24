@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekeplass – Greve-IM</title>
+<meta name="description" content="Her kan du prøve ut hva du vil. Koden blir lagret i nettleseren din, så den er her neste gang du kommer tilbake på samme maskin.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="assets/ikon.svg">
+<link rel="stylesheet" href="assets/stil.css">
+<script src="assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="lekeplass">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lekeplass</h1>
+<p class="ingress">Her kan du prøve ut hva du vil. Koden blir lagret i nettleseren din, så den er her neste gang du kommer tilbake på samme maskin.</p>
+
+<h2>HTML og CSS</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html" data-lagre>
+<script type="text/plain" class="start">
+<style>
+    /* Bakgrunnen på hele siden */
+    body { background: #e8f0fc; }
+    /* Fargen på overskriften */
+    h1 { color: #1f5fbf; }
+</style>
+
+<!-- Bytt ut innholdet med ditt eget -->
+<h1>Min side</h1>
+<p>Skriv hva du vil.</p>
+</script>
+</div>
+
+<h2>JavaScript</h2>
+
+<div class="prov" data-sprak="js" data-lagre>
+<script type="text/plain" class="start">
+// Tilfeldig tall fra 0 til nesten 1, ganget med 6, rundet ned, og pluss 1
+const terning = Math.floor(Math.random() * 6) + 1;
+// Sett tallet inn i teksten
+console.log(`Du trillet ${terning}`);
+</script>
+</div>
+
+<h2>Python</h2>
+
+<div class="prov" data-sprak="python" data-lagre>
+<script type="text/plain" class="start">
+import random
+
+# Trekk et tall som spilleren ikke får se
+hemmelig = random.randint(1, 10)
+# Gjør svaret om til et heltall
+gjett = int(input("Gjett et tall fra 1 til 10: "))
+
+# == sammenligner de to tallene
+if gjett == hemmelig:
+    print("Riktig!")
+else:
+    print(f"Nei, det var {hemmelig}.")
+</script>
+<script type="text/plain" class="inndata">
+7
+</script>
+</div>
+
+<h2>SQL</h2>
+
+<details class="database"><summary>Se tabellene i databasen</summary></details>
+
+<div class="prov" data-sprak="sql" data-lagre>
+<script type="text/plain" class="start">
+-- Kolonner fra to tabeller
+SELECT spill.tittel, spill.pris, utvikler.navn
+FROM spill
+-- Koble hvert spill til utvikleren
+JOIN utvikler ON spill.utvikler_id = utvikler.id
+-- Dyrest først
+ORDER BY spill.pris DESC;
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="assets/innhold.js"></script>
+<script src="assets/database.js"></script>
+<script src="assets/nettsted.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

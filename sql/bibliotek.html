@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppdrag: Skolebiblioteket – SQL – Greve-IM</title>
+<meta name="description" content="Skolebiblioteket fører lån i en bok, og ingen vet hvem som har «Sult». Bygg databasen, og finn feilen i det første forslaget.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/bibliotek">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Oppdrag: Skolebiblioteket</h1>
+<p class="ingress">Skolebiblioteket fører lån i en bok, og ingen vet hvem som har «Sult». Bygg databasen, og finn feilen i det første forslaget.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>5 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="lage-tabeller.html">Lage tabeller og modellere data</a>, <a href="koble.html">Koble tabeller med JOIN</a>, <a href="telle.html">Telle og gruppere</a></dd></div>
+<div><dt>Lever</dt><dd>Tegning av tabellene, SQL-fila og svar på spørsmålene</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Skolebiblioteket.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Bruk bare oppdiktede lånere.</p>
+
+<h2>Steg 1: Finn feilene</h2>
+
+<p>Noen har laget dette forslaget:</p>
+
+<table>
+<thead><tr><th>Tabell</th><th>Kolonner</th></tr></thead>
+<tbody>
+<tr><td><code>bok</code></td><td>id, tittel, forfatter, sjanger</td></tr>
+<tr><td><code>laner</code></td><td>id, navn, adresse, telefon</td></tr>
+<tr><td><code>lan</code></td><td>id, bok_id, laner_id, lanedato, leveringsdato</td></tr>
+</tbody>
+</table>
+
+<p>Prøv å svare med disse tabellene:</p>
+
+<ol>
+<li>Biblioteket har <strong>tre</strong> eksemplarer av samme bok. Hvilket er lånt ut?</li>
+<li>Er <code>leveringsdato</code> dagen boka <strong>skal</strong> leveres, eller dagen den <strong>ble</strong> levert?</li>
+<li>Boka har to forfattere. Hva skriver du?</li>
+<li>Trenger et skolebibliotek adressen til elevene?</li>
+</ol>
+
+<p>Minst to av dem går ikke. Skriv hvorfor.</p>
+
+<h2>Steg 2: Tegn en bedre modell</h2>
+
+<p>Tegn med papir, draw.io eller dbdiagram.io. Skriv PK, FK, 1 og * på tegningen. Vis den til en annen gruppe før dere går videre.</p>
+
+<h2>Steg 3: Prøv</h2>
+
+<p>Denne utgaven løser spørsmål 1 og 2. Kjør den, og svar på spørsmålene under med egne spørringer nederst.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql" data-database="tom">
+<script type="text/plain" class="start">
+-- bibliotek: en tittel er noe annet enn boka du holder i hånda
+CREATE TABLE tittel (
+    id        INTEGER PRIMARY KEY,
+    navn      TEXT NOT NULL,
+    forfatter TEXT NOT NULL,
+    sjanger   TEXT
+);
+-- Ett eksemplar er én fysisk bok, med egen strekkode
+CREATE TABLE eksemplar (
+    id        INTEGER PRIMARY KEY,
+    tittel_id INTEGER NOT NULL REFERENCES tittel(id)
+);
+CREATE TABLE laner (id INTEGER PRIMARY KEY, navn TEXT NOT NULL);
+CREATE TABLE lan (
+    id           INTEGER PRIMARY KEY,
+    eksemplar_id INTEGER NOT NULL REFERENCES eksemplar(id),
+    laner_id     INTEGER NOT NULL REFERENCES laner(id),
+    -- Dagen boka ble lånt, og siste dag den kan leveres
+    lant         TEXT NOT NULL,
+    frist        TEXT NOT NULL,
+    -- Tom så lenge boka er ute
+    levert       TEXT
+);
+
+INSERT INTO tittel (navn, forfatter, sjanger) VALUES
+    ('Dragens dal', 'I. Fjell', 'Fantasy'),
+    ('Koden', 'B. Strand', 'Krim'),
+    ('Isprinsen', 'I. Fjell', 'Fantasy');
+-- Tre eksemplarer av den første boka, ett av de to andre
+INSERT INTO eksemplar (tittel_id) VALUES (1), (1), (1), (2), (3);
+INSERT INTO laner (navn) VALUES ('Amina'), ('Jonas'), ('Leah'), ('Omar');
+INSERT INTO lan (eksemplar_id, laner_id, lant, frist, levert) VALUES
+    (1, 1, '2026-10-01', '2026-10-29', '2026-10-20'),
+    (2, 2, '2026-10-05', '2026-11-02', NULL),
+    (4, 3, '2026-11-10', '2026-12-08', NULL),
+    (1, 3, '2026-11-12', '2026-12-10', '2026-12-15'),
+    (5, 1, '2026-11-25', '2026-12-23', NULL);
+
+-- Eksempel: hvem har lånt hva? Vi later som om i dag er 9. desember 2026
+SELECT laner.navn, tittel.navn AS bok, lan.frist
+FROM lan
+JOIN laner     ON laner.id = lan.laner_id
+JOIN eksemplar ON eksemplar.id = lan.eksemplar_id
+JOIN tittel    ON tittel.id = eksemplar.tittel_id
+ORDER BY lan.frist;
+</script>
+</div>
+
+<h2>Steg 4: Svar med SQL</h2>
+
+<ol>
+<li>Hvem har lånt en bok i sjangeren <code>Fantasy</code>? Hvert navn skal stå bare én gang.</li>
+<li>Hvilke bøker er <strong>ikke levert</strong>, og over fristen den 9. desember 2026?</li>
+<li>Hvor mange eksemplarer av «Dragens dal» er inne akkurat nå?</li>
+<li>Hvilken låner har <strong>aldri</strong> lånt noe?</li>
+<li>Hvilken tittel er lånt flest ganger?</li>
+</ol>
+
+<div class="tips"><p><strong>Tomt er ikke det samme som null</strong> Bruk <code>levert IS NULL</code>, ikke <code>levert = NULL</code>. Det siste gir aldri treff.</p></div>
+
+<h2>Steg 5: Samme feil i en butikk</h2>
+
+<p>En nettbutikk har tabellen <code>ordre</code> med kolonnene id, kunde_id, produkt_id og antall. En kunde vil kjøpe tre ulike ting på én gang. Hva går galt? Tegn løsningen. Du trenger én tabell til.</p>
+
+<p>Hva skjer med gamle kvitteringer hvis prisen bare står i produkttabellen, og butikken setter den opp?</p>
+
+<h2>Steg 6: Rydd</h2>
+
+<ul>
+<li>Hvor lenge bør biblioteket ta vare på hvem som har lånt hva? Hva kan en låneliste fortelle om en person?</li>
+<li>Hvordan kan du telle utlån uten å vite hvem som lånte?</li>
+</ul>
+
+<h2>Access, SQLite eller MySQL?</h2>
+
+<table>
+<thead><tr><th></th><th>Bra for</th><th>Mindre bra for</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Access</td><td>Én avdeling som vil ha skjemaer og rapporter uten kode</td><td>Nettsider, Mac og mange brukere samtidig</td></tr>
+<tr><td>SQLite</td><td>Å lære, og apper på én maskin</td><td>Mange som skriver samtidig</td></tr>
+<tr><td>MySQL eller MariaDB</td><td>Nettsider</td><td>Å komme i gang på to minutter</td></tr>
+</tbody>
+</table>
+
+<p>Tabeller, nøkler og relasjoner er like i alle tre. Kan du det ene, kan du det meste i det andre. Vil du prøve i Access, bygger du den samme modellen der.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Modell</td><td>Tre tabeller</td><td>Skiller tittel og eksemplar</td><td>Forklarer hvilke feil modellen hindrer</td></tr>
+<tr><td>Spørringer</td><td>Noen virker</td><td>Alle fem gir riktig svar</td><td>Tester med nye data, også de rare tilfellene</td></tr>
+<tr><td>Forklaring</td><td>Sier hva koden gjør</td><td>Begrunner nøkler og relasjoner</td><td>Kobler til personvern og andre systemer</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Boka er levert for sent. Hvilken betingelse finner den?</p>
+<ul>
+<li data-rett><code>levert &gt; frist</code></li>
+<li><code>levert IS NULL</code></li>
+<li><code>frist &gt; levert</code></li>
+<li><code>levert = NULL</code></li>
+</ul>
+<p class="forklaring">Datoer på formen <code>2026-12-15</code> kan sammenlignes som tekst, fordi året står først.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor har vi både <code>tittel</code> og <code>eksemplar</code>?</p>
+<ul>
+<li data-rett>Opplysninger om boka lagres én gang, og hver fysisk bok kan følges</li>
+<li>SQL krever fire tabeller</li>
+<li>Det går fortere å skrive</li>
+<li>Så lånerne kan velge</li>
+</ul>
+<p class="forklaring">Retter du en skrivefeil i forfatteren, retter du den for alle eksemplarene.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

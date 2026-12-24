@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lage tabeller og modellere data – SQL – Greve-IM</title>
+<meta name="description" content="Før du kan lagre data, må du bestemme hvilke tabeller du trenger. Det kalles datamodellering.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/lage-tabeller">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lage tabeller og modellere data</h1>
+<p class="ingress">Før du kan lagre data, må du bestemme hvilke tabeller du trenger. Det kalles datamodellering.</p>
+
+<h2>Fra behov til modell</h2>
+
+<p>Skolen vil ha oversikt over utlån av utstyr. Start med å finne substantivene i beskrivelsen:</p>
+
+<blockquote>
+<p>En <strong>elev</strong> kan låne <strong>utstyr</strong>. Vi må vite når det ble lånt og når det ble levert.</p>
+</blockquote>
+
+<ol>
+<li>Finn tingene du skal lagre noe om. De blir tabeller: <code>elev</code> og <code>utstyr</code>.</li>
+<li>Finn opplysningene om hver ting. De blir kolonner.</li>
+<li>Finn sammenhengene. En elev kan låne mye utstyr, og samme utstyr kan lånes mange ganger. Da trenger du en koblingstabell: <code>utlan</code>.</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+elev              utlan                 utstyr
+----------        ----------------      ----------
+id (PK)   1---*   elev_id (FK)          id (PK)
+navn              utstyr_id (FK) *---1  navn
+klasse            lant_dato             type
+                  levert_dato
+</script>
+
+<p>PK er primærnøkkel, FK er fremmednøkkel, og <code>1---*</code> betyr «én til mange». Tegn modellen på papir, i draw.io eller med dbdiagram.io før du skriver SQL.</p>
+
+<h2>CREATE TABLE</h2>
+
+<p>Her er databasen tom når du starter.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql" data-database="tom">
+<script type="text/plain" class="start">
+-- Lag en ny tabell med tre kolonner
+CREATE TABLE elev (
+    -- PRIMARY KEY gir hver rad et unikt nummer, som databasen fyller ut selv
+    id     INTEGER PRIMARY KEY,
+    -- NOT NULL betyr at feltet må ha en verdi
+    navn   TEXT NOT NULL,
+    klasse TEXT
+);
+
+-- Sett inn to rader. id trenger du ikke oppgi
+INSERT INTO elev (navn, klasse) VALUES ('Amina', '2ITA');
+INSERT INTO elev (navn, klasse) VALUES ('Jonas', '2ITA');
+
+-- Se hva som ligger i tabellen
+SELECT * FROM elev;
+</script>
+</div>
+
+<p>I SQLite får <code>INTEGER PRIMARY KEY</code> automatisk neste ledige nummer.</p>
+
+<table>
+<thead><tr><th>Datatype i SQLite</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td><code>INTEGER</code></td><td>Heltall, også 0 og 1 for nei og ja</td></tr>
+<tr><td><code>REAL</code></td><td>Desimaltall</td></tr>
+<tr><td><code>TEXT</code></td><td>Tekst, og datoer som <code>'2026-08-20'</code></td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>Regel</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>NOT NULL</code></td><td>Må ha verdi</td></tr>
+<tr><td><code>UNIQUE</code></td><td>To rader kan ikke ha samme verdi</td></tr>
+<tr><td><code>DEFAULT 0</code></td><td>Verdien hvis du ikke oppgir noe</td></tr>
+<tr><td><code>REFERENCES elev(id)</code></td><td>Må vise til en rad som finnes</td></tr>
+</tbody>
+</table>
+
+<h2>Koblingstabellen</h2>
+
+<div class="prov" data-sprak="sql" data-database="tom">
+<script type="text/plain" class="start">
+-- To tabeller som ikke er avhengige av noe annet, må lages først
+CREATE TABLE elev (id INTEGER PRIMARY KEY, navn TEXT NOT NULL);
+CREATE TABLE utstyr (id INTEGER PRIMARY KEY, navn TEXT NOT NULL);
+
+-- utlan kobler sammen elev og utstyr
+CREATE TABLE utlan (
+    id          INTEGER PRIMARY KEY,
+    -- REFERENCES betyr at eleven må finnes i tabellen elev
+    elev_id     INTEGER NOT NULL REFERENCES elev(id),
+    utstyr_id   INTEGER NOT NULL REFERENCES utstyr(id),
+    lant_dato   TEXT NOT NULL,
+    -- Kan stå tom. Da er utstyret ikke levert ennå
+    levert_dato TEXT
+);
+
+-- Sett inn eleven og utstyret før utlånet
+INSERT INTO elev (navn) VALUES ('Amina');
+INSERT INTO utstyr (navn) VALUES ('Kamera');
+-- Elev nummer 1 låner utstyr nummer 1
+INSERT INTO utlan (elev_id, utstyr_id, lant_dato) VALUES (1, 1, '2026-09-01');
+
+SELECT * FROM utlan;
+</script>
+</div>
+
+<p>Endre <code>elev_id</code> til 7 i den siste INSERT-linja. Databasen nekter, fordi elev 7 ikke finnes.</p>
+
+<h2>Gode vaner</h2>
+
+<ul>
+<li>Lagre hver opplysning bare ett sted.</li>
+<li>Ha én verdi i hver celle. «Kamera, stativ» i samme celle er et tegn på at du trenger en tabell til.</li>
+<li>Ikke lagre alder. Lagre fødselsdato, hvis du virkelig trenger det.</li>
+<li>Bruk samme stil på alle navn: små bokstaver, understrek og ikke æ, ø, å.</li>
+</ul>
+
+<p>Prøv det på noe ekte i oppdraget <a href="digilab.html">Database for Digilaben</a>.</p>
+
+<p>Skolebiblioteket trenger også hjelp: <a href="bibliotek.html">Skolebiblioteket</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>En elev kan ha mange valgfag, og et valgfag har mange elever. Hvordan løser du det?</p>
+<ul>
+<li data-rett>Med en koblingstabell som har én rad per elev og valgfag</li>
+<li>Med en kolonne <code>valgfag</code> der du skriver alle med komma mellom</li>
+<li>Med kolonnene <code>valgfag1</code>, <code>valgfag2</code> og <code>valgfag3</code></li>
+<li>Med én database per elev</li>
+</ul>
+<p class="forklaring">Mange-til-mange krever en egen tabell med to fremmednøkler.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="sql" data-database="tom">
+<p>Lag tabellen <code>film</code> med kolonnene <code>id</code> (primærnøkkel), <code>tittel</code> (tekst som må fylles ut) og <code>lengde</code> (heltall, antall minutter). Legg inn filmen «Flukt» på 95 minutter.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+CREATE TABLE film (
+    -- Unikt nummer til hver film
+    id     INTEGER PRIMARY KEY,
+    -- Tittelen må fylles ut
+    tittel TEXT NOT NULL,
+    lengde INTEGER
+);
+
+-- Kolonnene først, så verdiene i samme rekkefølge
+INSERT INTO film (tittel, lengde) VALUES ('Flukt', 95);
+</script>
+<script type="text/plain" class="etter">
+SELECT id, tittel, lengde, (SELECT "notnull" FROM pragma_table_info('film') WHERE name = 'tittel'), (SELECT pk FROM pragma_table_info('film') WHERE name = 'id') FROM film;
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

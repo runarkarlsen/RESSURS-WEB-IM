@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lister og ordbøker – Python – Greve-IM</title>
+<meta name="description" content="En liste holder verdier i rekkefølge. En ordbok kobler nøkler til verdier.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/lister-og-ordboker">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lister og ordbøker</h1>
+<p class="ingress">En liste holder verdier i rekkefølge. En ordbok kobler nøkler til verdier.</p>
+
+<h2>Lister</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+spill = ["Fjordracer", "Trollmarka", "Elgjakten"]
+
+print(spill[0])      # første
+print(spill[-1])     # siste
+print(len(spill))    # antall
+
+spill.append("Nattskift")
+spill.remove("Elgjakten")
+print(spill)
+
+if "Trollmarka" in spill:
+    print("Trollmarka er på lista")
+</script>
+</div>
+
+<table>
+<thead><tr><th>Skriv</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td><code>liste.append(x)</code></td><td>Legger til bakerst</td></tr>
+<tr><td><code>liste.insert(0, x)</code></td><td>Legger inn på en bestemt plass</td></tr>
+<tr><td><code>liste.remove(x)</code></td><td>Fjerner den første x</td></tr>
+<tr><td><code>liste.sort()</code></td><td>Sorterer lista</td></tr>
+<tr><td><code>liste[1:3]</code></td><td>Henter plass 1 og 2</td></tr>
+<tr><td><code>sum()</code>, <code>min()</code>, <code>max()</code></td><td>Regner på en liste med tall</td></tr>
+</tbody>
+</table>
+
+<h2>Bygg en ny liste</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+priser = [249, 399, 99, 299]
+
+billige = []
+for pris in priser:
+    if pris < 260:
+        billige.append(pris)
+print(billige)
+
+# Det samme på én linje
+print([pris for pris in priser if pris < 260])
+</script>
+</div>
+
+<h2>Ordbøker</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# En ordbok har nøkkel til venstre og verdi til høyre
+elev = {
+    "navn": "Leah",
+    "klasse": "2ITA",
+    # En verdi kan også være en liste
+    "fag": ["Utvikling", "Driftsstøtte"]
+}
+
+# Hent verdien med nøkkelen
+print(elev["navn"])
+# Endre en verdi som finnes
+elev["klasse"] = "3ITA"
+# En ny nøkkel blir lagt til
+elev["epost"] = "leah@example.com"
+
+# items() gir både nøkkelen og verdien
+for nokkel, verdi in elev.items():
+    print(nokkel, "=", verdi)
+
+# get gir et reservesvar når nøkkelen mangler, i stedet for en feil
+print(elev.get("telefon", "Ikke oppgitt"))
+</script>
+</div>
+
+<p><code>elev["telefon"]</code> ville gitt en feil, fordi nøkkelen ikke finnes. <code>get</code> gir deg en reserveverdi i stedet.</p>
+
+<h2>Liste med ordbøker</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# En liste der hver kunde er en ordbok
+kunder = [
+    {"navn": "Amina", "kjop": 698},
+    {"navn": "Jonas", "kjop": 648},
+    {"navn": "Mikkel", "kjop": 299},
+]
+
+# kunde er én ordbok om gangen
+for kunde in kunder:
+    if kunde["kjop"] > 500:
+        # Enkle anførselstegn inni, siden teksten har doble utenpå
+        print(f"{kunde['navn']} får gavekort")
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>a = [10, 20, 30]</code>. Hva er <code>a[-1]</code>?</p>
+<ul>
+<li data-rett>30</li>
+<li>10</li>
+<li>20</li>
+<li>En feilmelding</li>
+</ul>
+<p class="forklaring">Negative tall teller bakfra.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skal lagre telefonnumre og slå opp på navn. Hva passer best?</p>
+<ul>
+<li data-rett>En ordbok med navn som nøkkel</li>
+<li>En liste med bare numre</li>
+<li>En variabel per person</li>
+<li>En lang tekst</li>
+</ul>
+<p class="forklaring">Med ordbok finner du nummeret direkte: <code>telefoner["Leah"]</code>.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>tell_ord(tekst)</code> som returnerer en ordbok med hvor mange ganger hvert ord forekommer. <code>"hei på hei"</code> skal gi <code>{"hei": 2, "på": 1}</code>.</p>
+<script type="text/plain" class="start">
+def tell_ord(tekst):
+    # En tom ordbok. Her skal hvert ord få et tall
+    antall = {}
+
+    # Sender ordboka tilbake, men den er fortsatt tom
+    return antall
+
+print(tell_ord("hei på hei"))
+</script>
+<script type="text/plain" class="fasit">
+def tell_ord(tekst):
+    antall = {}
+    # split() deler teksten opp i en liste med ord
+    for ord in tekst.split():
+        # Hent tallet ordet har fra før, eller 0 hvis det er nytt, og legg til 1
+        antall[ord] = antall.get(ord, 0) + 1
+    return antall
+
+print(tell_ord("hei på hei"))
+</script>
+<script type="text/plain" class="sjekk">
+"hei på hei" gir riktig ordbok :: tell_ord("hei på hei") == {"hei": 2, "på": 1}
+"ja nei ja ja" gir riktig ordbok :: tell_ord("ja nei ja ja") == {"ja": 3, "nei": 1}
+Tom tekst gir tom ordbok :: tell_ord("") == {}
+</script>
+<p class="hint"><code>tekst.split()</code> deler teksten i en liste med ord.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

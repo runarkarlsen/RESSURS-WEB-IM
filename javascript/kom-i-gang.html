@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kom i gang med JavaScript – JavaScript – Greve-IM</title>
+<meta name="description" content="JavaScript gjør nettsiden interaktiv. Det er JavaScript som skjer når du klikker på en knapp, og innholdet endrer seg uten at siden lastes på nytt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/kom-i-gang">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kom i gang med JavaScript</h1>
+<p class="ingress">JavaScript gjør nettsiden interaktiv. Det er JavaScript som skjer når du klikker på en knapp, og innholdet endrer seg uten at siden lastes på nytt.</p>
+
+<h2>Skriv ut i konsollen</h2>
+
+<p><code>console.log()</code> skriver en beskjed til deg som utvikler. Trykk <strong>Kjør</strong>, eller Ctrl + Enter.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// console.log skriver ut i konsollen. Tekst må ha anførselstegn
+console.log("Hei fra JavaScript!");
+// Tall skrives uten anførselstegn, så her regner JavaScript ut svaret
+console.log(12 + 30);
+</script>
+</div>
+
+<p>På en vanlig nettside finner du konsollen ved å trykke F12 og velge Console.</p>
+
+<h2>Koble JavaScript til HTML</h2>
+
+<p>Lag en egen fil, for eksempel <code>app.js</code>, og koble den til i <code>&lt;head&gt;</code>:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- Henter koden fra fila app.js. defer betyr «vent til siden er ferdig lest» -->
+<script src="app.js" defer><\/script>
+</script>
+
+<p><code>defer</code> betyr at koden venter til hele siden er lest inn. Uten det kan koden lete etter elementer som ikke finnes ennå.</p>
+
+<h2>Slik leses koden</h2>
+
+<ul>
+<li>Linjene kjøres ovenfra og ned, én om gangen.</li>
+<li>Hver instruksjon avsluttes med semikolon.</li>
+<li>Store og små bokstaver er forskjellige: <code>navn</code> og <code>Navn</code> er to ulike ting.</li>
+<li><code>// kommentar</code> og <code>/* kommentar */</code> blir ikke kjørt.</li>
+</ul>
+
+<h2>Når du får en feilmelding</h2>
+
+<p>Feilmeldinger er hjelp, ikke kjeft. De sier hva som er galt og på hvilken linje. Kjør koden under, les meldingen, og rett feilen.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Denne kjøres som den skal
+console.log("Denne linja virker");
+// Her stopper programmet. Les feilmeldingen: hvilket navn kjenner den ikke?
+consle.log("Denne linja har en skrivefeil");
+</script>
+</div>
+
+<h2>Endre på siden</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Finn den første h1 på siden, og ta vare på den i en konstant
+const overskrift = document.querySelector("h1");
+// Bytt ut teksten i den
+overskrift.textContent = "Endret av JavaScript";
+</script>
+<script type="text/plain" class="html">
+<h1>Opprinnelig overskrift</h1>
+</script>
+</div>
+
+<p>Trykk på fanen HTML for å se koden som skriptet jobber med. Mer om dette kommer i <a href="dom.html">DOM og hendelser</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva gjør <code>defer</code> i <code>&lt;script src="app.js" defer&gt;</code>?</p>
+<ul>
+<li data-rett>Kjører koden når HTML-en er ferdig lest</li>
+<li>Skjuler koden for brukeren</li>
+<li>Kjører koden to ganger</li>
+<li>Stopper koden hvis den har feil</li>
+</ul>
+<p class="forklaring">Da er du sikker på at elementene koden trenger, finnes.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Skriv ut navnet ditt på én linje, og resultatet av 365 ganger 24 på den neste. La JavaScript regne.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+// Tekst må ha anførselstegn
+console.log("Kim");
+// Dager i året ganger timer i døgnet
+console.log(365 * 24);
+</script>
+<script type="text/plain" class="sjekk">
+Første linje er tekst :: LOGG[0].trim().length > 0 && isNaN(LOGG[0])
+Andre linje er 8760 :: LOGG[1] === "8760"
+JavaScript gjør utregningen :: /365\s*\*\s*24|24\s*\*\s*365/.test(KODE)
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funksjoner – Python – Greve-IM</title>
+<meta name="description" content="En funksjon samler kode under et navn, så du kan bruke den om igjen og teste den for seg selv.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/funksjoner">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Funksjoner</h1>
+<p class="ingress">En funksjon samler kode under et navn, så du kan bruke den om igjen og teste den for seg selv.</p>
+
+<h2>def</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# def lager en funksjon. navn er en parameter, og får verdi når funksjonen brukes
+def hils(navn):
+    print(f"Hei, {navn}!")
+
+# Bruk funksjonen to ganger, med hvert sitt navn
+hils("Amina")
+hils("Jonas")
+</script>
+</div>
+
+<p><code>navn</code> er en <strong>parameter</strong>. Funksjonen gjør ingenting før du kaller den.</p>
+
+<h2>return</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+def med_moms(pris):
+    # return sender svaret tilbake
+    return pris * 1.25
+
+# Svarene kan brukes i et regnestykke
+total = med_moms(400) + med_moms(80)
+print(total)
+</script>
+</div>
+
+<p><code>return</code> sender en verdi tilbake til programmet, og avslutter funksjonen.</p>
+
+<h2>Standardverdier</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Verdiene etter = brukes når du ikke oppgir noe selv
+def lag_pizza(storrelse="medium", ost=True):
+    tekst = f"En {storrelse} pizza"
+    # ost er allerede sant eller usant
+    if ost:
+        tekst += " med ost"
+    return tekst
+
+# Bruker begge standardverdiene
+print(lag_pizza())
+# Endrer bare størrelsen
+print(lag_pizza("stor"))
+# Med navnet foran er det lett å se hva False betyr
+print(lag_pizza("liten", ost=False))
+</script>
+</div>
+
+<h2>Bruk ferdige funksjoner fra moduler</h2>
+
+<p>Python har mange moduler som løser vanlige oppgaver.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Henter ferdig kode som følger med Python
+import random
+# Henter bare date fra datetime
+from datetime import date
+
+# Tilfeldig heltall fra 1 til og med 6
+print("Terning:", random.randint(1, 6))
+# Trekker én tilfeldig fra lista
+print("Trukket ut:", random.choice(["Leah", "Mikkel", "Sofie"]))
+print("I dag er det", date.today())
+</script>
+</div>
+
+<p>Andre lager også moduler. De installerer du med <code>pip</code>, for eksempel <code>pip install pygame</code>.</p>
+
+<h2>Hvorfor funksjoner?</h2>
+
+<ul>
+<li>Du retter feil ett sted i stedet for fem.</li>
+<li>Et godt navn forklarer hva koden gjør.</li>
+<li>Små funksjoner er lette å teste.</li>
+<li>I en gruppe kan dere fordele funksjonene mellom dere.</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva skriver dette ut? <code>def f(x): return x + 1</code> og så <code>f(3)</code></p>
+<ul>
+<li data-rett>Ingenting</li>
+<li>4</li>
+<li>3</li>
+<li>x + 1</li>
+</ul>
+<p class="forklaring">Funksjonen returnerer 4, men ingen skriver det ut. Det måtte stått <code>print(f(3))</code>.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>er_partall(tall)</code> som returnerer <code>True</code> hvis tallet er et partall, og ellers <code>False</code>.</p>
+<script type="text/plain" class="start">
+# Funksjonen får et tall, men gir ikke noe svar ennå
+def er_partall(tall):
+    
+
+# Prøver funksjonen med tallet 4
+print(er_partall(4))
+</script>
+<script type="text/plain" class="fasit">
+def er_partall(tall):
+    # Sammenligningen gir True eller False, så vi kan returnere den direkte
+    return tall % 2 == 0
+
+print(er_partall(4))
+</script>
+<script type="text/plain" class="sjekk">
+er_partall(4) gir True :: er_partall(4) is True
+er_partall(7) gir False :: er_partall(7) is False
+er_partall(0) gir True :: er_partall(0) is True
+</script>
+</div>
+
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>lag_brukernavn(fornavn, etternavn)</code>. Den skal gi de tre første bokstavene i fornavnet og de tre første i etternavnet, med små bokstaver. «Mikkel Hansen» blir <code>mikhan</code>.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+def lag_brukernavn(fornavn, etternavn):
+    # [:3] tar de tre første tegnene. lower() gjør alt til små bokstaver
+    return (fornavn[:3] + etternavn[:3]).lower()
+
+print(lag_brukernavn("Mikkel", "Hansen"))
+</script>
+<script type="text/plain" class="sjekk">
+Mikkel Hansen gir mikhan :: lag_brukernavn("Mikkel", "Hansen") == "mikhan"
+Sofie Berg gir sofber :: lag_brukernavn("Sofie", "Berg") == "sofber"
+Korte navn virker også: Bo Li gir boli :: lag_brukernavn("Bo", "Li") == "boli"
+</script>
+<p class="hint"><code>tekst[:3]</code> gir de tre første tegnene, og <code>tekst.lower()</code> gir små bokstaver.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

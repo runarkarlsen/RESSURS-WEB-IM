@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greve-IM – teknologi, drift og programmering på norsk</title>
+<meta name="description" content="Norsk læringsside for elever på informasjonsteknologi og medieproduksjon. Teknologiforståelse, Driftsstøtte, Programmering, Brukerstøtte og Produksjon med laber, kode og øvelser.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="assets/ikon.svg">
+<link rel="stylesheet" href="assets/stil.css">
+<script src="assets/modus.js"></script>
+</head>
+<body data-side="forside">
+<main class="forside">
+
+<section class="apning">
+  <div>
+    <h1>Lær IT ved å gjøre det</h1>
+    <p class="ingress">For elever på IM: korte forklaringer på norsk, laber og kode du kan prøve, og øvelser som sjekker svaret ditt.</p>
+  </div>
+  <!-- Prøvefeltet på forsiden: bytt farger og se skjoldet endre seg -->
+  <div class="prov" data-sprak="css" data-tema="css">
+<script type="text/plain" class="start">
+/* Lag ditt eget våpenskjold: endre fargene */
+/* Selve skjoldet: bunnfarge og kant */
+.skjold {
+    background: crimson;
+    border: 6px solid black;
+}
+/* Stripen over. rotate vrir den, prøv 0deg eller 90deg */
+.stripe {
+    background: gold;
+    rotate: 45deg;
+}
+</script>
+<script type="text/plain" class="html">
+<style>
+    /* Formen er låst her, så elevene bare trenger å tenke på farger */
+    body { margin: 16px; }
+    .skjold {
+        width: 150px; height: 175px; margin: auto;
+        border-radius: 0 0 75px 75px;
+        overflow: hidden; position: relative;
+        box-sizing: border-box;
+    }
+    .stripe {
+        position: absolute; width: 300px; height: 36px;
+        left: 50%; top: 45%; translate: -50% -50%;
+    }
+</style>
+<div class="skjold"><div class="stripe"></div></div>
+</script>
+  </div>
+</section>
+
+<section>
+  <!-- Ett skjold per fag. Tegnes ut fra lista «fag» i assets/innhold.js -->
+  <ul class="fagliste" id="fagliste"></ul>
+  <div class="kronestripe">
+    <!-- Grevekronen fylles etter hvor mye eleven har løst -->
+    <div id="krone"></div>
+    <p>En grevekrone har ni perler. Løs øvelser, så fylles din krone. Fremdriften lagres bare i din egen nettleser.</p>
+    <!-- Snarvei til begrepstreneren -->
+    <p><a href="begreper.html"><strong>Øv på fagordene</strong></a>: over 200 begreper fra alle fagene, som kort eller quiz.</p>
+  </div>
+</section>
+
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="assets/innhold.js"></script>
+<script src="assets/database.js"></script>
+<script src="assets/nettsted.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

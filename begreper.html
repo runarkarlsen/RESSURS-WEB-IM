@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Begrepstrener – Greve-IM</title>
+<meta name="description" content="Du kan ikke slå opp alt i en samtale med en kunde eller en prøvenemnd. Her øver du på ordene du må ha i hodet. Ti minutter tre dager på rad er mye bedre enn en time kvelden før.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="assets/ikon.svg">
+<link rel="stylesheet" href="assets/stil.css">
+<script src="assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="begreper">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Begrepstrener</h1>
+<p class="ingress">Du kan ikke slå opp alt i en samtale med en kunde eller en prøvenemnd. Her øver du på ordene du må ha i hodet. Ti minutter tre dager på rad er mye bedre enn en time kvelden før.</p>
+
+<noscript><p>Begrepstreneren trenger JavaScript.</p></noscript>
+<div id="trener"></div>
+<script src="assets/begreper.js"></script>
+
+<h2>Slik lærer du mest</h2>
+
+<ol>
+<li><strong>Svar før du ser etter.</strong> Det er når du leter i hodet at du lærer. Å lese lista om igjen føles bra, men virker dårligere.</li>
+<li><strong>Vær ærlig.</strong> Visste du det bare nesten, trykker du «Øv mer». Et ord er lært når du har kunnet det tre ganger.</li>
+<li><strong>Bruk ordet.</strong> Å pugge er å kunne si hva en ruter er. Å <strong>kunne</strong> er å forklare hvorfor elevene får adresse, men ikke kommer på nett. Ta tre ord, og lag en setning der alle er med.</li>
+<li><strong>Forklar det til noen.</strong> Forstår ikke besteforeldrene dine det, kan du øve litt til.</li>
+</ol>
+
+<p>Fremdriften lagres bare i denne nettleseren.</p>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="assets/innhold.js"></script>
+<script src="assets/database.js"></script>
+<script src="assets/nettsted.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

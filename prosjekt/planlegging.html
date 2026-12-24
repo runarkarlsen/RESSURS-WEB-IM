@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krav og planlegging – Prosjekt – Greve-IM</title>
+<meta name="description" content="En god plan gjør at gruppa vet hva som skal lages, hvem som gjør hva, og når dere er ferdige.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/planlegging">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Krav og planlegging</h1>
+<p class="ingress">En god plan gjør at gruppa vet hva som skal lages, hvem som gjør hva, og når dere er ferdige.</p>
+
+<h2>Krav</h2>
+
+<p>Et <strong>funksjonelt krav</strong> sier hva løsningen skal gjøre. Et <strong>ikke-funksjonelt krav</strong> sier hvor godt den skal gjøre det.</p>
+
+<table>
+<thead><tr><th>Type</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Funksjonelt</td><td>Brukeren kan søke etter utstyr</td></tr>
+<tr><td>Funksjonelt</td><td>Admin kan registrere at noe er levert</td></tr>
+<tr><td>Ikke-funksjonelt</td><td>Siden skal fungere på mobil</td></tr>
+<tr><td>Ikke-funksjonelt</td><td>Passord skal lagres som hash</td></tr>
+</tbody>
+</table>
+
+<p>Et godt krav kan testes. «Siden skal være brukervennlig» kan ikke testes. «En ny bruker klarer å låne et kamera på under ett minutt» kan det.</p>
+
+<h2>Brukerhistorier</h2>
+
+<blockquote>
+<p>Som <strong>elev</strong> vil jeg <strong>se hva som er ledig</strong>, slik at <strong>jeg slipper å gå til utlånet forgjeves</strong>.</p>
+</blockquote>
+
+<p>Den siste delen begrunner kravet. Finner du ingen god begrunnelse, trenger du kanskje ikke funksjonen.</p>
+
+<h2>Prioriter</h2>
+
+<ul>
+<li><strong>Må ha:</strong> løsningen er ubrukelig uten</li>
+<li><strong>Bør ha:</strong> viktig, men dere kan levere uten</li>
+<li><strong>Kan ha:</strong> fint hvis dere får tid</li>
+<li><strong>Ikke nå:</strong> skriv det ned, og la det ligge</li>
+</ul>
+
+<p>Lag «må ha» først. Den minste utgaven som faktisk kan brukes, kalles et <strong>MVP</strong> (minimum viable product).</p>
+
+<h2>Kanban-tavle</h2>
+
+<p>Del arbeidet i små oppgaver, og flytt dem mot høyre. GitHub Projects og Trello er gratis å bruke.</p>
+
+<table>
+<thead><tr><th>Å gjøre</th><th>Jobber med</th><th>Til test</th><th>Ferdig</th></tr></thead>
+<tbody>
+<tr><td>Innlogging</td><td>Søkefelt (Jonas)</td><td>Datamodell (Leah)</td><td>Skisser</td></tr>
+<tr><td>Mobilvisning</td><td>Database (Amina)</td><td></td><td>Intervjuer</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li>En oppgave bør kunne gjøres på en dag eller mindre.</li>
+<li>Ha høyst én eller to oppgaver i arbeid per person.</li>
+<li>Bli enige om hva «ferdig» betyr, for eksempel testet og godkjent av en annen.</li>
+</ul>
+
+<h2>Korte runder</h2>
+
+<p>I smidig utvikling (scrum er en variant) jobber dere i runder på en til to uker, kalt sprinter:</p>
+
+<ol>
+<li><strong>Planlegg:</strong> Hva skal vi klare i denne runden?</li>
+<li><strong>Stå-møte hver økt:</strong> Hva gjorde jeg sist, hva gjør jeg nå, og står jeg fast?</li>
+<li><strong>Vis fram:</strong> La kunden eller læreren se det som virker.</li>
+<li><strong>Se tilbake:</strong> Hva fungerte, og hva endrer vi neste gang?</li>
+</ol>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilket krav er lettest å teste?</p>
+<ul>
+<li data-rett>«Søket viser treff innen to sekunder»</li>
+<li>«Søket skal være raskt»</li>
+<li>«Søket skal være moderne»</li>
+<li>«Søket skal være bra»</li>
+</ul>
+<p class="forklaring">Kravet har et tall du kan måle.</p>
+</div>
+
+<div class="sporsmal">
+<p>Fristen er om to dager. «Må ha» er ikke ferdig, men noen vil legge til animasjoner. Hva gjør dere?</p>
+<ul>
+<li data-rett>Gjør ferdig «må ha» først</li>
+<li>Deler gruppa i to</li>
+<li>Lager animasjonene, fordi de er gøyest</li>
+<li>Utsetter fristen</li>
+</ul>
+<p class="forklaring">En enkel løsning som virker, er bedre enn en pen løsning som ikke gjør det.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

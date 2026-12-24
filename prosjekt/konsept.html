@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra idé til konsept – Prosjekt – Greve-IM</title>
+<meta name="description" content="Et konsept er mer enn en idé. Det sier hvem du lager noe for, hvilket problem du løser, og hvordan.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/konsept">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Fra idé til konsept</h1>
+<p class="ingress">Et konsept er mer enn en idé. Det sier hvem du lager noe for, hvilket problem du løser, og hvordan.</p>
+
+<h2>Start med behovet</h2>
+
+<p>Det er fristende å begynne med løsningen: «Vi lager en app!» Begynn heller med dette:</p>
+
+<ol>
+<li><strong>Hvem</strong> har et problem?</li>
+<li><strong>Hva</strong> er vanskelig for dem i dag?</li>
+<li><strong>Hvorfor</strong> er det viktig å gjøre noe med det?</li>
+</ol>
+
+<p>Snakk med folk i målgruppa. Spør om hva de gjør i dag, ikke om de liker ideen din. «Fortell om sist du skulle låne et kamera» gir bedre svar enn «Ville du brukt en låneapp?»</p>
+
+<h2>Kunden og brukeren er ikke alltid samme person</h2>
+
+<p>Kunden bestiller og betaler. Brukeren bruker løsningen. Når skolen bestiller en kantineapp, er skolen kunden, mens elever og kantineansatte er brukere. Begge må bli fornøyde.</p>
+
+<h2>Finn mange ideer</h2>
+
+<ul>
+<li><strong>Idédugnad:</strong> Alle skriver hver for seg i fem minutter, så deler dere. Ingen kritiserer ennå.</li>
+<li><strong>Crazy 8s:</strong> Brett et ark i åtte ruter, og tegn åtte løsninger på åtte minutter.</li>
+<li><strong>Hva om?</strong> Hva om det ikke kunne ha skjerm? Hva om brukeren var åtte år?</li>
+</ul>
+
+<p>Velg til slutt den ideen som løser behovet best, og som dere rekker å lage.</p>
+
+<h2>Lag en persona</h2>
+
+<p>En persona er en oppdiktet, typisk bruker. Den hjelper gruppa å huske hvem dere lager løsningen for.</p>
+
+<table>
+<thead><tr><th>Del</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Navn og alder</td><td>Leah, 17 år</td></tr>
+<tr><td>Situasjon</td><td>Går medieproduksjon og låner utstyr hver uke</td></tr>
+<tr><td>Mål</td><td>Vil vite om kameraet er ledig før hun går til utlånet</td></tr>
+<tr><td>Frustrasjon</td><td>Må lete etter læreren for å spørre</td></tr>
+<tr><td>Teknologi</td><td>Bruker mest mobil</td></tr>
+</tbody>
+</table>
+
+<p>Bygg personaen på det dere fant ut i intervjuene, ikke på gjetting.</p>
+
+<h2>Skriv konseptet i én setning</h2>
+
+<blockquote>
+<p>For <strong>elever på medieproduksjon</strong> som <strong>ikke vet hvilket utstyr som er ledig</strong>, er <strong>Utlån</strong> en <strong>nettside</strong> som <strong>viser status på alt utstyr med en gang</strong>.</p>
+</blockquote>
+
+<p>Klarer dere ikke å fylle ut setningen, er konseptet ikke klart ennå.</p>
+
+<h2>Tilpass til plattformen</h2>
+
+<table>
+<thead><tr><th>Plattform</th><th>Tenk på</th></tr></thead>
+<tbody>
+<tr><td>Mobil</td><td>Kort oppmerksomhet, tommelen, dårlig nett</td></tr>
+<tr><td>PC</td><td>Mer plass, tastatur og mus</td></tr>
+<tr><td>Storskjerm</td><td>Leses på avstand, ingen kan klikke</td></tr>
+<tr><td>Sosiale medier</td><td>De første sekundene avgjør</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilket spørsmål gir mest nyttig informasjon i et intervju?</p>
+<ul>
+<li data-rett>«Hvordan bestiller du lunsj i dag?»</li>
+<li>«Liker du ideen vår?»</li>
+<li>«Er det ikke irriterende med kø?»</li>
+<li>«Vil du laste ned appen?»</li>
+</ul>
+<p class="forklaring">Spørsmål om hva folk faktisk gjør, gir ærligere svar enn spørsmål om hva de kanskje vil gjøre.</p>
+</div>
+
+<div class="sporsmal">
+<p>En kommune bestiller en app for barnehageforeldre. Hvem er brukeren?</p>
+<ul>
+<li data-rett>Foreldrene</li>
+<li>Kommunen</li>
+<li>Utvikleren</li>
+<li>Barna</li>
+</ul>
+<p class="forklaring">Kommunen er kunden. Foreldrene er de som skal bruke appen.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

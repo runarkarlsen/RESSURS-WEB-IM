@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funksjoner – JavaScript – Greve-IM</title>
+<meta name="description" content="En funksjon er en navngitt oppskrift. Du skriver den én gang og kan bruke den så mange ganger du vil.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/funksjoner">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Funksjoner</h1>
+<p class="ingress">En funksjon er en navngitt oppskrift. Du skriver den én gang og kan bruke den så mange ganger du vil.</p>
+
+<h2>Lage og bruke</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Lager funksjonen, men kjører den ikke ennå
+function hils() {
+    console.log("Velkommen!");
+}
+
+// Parentesene kjører funksjonen. Vi kan bruke den så mange ganger vi vil
+hils();
+hils();
+</script>
+</div>
+
+<p>Koden inne i funksjonen kjøres først når du <strong>kaller</strong> den med <code>hils()</code>.</p>
+
+<h2>Parametere: gi funksjonen noe å jobbe med</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// navn og klasse er parametere: de får verdier når funksjonen brukes
+function hils(navn, klasse) {
+    console.log(`Hei ${navn} i ${klasse}!`);
+}
+
+// Verdiene kommer i samme rekkefølge som parameterne
+hils("Jonas", "1IMA");
+hils("Sofie", "2ITA");
+</script>
+</div>
+
+<p><code>navn</code> og <code>klasse</code> er parametere. Verdiene du sender inn, kalles argumenter.</p>
+
+<h2>return: få noe tilbake</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+function medMoms(pris) {
+    // return sender svaret tilbake til den som brukte funksjonen
+    return pris * 1.25;
+}
+
+// Svaret kan lagres
+const tastatur = medMoms(400);
+console.log(tastatur);
+// Svaret kan også brukes rett i et regnestykke
+console.log(medMoms(100) + medMoms(200));
+</script>
+</div>
+
+<p><code>return</code> avslutter funksjonen og sender verdien tilbake dit den ble kalt. <code>console.log</code> viser bare verdien på skjermen, og da kan ikke resten av programmet bruke den.</p>
+
+<h2>Pilfunksjoner</h2>
+
+<p>En kortere skrivemåte som du ofte ser sammen med hendelser og lister:</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Pilfunksjon: tall inn til venstre for pilen, svaret til høyre
+const dobbel = (tall) => tall * 2;
+
+console.log(dobbel(21));
+</script>
+</div>
+
+<h2>Hvor variabelen finnes</h2>
+
+<p>En variabel som lages inne i en funksjon, finnes bare der. Det gjør at funksjoner ikke ødelegger for hverandre. Den siste linja under gir derfor en feilmelding.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+function regn() {
+    // Finnes bare inne i funksjonen
+    const hemmelig = 42;
+    return hemmelig;
+}
+
+// Virker, fordi funksjonen sender verdien ut
+console.log(regn());
+// Feiler, fordi navnet ikke finnes her ute
+console.log(hemmelig);
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er forskjellen på <code>return</code> og <code>console.log</code>?</p>
+<ul>
+<li data-rett><code>return</code> gir verdien tilbake til programmet, <code>console.log</code> viser den bare</li>
+<li>Ingen forskjell</li>
+<li><code>return</code> skriver ut på nettsiden</li>
+<li><code>console.log</code> avslutter funksjonen</li>
+</ul>
+<p class="forklaring">Trenger du verdien videre i programmet, må funksjonen returnere den.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Lag funksjonen <code>areal(bredde, hoyde)</code> som returnerer arealet av et rektangel.</p>
+<script type="text/plain" class="start">
+// Funksjonen får to tall, men gjør ingenting med dem ennå
+function areal(bredde, hoyde) {
+    
+}
+
+// Prøver funksjonen med tallene 3 og 4
+console.log(areal(3, 4));
+</script>
+<script type="text/plain" class="fasit">
+function areal(bredde, hoyde) {
+    // Regn ut arealet, og send det tilbake
+    return bredde * hoyde;
+}
+
+console.log(areal(3, 4));
+</script>
+<script type="text/plain" class="sjekk">
+areal(3, 4) gir 12 :: areal(3, 4) === 12
+areal(10, 0.5) gir 5 :: areal(10, 0.5) === 5
+</script>
+</div>
+
+<div class="oppgave" data-sprak="js">
+<p>Lag funksjonen <code>rabatt(pris, erElev)</code>. Elever får 20 prosent avslag, andre betaler full pris. Funksjonen skal returnere prisen.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+function rabatt(pris, erElev) {
+    // erElev er allerede sant eller usant, så vi trenger ikke === true
+    if (erElev) {
+        // 20 prosent rabatt betyr at du betaler 80 prosent
+        return pris * 0.8;
+    }
+    // Hit kommer vi bare hvis det ikke er en elev
+    return pris;
+}
+
+console.log(rabatt(200, true));
+</script>
+<script type="text/plain" class="sjekk">
+rabatt(200, true) gir 160 :: Math.abs(rabatt(200, true) - 160) < 0.001
+rabatt(200, false) gir 200 :: rabatt(200, false) === 200
+rabatt(50, true) gir 40 :: Math.abs(rabatt(50, true) - 40) < 0.001
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

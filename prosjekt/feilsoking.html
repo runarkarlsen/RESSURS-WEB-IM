@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feilsøking og testing – Prosjekt – Greve-IM</title>
+<meta name="description" content="Alle utviklere bruker mye tid på feilsøking. Det går fortere med en fast framgangsmåte.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/feilsoking">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Feilsøking og testing</h1>
+<p class="ingress">Alle utviklere bruker mye tid på feilsøking. Det går fortere med en fast framgangsmåte.</p>
+
+<h2>Slik finner du feilen</h2>
+
+<ol>
+<li><strong>Les feilmeldingen.</strong> Hvilken fil og linje? Hvilken type feil?</li>
+<li><strong>Gjenskap feilen.</strong> Hva må du gjøre for at den skal skje hver gang?</li>
+<li><strong>Finn stedet.</strong> Skriv ut verdier underveis. Er de som du tror?</li>
+<li><strong>Lag en teori, og endre én ting.</strong> Endrer du fem ting, vet du ikke hva som hjalp.</li>
+<li><strong>Test på nytt</strong>, også det som virket før.</li>
+</ol>
+
+<p>Står du fast, forklar koden høyt linje for linje til en annen, eller til en badeand. Overraskende ofte hører du feilen selv.</p>
+
+<h2>Tre typer feil</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Hva skjer</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Syntaksfeil</td><td>Koden starter ikke</td><td>Manglende parentes</td></tr>
+<tr><td>Kjørefeil</td><td>Programmet stopper underveis</td><td>Deler på null</td></tr>
+<tr><td>Logisk feil</td><td>Programmet kjører, men svaret er galt</td><td><code>&lt;</code> i stedet for <code>&lt;=</code></td></tr>
+</tbody>
+</table>
+
+<p>Logiske feil er verst, for du får ingen melding.</p>
+
+<h2>Utviklerverktøyene i nettleseren</h2>
+
+<p>Trykk F12.</p>
+
+<ul>
+<li><strong>Elements:</strong> se HTML og CSS slik nettleseren ser det, og prøv endringer</li>
+<li><strong>Console:</strong> feilmeldinger og <code>console.log</code></li>
+<li><strong>Network:</strong> hvilke filer som lastes, og hvilke som gir 404</li>
+<li><strong>Lighthouse:</strong> sjekk av hastighet og tilgjengelighet</li>
+</ul>
+
+<h2>Rett denne koden</h2>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Programmet skal regne ut gjennomsnittet av karakterene, men har tre feil. Finn og rett dem. Riktig svar er 4.0.</p>
+<script type="text/plain" class="start">
+# Snittet skal bli 4.0
+karakterer = [4, 5, 3, 4]
+sum = 0
+
+for k in karakterer
+    sum = k
+
+snitt = sum / 3
+print(snitt)
+</script>
+<script type="text/plain" class="fasit">
+karakterer = [4, 5, 3, 4]
+sum = 0
+
+# Kolon mangler ofte. Python peker på linja der det stoppet
+for k in karakterer:
+    # += legger til. Bare = ville byttet ut summen hver gang
+    sum += k
+
+# len() teller karakterene, så det blir riktig også når lista endres
+snitt = sum / len(karakterer)
+print(snitt)
+</script>
+<script type="text/plain" class="sjekk">
+Programmet skriver ut 4.0 :: UT.strip() == "4.0"
+Snittet er regnet ut fra lista :: "/" in KODE and "for" in KODE
+Koden virker også med andre karakterer :: "3.0" in TEST(KODE.replace("[4, 5, 3, 4]", "[1, 2, 6, 3, 3]"))
+</script>
+<p class="hint">Den første feilen er en syntaksfeil. De to andre er logiske: Hva inneholder <code>sum</code> etter løkka, og hvor mange karakterer er det?</p>
+</div>
+
+<div class="oppgave" data-sprak="js">
+<p>Knappen skal skjule og vise svaret, men ingenting skjer. Finn feilen.</p>
+<script type="text/plain" class="start">
+// Knappen har id="vis" i HTML-en
+const knapp = document.querySelector("vis");
+const svar = document.querySelector("#svar");
+
+// Klikk skal vise eller skjule svaret
+knapp.addEventListener("click", () => {
+    svar.classList.toggle("skjult");
+});
+</script>
+<script type="text/plain" class="html">
+<style>
+    .skjult { display: none; }
+</style>
+<p>Hvor mange perler har en grevekrone?</p>
+<button id="vis">Vis svar</button>
+<p id="svar" class="skjult">Ni</p>
+</script>
+<script type="text/plain" class="fasit">
+// # må være med når du leter etter en id
+const knapp = document.querySelector("#vis");
+const svar = document.querySelector("#svar");
+
+knapp.addEventListener("click", () => {
+    // Legger til klassen hvis den mangler, og fjerner den hvis den finnes
+    svar.classList.toggle("skjult");
+});
+</script>
+<script type="text/plain" class="sjekk">
+Første klikk viser svaret :: ($("#vis").click(), stil("#svar", "display") !== "none")
+Neste klikk skjuler det igjen :: ($("#vis").click(), stil("#svar", "display") === "none")
+</script>
+</div>
+
+<h2>Testing</h2>
+
+<p>Å teste er mer enn å prøve det du vet virker. Prøv å ødelegge programmet ditt.</p>
+
+<table>
+<thead><tr><th>Test</th><th>Forventet</th><th>Resultat</th><th>OK?</th></tr></thead>
+<tbody>
+<tr><td>Alder 17</td><td>Barnebillett</td><td>Barnebillett</td><td>Ja</td></tr>
+<tr><td>Alder 18 (grensen)</td><td>Voksenbillett</td><td>Barnebillett</td><td>Nei</td></tr>
+<tr><td>Tomt felt</td><td>Feilmelding</td><td>Programmet stopper</td><td>Nei</td></tr>
+<tr><td>Alder -5</td><td>Feilmelding</td><td>Barnebillett</td><td>Nei</td></tr>
+</tbody>
+</table>
+
+<p>Test alltid vanlige verdier, grenseverdier, tomme felt og helt feil type.</p>
+
+<h2>Tester som kjører seg selv</h2>
+
+<p>En <strong>enhetstest</strong> er kode som sjekker en annen del av koden. <code>assert</code> stopper programmet hvis noe ikke stemmer.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Funksjonen vi vil teste
+def billett(alder):
+    if alder < 6:
+        return 0
+    if alder < 18:
+        return 80
+    return 160
+
+# assert stopper programmet hvis svaret er feil
+assert billett(5) == 0
+# Test alltid rett på grensen. Det er der feilene ofte er
+assert billett(6) == 80
+assert billett(17) == 80
+assert billett(18) == 160
+# Hit kommer vi bare når alle testene gikk bra
+print("Alle testene er OK")
+</script>
+</div>
+
+<p>Endre <code>&lt; 18</code> til <code>&lt;= 18</code>, og kjør igjen. I større prosjekter bruker du <code>pytest</code>, som kjører alle testene for deg.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Programmet kjører uten feilmelding, men gir feil sum. Hva slags feil er det?</p>
+<ul>
+<li data-rett>En logisk feil</li>
+<li>En syntaksfeil</li>
+<li>En kjørefeil</li>
+<li>Ingen feil</li>
+</ul>
+<p class="forklaring">Datamaskinen gjør det du skrev, ikke det du mente.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

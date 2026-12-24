@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsivt design – CSS – Greve-IM</title>
+<meta name="description" content="Et responsivt nettsted fungerer på mobil, nettbrett og stor skjerm. Mange besøkende bruker mobil, så start der.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/responsivt">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Responsivt design</h1>
+<p class="ingress">Et responsivt nettsted fungerer på mobil, nettbrett og stor skjerm. Mange besøkende bruker mobil, så start der.</p>
+
+<h2>Viewport</h2>
+
+<p>Uten denne linja i <code>&lt;head&gt;</code> viser mobilen en krympet utgave av den store siden.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- Uten denne linjen viser mobilen siden som en liten utgave av PC-versjonen -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</script>
+
+<h2>Fleksible størrelser</h2>
+
+<p>Mye løser seg selv hvis du unngår faste bredder.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+img {
+    /* Bildet blir aldri bredere enn plassen det har */
+    max-width: 100%;
+    /* Høyden følger med, så bildet ikke blir strukket */
+    height: auto;
+}
+main {
+    /* Lange linjer er tunge å lese, så vi setter en grense */
+    max-width: 700px;
+    margin: 0 auto;
+}
+</script>
+<script type="text/plain" class="html">
+<main>
+    <img src="bilder/fjell.svg" alt="Snødekte fjell">
+    <p>Bildet blir aldri bredere enn skjermen, og teksten blir aldri for bred å lese.</p>
+</main>
+</script>
+</div>
+
+<h2>Media queries</h2>
+
+<p>En media query er regler som bare gjelder når skjermen har en viss størrelse. Skriv mobilutgaven først, og legg til det som trengs på større skjermer.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Mobil først: uten kolonner ligger kortene under hverandre */
+.kort {
+    display: grid;
+    gap: 12px;
+}
+.kort div {
+    background: #fff4cf;
+    padding: 20px;
+}
+
+/* Gjelder bare når vinduet er minst 500 piksler bredt */
+@media (min-width: 500px) {
+    .kort {
+        /* Nå er det plass til tre ved siden av hverandre */
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</script>
+<script type="text/plain" class="html">
+<div class="kort">
+    <div>Mandag</div>
+    <div>Tirsdag</div>
+    <div>Onsdag</div>
+</div>
+</script>
+</div>
+
+<p>Gjør vinduet smalere til kortene legger seg under hverandre.</p>
+
+<h2>Kort som ordner seg selv</h2>
+
+<p>Denne linja lager så mange kolonner det er plass til, uten media query:</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.kort {
+    display: grid;
+    /* Lag så mange kolonner som det er plass til. Hver er minst 140 piksler */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+.kort div { background: #e2f4ea; padding: 20px; }
+</script>
+<script type="text/plain" class="html">
+<div class="kort">
+    <div>Fjordracer</div><div>Trollmarka</div><div>Nattskift</div><div>Romkafeen</div><div>Hyttekrim</div>
+</div>
+</script>
+</div>
+
+<div class="tips"><p><strong>Test på mobil uten mobil</strong> Trykk F12 i nettleseren, og så på ikonet med mobil og nettbrett. Da kan du velge skjermstørrelse. Prøv også på en ekte mobil før du leverer.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Når gjelder reglene i <code>@media (min-width: 600px)</code>?</p>
+<ul>
+<li data-rett>Når skjermen er 600 piksler eller bredere</li>
+<li>Når skjermen er smalere enn 600 piksler</li>
+<li>Bare når skjermen er nøyaktig 600 piksler</li>
+<li>Bare på mobil</li>
+</ul>
+<p class="forklaring"><code>min-width</code> betyr «minst så bred».</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Menyen skal ligge under hverandre på små skjermer, og på rad når skjermen er minst 300 piksler bred.</p>
+<script type="text/plain" class="start">
+/* På små skjermer ligger lenkene under hverandre */
+nav {
+    display: flex;
+    /* column betyr nedover */
+    flex-direction: column;
+    gap: 10px;
+}
+</script>
+<script type="text/plain" class="html">
+<nav>
+    <a href="a.html">Hjem</a>
+    <a href="b.html">Program</a>
+    <a href="c.html">Billetter</a>
+</nav>
+</script>
+<script type="text/plain" class="fasit">
+nav {
+    display: flex;
+    /* Små skjermer: nedover */
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Når det er minst 300 piksler plass */
+@media (min-width: 300px) {
+    nav {
+        /* row betyr bortover */
+        flex-direction: row;
+    }
+}
+</script>
+<script type="text/plain" class="sjekk">
+Koden har en media query med min-width: 300px :: /@media[^{]*min-width:\s*300px/.test(KODE)
+Kolonne er fortsatt standard :: /flex-direction:\s*column/.test(KODE.split("@media")[0])
+Menyen ligger på rad når det er plass :: innerWidth < 300 || stil("nav", "flex-direction") === "row"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

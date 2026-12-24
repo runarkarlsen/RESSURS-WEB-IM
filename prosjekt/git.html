@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git og GitHub – Prosjekt – Greve-IM</title>
+<meta name="description" content="Git tar vare på alle versjoner av koden din. GitHub lagrer den på nett, så flere kan jobbe sammen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/git">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Git og GitHub</h1>
+<p class="ingress">Git tar vare på alle versjoner av koden din. GitHub lagrer den på nett, så flere kan jobbe sammen.</p>
+
+<h2>Viktige ord</h2>
+
+<table>
+<thead><tr><th>Ord</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td>Repository (repo)</td><td>Prosjektmappa med hele historikken</td></tr>
+<tr><td>Commit</td><td>Et lagret punkt med en forklaring</td></tr>
+<tr><td>Push</td><td>Send commits til GitHub</td></tr>
+<tr><td>Pull</td><td>Hent det andre har gjort</td></tr>
+<tr><td>Branch</td><td>En egen gren der du kan jobbe uten å forstyrre andre</td></tr>
+<tr><td>Merge</td><td>Slå sammen to grener</td></tr>
+</tbody>
+</table>
+
+<h2>Første gang</h2>
+
+<p>Lag et tomt repository på GitHub, og kopier adressen. Så gjør du dette:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Last ned en kopi av prosjektet
+git clone https://github.com/brukernavn/prosjekt.git
+# Gå inn i mappen
+cd prosjekt
+</script>
+
+<p>Første gang på en maskin må du også si hvem du er:</p>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+# Gjøres bare én gang på hver maskin. Navnet vises sammen med endringene dine
+git config --global user.name "Navnet ditt"
+git config --global user.email "epost@example.com"
+</script>
+
+<h2>Hver gang du jobber</h2>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+git pull
+# ... gjør endringer i koden ...
+git add .
+git commit -m "Legg til søkefelt på forsiden"
+git push
+</script>
+
+<p>I VS Code kan du gjøre det samme under Kildekontroll i menyen til venstre.</p>
+
+<h3>Gode commit-meldinger</h3>
+
+<p>Skriv hva endringen gjør. Lag en commit hver gang en liten del virker.</p>
+
+<ul>
+<li>Bra: <code>Fiks feil i utregning av moms</code></li>
+<li>Dårlig: <code>asdf</code>, <code>endringer</code>, <code>ferdig endelig v3</code></li>
+</ul>
+
+<h2>Jobb på en egen gren</h2>
+
+<script type="text/plain" class="kode" data-sprak="bash">
+git switch -c innlogging
+# ... jobb, add og commit ...
+git push -u origin innlogging
+</script>
+
+<p>Gå til GitHub og lag en <strong>pull request</strong>. Da kan en annen i gruppa lese koden før den slås sammen med hovedgrenen, <code>main</code>.</p>
+
+<h2>Når to har endret samme linje</h2>
+
+<p>Det kalles en konflikt. Git viser begge utgavene:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+<<<<<<< HEAD
+<h1>Utlån</h1>
+=======
+<h1>Utstyrsutlån</h1>
+>>>>>>> innlogging
+</script>
+
+<p>Velg hva som skal stå, fjern merkelinjene, og lag en ny commit. Snakk sammen, så skjer det sjeldnere.</p>
+
+<h2>Legg nettsiden på nett</h2>
+
+<p>GitHub Pages er gratis for åpne repositories:</p>
+
+<ol>
+<li>Sørg for at startsiden heter <code>index.html</code> og ligger øverst i prosjektet.</li>
+<li>Gå til <strong>Settings</strong> og så <strong>Pages</strong>.</li>
+<li>Velg grenen <code>main</code> og mappa <code>/ (root)</code>, og trykk <strong>Save</strong>.</li>
+<li>Vent et par minutter. Adressen blir <code>https://brukernavn.github.io/prosjekt/</code>.</li>
+</ol>
+
+<div class="obs"><p><strong>Ikke legg ut hemmeligheter</strong> Passord, API-nøkler og personopplysninger skal aldri i et repository. Skriv filnavnene i <code>.gitignore</code>. Har du lagt ut en nøkkel, må du lage en ny. Den ligger fortsatt i historikken selv om du sletter fila.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er riktig rekkefølge?</p>
+<ul>
+<li data-rett>add, commit, push</li>
+<li>push, commit, add</li>
+<li>commit, add, push</li>
+<li>add, push, commit</li>
+</ul>
+<p class="forklaring">Du velger filene, lagrer punktet, og sender det til GitHub.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du skal starte dagens økt i et gruppeprosjekt. Hva gjør du først?</p>
+<ul>
+<li data-rett><code>git pull</code></li>
+<li><code>git push</code></li>
+<li><code>git clone</code></li>
+<li><code>git commit</code></li>
+</ul>
+<p class="forklaring">Da har du det nyeste fra de andre, og risikoen for konflikter blir mindre.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

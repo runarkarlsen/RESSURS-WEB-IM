@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tittel på siden – HTML – Greve-IM</title>
+<meta name="description" content="Skriv én eller to setninger om hva eleven lærer på denne siden.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/filnavn">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<!-- MAL FOR NY SIDE. Kopier fila til en temamappe, bytt data-side øverst i body til "mappe/filnavn",
+     og legg siden til i assets/innhold.js. Se README.md. Åpner du mal.html direkte, vises den uten stil. -->
+<h1>Tittel på siden</h1>
+<p class="ingress">Skriv én eller to setninger om hva eleven lærer på denne siden.</p>
+
+<h2>Første overskrift</h2>
+
+<p>Et vanlig avsnitt med <code>kode</code> i teksten. Overskrifter på nivå 2 havner automatisk i innholdslista til høyre.</p>
+
+<p>En kodeblokk som bare skal leses:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- Forklar hva koden gjør, så elevene skjønner den uten å lese resten -->
+<p>Eksempel</p>
+</script>
+
+<p>En kodeblokk eleven kan endre og kjøre. <code>data-sprak</code> kan være html, css, js, python eller sql:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- Overskriften eleven kan endre -->
+<h1>Endre meg</h1>
+</script>
+</div>
+
+<div class="tips"><p><strong>Overskrift på tipset</strong> Teksten i tipset. Bruk klassen <code>obs</code> i stedet for <code>tips</code> for en advarsel.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Et spørsmål?</p>
+<ul>
+<li data-rett>Riktig svar (merket med data-rett)</li>
+<li>Galt svar</li>
+<li>Et annet galt svar</li>
+</ul>
+<p class="forklaring">Forklaringen som vises når eleven svarer riktig.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Oppgaveteksten. Hver linje under «sjekk» er en forklaring, to kolon og en test.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+<!-- Løsningen eleven kan sammenligne med -->
+<h1>Hei</h1>
+</script>
+<script type="text/plain" class="sjekk">
+Siden har en overskrift :: $("h1").textContent.trim().length > 0
+</script>
+<p class="hint">Et hint eleven kan åpne.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kom i gang med Python – Python – Greve-IM</title>
+<meta name="description" content="Python er et språk med enkel skrivemåte og stort bruksområde: automatisering, dataanalyse, nettjenester og kunstig intelligens.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/kom-i-gang">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kom i gang med Python</h1>
+<p class="ingress">Python er et språk med enkel skrivemåte og stort bruksområde: automatisering, dataanalyse, nettjenester og kunstig intelligens.</p>
+
+<h2>Ditt første program</h2>
+
+<p>Trykk <strong>Kjør</strong>, eller Ctrl + Enter. Første gang må nettleseren hente Python, og det tar noen sekunder.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# print skriver ut på skjermen. Tekst må ha anførselstegn
+print("Hei, verden!")
+print("Jeg lærer Python.")
+</script>
+</div>
+
+<p><code>print()</code> skriver til skjermen. Tekst skal stå i anførselstegn.</p>
+
+<h2>Rekkefølge og kommentarer</h2>
+
+<p>Linjene kjøres ovenfra og ned. Alt etter <code>#</code> er en kommentar til den som leser koden.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Regner ut hvor mange minutter det er i ei uke
+print(7 * 24 * 60)
+
+print("Ferdig")  # kommentaren kan også stå bak koden
+</script>
+</div>
+
+<h2>Python på din egen maskin</h2>
+
+<ol>
+<li>Last ned Python fra python.org. På Windows krysser du av for «Add python.exe to PATH».</li>
+<li>Installer Visual Studio Code og utvidelsen Python.</li>
+<li>Lag en fil som slutter på <code>.py</code>, for eksempel <code>hei.py</code>.</li>
+<li>Trykk på Kjør-knappen øverst til høyre, eller skriv dette i terminalen:</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="bash">
+# Kjører fila hei.py. Stå i samme mappe som fila
+python hei.py
+</script>
+
+<p>Feltene her på siden er fine til å lære og prøve ut ting. Skal du lage spill med Pygame, tegne med Turtle eller bygge større prosjekter, jobber du i VS Code.</p>
+
+<h2>Les feilmeldingen</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Denne linja er riktig skrevet
+print("Denne virker")
+# Hva mangler på slutten her?
+print("Her mangler noe)
+</script>
+</div>
+
+<p>Meldingen sier hvilken type feil det er, og på hvilken linje. Finn feilen og rett den.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilken linje skriver ut teksten Hei?</p>
+<ul>
+<li data-rett><code>print("Hei")</code></li>
+<li><code>print(Hei)</code></li>
+<li><code>Print("Hei")</code></li>
+<li><code>console.log("Hei")</code></li>
+</ul>
+<p class="forklaring">Tekst må ha anførselstegn, og <code>print</code> skrives med små bokstaver.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Skriv et program som skriver ut to linjer: først navnet på en film du liker, og så hvor mange minutter det er i 2,5 timer. La Python regne ut svaret.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+# Tekst må ha anførselstegn
+print("Flukt")
+# Timer ganger 60 gir minutter. Python bruker punktum i desimaltall
+print(2.5 * 60)
+</script>
+<script type="text/plain" class="sjekk">
+Første linje er en tekst :: len(UT.strip().splitlines()[0]) > 0
+Andre linje er 150 :: float(UT.strip().splitlines()[1]) == 150
+Python regner ut svaret :: "60" in KODE and "*" in KODE
+</script>
+<p class="hint">Python bruker punktum i desimaltall: <code>2.5</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

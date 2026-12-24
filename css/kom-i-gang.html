@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kom i gang med CSS – CSS – Greve-IM</title>
+<meta name="description" content="CSS bestemmer hvordan siden ser ut: farger, skrift, avstander og plassering. HTML er innholdet, CSS er utseendet.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/kom-i-gang">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kom i gang med CSS</h1>
+<p class="ingress">CSS bestemmer hvordan siden ser ut: farger, skrift, avstander og plassering. HTML er innholdet, CSS er utseendet.</p>
+
+<h2>En CSS-regel</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* h1 er selektoren: den velger hvilke elementer reglene gjelder for */
+h1 {
+    /* Egenskap, kolon, verdi og semikolon */
+    color: darkgreen;
+    /* px er piksler */
+    font-size: 40px;
+}
+
+/* En ny regel, som gjelder alle avsnitt */
+p {
+    color: dimgray;
+}
+</script>
+<script type="text/plain" class="html">
+<h1>Velkommen til turlaget</h1>
+<p>Vi går tur hver søndag.</p>
+</script>
+</div>
+
+<p>En regel har tre deler:</p>
+
+<ul>
+<li><strong>Selektoren</strong> (<code>h1</code>) velger hva regelen gjelder for.</li>
+<li><strong>Egenskapen</strong> (<code>color</code>) er det du vil endre.</li>
+<li><strong>Verdien</strong> (<code>darkgreen</code>) er hva du endrer den til.</li>
+</ul>
+
+<p>Husk kolon mellom egenskap og verdi, semikolon til slutt på linja, og krøllparenteser rundt alt.</p>
+
+<h2>Koble CSS til HTML</h2>
+
+<p>Lag en egen fil, for eksempel <code>stil.css</code>, og legg denne linja i <code>&lt;head&gt;</code>:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- Står i head, og henter stilene fra fila stil.css -->
+<link rel="stylesheet" href="stil.css">
+</script>
+
+<p>Da kan alle sidene dine bruke samme fil. Endrer du en farge ett sted, endres den overalt.</p>
+
+<p>Du kan også skrive CSS i et <code>&lt;style&gt;</code>-element i <code>&lt;head&gt;</code>, eller i attributtet <code>style</code> på ett element. Det er greit til rask testing, men blir fort rotete.</p>
+
+<h2>Når noe ikke virker</h2>
+
+<ol>
+<li>Er fila lagret, og er navnet i <code>href</code> riktig?</li>
+<li>Mangler det et semikolon eller en krøllparentes?</li>
+<li>Høyreklikk på elementet og velg Inspiser. Der ser du hvilke regler som gjelder, og hvilke som er strøket over.</li>
+</ol>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er selektoren i <code>p { color: red; }</code>?</p>
+<ul>
+<li data-rett><code>p</code></li>
+<li><code>color</code></li>
+<li><code>red</code></li>
+<li><code>{ }</code></li>
+</ul>
+<p class="forklaring">Selektoren står først og velger hvilke elementer regelen gjelder for.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Gjør overskriften blå (<code>blue</code>) og avsnittet 20 piksler stort.</p>
+<script type="text/plain" class="start">
+/* Regelen er tom. Egenskapene skal stå mellom { og } */
+h1 {
+    
+}
+</script>
+<script type="text/plain" class="html">
+<h1>Konsert på fredag</h1>
+<p>Dørene åpner klokka 19.</p>
+</script>
+<script type="text/plain" class="fasit">
+h1 {
+    /* color er fargen på teksten */
+    color: blue;
+}
+
+p {
+    /* font-size er størrelsen på teksten */
+    font-size: 20px;
+}
+</script>
+<script type="text/plain" class="sjekk">
+Overskriften er blå :: stil("h1", "color") === "rgb(0, 0, 255)"
+Avsnittet har skriftstørrelse 20px :: stil("p", "font-size") === "20px"
+</script>
+<p class="hint">Størrelsen på skrift heter <code>font-size</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

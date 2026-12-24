@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lag din egen språkmodell – Python – Greve-IM</title>
+<meta name="description" content="Hva gjør egentlig en språkmodell? Den gjetter neste ord. Her lager du en som er så liten at du kan se alt den kan.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/sprakmodell">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lag din egen språkmodell</h1>
+<p class="ingress">Hva gjør egentlig en språkmodell? Den gjetter neste ord. Her lager du en som er så liten at du kan se alt den kan.</p>
+
+<p>Du bør kunne <a href="lister-og-ordboker.html">lister og ordbøker</a> og <a href="funksjoner.html">funksjoner</a>.</p>
+
+<h2>Ideen</h2>
+
+<p>Les mye tekst, og tell hvilke ord som pleier å komme etter hverandre. Etter «god» kommer ofte «morgen» eller «dag». Da kan du begynne med ett ord, og trekke det neste om og om igjen.</p>
+
+<h2>Steg 1: Tren den</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Treningsteksten er alt modellen vet om verden
+tekst = """
+katten sover i senga . katten jager musa . hunden jager katten .
+hunden sover på gulvet . musa sover i veggen . musa spiser osten .
+"""
+
+# split deler teksten ved mellomrom, så punktum blir et eget «ord»
+ord = tekst.split()
+
+# For hvert ord: en liste over alle ord som har kommet rett etter
+neste = {}
+# zip setter sammen hvert ord med det som kommer etter
+for dette, etter in zip(ord, ord[1:]):
+    # Lag en tom liste første gang vi møter ordet
+    neste.setdefault(dette, []).append(etter)
+
+for nokkel, liste in neste.items():
+    print(nokkel, "->", liste)
+</script>
+</div>
+
+<p>Dette er hele modellen. Finn <code>sover</code>. Hvilket ord er mest sannsynlig etterpå?</p>
+
+<h2>Steg 2: La den skrive</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import random
+
+tekst = """
+katten sover i senga . katten jager musa . hunden jager katten .
+hunden sover på gulvet . musa sover i veggen . musa spiser osten .
+"""
+ord = tekst.split()
+neste = {}
+for dette, etter in zip(ord, ord[1:]):
+    neste.setdefault(dette, []).append(etter)
+
+def skriv(start, mest=10):
+    setning = [start]
+    # Fortsett til vi får punktum, eller setningen blir for lang
+    while setning[-1] != "." and len(setning) < mest:
+        # Ord som har kommet ofte, står flere ganger i lista og trekkes oftere
+        setning.append(random.choice(neste[setning[-1]]))
+    return " ".join(setning)
+
+for _ in range(6):
+    print(skriv("katten"))
+</script>
+</div>
+
+<p>Kjør den flere ganger. Finn en setning som <strong>ikke</strong> står i treningsteksten.</p>
+
+<ol>
+<li>Er den riktig norsk?</li>
+<li>Er den sann? Vet modellen det?</li>
+<li>Hva skjer hvis du begynner med et ord den aldri har sett?</li>
+</ol>
+
+<p>Modellen lyver ikke. Den har bare ingen anelse om hva som er sant. Det samme gjelder de store, og derfor kan de <strong>hallusinere</strong>.</p>
+
+<h2>Steg 3: Gi den mer å lese</h2>
+
+<p>Bytt ut <code>tekst</code> med noe du har skrevet selv, på minst 200 ord. Sett mellomrom foran punktum.</p>
+
+<ul>
+<li>Hvilke ord liker modellen din?</li>
+<li>La en medelev gjette: Hvilke setninger er dine, og hvilke er laget av modellen?</li>
+</ul>
+
+<p>Ikke bruk tekster andre har skrevet uten å spørre. Den samme diskusjonen går om de store modellene.</p>
+
+<h2>Steg 4: Husk to ord</h2>
+
+<p>Modellen glemmer alt unntatt det siste ordet. Hva om den husker to?</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>tren(ord)</code>. Den skal gi en ordbok der nøkkelen er <strong>to</strong> ord etter hverandre, som <code>("katten", "sover")</code>, og verdien er en liste med ordene som har kommet etter.</p>
+<script type="text/plain" class="start">
+# ord er en liste med ord
+def tren(ord):
+    neste = {}
+    
+    return neste
+
+print(tren(["katten", "sover", "i", "senga"]))
+</script>
+<script type="text/plain" class="fasit">
+def tren(ord):
+    neste = {}
+    # Tre lister som er forskjøvet med ett ord hver
+    for a, b, etter in zip(ord, ord[1:], ord[2:]):
+        # Parentesen lager ett par som kan brukes som nøkkel
+        neste.setdefault((a, b), []).append(etter)
+    return neste
+
+print(tren(["katten", "sover", "i", "senga"]))
+</script>
+<script type="text/plain" class="sjekk">
+Etter «katten sover» kommer «i» :: tren(["katten", "sover", "i", "senga"])[("katten", "sover")] == ["i"]
+Fire ord gir to nøkler :: len(tren(["katten", "sover", "i", "senga"])) == 2
+Samme par to ganger gir to ord :: tren(["a", "b", "c", "a", "b", "d"])[("a", "b")] == ["c", "d"]
+</script>
+<p class="hint"><code>zip(ord, ord[1:], ord[2:])</code> gir tre ord om gangen.</p>
+</div>
+
+<p>Med to ord blir setningene bedre, men modellen kopierer mer. Med lite tekst blir det rene avskrifter. Hvorfor?</p>
+
+<h2>Hva er forskjellen på din og de store?</h2>
+
+<table>
+<thead><tr><th></th><th>Din</th><th>De store</th></tr></thead>
+<tbody>
+<tr><td>Trent på</td><td>Noen linjer</td><td>Enorme mengder tekst</td></tr>
+<tr><td>Husker</td><td>Ett eller to ord</td><td>Hele samtalen, opp til en grense</td></tr>
+<tr><td>Lagrer</td><td>Lister med ord</td><td>Milliarder av tall</td></tr>
+<tr><td>Forstår at «hund» og «valp» ligner</td><td>Nei</td><td>Ja, fordi de brukes likt</td></tr>
+<tr><td>Gjetter neste ord</td><td>Ja</td><td>Ja</td></tr>
+<tr><td>Vet hva som er sant</td><td>Nei</td><td>Ikke nødvendigvis</td></tr>
+</tbody>
+</table>
+
+<p>Vil du kjøre en ekte modell på egen maskin, tar du <a href="../drift/lab-ki.html">Lab: Kjør din egen KI</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Modellen din skriver «musa jager katten». Hvor kommer det fra?</p>
+<ul>
+<li data-rett>Den har satt sammen ordpar fra ulike setninger</li>
+<li>Den har sett det skje</li>
+<li>Det er en feil i koden</li>
+<li>Den har søkt på nettet</li>
+</ul>
+<p class="forklaring">Hvert ordpar finnes i treningen, men setningen gjør det ikke.</p>
+</div>
+
+<div class="sporsmal">
+<p>Du trener bare på tekster der «sykepleier» følges av «hun». Hva skjer?</p>
+<ul>
+<li data-rett>Modellen vil nesten alltid skrive «hun»</li>
+<li>Den velger rettferdig mellom hun og han</li>
+<li>Den nekter å skrive</li>
+<li>Den retter teksten</li>
+</ul>
+<p class="forklaring">Modellen gjentar skjevheten i dataene. Den vet ikke at det er en skjevhet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

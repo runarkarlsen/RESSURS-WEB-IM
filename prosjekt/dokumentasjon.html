@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentasjon, opphavsrett og personvern – Prosjekt – Greve-IM</title>
+<meta name="description" content="God dokumentasjon gjør at andre kan bruke, rette og bygge videre på det du har laget. «Andre» er ofte deg selv om tre måneder.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/dokumentasjon">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Dokumentasjon, opphavsrett og personvern</h1>
+<p class="ingress">God dokumentasjon gjør at andre kan bruke, rette og bygge videre på det du har laget. «Andre» er ofte deg selv om tre måneder.</p>
+
+<h2>README</h2>
+
+<p>Alle prosjekter bør ha fila <code>README.md</code>. GitHub viser den på forsiden av prosjektet. Den er skrevet i Markdown.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+# Utlån
+
+Nettside som viser hvilket utstyr skolen har ledig.
+
+## Slik kjører du prosjektet
+
+1. Installer Python 3
+2. Kjør `pip install flask`
+3. Kjør `python app.py` og åpne http://127.0.0.1:5000
+
+## Bygget med
+
+- Python og Flask
+- SQLite
+
+## Laget av
+
+Amina, Jonas og Leah, 2ITA
+</script>
+
+<table>
+<thead><tr><th>Markdown</th><th>Gir</th></tr></thead>
+<tbody>
+<tr><td><code># Tittel</code></td><td>Overskrift (flere # gir lavere nivå)</td></tr>
+<tr><td><code>**fet**</code></td><td><strong>fet</strong></td></tr>
+<tr><td><code>- punkt</code></td><td>Punktliste</td></tr>
+<tr><td><code>[tekst](adresse)</code></td><td>Lenke</td></tr>
+</tbody>
+</table>
+
+<h2>Hvem skriver du for?</h2>
+
+<ul>
+<li><strong>Brukeren</strong> trenger en veiledning: Hvordan gjør jeg det?</li>
+<li><strong>Utvikleren</strong> trenger teknisk dokumentasjon: datamodell, API og hvordan man installerer.</li>
+<li><strong>Læreren</strong> vil også se prosessen: valg dere tok, hvorfor, og hva dere ville gjort annerledes.</li>
+</ul>
+
+<p>Skriv underveis. Ta skjermbilder, noter valg og lagre skissene. Det er mye vanskeligere å huske alt til slutt.</p>
+
+<h2>Kommentarer i koden</h2>
+
+<p>Kommenter <em>hvorfor</em>, ikke <em>hva</em>. Koden viser allerede hva den gjør.</p>
+
+<script type="text/plain" class="kode" data-sprak="python">
+# Dårlig: legger til 1
+forsok += 1
+
+# Bra: serveren sperrer kontoen etter fem forsøk, så vi stopper på fire
+if forsok == 4:
+    advar_bruker()
+</script>
+
+<h2>Opphavsrett</h2>
+
+<p>Den som lager noe, har opphavsrett til det. Det gjelder bilder, musikk, tekst og kode. At noe ligger åpent på nettet, betyr ikke at du fritt kan bruke det.</p>
+
+<table>
+<thead><tr><th>Lisens</th><th>Du kan</th></tr></thead>
+<tbody>
+<tr><td>CC0</td><td>Bruke fritt</td></tr>
+<tr><td>CC BY</td><td>Bruke fritt når du oppgir hvem som har laget det</td></tr>
+<tr><td>CC BY-SA</td><td>Som CC BY, men det du lager må ha samme lisens</td></tr>
+<tr><td>CC BY-NC</td><td>Bruke det, men ikke kommersielt</td></tr>
+<tr><td>MIT (kode)</td><td>Bruke fritt når lisensteksten følger med</td></tr>
+</tbody>
+</table>
+
+<p>Oppgi kilde slik: tittel, opphaver, lenke og lisens.</p>
+
+<p>Har du fått hjelp av KI, skriver du det også: hvilket verktøy du brukte, og til hva. Du må kunne forklare all kode du leverer.</p>
+
+<h2>Personvern</h2>
+
+<ul>
+<li>Spør om lov før du publiserer bilder der folk kan kjennes igjen.</li>
+<li>Samle inn så lite som mulig, og slett det når du er ferdig.</li>
+<li>Bruk oppdiktede data når du tester.</li>
+</ul>
+
+<p>Mer om dette står i <a href="../sql/sikkerhet.html">SQL-injeksjon og personvern</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Et bilde har lisensen CC BY. Hva må du gjøre?</p>
+<ul>
+<li data-rett>Oppgi hvem som har laget det</li>
+<li>Betale fotografen</li>
+<li>Ingenting</li>
+<li>Bruke det bare privat</li>
+</ul>
+<p class="forklaring">BY betyr «av»: Du må navngi opphaveren.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvilken kommentar er mest nyttig?</p>
+<ul>
+<li data-rett><code># Runder av fordi banken bare tar hele øre</code></li>
+<li><code># Runder av</code></li>
+<li><code># Denne linja er viktig</code></li>
+<li><code># Skrevet av Jonas</code></li>
+</ul>
+<p class="forklaring">Den forklarer en grunn du ikke kan lese ut av koden.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Vis bildet <code>bilder/fjell.svg</code> med riktig kreditering under. Bildet heter «Fjell», er laget av Kari Nordmann og har lisensen CC BY 4.0. Lisensen skal være en lenke til <code>https://creativecommons.org/licenses/by/4.0/</code>. Bruk <code>figure</code> og <code>figcaption</code>.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+<!-- Bildet og opplysningene om det hører sammen -->
+<figure>
+    <img src="bilder/fjell.svg" alt="Snødekte fjell bak en grønn dal" width="300">
+    <figcaption>
+        <!-- Tittel, hvem som laget det, og lisensen med lenke -->
+        «Fjell» av Kari Nordmann,
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </figcaption>
+</figure>
+</script>
+<script type="text/plain" class="sjekk">
+Bildet ligger i figure og har alt-tekst :: $("figure img").alt.trim().length > 0
+Bildeteksten nevner tittel og opphaver :: /Fjell/.test($("figcaption").textContent) && /Kari Nordmann/.test($("figcaption").textContent)
+Lisensen er en lenke :: $("figcaption a").href === "https://creativecommons.org/licenses/by/4.0/" && /CC BY 4\.0/.test($("figcaption a").textContent)
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

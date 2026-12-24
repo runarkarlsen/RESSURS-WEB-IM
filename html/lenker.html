@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenker – HTML – Greve-IM</title>
+<meta name="description" content="Lenker binder sider sammen. Uten dem hadde ikke nettet vært et nett.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/lenker">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lenker</h1>
+<p class="ingress">Lenker binder sider sammen. Uten dem hadde ikke nettet vært et nett.</p>
+
+<h2>Lenke til en annen nettside</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- Lenken ligger inne i et avsnitt. Bare ordet NRK kan klikkes på -->
+<p>Les mer hos <a href="https://www.nrk.no">NRK</a>.</p>
+</script>
+</div>
+
+<p>Teksten mellom taggene er det brukeren klikker på. Skriv hva lenken fører til. «Les om skolestart» er bedre enn «klikk her».</p>
+
+<h2>Lenke til dine egne sider</h2>
+
+<p>Når siden ligger i samme prosjekt, skriver du stien til fila i stedet for hele adressen.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+nettsted/
+    index.html
+    om.html
+    prosjekter/
+        spill.html
+</script>
+
+<table>
+<thead><tr><th>Fra</th><th>Til</th><th>Skriv</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td><code>om.html</code></td><td><code>href="om.html"</code></td></tr>
+<tr><td><code>index.html</code></td><td><code>spill.html</code></td><td><code>href="prosjekter/spill.html"</code></td></tr>
+<tr><td><code>spill.html</code></td><td><code>index.html</code></td><td><code>href="../index.html"</code></td></tr>
+</tbody>
+</table>
+
+<p><code>../</code> betyr «gå én mappe opp».</p>
+
+<div class="obs"><p><strong>Små bokstaver, ingen mellomrom</strong> På GitHub Pages er <code>Om.html</code> og <code>om.html</code> to forskjellige filer. Bruk små bokstaver og bindestrek i alle filnavn, så slipper du lenker som bare virker på din egen maskin.</p></div>
+
+<h2>Lenke til et sted på siden</h2>
+
+<p>Gi målet en <code>id</code>, og bruk <code>#</code> foran navnet i lenken.</p>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- # foran navnet betyr «hopp til dette stedet på samme side» -->
+<a href="#kontakt">Gå til kontakt</a>
+<p>Her kommer mye tekst …</p>
+<!-- id er stedet lenken over hopper til. Navnene må være helt like -->
+<h2 id="kontakt">Kontakt</h2>
+<!-- mailto: åpner e-postprogrammet i stedet for en nettside -->
+<p>Skriv til <a href="mailto:post@example.com">post@example.com</a></p>
+</script>
+</div>
+
+<h2>Åpne i ny fane</h2>
+
+<p><code>target="_blank"</code> åpner lenken i ny fane. Bruk det sjelden, for brukeren kan velge det selv, og tilbakeknappen slutter å virke.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du står i <code>prosjekter/spill.html</code> og vil lenke til <code>om.html</code>, som ligger i mappa over. Hva skriver du?</p>
+<ul>
+<li data-rett><code>href="../om.html"</code></li>
+<li><code>href="om.html"</code></li>
+<li><code>href="/prosjekter/om.html"</code></li>
+<li><code>href="#om.html"</code></li>
+</ul>
+<p class="forklaring"><code>../</code> går én mappe opp, og der ligger <code>om.html</code>.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Lag en meny med to lenker: «Hjem» som går til <code>index.html</code>, og «Om meg» som går til <code>om.html</code>.</p>
+<script type="text/plain" class="start">
+<!-- nav er en meny. Lenkene skal ligge mellom <nav> og </nav> -->
+<nav>
+    
+</nav>
+</script>
+<script type="text/plain" class="fasit">
+<!-- nav forteller at dette er en meny -->
+<nav>
+    <!-- Filnavnet er nok når sidene ligger i samme mappe -->
+    <a href="index.html">Hjem</a>
+    <a href="om.html">Om meg</a>
+</nav>
+</script>
+<script type="text/plain" class="sjekk">
+Lenken «Hjem» går til index.html :: $$("a").some(a => a.textContent.trim() === "Hjem" && a.getAttribute("href") === "index.html")
+Lenken «Om meg» går til om.html :: $$("a").some(a => a.textContent.trim() === "Om meg" && a.getAttribute("href") === "om.html")
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

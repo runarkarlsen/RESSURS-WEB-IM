@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farger og skrift – CSS – Greve-IM</title>
+<meta name="description" content="Farger og skrift gir siden personlighet. De avgjør også om folk klarer å lese den.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/farger-og-skrift">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Farger og skrift</h1>
+<p class="ingress">Farger og skrift gir siden personlighet. De avgjør også om folk klarer å lese den.</p>
+
+<h2>Farger</h2>
+
+<p>Du kan skrive samme farge på flere måter:</p>
+
+<table>
+<thead><tr><th>Måte</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Navn</td><td><code>tomato</code></td></tr>
+<tr><td>Hex</td><td><code>#ff6347</code></td></tr>
+<tr><td>RGB</td><td><code>rgb(255 99 71)</code></td></tr>
+<tr><td>HSL</td><td><code>hsl(9 100% 64%)</code></td></tr>
+</tbody>
+</table>
+
+<p><code>color</code> er fargen på teksten, og <code>background</code> er bakgrunnen.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.kort {
+    /* Fargen på teksten */
+    color: white;
+    /* Fargekode: to tegn hver for rødt, grønt og blått */
+    background: #1f5fbf;
+    /* Luft inni boksen */
+    padding: 20px;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="kort">Hvit tekst på blå bakgrunn</div>
+</script>
+</div>
+
+<p>HSL er lett å justere: fargetone (0 til 360), metning og lyshet. Vil du ha en mørkere utgave, senker du bare det siste tallet.</p>
+
+<h2>Kontrast</h2>
+
+<p>Tekst må skille seg tydelig fra bakgrunnen. Kravet i WCAG er minst 4,5:1 for vanlig tekst. Søk etter «contrast checker» for å teste fargene dine.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Lys grå på hvitt: for lite forskjell til å leses godt */
+.darlig { color: #bbbbbb; background: white; }
+/* Mørk grå på hvitt: god kontrast */
+.bra { color: #444444; background: white; }
+</script>
+<script type="text/plain" class="html">
+<p class="darlig">Denne teksten er vanskelig å lese.</p>
+<p class="bra">Denne teksten er lett å lese.</p>
+</script>
+</div>
+
+<h2>Gjenbruk farger med variabler</h2>
+
+<p>Definer fargene ett sted, og bruk dem overalt med <code>var()</code>.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* :root er hele siden. Her er et fint sted å samle farger */
+:root {
+    /* Et navn med to bindestreker foran er en variabel */
+    --hovedfarge: #1f7a4d;
+    --lys: #e2f4ea;
+}
+/* var() henter verdien. Endrer du den øverst, endres den overalt */
+h1 { color: var(--hovedfarge); }
+p { background: var(--lys); padding: 12px; }
+</script>
+<script type="text/plain" class="html">
+<h1>Plantebutikken</h1>
+<p>Endre --hovedfarge og se hva som skjer.</p>
+</script>
+</div>
+
+<h2>Skrift</h2>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+body {
+    /* Har ikke maskinen Georgia, brukes en annen skrift med føtter */
+    font-family: Georgia, serif;
+    /* 1 rem er standardstørrelsen, så dette er litt større */
+    font-size: 1.1rem;
+    /* Avstanden mellom linjene: 1,6 ganger skriftstørrelsen */
+    line-height: 1.6;
+}
+h1 {
+    /* Tykkelsen på skriften. 400 er vanlig, og 700 er fet */
+    font-weight: 700;
+    /* Midtstiller overskriften */
+    text-align: center;
+}
+</script>
+<script type="text/plain" class="html">
+<h1>Kortnovelle</h1>
+<p>Det var en mørk og stormfull kveld. Lyset i datarommet blinket to ganger, og så ble det helt stille.</p>
+</script>
+</div>
+
+<ul>
+<li><code>font-family</code> bør ha en reserve til slutt, som <code>serif</code> eller <code>sans-serif</code>.</li>
+<li><code>rem</code> følger skriftstørrelsen brukeren har valgt. <code>1rem</code> er vanligvis 16 piksler.</li>
+<li><code>line-height</code> rundt 1.5 gjør lang tekst lettere å lese.</li>
+</ul>
+
+<p>Vil du ha andre skrifter, kan du laste dem ned og legge dem i prosjektet med <code>@font-face</code>. To skrifttyper er nok på en nettside.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva skjer hvis brukeren har valgt større skrift i nettleseren, og du bruker <code>rem</code>?</p>
+<ul>
+<li data-rett>Teksten på siden din blir også større</li>
+<li>Ingenting</li>
+<li>Teksten blir mindre</li>
+<li>Siden slutter å virke</li>
+</ul>
+<p class="forklaring"><code>rem</code> regnes ut fra brukerens innstilling. <code>px</code> gjør ikke det.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Lag en variabel <code>--farge</code> med verdien <code>purple</code> i <code>:root</code>. Bruk den som tekstfarge på <code>h1</code> og bakgrunn på <code>.knapp</code>. Knappen skal ha hvit tekst.</p>
+<script type="text/plain" class="start">
+/* Her skal fargevariabelen lages, mellom { og } */
+:root {
+    
+}
+</script>
+<script type="text/plain" class="html">
+<h1>Meld deg på</h1>
+<button class="knapp">Bli med</button>
+</script>
+<script type="text/plain" class="fasit">
+:root {
+    /* Lager variabelen og gir den en farge */
+    --farge: purple;
+}
+h1 {
+    /* Bruker den på overskriften */
+    color: var(--farge);
+}
+.knapp {
+    /* Bruker den samme fargen på knappen */
+    background: var(--farge);
+    color: white;
+}
+</script>
+<script type="text/plain" class="sjekk">
+Variabelen --farge er purple :: stil("html", "--farge").trim() === "purple"
+Overskriften bruker variabelen :: stil("h1", "color") === "rgb(128, 0, 128)" && KODE.includes("var(--farge)")
+Knappen har lilla bakgrunn :: stil(".knapp", "background-color") === "rgb(128, 0, 128)"
+Knappen har hvit tekst :: stil(".knapp", "color") === "rgb(255, 255, 255)"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

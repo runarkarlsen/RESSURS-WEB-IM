@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Løkker – Python – Greve-IM</title>
+<meta name="description" content="Løkker gjentar kode. for når du vet hvor mange ganger, while når du ikke vet det.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/lokker">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Løkker</h1>
+<p class="ingress">Løkker gjentar kode. <code>for</code> når du vet hvor mange ganger, <code>while</code> når du ikke vet det.</p>
+
+<h2>for og range</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# range(5) gir tallene 0, 1, 2, 3 og 4
+for i in range(5):
+    # Innrykket viser hva som skal gjentas
+    print("Runde", i)
+</script>
+</div>
+
+<p><code>range(5)</code> gir 0, 1, 2, 3 og 4. Du kan også bestemme start, slutt og steg:</p>
+
+<table>
+<thead><tr><th>Skriv</th><th>Gir</th></tr></thead>
+<tbody>
+<tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td></tr>
+<tr><td><code>range(0, 10, 2)</code></td><td>0, 2, 4, 6, 8</td></tr>
+<tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td></tr>
+</tbody>
+</table>
+
+<p>Slutten er aldri med.</p>
+
+<h2>Gå gjennom en liste eller tekst</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Ta én og én tittel fra lista
+for spill in ["Fjordracer", "Trollmarka", "Nattskift"]:
+    print(spill)
+
+# En tekst er en rekke av tegn, så vi får én bokstav om gangen
+for bokstav in "IM":
+    print(bokstav)
+</script>
+</div>
+
+<h2>while</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+sparepenger = 0
+# Teller hvor mange uker det tar
+uke = 0
+
+# Gjenta så lenge vi ikke har nok
+while sparepenger < 2000:
+    # += betyr «legg til det som er der fra før»
+    sparepenger += 350
+    uke += 1
+
+# Uten innrykk: skrives ut én gang, når løkka er ferdig
+print(f"Etter {uke} uker har du {sparepenger} kr.")
+</script>
+</div>
+
+<h2>Avbryt med break</h2>
+
+<p><code>while True</code> fortsetter til koden treffer <code>break</code>. Det er nyttig når du skal spørre til svaret er riktig.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Går i ring til noe stopper den
+while True:
+    svar = input("Hovedstaden i Norge? ")
+    # lower() gjør alt til små bokstaver, så både Oslo og OSLO er riktig
+    if svar.lower() == "oslo":
+        print("Riktig!")
+        # break hopper ut av løkka
+        break
+    # Kommer bare hit når svaret var feil
+    print("Prøv igjen.")
+</script>
+<script type="text/plain" class="inndata">
+Bergen
+Oslo
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilke tall gir <code>range(2, 6)</code>?</p>
+<ul>
+<li data-rett>2, 3, 4, 5</li>
+<li>2, 3, 4, 5, 6</li>
+<li>3, 4, 5</li>
+<li>2 og 6</li>
+</ul>
+<p class="forklaring">Starten er med, men slutten er ikke med.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Skriv ut 7-gangen fra 1 til 10, slik: <code>1 x 7 = 7</code>, <code>2 x 7 = 14</code> og så videre.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+# Starter på 1 og stopper før 11
+for i in range(1, 11):
+    # i er tallet vi er på, og i * 7 er svaret
+    print(f"{i} x 7 = {i * 7}")
+</script>
+<script type="text/plain" class="sjekk">
+Det er ti linjer :: len(UT.strip().splitlines()) == 10
+Første linje er «1 x 7 = 7» :: UT.splitlines()[0].strip() == "1 x 7 = 7"
+Siste linje er «10 x 7 = 70» :: UT.strip().splitlines()[-1].strip() == "10 x 7 = 70"
+Koden bruker en løkke :: "for " in KODE or "while " in KODE
+</script>
+</div>
+
+<div class="oppgave" data-sprak="python">
+<p>Den klassiske jobbintervju-oppgaven: Gå gjennom tallene 1 til 20. Skriv «Fizz» hvis tallet kan deles på 3, «Buzz» hvis det kan deles på 5, «FizzBuzz» hvis det kan deles på begge, og ellers tallet selv.</p>
+<script type="text/plain" class="start">
+# Tallene fra 1 til og med 20
+for tall in range(1, 21):
+    # Skriver ut alle tallene. Noen av dem skal byttes ut med ord
+    print(tall)
+</script>
+<script type="text/plain" class="fasit">
+for tall in range(1, 21):
+    # % gir resten når du deler. Dette må sjekkes først, ellers tar en av de
+    # andre det
+    if tall % 3 == 0 and tall % 5 == 0:
+        print("FizzBuzz")
+    # Kan deles på 3, men ikke på 5
+    elif tall % 3 == 0:
+        print("Fizz")
+    # Kan deles på 5, men ikke på 3
+    elif tall % 5 == 0:
+        print("Buzz")
+    # Alle andre tall
+    else:
+        print(tall)
+</script>
+<script type="text/plain" class="sjekk">
+3, 6, 9, 12 og 18 er Fizz :: all(UT.splitlines()[i - 1] == "Fizz" for i in (3, 6, 9, 12, 18))
+5, 10 og 20 er Buzz :: all(UT.splitlines()[i - 1] == "Buzz" for i in (5, 10, 20))
+15 er FizzBuzz :: UT.splitlines()[14] == "FizzBuzz"
+Andre tall skrives som de er :: UT.splitlines()[0] == "1" and UT.splitlines()[18] == "19"
+</script>
+<p class="hint">Rekkefølgen er viktig. Sjekk om tallet kan deles på begge først.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

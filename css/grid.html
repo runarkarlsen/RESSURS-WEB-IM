@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid – CSS – Greve-IM</title>
+<meta name="description" content="Grid deler plassen i rader og kolonner. Bruk det til hele sideoppsett og bildegallerier.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/grid">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Grid</h1>
+<p class="ingress">Grid deler plassen i rader og kolonner. Bruk det til hele sideoppsett og bildegallerier.</p>
+
+<h2>Lag kolonner</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.galleri {
+    /* grid lager et rutenett */
+    display: grid;
+    /* Tre kolonner. 1fr betyr én like stor del av plassen */
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Avstanden mellom rutene, både bortover og nedover */
+    gap: 10px;
+}
+.galleri div {
+    background: #6b3fa0;
+    color: white;
+    padding: 20px;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="galleri">
+    <div>1</div><div>2</div><div>3</div>
+    <div>4</div><div>5</div><div>6</div>
+</div>
+</script>
+</div>
+
+<p><code>fr</code> betyr «en del av den ledige plassen». <code>2fr 1fr</code> gir én kolonne som er dobbelt så bred som den andre. <code>repeat(3, 1fr)</code> er det samme som <code>1fr 1fr 1fr</code>.</p>
+
+<h2>La et element ta mer plass</h2>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.galleri {
+    display: grid;
+    /* repeat(3, 1fr) er det samme som å skrive 1fr tre ganger */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.galleri div { background: #6b3fa0; color: white; padding: 20px; }
+/* Gjelder bare ruter som også har klassen stor */
+.galleri .stor {
+    /* Denne ruten strekker seg over to kolonner */
+    grid-column: span 2;
+    background: #c4213a;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="galleri">
+    <div class="stor">Hovedsak</div><div>2</div>
+    <div>3</div><div>4</div><div>5</div>
+</div>
+</script>
+</div>
+
+<h2>Et helt sideoppsett</h2>
+
+<p>Med <code>grid-template-areas</code> tegner du oppsettet med ord.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.side {
+    display: grid;
+    /* Menyen er 130 piksler bred, og innholdet får resten */
+    grid-template-columns: 130px 1fr;
+    /* Tegn siden med ord. Samme ord ved siden av hverandre betyr én bred rute */
+    grid-template-areas:
+        "topp  topp"
+        "meny  innhold"
+        "bunn  bunn";
+    gap: 8px;
+}
+/* Hver del får navnet på ruten den skal ligge i */
+header { grid-area: topp; }
+nav    { grid-area: meny; }
+main   { grid-area: innhold; min-height: 120px; }
+footer { grid-area: bunn; }
+/* > * betyr alle elementer som ligger rett inne i .side */
+.side > * { background: #e8f0fc; padding: 12px; }
+</script>
+<script type="text/plain" class="html">
+<div class="side">
+    <header>Topp</header>
+    <nav>Meny</nav>
+    <main>Innhold</main>
+    <footer>Bunn</footer>
+</div>
+</script>
+</div>
+
+<h2>Flexbox eller grid?</h2>
+
+<ul>
+<li><strong>Flexbox</strong> når du har én rad eller én kolonne, og innholdet bestemmer størrelsen.</li>
+<li><strong>Grid</strong> når du vil styre både rader og kolonner.</li>
+</ul>
+
+<p>Du kan godt ha en flexbox inne i et grid.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva gir <code>grid-template-columns: 1fr 3fr</code>?</p>
+<ul>
+<li data-rett>To kolonner, der den andre er tre ganger så bred</li>
+<li>Tre kolonner</li>
+<li>Én rad med fire kolonner</li>
+<li>To rader</li>
+</ul>
+<p class="forklaring">Plassen deles i fire deler. Den første får én, den andre får tre.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Lag et galleri med to like brede kolonner og 16 piksler mellomrom. Det første bildet skal gå over begge kolonnene.</p>
+<script type="text/plain" class="start">
+/* Galleriet har ikke noe rutenett ennå */
+.galleri {
+    
+}
+
+/* Bildene fyller bredden på ruten de ligger i */
+img {
+    width: 100%;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="galleri">
+    <img class="forst" src="bilder/fjell.svg" alt="Fjell">
+    <img src="bilder/katt.svg" alt="Katt">
+    <img src="bilder/by.svg" alt="By om natta">
+</div>
+</script>
+<script type="text/plain" class="fasit">
+.galleri {
+    /* Slå på rutenettet */
+    display: grid;
+    /* To like brede kolonner */
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+img {
+    width: 100%;
+}
+
+/* Det første bildet strekker seg over begge kolonnene */
+.forst {
+    grid-column: span 2;
+}
+</script>
+<script type="text/plain" class="sjekk">
+Galleriet bruker grid :: stil(".galleri", "display") === "grid"
+Det er to like brede kolonner :: (k => k.length === 2 && Math.abs(parseFloat(k[0]) - parseFloat(k[1])) < 1)(stil(".galleri", "grid-template-columns").split(" "))
+Mellomrommet er 16px :: stil(".galleri", "column-gap") === "16px" && stil(".galleri", "row-gap") === "16px"
+Det første bildet går over begge kolonnene :: $(".forst").getBoundingClientRect().width > $(".galleri").getBoundingClientRect().width - 2
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

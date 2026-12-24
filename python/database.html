@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python og database – Python – Greve-IM</title>
+<meta name="description" content="Her setter du sammen Python og SQL. SQLite følger med Python og lagrer hele databasen i én fil, så det passer godt til skoleprosjekter.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/database">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Python og database</h1>
+<p class="ingress">Her setter du sammen Python og SQL. SQLite følger med Python og lagrer hele databasen i én fil, så det passer godt til skoleprosjekter.</p>
+
+<p>Kan du ikke SQL ennå? Start med <a href="../sql/kom-i-gang.html">Kom i gang med SQL</a>.</p>
+
+<h2>Koble til, lag tabell, legg inn</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# sqlite3 følger med Python
+import sqlite3
+
+# Åpner databasefila, eller lager den hvis den ikke finnes
+db = sqlite3.connect("utlan.db")
+
+# Tre anførselstegn lar teksten gå over flere linjer. IF NOT EXISTS gjør at det
+# går bra å kjøre programmet flere ganger
+db.execute("""
+    CREATE TABLE IF NOT EXISTS utstyr (
+        id INTEGER PRIMARY KEY,
+        navn TEXT NOT NULL,
+        ledig INTEGER DEFAULT 1
+    )
+""")
+
+# ? er en plass til verdien. Slik blir det trygt. Kommaet i ("Kamera",) må være
+# med
+db.execute("INSERT INTO utstyr (navn) VALUES (?)", ("Kamera",))
+db.execute("INSERT INTO utstyr (navn) VALUES (?)", ("Mikrofon",))
+# Lagre endringene. Uten commit blir de borte
+db.commit()
+
+# Hver rad kommer som en samling verdier
+for rad in db.execute("SELECT id, navn FROM utstyr"):
+    print(rad)
+
+# Lukk databasen når du er ferdig
+db.close()
+</script>
+</div>
+
+<ul>
+<li><code>connect</code> åpner databasefila, eller lager den hvis den ikke finnes.</li>
+<li><code>commit</code> lagrer endringene. Uten den blir de borte.</li>
+<li>Hver rad kommer som en tuppel: <code>rad[0]</code> er id og <code>rad[1]</code> er navn.</li>
+</ul>
+
+<div class="obs"><p><strong>Bruk alltid spørsmålstegn for verdier</strong> Skriv <code>?</code> i SQL-en og send verdiene i en tuppel. Husk kommaet når det bare er én: <code>(navn,)</code>. Det beskytter mot <a href="../sql/sikkerhet.html">SQL-injeksjon</a>.</p></div>
+
+<h2>Kolonnenavn i stedet for tall</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import sqlite3
+
+db = sqlite3.connect(":memory:")   # database i minnet, fin til testing
+db.row_factory = sqlite3.Row
+
+db.execute("CREATE TABLE elev (navn TEXT, klasse TEXT)")
+db.executemany("INSERT INTO elev VALUES (?, ?)",
+               [("Amina", "2ITA"), ("Jonas", "2ITA"), ("Sofie", "1IMA")])
+
+for elev in db.execute("SELECT * FROM elev WHERE klasse = ?", ("2ITA",)):
+    print(elev["navn"], elev["klasse"])
+</script>
+</div>
+
+<h2>Del opp i funksjoner</h2>
+
+<p>La én funksjon gjøre én ting med databasen. Da blir resten av programmet lett å lese.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+import sqlite3
+
+# :memory: er en database som bare finnes mens programmet kjører
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE oppgave (id INTEGER PRIMARY KEY, tekst TEXT, ferdig INTEGER DEFAULT 0)")
+
+# Hver jobb mot databasen får sin egen funksjon
+def legg_til(tekst):
+    db.execute("INSERT INTO oppgave (tekst) VALUES (?)", (tekst,))
+    db.commit()
+
+def fullfor(id):
+    # Setter ferdig til 1 for oppgaven med riktig id
+    db.execute("UPDATE oppgave SET ferdig = 1 WHERE id = ?", (id,))
+    db.commit()
+
+def hent_alle():
+    # fetchall() gir alle radene som en liste
+    return db.execute("SELECT id, tekst, ferdig FROM oppgave").fetchall()
+
+legg_til("Tegn datamodell")
+legg_til("Skriv kode")
+# Oppgave nummer 1 er gjort
+fullfor(1)
+
+for id, tekst, ferdig in hent_alle():
+    # ferdig er 0 eller 1, og Python regner 0 som usant
+    print("[x]" if ferdig else "[ ]", tekst)
+</script>
+</div>
+
+<h2>Veien videre: en nettside med database</h2>
+
+<p>Med Flask kan Python svare på forespørsler fra nettleseren. Dette kjører du på din egen maskin, etter <code>pip install flask</code>.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="python">
+# Flask gjør Python om til en webserver, og jsonify lager JSON-svar
+from flask import Flask, jsonify
+import sqlite3
+
+# Selve serveren
+app = Flask(__name__)
+
+# Når noen åpner denne adressen, kjøres funksjonen under
+@app.get("/api/utstyr")
+def hent_utstyr():
+    db = sqlite3.connect("utlan.db")
+    # Hent alle radene fra databasen
+    rader = db.execute("SELECT id, navn FROM utstyr").fetchall()
+    db.close()
+    # Gjør hver rad om til en ordbok, så svaret blir lett å bruke i JavaScript
+    return jsonify([{"id": r[0], "navn": r[1]} for r in rader])
+
+# Kjøres bare når du starter denne fila direkte
+if __name__ == "__main__":
+    # debug=True viser feil i nettleseren. Slå det av når siden er på nett
+    app.run(debug=True)
+</script>
+
+<p>Åpne <code>http://127.0.0.1:5000/api/utstyr</code>, og du får JSON tilbake. En nettside kan hente dataene med <a href="../javascript/data.html">fetch</a>. Slå av <code>debug</code> før du legger tjenesten ut på nett.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du legger inn en rad, men den er borte neste gang programmet kjører. Hva mangler?</p>
+<ul>
+<li data-rett><code>db.commit()</code></li>
+<li><code>db.print()</code></li>
+<li><code>SELECT</code></li>
+<li><code>return</code></li>
+</ul>
+<p class="forklaring">Endringene lagres først når du kaller <code>commit</code>.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Fullfør funksjonen <code>finn_kunder(by)</code>. Den skal returnere en liste med navnene på kundene fra byen. Bruk parameter i spørringen.</p>
+<script type="text/plain" class="start">
+import sqlite3
+
+# En database som bare finnes mens programmet kjører
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE kunde (navn TEXT, by TEXT)")
+# executemany setter inn flere rader på en gang
+db.executemany("INSERT INTO kunde VALUES (?, ?)",
+               [("Amina", "Tønsberg"), ("Jonas", "Sandefjord"), ("Leah", "Tønsberg")])
+
+# Funksjonen gir foreløpig en tom liste
+def finn_kunder(by):
+    return []
+
+print(finn_kunder("Tønsberg"))
+</script>
+<script type="text/plain" class="fasit">
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE kunde (navn TEXT, by TEXT)")
+db.executemany("INSERT INTO kunde VALUES (?, ?)",
+               [("Amina", "Tønsberg"), ("Jonas", "Sandefjord"), ("Leah", "Tønsberg")])
+
+def finn_kunder(by):
+    # ? erstattes av verdien i by, så ingen kan lure inn sin egen SQL
+    rader = db.execute("SELECT navn FROM kunde WHERE by = ?", (by,)).fetchall()
+    # Hver rad er en samling med én verdi. rad[0] henter navnet ut
+    return [rad[0] for rad in rader]
+
+print(finn_kunder("Tønsberg"))
+</script>
+<script type="text/plain" class="sjekk">
+Tønsberg gir Amina og Leah :: sorted(finn_kunder("Tønsberg")) == ["Amina", "Leah"]
+Sandefjord gir Jonas :: finn_kunder("Sandefjord") == ["Jonas"]
+En by uten kunder gir tom liste :: finn_kunder("Moss") == []
+Spørringen tåler SQL-injeksjon :: finn_kunder("' OR '1'='1") == []
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boksmodellen – CSS – Greve-IM</title>
+<meta name="description" content="Alle elementer på en nettside er bokser. Når du skjønner boksmodellen, skjønner du hvorfor ting havner der de gjør.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/boksmodellen">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Boksmodellen</h1>
+<p class="ingress">Alle elementer på en nettside er bokser. Når du skjønner boksmodellen, skjønner du hvorfor ting havner der de gjør.</p>
+
+<h2>Fire lag</h2>
+
+<p>Innenfra og ut:</p>
+
+<ol>
+<li><strong>Innholdet</strong>: teksten eller bildet</li>
+<li><strong>padding</strong>: luft mellom innholdet og kanten</li>
+<li><strong>border</strong>: kanten</li>
+<li><strong>margin</strong>: luft utenfor kanten, mot naboene</li>
+</ol>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.boks {
+    /* Bredden på innholdet */
+    width: 200px;
+    /* Luft inni boksen, mellom innhold og kant */
+    padding: 20px;
+    /* Selve kanten */
+    border: 6px solid crimson;
+    /* Luft utenfor boksen, mot det som er rundt */
+    margin: 30px;
+    /* Bakgrunnen fyller både innholdet og padding */
+    background: mistyrose;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="boks">Endre tallene og se hva som flytter seg.</div>
+<div class="boks">Jeg er naboen.</div>
+</script>
+</div>
+
+<p>Bakgrunnen dekker innholdet og padding, men ikke margin.</p>
+
+<h2>Kortformer</h2>
+
+<table>
+<thead><tr><th>Kode</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>margin: 10px</code></td><td>Alle fire sider</td></tr>
+<tr><td><code>margin: 10px 20px</code></td><td>Oppe og nede, så sidene</td></tr>
+<tr><td><code>margin: 1px 2px 3px 4px</code></td><td>Oppe, høyre, nede, venstre (med klokka)</td></tr>
+<tr><td><code>margin-top: 10px</code></td><td>Bare oppe</td></tr>
+</tbody>
+</table>
+
+<h2>Bredden blir større enn du tror</h2>
+
+<p>Vanligvis gjelder <code>width</code> bare innholdet, og padding og kant kommer i tillegg. Med <code>box-sizing: border-box</code> er alt medregnet. Derfor starter de fleste CSS-filer med dette:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="css">
+/* Stjerne betyr alle elementer på siden */
+* {
+    /* Regn med kant og padding i bredden, så boksene ikke blir større enn du
+       sa */
+    box-sizing: border-box;
+}
+</script>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Vanlig måte å regne på: 250 + 25 + 25 = 300 piksler bred */
+div { width: 250px; padding: 25px; background: lightblue; margin-bottom: 10px; }
+/* Med border-box blir hele boksen 250 piksler, også med padding */
+.ny { box-sizing: border-box; }
+</script>
+<script type="text/plain" class="html">
+<div>Blir 300 piksler bred</div>
+<div class="ny">Blir 250 piksler bred</div>
+</script>
+</div>
+
+<h2>Midtstille en boks</h2>
+
+<p>Gi boksen en største bredde, og la nettleseren dele resten av plassen likt.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+main {
+    /* Aldri bredere enn dette, men smalere på små skjermer */
+    max-width: 300px;
+    /* 0 over og under, og like mye på hver side. Da havner den midt på */
+    margin: 0 auto;
+    background: honeydew;
+    padding: 16px;
+}
+</script>
+<script type="text/plain" class="html">
+<main>Jeg står i midten.</main>
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du vil ha mer luft mellom teksten og kanten på en knapp. Hva endrer du?</p>
+<ul>
+<li data-rett><code>padding</code></li>
+<li><code>margin</code></li>
+<li><code>border</code></li>
+<li><code>line-height</code></li>
+</ul>
+<p class="forklaring"><code>padding</code> er innenfor kanten, <code>margin</code> er utenfor.</p>
+</div>
+
+<div class="sporsmal">
+<p>En boks har <code>width: 100px</code>, <code>padding: 10px</code> og <code>border: 5px</code>. Hvor bred blir den uten <code>border-box</code>?</p>
+<ul>
+<li data-rett>130 piksler</li>
+<li>100 piksler</li>
+<li>115 piksler</li>
+<li>120 piksler</li>
+</ul>
+<p class="forklaring">100 + 10 + 10 + 5 + 5 = 130. Både padding og kant ligger på begge sider.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Lag et kort: 16 piksler luft innvendig, 2 piksler heltrukket kant i fargen <code>gray</code>, 12 piksler runde hjørner, og 20 piksler avstand under.</p>
+<script type="text/plain" class="start">
+/* Kortet har ingen stil ennå. Egenskapene skal stå mellom { og } */
+.kort {
+    
+}
+</script>
+<script type="text/plain" class="html">
+<div class="kort"><strong>Trollmarka</strong><br>399 kr</div>
+<div class="kort"><strong>Fjordracer</strong><br>249 kr</div>
+</script>
+<script type="text/plain" class="fasit">
+.kort {
+    /* Luft inni kortet */
+    padding: 16px;
+    /* Kanten rundt */
+    border: 2px solid gray;
+    /* Runde hjørner */
+    border-radius: 12px;
+    /* Luft ned til neste kort */
+    margin-bottom: 20px;
+}
+</script>
+<script type="text/plain" class="sjekk">
+Luft innvendig er 16px :: stil(".kort", "padding-left") === "16px" && stil(".kort", "padding-top") === "16px"
+Kanten er 2px, heltrukket og grå :: stil(".kort", "border-top-width") === "2px" && stil(".kort", "border-top-style") === "solid" && stil(".kort", "border-top-color") === "rgb(128, 128, 128)"
+Hjørnene er 12px runde :: stil(".kort", "border-top-left-radius") === "12px"
+Avstanden under er 20px :: stil(".kort", "margin-bottom") === "20px"
+</script>
+<p class="hint">Runde hjørner heter <code>border-radius</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

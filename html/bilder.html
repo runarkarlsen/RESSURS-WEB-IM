@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilder og media – HTML – Greve-IM</title>
+<meta name="description" content="Bilder, video og lyd gjør siden levende. De må også ha tekst som beskriver dem, for ikke alle kan se eller høre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/bilder">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Bilder og media</h1>
+<p class="ingress">Bilder, video og lyd gjør siden levende. De må også ha tekst som beskriver dem, for ikke alle kan se eller høre.</p>
+
+<h2>Bilder</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- src er adressen til bildet, alt beskriver det for dem som ikke ser det,
+     og width er bredden i piksler -->
+<img src="bilder/fjell.svg" alt="Snødekte fjell bak en grønn dal" width="300">
+</script>
+</div>
+
+<table>
+<thead><tr><th>Attributt</th><th>Hva det gjør</th></tr></thead>
+<tbody>
+<tr><td><code>src</code></td><td>Hvor bildefila ligger</td></tr>
+<tr><td><code>alt</code></td><td>Tekst som leses opp eller vises hvis bildet mangler</td></tr>
+<tr><td><code>width</code></td><td>Bredden i piksler. Høyden følger med</td></tr>
+</tbody>
+</table>
+
+<h3>Skriv god alt-tekst</h3>
+
+<p>Forklar det viktige i bildet, som om du beskriver det for noen på telefon. Er bildet bare pynt, skriver du <code>alt=""</code>.</p>
+
+<p>Prøv å endre <code>src</code> til <code>bilder/katt.svg</code> eller <code>bilder/by.svg</code>, og skriv en ny alt-tekst. Skriv så feil filnavn, og se hva som skjer.</p>
+
+<h2>Bilde med bildetekst</h2>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- figure holder bildet og bildeteksten sammen -->
+<figure>
+    <!-- alt beskriver hva vi ser på bildet -->
+    <img src="bilder/katt.svg" alt="Oransje katt som ser rett i kamera" width="200">
+    <!-- figcaption er teksten som vises under bildet -->
+    <figcaption>Pus venter på middag.</figcaption>
+</figure>
+</script>
+</div>
+
+<h2>Hvilket filformat?</h2>
+
+<table>
+<thead><tr><th>Format</th><th>Passer til</th></tr></thead>
+<tbody>
+<tr><td>JPG</td><td>Bilder fra kamera</td></tr>
+<tr><td>PNG</td><td>Skjermbilder og bilder med gjennomsiktig bakgrunn</td></tr>
+<tr><td>SVG</td><td>Logoer og ikoner. Skarpt i alle størrelser</td></tr>
+<tr><td>WebP</td><td>Både foto og grafikk, med mindre filer</td></tr>
+</tbody>
+</table>
+
+<p>Gjør bildene mindre før du legger dem ut. Et bilde rett fra mobilen kan være 5 MB, men trenger sjelden mer enn 300 kB på en nettside.</p>
+
+<h2>Video og lyd</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- controls viser knappene for å spille av og stoppe -->
+<video src="video/intro.mp4" controls width="600"></video>
+
+<!-- audio virker på samme måte, men har ikke noe bilde -->
+<audio src="lyd/jingle.mp3" controls></audio>
+</script>
+
+<p><code>controls</code> gir brukeren avspillingsknapper. Uten det vises ingenting å trykke på.</p>
+
+<div class="obs"><p><strong>Du kan ikke bruke hvilket som helst bilde</strong> Bilder du finner på nettet, tilhører den som laget dem. Bruk egne bilder, eller bilder med fri lisens fra for eksempel Unsplash, Pixabay eller Wikimedia Commons. Se <a href="../prosjekt/dokumentasjon.html">Dokumentasjon, opphavsrett og personvern</a>.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er den beste alt-teksten til et bilde av en syklist som krysser målstreken?</p>
+<ul>
+<li data-rett><code>alt="Syklist krysser målstreken med armene i været"</code></li>
+<li><code>alt="bilde"</code></li>
+<li><code>alt="IMG_2034.jpg"</code></li>
+<li><code>alt="Bilde bilde sykkel sport syklist"</code></li>
+</ul>
+<p class="forklaring">Beskriv det som er viktig i bildet, kort og presist.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Vis bildet <code>bilder/by.svg</code> med bredde 400 og en alt-tekst som beskriver bildet.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+<!-- alt forteller hva bildet viser, ikke bare «bilde» -->
+<img src="bilder/by.svg" alt="By med høye hus og lys i vinduene om natta" width="400">
+</script>
+<script type="text/plain" class="sjekk">
+Bildet er by.svg :: $("img").getAttribute("src") === "bilder/by.svg"
+Bredden er 400 :: $("img").getAttribute("width") === "400"
+Alt-teksten beskriver bildet med minst tre ord :: $("img").alt.trim().split(/\s+/).length >= 3
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regnesiden til Furutoppen – Prosjekt – Greve-IM</title>
+<meta name="description" content="Furutoppen skole vil ha en nettside der elever på 4. til 7. trinn øver på hoderegning. Brukerne er ni til tolv år, og de gir seg fort hvis det er kjedelig.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/furutoppen">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Regnesiden til Furutoppen</h1>
+<p class="ingress">Furutoppen skole vil ha en nettside der elever på 4. til 7. trinn øver på hoderegning. Brukerne er ni til tolv år, og de gir seg fort hvis det er kjedelig.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>10 timer. Del A alene tar 3</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="prototype.html">Prototype og brukertest</a>, <a href="../javascript/funksjoner.html">Funksjoner</a>, <a href="../javascript/dom.html">DOM og hendelser</a></dd></div>
+<div><dt>Lever</dt><dd>Skisse, plan for øvelsene, nettside og notat fra testen</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Furutoppen_skole.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Skolen er oppdiktet.</p>
+
+<h2>Bestillingen</h2>
+
+<p>Forsiden skal vise fire temaer. Hvert tema har sin egen side med øvelser:</p>
+
+<table>
+<thead><tr><th>Tema</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td>Den lille gangetabellen</td><td>7 · 8</td></tr>
+<tr><td>Heltallsdivisjon</td><td>56 : 7</td></tr>
+<tr><td>Pluss og minus</td><td>34 + 18</td></tr>
+<tr><td>Alle fire regneartene</td><td>Blandet</td></tr>
+</tbody>
+</table>
+
+<h2>Del A: Planlegg og tegn</h2>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svaret vårt</th></tr></thead>
+<tbody>
+<tr><td>Hva gjør en god øvelse for en som kan det?</td><td></td></tr>
+<tr><td>Hva gjør den for en som strever?</td><td></td></tr>
+<tr><td>Hva skjer når svaret er feil?</td><td></td></tr>
+<tr><td>Hvordan belønner vi <strong>innsats</strong>, ikke bare fart?</td><td></td></tr>
+<tr><td>Hvordan brukes lyd og bilde uten å forstyrre?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn forsiden og én øvelse for nettbrett.</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Knappene er store nok for en tommel</li>
+<li>Teksten er kort og lett å lese</li>
+<li>Riktig og galt vises med <strong>mer</strong> enn farge</li>
+<li>Lyden kan slås av, og er av når siden åpnes</li>
+<li>Siden spør ikke om navn, alder eller skole</li>
+</ul>
+
+<h2>Del B: Lag øvelsen</h2>
+
+<h3>Steg 1: En oppgave om gangen</h3>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Gir et helt tall fra og med minst til og med mest
+function tilfeldig(minst, mest) {
+    return Math.floor(Math.random() * (mest - minst + 1)) + minst;
+}
+
+// Tallene ligger utenfor funksjonene, så begge kan bruke dem
+let a, b;
+
+function nyOppgave() {
+    a = tilfeldig(1, 10);
+    b = tilfeldig(1, 10);
+    document.querySelector("#sporsmal").textContent = `${a} · ${b} =`;
+    // Tøm svaret, og sett markøren klar
+    document.querySelector("#svar").value = "";
+    document.querySelector("#svar").focus();
+}
+
+document.querySelector("#skjema").addEventListener("submit", hendelse => {
+    // Hindrer at siden lastes på nytt
+    hendelse.preventDefault();
+    // Det som skrives i et felt er tekst, så vi gjør det om til tall
+    const svar = Number(document.querySelector("#svar").value);
+    const melding = document.querySelector("#melding");
+    if (svar === a * b) {
+        melding.textContent = "✔ Riktig! Her er en ny.";
+        nyOppgave();
+    } else {
+        // Behold oppgaven, så eleven kan prøve en gang til
+        melding.textContent = `✘ Ikke helt. Tips: ${a} · ${b - 1} er ${a * (b - 1)}.`;
+    }
+});
+
+nyOppgave();
+</script>
+<script type="text/plain" class="html">
+<h1>Gangetabellen</h1>
+<form id="skjema">
+    <label for="svar" id="sporsmal"></label>
+    <input id="svar" type="number" inputmode="numeric" required>
+    <button>Svar</button>
+</form>
+<!-- aria-live gjør at skjermlesere leser opp meldingen når den endres -->
+<p id="melding" aria-live="polite"></p>
+</script>
+</div>
+
+<h3>Steg 2: Delingen må gå opp</h3>
+
+<p>Trekker du to tilfeldige tall, får du fort 37 : 5. Tenk baklengs.</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Lag funksjonen <code>lagDeling(svar, deler)</code>. Den skal gi et objekt med <code>tall</code>, <code>deler</code> og <code>svar</code>, slik at <code>tall</code> delt på <code>deler</code> alltid går opp.</p>
+<script type="text/plain" class="start">
+// Vi vet svaret først, og regner ut hva som skal deles
+function lagDeling(svar, deler) {
+    
+}
+
+console.log(lagDeling(8, 7));
+</script>
+<script type="text/plain" class="fasit">
+function lagDeling(svar, deler) {
+    // Gang sammen, så går delingen alltid opp
+    return { tall: svar * deler, deler: deler, svar: svar };
+}
+
+console.log(lagDeling(8, 7));
+</script>
+<script type="text/plain" class="sjekk">
+lagDeling(8, 7) har tallet 56 :: lagDeling(8, 7).tall === 56
+Delingen går opp :: lagDeling(9, 4).tall % lagDeling(9, 4).deler === 0
+Svaret er med :: lagDeling(3, 5).svar === 3
+</script>
+</div>
+
+<h3>Steg 3: Ikke under null</h3>
+
+<div class="oppgave" data-sprak="js">
+<p>Lag funksjonen <code>lagMinus(a, b)</code>. Den skal gi teksten til et minusstykke der svaret aldri er mindre enn 0. <code>lagMinus(3, 9)</code> skal gi <code>"9 - 3"</code>.</p>
+<script type="text/plain" class="start">
+// Det største tallet må stå først
+function lagMinus(a, b) {
+    
+}
+
+console.log(lagMinus(3, 9));
+</script>
+<script type="text/plain" class="fasit">
+function lagMinus(a, b) {
+    // Math.max finner det største, og Math.min det minste
+    return `${Math.max(a, b)} - ${Math.min(a, b)}`;
+}
+
+console.log(lagMinus(3, 9));
+</script>
+<script type="text/plain" class="sjekk">
+lagMinus(3, 9) gir "9 - 3" :: lagMinus(3, 9) === "9 - 3"
+lagMinus(12, 5) gir "12 - 5" :: lagMinus(12, 5) === "12 - 5"
+lagMinus(4, 4) gir "4 - 4" :: lagMinus(4, 4) === "4 - 4"
+</script>
+</div>
+
+<h3>Steg 4: Belønningen</h3>
+
+<p>Velg én, eller finn på noe bedre:</p>
+
+<ul>
+<li>Et bilde som blir ferdig bit for bit for hver oppgave</li>
+<li>En figur som vokser</li>
+<li>Oppgaver eleven bommet på, kommer tilbake litt senere</li>
+</ul>
+
+<p>Unngå nedtelling på tid fra starten. Hvem går det ut over?</p>
+
+<div class="tips"><p><strong>Lagre uten konto</strong> Med <a href="../javascript/data.html">localStorage</a> kan siden huske hvor langt eleven er kommet, på akkurat den maskinen. Da trenger du ingen innlogging.</p></div>
+
+<h2>Del C: Test</h2>
+
+<p>Prøv på tre personer. Yngre søsken er fint, men spør foreldrene først. Ikke film, og ikke skriv navn.</p>
+
+<table>
+<thead><tr><th>Hva skal de gjøre?</th><th>Hva skjedde?</th><th>Hva endrer vi?</th></tr></thead>
+<tbody>
+<tr><td>Finne gangetabellen</td><td></td><td></td></tr>
+<tr><td>Svare feil med vilje</td><td></td><td></td></tr>
+<tr><td>Trykke Svar uten å skrive noe</td><td></td><td></td></tr>
+<tr><td>Slutte og begynne igjen</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Ikke hjelp dem. Det du får lyst til å forklare, er det siden mangler.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Plan og skisse</td><td>Fire knapper</td><td>Passer for alderen, og er lett å bruke</td><td>Hjelper også den som strever</td></tr>
+<tr><td>Kode</td><td>Én øvelse virker delvis</td><td>Alle fire virker, med kommentarer</td><td>Felles funksjoner, og tåler rare svar</td></tr>
+<tr><td>Tilbakemelding</td><td>Riktig eller galt</td><td>Gir et hint</td><td>Tilpasser oppgavene til eleven</td></tr>
+<tr><td>Testing</td><td>Prøvd selv</td><td>Prøvd på tre</td><td>Viser hva som ble endret, og hvorfor</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor bør ikke siden be om navn og klasse?</p>
+<ul>
+<li data-rett>Den virker like godt uten, og barn skal beskyttes ekstra</li>
+<li>Det tar for lang tid å skrive</li>
+<li>Navn kan ikke lagres i JavaScript</li>
+<li>Skoler har ikke lov til å ha nettsider</li>
+</ul>
+<p class="forklaring">Samle aldri inn mer enn du trenger. Trenger du det ikke, slipper du å passe på det.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

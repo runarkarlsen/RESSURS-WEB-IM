@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landingsside: skisse og prototype – Prosjekt – Greve-IM</title>
+<meta name="description" content="En landingsside har én oppgave: å få den besøkende til å gjøre én ting. Du skal tegne den, teste den og bygge den.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/landingsside">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Landingsside: skisse og prototype</h1>
+<p class="ingress">En landingsside har én oppgave: å få den besøkende til å gjøre én ting. Du skal tegne den, teste den og bygge den.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="konsept.html">Fra idé til konsept</a>, <a href="prototype.html">Prototype og brukertest</a></dd></div>
+<div><dt>Lever</dt><dd>Trådskisse, klikkbar prototype, testnotater og forklaring</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Landingsside.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Bruk Figma eller Penpot. Adobe XD blir ikke videreutviklet, så det er lite lurt å begynne med det nå.</p>
+
+<h2>Steg 1: Velg oppdrag</h2>
+
+<table>
+<thead><tr><th>Kunde (oppdiktet)</th><th>Den besøkende skal</th></tr></thead>
+<tbody>
+<tr><td><strong>Nattugla</strong>, kodeklubb på kveldstid</td><td>Melde seg på en prøvekveld</td></tr>
+<tr><td><strong>Byttebua</strong>, bytting av sportsutstyr</td><td>Legge inn det første utstyret</td></tr>
+<tr><td><strong>Grønt tak</strong>, dyrking på skoletak</td><td>Melde seg som frivillig</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Skriv teksten først</h2>
+
+<table>
+<thead><tr><th>Del</th><th>Spørsmål den besøkende har</th><th>Teksten min</th></tr></thead>
+<tbody>
+<tr><td>Overskrift</td><td>Hva er dette?</td><td></td></tr>
+<tr><td>Under overskriften</td><td>Hva får jeg igjen?</td><td></td></tr>
+<tr><td>Knapp</td><td>Hva skal jeg gjøre?</td><td></td></tr>
+<tr><td>Tre grunner</td><td>Hvorfor skal jeg det?</td><td></td></tr>
+<tr><td>Bevis</td><td>Kan jeg stole på dere?</td><td></td></tr>
+<tr><td>Spørsmål og svar</td><td>Hva er haken?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Knappen skal si hva som skjer. «Meld meg på» er bedre enn «Send».</p>
+
+<h2>Steg 3: Tegn trådskisse</h2>
+
+<p>Tegn to ulike løsninger på papir, for mobil først. Bare bokser og tekst. Velg én.</p>
+
+<h2>Steg 4: Lag prototypen</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Én hovedknapp, som er lett å se</li>
+<li>Overskrift, tekst og knapp synes uten å rulle på mobil</li>
+<li>Utgave for mobil og for PC</li>
+<li>Tekst og bakgrunn har kontrast på minst 4,5 til 1</li>
+<li>Knappene er minst 44 piksler høye</li>
+<li>Skjemaet spør bare om det dere trenger</li>
+<li>Det kommer en takkeside når jeg trykker</li>
+</ul>
+
+<h2>Steg 5: Test på tre personer</h2>
+
+<ol>
+<li>Vis siden i <strong>fem sekunder</strong>. Skjul den. Spør: Hva kan du gjøre her?</li>
+<li>Be dem gjøre oppgaven. Ikke hjelp.</li>
+<li>Noter hvor de stopper.</li>
+</ol>
+
+<table>
+<thead><tr><th>Person</th><th>Husket etter fem sekunder</th><th>Hvor stoppet det?</th><th>Hva endrer jeg?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Ikke lur folk</strong> Noen sider har nedtelling som ikke er sann, ferdig avkryssede bokser eller en knapp for nei som er nesten usynlig. Det kalles mørke mønstre. Det virker kanskje én gang, men folk kommer ikke tilbake, og noe av det er ulovlig.</p></div>
+
+<h2>Bonus: Bygg den</h2>
+
+<p>Bygg siden i HTML og CSS. Se <a href="bygg-nettside.html">Bygg en nettside steg for steg</a>.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Innhold</td><td>Sier hva dette er</td><td>Svarer på spørsmålene til den besøkende</td><td>Hver del fører mot knappen</td></tr>
+<tr><td>Design</td><td>Har alle delene</td><td>God orden, kontrast og luft på mobil og PC</td><td>Egen stil som passer til kunden</td></tr>
+<tr><td>Test</td><td>Har vist den til noen</td><td>Tre tester, og endringer</td><td>Kan forklare hvorfor endringene virket</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Siden har fem like store knapper. Hva er problemet?</p>
+<ul>
+<li data-rett>Den besøkende vet ikke hva som er viktigst</li>
+<li>Det er for få knapper</li>
+<li>Knapper må være blå</li>
+<li>Nettleseren blir treg</li>
+</ul>
+<p class="forklaring">Når alt er viktig, er ingenting viktig.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

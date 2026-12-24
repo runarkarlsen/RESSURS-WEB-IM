@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variabler og datatyper – JavaScript – Greve-IM</title>
+<meta name="description" content="En variabel er et navn på en verdi du vil bruke senere.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/variabler">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Variabler og datatyper</h1>
+<p class="ingress">En variabel er et navn på en verdi du vil bruke senere.</p>
+
+<h2>let og const</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// const: verdien skal ikke byttes ut senere
+const navn = "Amina";
+// let: verdien kan endres
+let poeng = 0;
+
+// Ta den gamle verdien, legg til 10, og lagre den nye
+poeng = poeng + 10;
+
+// Uten anførselstegn: vi vil ha verdien, ikke ordet «navn»
+console.log(navn);
+console.log(poeng);
+</script>
+</div>
+
+<ul>
+<li><code>const</code> brukes når variabelen ikke skal få en ny verdi. Velg den som standard.</li>
+<li><code>let</code> brukes når verdien skal endre seg.</li>
+</ul>
+
+<p>I eldre kode ser du <code>var</code>. Det virker, men bruk <code>let</code> og <code>const</code>.</p>
+
+<h3>Gode navn</h3>
+
+<p>Navnet skal fortelle hva som er i variabelen. Bruk små bokstaver, og stor bokstav på nye ord: <code>antallElever</code>, <code>erInnlogget</code>. Unngå æ, ø og å i navn, så blir koden enklere å dele.</p>
+
+<h2>Datatyper</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Eksempel</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td><code>string</code></td><td><code>"Hei"</code></td><td>Tekst</td></tr>
+<tr><td><code>number</code></td><td><code>42</code> og <code>3.14</code></td><td>Tall. Bruk punktum som desimaltegn</td></tr>
+<tr><td><code>boolean</code></td><td><code>true</code> og <code>false</code></td><td>Sant eller usant</td></tr>
+<tr><td><code>undefined</code></td><td><code>undefined</code></td><td>Har ikke fått verdi</td></tr>
+<tr><td><code>null</code></td><td><code>null</code></td><td>Tom med vilje</td></tr>
+</tbody>
+</table>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// typeof forteller hvilken type noe er. Dette er string (tekst)
+console.log(typeof "Hei");
+// number (tall)
+console.log(typeof 42);
+// boolean (sant eller usant)
+console.log(typeof true);
+</script>
+</div>
+
+<h2>Regning</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+console.log(7 + 3);
+console.log(7 / 2);
+console.log(7 % 2);   // resten etter deling
+console.log(2 ** 3);  // 2 opphøyd i 3
+
+let liv = 3;
+liv += 1;   // samme som liv = liv + 1
+liv--;      // trekker fra 1
+console.log(liv);
+</script>
+</div>
+
+<h2>Sett sammen tekst</h2>
+
+<p>Bruk backtick rundt teksten og <code>${}</code> rundt variabelen. Backtick finner du til venstre for tilbaketasten på norsk tastatur.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Lagre verdiene først, så kan de brukes flere steder
+const vare = "Pizza";
+const pris = 149;
+// Med ` rundt teksten kan du sette inn verdier med ${ }
+console.log(`${vare} koster ${pris} kr.`);
+// Du kan også regne inne i ${ }
+console.log(`To stykker koster ${pris * 2} kr.`);
+</script>
+</div>
+
+<h2>Tall eller tekst?</h2>
+
+<p>Alt brukeren skriver i et felt, er tekst. Da blir <code>+</code> til sammenliming i stedet for regning.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// To tekster settes etter hverandre: 53
+console.log("5" + "3");
+// Number gjør teksten om til tall, og da blir det 8
+console.log(Number("5") + Number("3"));
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva skriver <code>console.log("2" + 2)</code> ut?</p>
+<ul>
+<li data-rett>22</li>
+<li>4</li>
+<li>En feilmelding</li>
+<li>"2" + 2</li>
+</ul>
+<p class="forklaring">Én av verdiene er tekst, så JavaScript limer dem sammen.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvilken passer best til fødselsåret ditt?</p>
+<ul>
+<li data-rett><code>const</code></li>
+<li><code>let</code></li>
+<li><code>var</code></li>
+<li>Det spiller ingen rolle</li>
+</ul>
+<p class="forklaring">Fødselsåret endrer seg ikke, og da gir <code>const</code> en feilmelding hvis noen prøver å endre det.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>En kinobillett koster 160 kr. Lag variabelen <code>antall</code> med verdien 3 og <code>sum</code> som regner ut totalprisen. Skriv ut: <code>3 billetter koster 480 kr.</code></p>
+<script type="text/plain" class="start">
+// Prisen på én billett
+const pris = 160;
+</script>
+<script type="text/plain" class="fasit">
+const pris = 160;
+// Hvor mange vi skal kjøpe
+const antall = 3;
+// Regn ut summen, og lagre den
+const sum = pris * antall;
+// Sett verdiene inn i en setning
+console.log(`${antall} billetter koster ${sum} kr.`);
+</script>
+<script type="text/plain" class="sjekk">
+antall er 3 :: antall === 3
+sum er regnet ut fra pris og antall :: sum === 480 && /pris\s*\*\s*antall|antall\s*\*\s*pris/.test(KODE)
+Teksten er riktig :: LOGG.includes("3 billetter koster 480 kr.")
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

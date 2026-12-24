@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantisk HTML og universell utforming – HTML – Greve-IM</title>
+<meta name="description" content="Semantisk HTML betyr å velge elementet som sier hva innholdet er. Da fungerer siden for flere, og koden blir lettere å lese.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/semantisk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Semantisk HTML og universell utforming</h1>
+<p class="ingress">Semantisk HTML betyr å velge elementet som sier hva innholdet er. Da fungerer siden for flere, og koden blir lettere å lese.</p>
+
+<h2>Delene av en side</h2>
+
+<p><code>&lt;div&gt;</code> sier ingenting om innholdet. Disse elementene gjør det:</p>
+
+<table>
+<thead><tr><th>Element</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;header&gt;</code></td><td>Toppen av siden: logo, tittel</td></tr>
+<tr><td><code>&lt;nav&gt;</code></td><td>Menyen</td></tr>
+<tr><td><code>&lt;main&gt;</code></td><td>Hovedinnholdet. Bare ett per side</td></tr>
+<tr><td><code>&lt;article&gt;</code></td><td>Noe som kan stå alene, for eksempel en nyhetssak</td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>En del av siden med egen overskrift</td></tr>
+<tr><td><code>&lt;aside&gt;</code></td><td>Tilleggsinformasjon</td></tr>
+<tr><td><code>&lt;footer&gt;</code></td><td>Bunnen: kontakt, opphavsrett</td></tr>
+</tbody>
+</table>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- header er toppen av siden, med navn og meny -->
+<header>
+    <h1>Skoleavisa</h1>
+    <!-- nav er hovedmenyen -->
+    <nav>
+        <a href="index.html">Forsiden</a>
+        <a href="sport.html">Sport</a>
+    </nav>
+</header>
+<!-- main er det viktigste innholdet. Bruk bare én per side -->
+<main>
+    <!-- article er en sak som kan stå alene -->
+    <article>
+        <h2>Ny kantine åpner mandag</h2>
+        <p>Elevene får varm lunsj fra klokka 11.</p>
+    </article>
+</main>
+<!-- footer er bunnen, ofte med kontaktinformasjon -->
+<footer>
+    <p>Redaktør: Leah</p>
+</footer>
+</script>
+</div>
+
+<h2>Universell utforming</h2>
+
+<p>Universell utforming betyr at alle skal kunne bruke siden, også de som ikke ser, hører eller bruker mus. I Norge er det lovpålagt for de fleste nettsteder rettet mot publikum. Kravene bygger på standarden WCAG.</p>
+
+<p>Sjekk siden din:</p>
+
+<ul>
+<li>Kan du bruke hele siden med bare Tab og Enter?</li>
+<li>Har alle bilder <code>alt</code>?</li>
+<li>Har alle skjemafelt <code>&lt;label&gt;</code>?</li>
+<li>Er det tydelig forskjell på tekst og bakgrunn?</li>
+<li>Står det riktig språk i <code>&lt;html lang="nb"&gt;</code>?</li>
+<li>Er knapper <code>&lt;button&gt;</code> og lenker <code>&lt;a&gt;</code>, ikke <code>&lt;div&gt;</code> med klikk?</li>
+</ul>
+
+<div class="tips"><p><strong>Test med verktøy</strong> I Chrome trykker du F12 og velger Lighthouse. Du kan også bruke nettsiden WAVE. De finner noen feil, men du må fortsatt prøve siden selv.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor er <code>&lt;button&gt;</code> bedre enn en <code>&lt;div&gt;</code> du kan klikke på?</p>
+<ul>
+<li data-rett>Den virker med tastatur og skjermleser uten ekstra kode</li>
+<li>Den laster raskere</li>
+<li><code>&lt;div&gt;</code> kan ikke ha farge</li>
+<li><code>&lt;div&gt;</code> er utdatert</li>
+</ul>
+<p class="forklaring">En <code>&lt;button&gt;</code> kan nås med Tab og aktiveres med Enter eller mellomrom.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Bytt ut hver <code>&lt;div&gt;</code> med elementet som passer best.</p>
+<script type="text/plain" class="start">
+<!-- div sier ingenting om innholdet. Hva er egentlig denne delen? -->
+<div>
+    <h1>Fjelltur.no</h1>
+</div>
+<!-- To lenker til andre sider på nettstedet -->
+<div>
+    <a href="index.html">Hjem</a>
+    <a href="turer.html">Turer</a>
+</div>
+<!-- Her ligger det siden handler om -->
+<div>
+    <h2>Ukas tur</h2>
+    <p>Vi går til toppen av Vealøs.</p>
+</div>
+<!-- Kontaktinformasjon nederst -->
+<div>
+    <p>Kontakt: hei@example.com</p>
+</div>
+</script>
+<script type="text/plain" class="fasit">
+<!-- Toppen av siden -->
+<header>
+    <h1>Fjelltur.no</h1>
+</header>
+<!-- Menyen -->
+<nav>
+    <a href="index.html">Hjem</a>
+    <a href="turer.html">Turer</a>
+</nav>
+<!-- Hovedinnholdet -->
+<main>
+    <h2>Ukas tur</h2>
+    <p>Vi går til toppen av Vealøs.</p>
+</main>
+<!-- Bunnen -->
+<footer>
+    <p>Kontakt: hei@example.com</p>
+</footer>
+</script>
+<script type="text/plain" class="sjekk">
+Tittelen ligger i header :: !!$("header h1")
+Menyen ligger i nav :: $$("nav a").length === 2
+«Ukas tur» ligger i main :: !!$("main h2")
+Kontakt ligger i footer :: /Kontakt/.test($("footer").textContent)
+Ingen div er igjen :: $$("div").length === 0
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

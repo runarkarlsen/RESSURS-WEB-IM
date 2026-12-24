@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telle og gruppere – SQL – Greve-IM</title>
+<meta name="description" content="Databasen kan regne for deg. Du kan telle rader, finne gjennomsnitt og lage oversikt per gruppe.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/telle">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Telle og gruppere</h1>
+<p class="ingress">Databasen kan regne for deg. Du kan telle rader, finne gjennomsnitt og lage oversikt per gruppe.</p>
+
+<details class="database"><summary>Se tabellene i databasen</summary></details>
+
+<h2>Funksjoner som regner</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- COUNT teller radene
+SELECT COUNT(*) AS antall,
+       -- AVG er gjennomsnittet
+       AVG(pris) AS snitt,
+       -- MIN er den laveste verdien
+       MIN(pris) AS billigst,
+       -- MAX er den høyeste
+       MAX(pris) AS dyrest,
+       -- SUM legger sammen alt
+       SUM(pris) AS totalt
+FROM spill;
+</script>
+</div>
+
+<p><code>ROUND(AVG(pris), 1)</code> runder av til én desimal.</p>
+
+<h2>GROUP BY: regn per gruppe</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Teller hvor mange rader det er i hver gruppe
+SELECT sjanger, COUNT(*) AS antall
+FROM spill
+-- Lager én gruppe for hver sjanger
+GROUP BY sjanger
+-- Den største gruppen først
+ORDER BY antall DESC;
+</script>
+</div>
+
+<p>Databasen samler alle rader med samme sjanger i en bunke, og teller hver bunke. Kolonner du velger uten å regne på dem, skal stå i GROUP BY.</p>
+
+<h2>HAVING: filtrer gruppene</h2>
+
+<p>WHERE velger rader <em>før</em> de grupperes. HAVING velger grupper <em>etterpå</em>.</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT sjanger, COUNT(*) AS antall
+FROM spill
+GROUP BY sjanger
+-- HAVING velger ut grupper, slik WHERE velger ut rader
+HAVING COUNT(*) > 1;
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du vil bare vise byer med mer enn én kunde. Hva bruker du?</p>
+<ul>
+<li data-rett><code>HAVING COUNT(*) &gt; 1</code></li>
+<li><code>WHERE COUNT(*) &gt; 1</code></li>
+<li><code>LIMIT 1</code></li>
+<li><code>ORDER BY COUNT(*)</code></li>
+</ul>
+<p class="forklaring">Antallet finnes først etter grupperingen, og da er det HAVING som gjelder.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="sql">
+<p>Vis hver by og hvor mange kunder som bor der. Kall antallet <code>antall</code>.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+-- Byen, og hvor mange kunder som bor der
+SELECT by, COUNT(*) AS antall
+FROM kunde
+-- Én gruppe for hver by
+GROUP BY by;
+</script>
+</div>
+
+<div class="oppgave" data-sprak="sql">
+<p>Finn snittprisen for hver sjanger, men bare for sjangre med minst to spill.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+-- Snittprisen regnes ut for hver sjanger
+SELECT sjanger, AVG(pris) AS snittpris
+FROM spill
+GROUP BY sjanger
+-- Behold bare sjangrene som har minst to spill
+HAVING COUNT(*) >= 2;
+</script>
+<p class="hint">Du trenger både <code>AVG</code>, <code>GROUP BY</code> og <code>HAVING</code>. Velg to kolonner: sjanger og snittpris.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

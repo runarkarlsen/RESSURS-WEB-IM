@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lister og tabeller – HTML – Greve-IM</title>
+<meta name="description" content="Lister passer når du ramser opp. Tabeller passer når du har data i rader og kolonner.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/lister-og-tabeller">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lister og tabeller</h1>
+<p class="ingress">Lister passer når du ramser opp. Tabeller passer når du har data i rader og kolonner.</p>
+
+<h2>Punktliste</h2>
+
+<p><code>&lt;ul&gt;</code> er lista, og hvert punkt er en <code>&lt;li&gt;</code>. Bruk den når rekkefølgen ikke betyr noe.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- ul er en punktliste. Bruk den når rekkefølgen ikke betyr noe -->
+<ul>
+    <!-- li er ett punkt i lista -->
+    <li>Pasta</li>
+    <li>Tomat</li>
+    <li>Hvitløk</li>
+</ul>
+</script>
+</div>
+
+<h2>Nummerert liste</h2>
+
+<p><code>&lt;ol&gt;</code> nummererer for deg. Bruk den når rekkefølgen er viktig, som i en oppskrift.</p>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- ol er en nummerert liste. Nettleseren skriver tallene selv -->
+<ol>
+    <!-- Bytter du om på punktene, blir tallene fortsatt riktige -->
+    <li>Kok opp vann</li>
+    <li>Ha i pastaen</li>
+    <li>Vent i ti minutter</li>
+</ol>
+</script>
+</div>
+
+<h2>Liste i en liste</h2>
+
+<p>Den indre lista legges inne i et <code>&lt;li&gt;</code>-element.</p>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<ul>
+    <!-- Dette punktet er ikke ferdig ennå. Det får en egen liste inni seg -->
+    <li>Vg1
+        <!-- Listen inni må stå før </li>, ellers hører den ikke til Vg1 -->
+        <ul>
+            <li>Informasjonsteknologi og medieproduksjon</li>
+        </ul>
+    </li>
+    <!-- Neste punkt på øverste nivå, med to underpunkter -->
+    <li>Vg2
+        <ul>
+            <li>Informasjonsteknologi</li>
+            <li>Medieproduksjon</li>
+        </ul>
+    </li>
+</ul>
+</script>
+</div>
+
+<h2>Tabell</h2>
+
+<table>
+<thead><tr><th>Element</th><th>Betydning</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;table&gt;</code></td><td>Hele tabellen</td></tr>
+<tr><td><code>&lt;tr&gt;</code></td><td>En rad</td></tr>
+<tr><td><code>&lt;th&gt;</code></td><td>En overskriftscelle</td></tr>
+<tr><td><code>&lt;td&gt;</code></td><td>En vanlig celle</td></tr>
+</tbody>
+</table>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- table er hele tabellen -->
+<table>
+    <!-- tr er én rad. Den første raden er overskriftene -->
+    <tr>
+        <!-- th er en overskriftscelle, og vises med fet skrift -->
+        <th>Språk</th>
+        <th>Brukes til</th>
+    </tr>
+    <!-- De neste radene inneholder selve dataene -->
+    <tr>
+        <!-- td er en vanlig celle -->
+        <td>HTML</td>
+        <td>Innhold</td>
+    </tr>
+    <tr>
+        <td>CSS</td>
+        <td>Utseende</td>
+    </tr>
+</table>
+</script>
+</div>
+
+<p>Tabeller er for data. Vil du plassere ting ved siden av hverandre på siden, bruker du <a href="../css/flexbox.html">Flexbox</a> eller <a href="../css/grid.html">Grid</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvilket element bruker du til en bruksanvisning med fem steg?</p>
+<ul>
+<li data-rett><code>&lt;ol&gt;</code></li>
+<li><code>&lt;ul&gt;</code></li>
+<li><code>&lt;table&gt;</code></li>
+<li><code>&lt;li&gt;</code></li>
+</ul>
+<p class="forklaring">Rekkefølgen er viktig, så lista bør være nummerert.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Lag en tabell med overskriftene «Navn» og «Poeng», og legg inn minst to spillere.</p>
+<script type="text/plain" class="start">
+<!-- Tabellen er tom. Radene skal ligge mellom <table> og </table> -->
+<table>
+    
+</table>
+</script>
+<script type="text/plain" class="fasit">
+<table>
+    <!-- Første rad har overskrifter, så her brukes th -->
+    <tr><th>Navn</th><th>Poeng</th></tr>
+    <!-- Hver person får sin egen rad, med td i cellene -->
+    <tr><td>Amina</td><td>120</td></tr>
+    <tr><td>Jonas</td><td>95</td></tr>
+</table>
+</script>
+<script type="text/plain" class="sjekk">
+Overskriftene er «Navn» og «Poeng» (th) :: $$("th").map(t => t.textContent.trim()).join() === "Navn,Poeng"
+Det er minst to rader med data :: $$("tr").filter(r => r.querySelectorAll("td").length === 2).length >= 2
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

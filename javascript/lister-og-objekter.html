@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lister og objekter – JavaScript – Greve-IM</title>
+<meta name="description" content="Lister (arrays) holder mange verdier i rekkefølge. Objekter samler opplysninger om én ting.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/lister-og-objekter">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lister og objekter</h1>
+<p class="ingress">Lister (arrays) holder mange verdier i rekkefølge. Objekter samler opplysninger om én ting.</p>
+
+<h2>Lister</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const handleliste = ["melk", "brød", "ost"];
+
+console.log(handleliste[0]);       // første plass er 0
+console.log(handleliste.length);   // antall
+
+handleliste.push("epler");         // legg til bakerst
+handleliste[1] = "knekkebrød";     // bytt ut
+
+console.log(handleliste);
+console.log(handleliste.includes("ost"));
+</script>
+</div>
+
+<table>
+<thead><tr><th>Metode</th><th>Hva den gjør</th></tr></thead>
+<tbody>
+<tr><td><code>push(x)</code></td><td>Legger til bakerst</td></tr>
+<tr><td><code>pop()</code></td><td>Fjerner den siste</td></tr>
+<tr><td><code>includes(x)</code></td><td>Sjekker om noe finnes</td></tr>
+<tr><td><code>indexOf(x)</code></td><td>Finner plassen, eller gir -1</td></tr>
+<tr><td><code>join(", ")</code></td><td>Lager én tekst av hele lista</td></tr>
+</tbody>
+</table>
+
+<h2>Objekter</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Et objekt samler opplysninger som hører sammen: navn til venstre, verdi til
+// høyre
+const spill = {
+    tittel: "Trollmarka",
+    pris: 399,
+    paaSalg: true
+};
+
+// Punktum henter én av opplysningene
+console.log(spill.tittel);
+
+// Endre en verdi som finnes
+spill.pris = 299;
+// Legg til en ny
+spill.sjanger = "Eventyr";
+console.log(spill);
+</script>
+</div>
+
+<p>Hver opplysning har en nøkkel (<code>tittel</code>) og en verdi (<code>"Trollmarka"</code>).</p>
+
+<h2>Liste med objekter</h2>
+
+<p>Dette er den vanligste måten å lagre data på i en nettside.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// En liste der hvert element er et objekt
+const spill = [
+    { tittel: "Fjordracer", pris: 249 },
+    { tittel: "Trollmarka", pris: 399 },
+    { tittel: "Elgjakten", pris: 99 }
+];
+
+// s er ett spill om gangen
+for (const s of spill) {
+    console.log(`${s.tittel}: ${s.pris} kr`);
+}
+</script>
+</div>
+
+<h2>filter, map og find</h2>
+
+<p>Disse lager noe nytt ut fra lista uten at du må skrive hele løkka.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const spill = [
+    { tittel: "Fjordracer", pris: 249 },
+    { tittel: "Trollmarka", pris: 399 },
+    { tittel: "Elgjakten", pris: 99 }
+];
+
+// filter beholder bare dem som passer
+const billige = spill.filter((s) => s.pris < 300);
+// map lager en ny liste med én ting fra hvert objekt
+const titler = spill.map((s) => s.tittel);
+// find gir det første som passer
+const troll = spill.find((s) => s.tittel === "Trollmarka");
+
+console.log(billige);
+console.log(titler);
+console.log(troll.pris);
+</script>
+</div>
+
+<ul>
+<li><code>filter</code> beholder de som passer</li>
+<li><code>map</code> gjør om hvert element</li>
+<li><code>find</code> gir deg det første som passer</li>
+</ul>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>const a = ["x", "y", "z"]</code>. Hva er <code>a[1]</code>?</p>
+<ul>
+<li data-rett><code>"y"</code></li>
+<li><code>"x"</code></li>
+<li><code>"z"</code></li>
+<li><code>undefined</code></li>
+</ul>
+<p class="forklaring">Lista starter på plass 0, så plass 1 er nummer to.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Bruk lista <code>elever</code>. Lag <code>ferdige</code>, en ny liste med bare navnene på de som har levert.</p>
+<script type="text/plain" class="start">
+// levert er true eller false for hver elev
+const elever = [
+    { navn: "Amina", levert: true },
+    { navn: "Jonas", levert: false },
+    { navn: "Leah", levert: true }
+];
+</script>
+<script type="text/plain" class="fasit">
+const elever = [
+    { navn: "Amina", levert: true },
+    { navn: "Jonas", levert: false },
+    { navn: "Leah", levert: true }
+];
+
+// Først beholder vi dem som har levert, så plukker vi ut navnene
+const ferdige = elever.filter((e) => e.levert).map((e) => e.navn);
+console.log(ferdige);
+</script>
+<script type="text/plain" class="sjekk">
+ferdige inneholder Amina og Leah :: Array.isArray(ferdige) && ferdige.join() === "Amina,Leah"
+Navnene er hentet fra lista elever :: !/ferdige\s*=\s*\[\s*["']/.test(KODE)
+</script>
+<p class="hint">Filtrer først, og bruk <code>map</code> på resultatet. En vanlig løkke med <code>if</code> og <code>push</code> går også fint.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

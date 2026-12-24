@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasser og objekter – Python – Greve-IM</title>
+<meta name="description" content="En klasse er en mal for objekter. Den samler data og funksjoner som hører sammen, og holder orden når prosjektet vokser.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/klasser">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Klasser og objekter</h1>
+<p class="ingress">En klasse er en mal for objekter. Den samler data og funksjoner som hører sammen, og holder orden når prosjektet vokser.</p>
+
+<h2>Lag en klasse</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# En klasse er en oppskrift på noe, her en spiller
+class Spiller:
+    # __init__ kjøres når en ny spiller lages. self er denne ene spilleren
+    def __init__(self, navn):
+        # Hver spiller husker sitt eget navn
+        self.navn = navn
+        # Alle starter med tre liv
+        self.liv = 3
+
+    # En metode er en funksjon som hører til klassen
+    def ta_skade(self):
+        self.liv -= 1
+        print(f"{self.navn} har {self.liv} liv igjen")
+
+# Lag to spillere fra samme oppskrift
+amina = Spiller("Amina")
+jonas = Spiller("Jonas")
+
+# Bare Amina mister liv
+amina.ta_skade()
+amina.ta_skade()
+print(jonas.navn, "har fortsatt", jonas.liv, "liv")
+</script>
+</div>
+
+<ul>
+<li><code>class Spiller:</code> er malen.</li>
+<li><code>__init__</code> kjøres når du lager et nytt objekt.</li>
+<li><code>self</code> er objektet selv. <code>self.liv</code> hører til akkurat denne spilleren.</li>
+<li><code>ta_skade</code> er en <strong>metode</strong>, altså en funksjon som hører til klassen.</li>
+</ul>
+
+<h2>Arv: bygg videre på en klasse</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Det alle fiender har til felles
+class Fiende:
+    def __init__(self, navn, styrke):
+        self.navn = navn
+        self.styrke = styrke
+
+    def angrip(self):
+        return f"{self.navn} angriper med styrke {self.styrke}"
+
+# Sjef arver alt fra Fiende
+class Sjef(Fiende):
+    # Samme navn som i Fiende, så denne brukes i stedet
+    def angrip(self):
+        # super() henter det den vanlige fienden gjør, og så legger vi til noe
+        return super().angrip() + " og kaller på hjelp!"
+
+# Ulike typer kan ligge i samme liste
+fiender = [Fiende("Troll", 5), Sjef("Dovregubben", 20)]
+for f in fiender:
+    # Hver fiende bruker sin egen utgave av angrip
+    print(f.angrip())
+</script>
+</div>
+
+<p><code>Sjef</code> får alt fra <code>Fiende</code>, og endrer bare det som er annerledes.</p>
+
+<h2>Når trenger du klasser?</h2>
+
+<p>Bruk en klasse når du har flere av samme ting, og hver har både data og oppførsel: spillere, produkter, brukere. Er det bare data, holder det ofte med en ordbok. Er det bare oppførsel, holder det med en funksjon.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er <code>self</code>?</p>
+<ul>
+<li data-rett>Objektet som metoden brukes på</li>
+<li>Navnet på klassen</li>
+<li>En global variabel</li>
+<li>Den første spilleren som ble laget</li>
+</ul>
+<p class="forklaring">I <code>amina.ta_skade()</code> er <code>self</code> det samme som <code>amina</code>.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag klassen <code>Konto</code> med <code>eier</code> og <code>saldo</code> (starter på 0). Metoden <code>sett_inn(belop)</code> øker saldoen. Metoden <code>ta_ut(belop)</code> senker saldoen og returnerer <code>True</code>, men hvis det ikke er nok penger, skal saldoen være uendret og metoden returnere <code>False</code>.</p>
+<script type="text/plain" class="start">
+# Oppskriften på en bankkonto
+class Konto:
+    def __init__(self, eier):
+        # Kontoen vet hvem som eier den, men ikke hvor mye som står på den
+        self.eier = eier
+</script>
+<script type="text/plain" class="fasit">
+class Konto:
+    def __init__(self, eier):
+        self.eier = eier
+        # Alle kontoer starter på null
+        self.saldo = 0
+
+    def sett_inn(self, belop):
+        # Legg beløpet til saldoen
+        self.saldo += belop
+
+    def ta_ut(self, belop):
+        # Ikke la noen ta ut mer enn de har
+        if belop > self.saldo:
+            # Stopper metoden her, og sier at det ikke gikk
+            return False
+        self.saldo -= belop
+        # Sier at det gikk bra
+        return True
+
+# Lag en konto, og prøv den
+k = Konto("Leah")
+k.sett_inn(500)
+print(k.ta_ut(200), k.saldo)
+</script>
+<script type="text/plain" class="sjekk">
+Ny konto har saldo 0 og riktig eier :: (lambda k: k.saldo == 0 and k.eier == "Leah")(Konto("Leah"))
+sett_inn(500) gir saldo 500 :: (lambda k: (k.sett_inn(500), k.saldo)[1] == 500)(Konto("A"))
+ta_ut(200) gir True og saldo 300 :: (lambda k: (k.sett_inn(500), k.ta_ut(200), k.saldo)[1:] == (True, 300))(Konto("A"))
+Uttak uten dekning gir False og uendret saldo :: (lambda k: (k.sett_inn(100), k.ta_ut(200), k.saldo)[1:] == (False, 100))(Konto("A"))
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

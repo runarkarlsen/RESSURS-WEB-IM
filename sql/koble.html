@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koble tabeller med JOIN – SQL – Greve-IM</title>
+<meta name="description" content="Data er vanligvis delt på flere tabeller. JOIN setter dem sammen igjen.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/koble">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Koble tabeller med JOIN</h1>
+<p class="ingress">Data er vanligvis delt på flere tabeller. JOIN setter dem sammen igjen.</p>
+
+<details class="database"><summary>Se tabellene i databasen</summary></details>
+
+<h2>Hvorfor flere tabeller?</h2>
+
+<p>Hadde vi skrevet utviklerens navn og land på hvert spill, måtte vi rettet det mange steder hvis noe ble endret. I stedet lagrer vi utvikleren én gang, og lar spillet peke dit med et nummer.</p>
+
+<ul>
+<li><strong>Primærnøkkel</strong>: en verdi som er unik for hver rad, vanligvis <code>id</code>.</li>
+<li><strong>Fremmednøkkel</strong>: en kolonne som peker på primærnøkkelen i en annen tabell. <code>spill.utvikler_id</code> peker på <code>utvikler.id</code>.</li>
+</ul>
+
+<h2>JOIN</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Skriv tabellnavnet foran når du bruker flere tabeller
+SELECT spill.tittel, utvikler.navn
+FROM spill
+-- Koble radene der utvikler_id i spill er lik id i utvikler
+JOIN utvikler ON spill.utvikler_id = utvikler.id;
+</script>
+</div>
+
+<p>Etter <code>ON</code> forteller du hvilke kolonner som hører sammen. Skriv tabellnavnet foran kolonnen når begge tabellene har en kolonne med samme navn.</p>
+
+<h2>Korte navn på tabellene</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT s.tittel, u.navn, u.land
+-- AS gir tabellen et kort navn, så spørringen blir lettere å skrive
+FROM spill AS s
+JOIN utvikler AS u ON s.utvikler_id = u.id
+-- Nå kan du velge ut fra begge tabellene
+WHERE u.land = 'Norge'
+ORDER BY s.tittel;
+</script>
+</div>
+
+<h2>Tre tabeller</h2>
+
+<p>Tabellen <code>salg</code> kobler kunder og spill. Én kunde kan kjøpe mange spill, og ett spill kan kjøpes av mange kunder. Slikt kalles en mange-til-mange-relasjon.</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+SELECT kunde.navn, spill.tittel, salg.dato
+-- salg står i midten, og binder kunder og spill sammen
+FROM salg
+-- Finn navnet på kunden
+JOIN kunde ON salg.kunde_id = kunde.id
+-- Finn tittelen på spillet
+JOIN spill ON salg.spill_id = spill.id
+ORDER BY salg.dato;
+</script>
+</div>
+
+<h2>LEFT JOIN: ta med de uten treff</h2>
+
+<p>Vanlig JOIN viser bare rader som har treff i begge tabellene. LEFT JOIN tar med alle fra den første tabellen. Se etter Sofie, som ikke har kjøpt noe.</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Teller salgene til hver kunde
+SELECT kunde.navn, COUNT(salg.id) AS kjop
+FROM kunde
+-- LEFT JOIN tar med alle kundene, også dem som ikke har kjøpt noe
+LEFT JOIN salg ON salg.kunde_id = kunde.id
+GROUP BY kunde.id
+ORDER BY kjop DESC;
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er <code>spill.utvikler_id</code>?</p>
+<ul>
+<li data-rett>En fremmednøkkel som peker på <code>utvikler.id</code></li>
+<li>Primærnøkkelen i <code>spill</code></li>
+<li>Navnet på utvikleren</li>
+<li>En kolonne som må være unik</li>
+</ul>
+<p class="forklaring">Mange spill kan ha samme utvikler, så verdien kan gjentas.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="sql">
+<p>Vis tittel på spillene som er laget av en utvikler fra Sverige.</p>
+<script type="text/plain" class="start">
+-- Viser titlene, men vet ikke noe om utviklerne ennå
+SELECT spill.tittel
+FROM spill
+</script>
+<script type="text/plain" class="fasit">
+SELECT spill.tittel
+FROM spill
+-- Koble hvert spill til utvikleren sin
+JOIN utvikler ON spill.utvikler_id = utvikler.id
+-- Landet ligger i tabellen utvikler
+WHERE utvikler.land = 'Sverige';
+</script>
+</div>
+
+<div class="oppgave" data-sprak="sql">
+<p>Lag en oversikt over hvor mye hver kunde har handlet for. Vis navn og sum, med den som har brukt mest først. Bare kunder som har kjøpt noe, skal være med.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+-- Legg sammen prisen på alt kunden har kjøpt
+SELECT kunde.navn, SUM(spill.pris) AS sum
+FROM salg
+JOIN kunde ON salg.kunde_id = kunde.id
+JOIN spill ON salg.spill_id = spill.id
+-- Én gruppe for hver kunde
+GROUP BY kunde.id
+-- Den som har brukt mest, kommer først
+ORDER BY sum DESC;
+</script>
+<p class="hint">Koble <code>salg</code> med både <code>kunde</code> og <code>spill</code>, og grupper på kunden.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagre og hente data – JavaScript – Greve-IM</title>
+<meta name="description" content="Her lærer du å ta vare på data i nettleseren og hente data fra andre steder.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/data">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Lagre og hente data</h1>
+<p class="ingress">Her lærer du å ta vare på data i nettleseren og hente data fra andre steder.</p>
+
+<h2>JSON</h2>
+
+<p>JSON er tekst som ser ut som JavaScript-objekter. Det er den vanligste måten å sende data mellom programmer på.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const spiller = { navn: "Amina", poeng: 120 };
+
+const tekst = JSON.stringify(spiller);   // objekt til tekst
+console.log(tekst);
+
+const tilbake = JSON.parse(tekst);       // tekst til objekt
+console.log(tilbake.poeng);
+</script>
+</div>
+
+<h2>localStorage: husk noe til neste gang</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Lagre: først navnet på det du lagrer, så verdien
+localStorage.setItem("navn", "Jonas");
+// Hent den tilbake med samme navn
+console.log(localStorage.getItem("navn"));
+
+const oppgaver = ["Lag skisse", "Skriv HTML"];
+// localStorage kan bare lagre tekst, så lista gjøres om til tekst først
+localStorage.setItem("oppgaver", JSON.stringify(oppgaver));
+
+// Gjør teksten om til en liste igjen. || [] gir en tom liste hvis ingenting er
+// lagret
+const lagret = JSON.parse(localStorage.getItem("oppgaver")) || [];
+console.log(lagret.length);
+</script>
+</div>
+
+<p><code>localStorage</code> kan bare lagre tekst, så lister og objekter må innom JSON. Dataene blir liggende i denne nettleseren på denne maskinen. Lagre aldri passord eller sensitive opplysninger der.</p>
+
+<p>I øvingsfeltet her tømmes lageret hver gang du trykker Kjør. På din egen side blir dataene værende.</p>
+
+<h2>fetch: hent data</h2>
+
+<p>Å hente noe over nettet tar tid. <code>await</code> betyr «vent til dette er klart», og kan bare brukes i en <code>async</code>-funksjon.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// async betyr at funksjonen kan vente på noe
+async function visSpill() {
+    // Hent fila, og vent til svaret kommer
+    const svar = await fetch("data/spill.json");
+    // Les svaret som JSON, altså som lister og objekter
+    const spill = await svar.json();
+
+    // Lag ett punkt på siden for hvert spill
+    for (const s of spill) {
+        const punkt = document.createElement("li");
+        punkt.textContent = `${s.tittel}: ${s.pris} kr`;
+        document.querySelector("ul").append(punkt);
+    }
+}
+
+// Husk å kjøre funksjonen
+visSpill();
+</script>
+<script type="text/plain" class="html">
+<ul></ul>
+</script>
+</div>
+
+<h2>Når noe går galt</h2>
+
+<p>Nettet kan være nede, eller adressen kan være feil. <code>try</code> og <code>catch</code> fanger feil, og <code>svar.ok</code> sier om serveren svarte som den skulle.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+async function hent(adresse) {
+    // try: prøv dette. Går det galt, hopper vi til catch
+    try {
+        const svar = await fetch(adresse);
+        // ok er usant når serveren svarer med en feil, for eksempel 404
+        if (!svar.ok) {
+            // Lag en feil selv, så catch tar seg av den
+            throw new Error(`Serveren svarte ${svar.status}`);
+        }
+        console.log(await svar.json());
+    // Hit kommer vi når noe gikk galt. Brukeren får en forståelig melding
+    } catch (feil) {
+        console.log("Klarte ikke å hente data:", feil.message);
+    }
+}
+
+// Fila finnes ikke, så vi får se hva som skjer
+hent("data/finnes-ikke.json");
+</script>
+</div>
+
+<h2>Hva er et API?</h2>
+
+<p>Et API er en avtalt måte for programmer å snakke sammen på. Du sender en forespørsel til en adresse, og får vanligvis JSON tilbake.</p>
+
+<table>
+<thead><tr><th>Metode</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td><code>GET</code></td><td>Hente</td></tr>
+<tr><td><code>POST</code></td><td>Legge til</td></tr>
+<tr><td><code>PUT</code> og <code>PATCH</code></td><td>Endre</td></tr>
+<tr><td><code>DELETE</code></td><td>Slette</td></tr>
+</tbody>
+</table>
+
+<p>API-er du kan øve med uten nøkkel er for eksempel PokéAPI (<code>https://pokeapi.co</code>) og Entur og Kartverket for norske data. Les alltid reglene for bruk først.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor må du bruke <code>JSON.stringify</code> før du lagrer en liste i <code>localStorage</code>?</p>
+<ul>
+<li data-rett>Fordi <code>localStorage</code> bare kan lagre tekst</li>
+<li>For å kryptere lista</li>
+<li>For å gjøre lista kortere</li>
+<li>Fordi lister ikke kan endres</li>
+</ul>
+<p class="forklaring">Når du henter lista tilbake, bruker du <code>JSON.parse</code>.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Skriv funksjonen <code>dyreste()</code> som henter <code>data/spill.json</code> og returnerer tittelen på det dyreste spillet.</p>
+<script type="text/plain" class="start">
+// Funksjonen er tom, og gir foreløpig undefined
+async function dyreste() {
+    
+}
+
+// then venter på svaret, og skriver det ut
+dyreste().then((tittel) => console.log(tittel));
+</script>
+<script type="text/plain" class="fasit">
+async function dyreste() {
+    // Hent fila, og vent på svaret
+    const svar = await fetch("data/spill.json");
+    // Gjør svaret om til en liste med spill
+    const spill = await svar.json();
+
+    // Gå ut fra at det første spillet er dyrest
+    let best = spill[0];
+    for (const s of spill) {
+        // Fant vi et som koster mer?
+        if (s.pris > best.pris) {
+            // Da er dette det dyreste hittil
+            best = s;
+        }
+    }
+    // Send bare tittelen tilbake
+    return best.tittel;
+}
+
+dyreste().then((tittel) => console.log(tittel));
+</script>
+<script type="text/plain" class="sjekk">
+Koden henter fila med fetch :: /fetch\(\s*["'`]data\/spill\.json/.test(KODE)
+Funksjonen gir «Trollmarka» :: (await dyreste()) === "Trollmarka"
+</script>
+<p class="hint">Start med det første spillet som «best så langt», og bytt når du finner et dyrere.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

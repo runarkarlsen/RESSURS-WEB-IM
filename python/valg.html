@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valg med if – Python – Greve-IM</title>
+<meta name="description" content="Med if kan programmet velge hva det skal gjøre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/valg">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Valg med if</h1>
+<p class="ingress">Med <code>if</code> kan programmet velge hva det skal gjøre.</p>
+
+<h2>if, elif og else</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Prøv å endre alderen
+alder = 16
+
+# Sjekkes først. Husk kolon på slutten
+if alder >= 18:
+    # Innrykket viser hva som hører til if
+    print("Du kan stemme ved valg.")
+# Sjekkes bare hvis den første ikke stemte
+elif alder >= 15:
+    print("Du kan selv velge utdanning.")
+# Alle andre tilfeller
+else:
+    print("Du er under 15.")
+
+# Uten innrykk hører linja ikke til if lenger
+print("Denne linja kjøres alltid.")
+</script>
+</div>
+
+<p>Det er <strong>innrykket</strong> som viser hva som hører til. Bruk fire mellomrom, og husk kolon på slutten av linja.</p>
+
+<h2>Sammenligne og kombinere</h2>
+
+<table>
+<thead><tr><th>Skriv</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>==</code></td><td>er lik</td></tr>
+<tr><td><code>!=</code></td><td>er ikke lik</td></tr>
+<tr><td><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td><td>større og mindre</td></tr>
+<tr><td><code>and</code></td><td>begge må stemme</td></tr>
+<tr><td><code>or</code></td><td>minst én må stemme</td></tr>
+<tr><td><code>not</code></td><td>snur sant og usant</td></tr>
+<tr><td><code>in</code></td><td>finnes i</td></tr>
+</tbody>
+</table>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+dag = "lørdag"
+regner = False
+
+# in sjekker om noe finnes i lista. and krever at begge deler stemmer, og not
+# snur svaret
+if dag in ["lørdag", "søndag"] and not regner:
+    print("Vi drar på stranda!")
+else:
+    print("Vi blir hjemme.")
+</script>
+</div>
+
+<h2>Valg inne i valg</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+brukernavn = input("Brukernavn: ")
+pinkode = input("PIN: ")
+
+# == sammenligner to verdier. Ett likhetstegn lagrer en verdi
+if brukernavn == "amina":
+    # Sjekkes bare når brukernavnet var riktig
+    if pinkode == "4821":
+        print("Velkommen!")
+    # Hører til if-en med PIN, fordi innrykket er likt
+    else:
+        print("Feil PIN.")
+# Hører til if-en med brukernavn
+else:
+    print("Ukjent bruker.")
+</script>
+<script type="text/plain" class="inndata">
+amina
+1234
+</script>
+</div>
+
+<p>Når innrykkene blir mange, er koden vanskelig å lese. Ofte kan du bruke <code>and</code> i stedet. (I et ekte program lagrer du aldri PIN-koder i koden.)</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er feil med <code>if alder = 18:</code>?</p>
+<ul>
+<li data-rett>Det skal være <code>==</code>, fordi du sammenligner</li>
+<li>Det mangler parentes</li>
+<li>Det skal være <code>elif</code></li>
+<li>Ingenting</li>
+</ul>
+<p class="forklaring">Ett likhetstegn gir en verdi, to likhetstegn sammenligner.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag et program som spør om poengsum på en prøve (0 til 100). 90 eller mer gir «Svært bra», 50 eller mer gir «Bestått», og alt under gir «Ikke bestått».</p>
+<script type="text/plain" class="start">
+# Gjør svaret om til et heltall, så det kan sammenlignes
+poeng = int(input("Poeng: "))
+</script>
+<script type="text/plain" class="inndata">
+72
+</script>
+<script type="text/plain" class="fasit">
+poeng = int(input("Poeng: "))
+
+# Begynn med den høyeste grensen
+if poeng >= 90:
+    print("Svært bra")
+# Hit kommer bare de som har under 90
+elif poeng >= 50:
+    print("Bestått")
+else:
+    print("Ikke bestått")
+</script>
+<script type="text/plain" class="sjekk">
+95 poeng gir «Svært bra» :: KJOR("95").strip().endswith("Svært bra")
+90 poeng gir «Svært bra» :: KJOR("90").strip().endswith("Svært bra")
+50 poeng gir «Bestått» :: KJOR("50").splitlines()[-1].strip() == "Bestått"
+49 poeng gir «Ikke bestått» :: KJOR("49").splitlines()[-1].strip() == "Ikke bestått"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

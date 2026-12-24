@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variabler og input – Python – Greve-IM</title>
+<meta name="description" content="En variabel er et navn på en verdi. Med input() kan brukeren gi programmet verdier.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/variabler">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Variabler og input</h1>
+<p class="ingress">En variabel er et navn på en verdi. Med <code>input()</code> kan brukeren gi programmet verdier.</p>
+
+<h2>Lag en variabel</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# = betyr «lagre det til høyre i navnet til venstre»
+navn = "Leah"
+poeng = 0
+
+# Ta den gamle verdien, legg til 10, og lagre den nye
+poeng = poeng + 10
+# Komma mellom verdiene gir automatisk mellomrom
+print(navn, "har", poeng, "poeng")
+</script>
+</div>
+
+<p>Skriv navn med små bokstaver og understrek: <code>antall_elever</code>. Velg navn som forklarer innholdet.</p>
+
+<h2>Datatyper</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Eksempel</th><th>Brukes til</th></tr></thead>
+<tbody>
+<tr><td><code>str</code></td><td><code>"Hei"</code></td><td>Tekst</td></tr>
+<tr><td><code>int</code></td><td><code>42</code></td><td>Heltall</td></tr>
+<tr><td><code>float</code></td><td><code>3.14</code></td><td>Desimaltall</td></tr>
+<tr><td><code>bool</code></td><td><code>True</code> og <code>False</code></td><td>Sant eller usant</td></tr>
+</tbody>
+</table>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# str er tekst
+print(type("Hei"))
+# int er heltall
+print(type(42))
+# float er desimaltall
+print(type(3.14))
+# bool er sant eller usant
+print(type(True))
+</script>
+</div>
+
+<h2>Regning</h2>
+
+<table>
+<thead><tr><th>Tegn</th><th>Betyr</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td><code>+ - * /</code></td><td>De fire regneartene</td><td><code>7 / 2</code> gir <code>3.5</code></td></tr>
+<tr><td><code>//</code></td><td>Deling uten desimaler</td><td><code>7 // 2</code> gir <code>3</code></td></tr>
+<tr><td><code>%</code></td><td>Resten etter deling</td><td><code>7 % 2</code> gir <code>1</code></td></tr>
+<tr><td><code>**</code></td><td>Opphøyd i</td><td><code>2 ** 3</code> gir <code>8</code></td></tr>
+</tbody>
+</table>
+
+<h2>Tekst og variabler sammen</h2>
+
+<p>Sett <code>f</code> foran anførselstegnet, og skriv variabelen i krøllparenteser. Det kalles en f-streng.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Tekst
+vare = "hodetelefoner"
+# Desimaltall
+pris = 499.5
+# Heltall
+antall = 2
+
+# f foran teksten lar deg sette inn verdier med { }. Du kan regne der også
+print(f"{antall} {vare} koster {pris * antall} kr.")
+# :.2f betyr to desimaler
+print(f"Med to desimaler: {pris:.2f} kr")
+</script>
+</div>
+
+<h2>Spør brukeren</h2>
+
+<p><code>input()</code> gir alltid tilbake tekst. Skal du regne, må du gjøre om med <code>int()</code> eller <code>float()</code>.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# input stiller spørsmålet og venter på svar
+navn = input("Hva heter du? ")
+# input gir alltid tekst, så int() gjør svaret om til et heltall
+fodt = int(input("Hvilket år er du født? "))
+
+# Nå kan vi regne med årstallet
+print(f"Hei {navn}! Du fyller {2050 - fodt} i 2050.")
+</script>
+<script type="text/plain" class="inndata">
+Mikkel
+2009
+</script>
+</div>
+
+<p>Her på siden skriver du svarene i feltet under koden, ett svar per linje. På din egen maskin svarer du i terminalen.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Brukeren skriver 5. Hva skriver <code>print(input() * 2)</code> ut?</p>
+<ul>
+<li data-rett>55</li>
+<li>10</li>
+<li>52</li>
+<li>En feilmelding</li>
+</ul>
+<p class="forklaring"><code>input()</code> gir tekst, og tekst ganger 2 er teksten to ganger. Med <code>int(input())</code> hadde svaret blitt 10.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag et program som spør om en temperatur i celsius, og skriver den ut i fahrenheit. Formelen er: celsius ganger 1,8, pluss 32.</p>
+<script type="text/plain" class="start">
+# Svaret er tekst, og du kan ikke regne med det ennå
+celsius = input("Celsius: ")
+</script>
+<script type="text/plain" class="inndata">
+20
+</script>
+<script type="text/plain" class="fasit">
+# float() gjør teksten om til et desimaltall
+celsius = float(input("Celsius: "))
+# Formelen for å gå fra celsius til fahrenheit
+fahrenheit = celsius * 1.8 + 32
+print(f"Det er {fahrenheit} grader fahrenheit.")
+</script>
+<script type="text/plain" class="sjekk">
+20 grader celsius gir 68 :: "68" in KJOR("20")
+0 grader celsius gir 32 :: "32" in KJOR("0")
+100 grader celsius gir 212 :: "212" in KJOR("100")
+</script>
+<p class="hint">Gjør svaret om til et tall først: <code>float(input("Celsius: "))</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

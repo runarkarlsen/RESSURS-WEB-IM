@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppdrag: Database for Digilaben – SQL – Greve-IM</title>
+<meta name="description" content="Digilaben har PC-er, skjermer, kameraer og VR-briller. Ingen vet hvem som har hva. Planlegg en database som rydder opp, og som fortsatt virker om fem år.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/digilab">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Oppdrag: Database for Digilaben</h1>
+<p class="ingress">Digilaben har PC-er, skjermer, kameraer og VR-briller. Ingen vet hvem som har hva. Planlegg en database som rydder opp, og som fortsatt virker om fem år.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 til 8 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="lage-tabeller.html">Lage tabeller og modellere data</a>, <a href="koble.html">Koble tabeller med JOIN</a></dd></div>
+<div><dt>Lever</dt><dd>Tegning av tabellene, SQL-fila, og en halv side om valgene deres</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Database_for_Digilaben.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Hva skal den svare på?</h2>
+
+<p>En database er god når den gir svar. Denne skal klare minst disse:</p>
+
+<ol>
+<li>Hvem har PC-en med serienummer <code>X</code>?</li>
+<li>Hvilke ting har garanti som går ut det neste halvåret?</li>
+<li>Hvor mange projektorer har vi, og i hvilke rom henger de?</li>
+<li>Hva er lånt ut, men ikke levert?</li>
+</ol>
+
+<p>Skriv to spørsmål til. Snakk gjerne med en som bruker rommet.</p>
+
+<h2>Steg 2: Rydd i en dårlig tabell</h2>
+
+<p>Slik ser regnearket ut i dag:</p>
+
+<table>
+<thead><tr><th>Navn</th><th>Telefon</th><th>Utstyr</th><th>Rom</th></tr></thead>
+<tbody>
+<tr><td>Amina Berg</td><td>004799900001</td><td>PC 14, kamera 3</td><td>Digilab</td></tr>
+<tr><td>Jonas Lie</td><td>99900002</td><td>PC14</td><td>Digilaben</td></tr>
+<tr><td>Amina B.</td><td>99900001</td><td>VR-brille</td><td>2. etg.</td></tr>
+</tbody>
+</table>
+
+<p>Finn minst <strong>fem</strong> problemer. Tenk på hva som skjer når du vil telle, søke eller rette.</p>
+
+<p>I <strong>første normalform</strong> har hver rute én verdi, det finnes ingen gjentatte kolonner som <code>utstyr1</code> og <code>utstyr2</code>, og hver rad kan kjennes igjen på en nøkkel.</p>
+
+<h2>Steg 3: Tegn tabellene</h2>
+
+<p>Bruk papir, draw.io eller dbdiagram.io. Dere trenger minst <strong>fire</strong> tabeller. Fyll ut én slik for hver:</p>
+
+<table>
+<thead><tr><th>Kolonne</th><th>Datatype</th><th>Regel</th><th>Eksempel</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn strek mellom tabellene, og skriv 1 og * der de hører hjemme.</p>
+
+<div class="tips"><p><strong>Tre feller</strong> <strong>Telefonnummer</strong> er tekst, ikke tall. Du skal aldri legge dem sammen, og et tall mister <code>00</code> foran. <strong>Alder på garantien</strong> skal ikke lagres. Lagre datoen den går ut. <strong>Ulikt utstyr</strong> har ulike opplysninger: En PC har minne, et kamera har objektiv. Skal du lage femti kolonner som nesten alltid er tomme?</p></div>
+
+<p>Den siste fella har flere gode løsninger. Velg en, og forklar hva som er bra og dårlig med den.</p>
+
+<h2>Steg 4: Skriv SQL</h2>
+
+<p>Skriv i VS Code, og lagre som <code>digilab.sql</code>. Prøv bit for bit her:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql" data-database="tom">
+<script type="text/plain" class="start">
+-- digilab: Begynn med tabellene som ikke viser til noen andre
+CREATE TABLE rom (
+    -- Hvert rom får et unikt nummer automatisk
+    id   INTEGER PRIMARY KEY,
+    -- UNIQUE gjør at samme rom ikke kan legges inn to ganger
+    navn TEXT NOT NULL UNIQUE
+);
+
+INSERT INTO rom (navn) VALUES ('Digilaben');
+
+-- Skriv resten av tabellene her
+
+SELECT * FROM rom;
+</script>
+</div>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Skriptet kan kjøres fra start til slutt uten feil</li>
+<li>Alle tabeller har primærnøkkel</li>
+<li>Fremmednøkler viser til en rad som finnes</li>
+<li>Hver tabell har minst fem rader med <strong>oppdiktede</strong> personer</li>
+<li>Alle deler av koden har kommentarer på norsk</li>
+</ul>
+
+<div class="obs"><p><strong>SQLite og MySQL er litt ulike</strong> Her kjører du SQLite, der databasen er en fil. I MySQL skriver du først <code>CREATE DATABASE digilab;</code> og så <code>USE digilab;</code>. Automatisk nummer heter <code>AUTO_INCREMENT</code>, og datoer har egen type, <code>DATE</code>.</p></div>
+
+<h2>Steg 5: Svar på spørsmålene</h2>
+
+<p>Skriv én spørring til hvert spørsmål fra steg 1. Klarer dere ikke ett av dem, er det tabellene som må endres. Det er helt vanlig.</p>
+
+<h2>Steg 6: Rydd i opplysningene</h2>
+
+<ul>
+<li>Hvilke opplysninger om personer trenger dere virkelig?</li>
+<li>Når skal de slettes? Hva skjer med utlånslista når en elev slutter?</li>
+<li>Hvem skal få se den?</li>
+</ul>
+
+<p>Mindre data gir også mindre lagring og raskere søk. Det sparer strøm når databasen blir stor.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Modell</td><td>To tabeller</td><td>Fire tabeller med riktige koblinger</td><td>Tåler nye typer utstyr uten nye kolonner</td></tr>
+<tr><td>SQL</td><td>Kjører delvis</td><td>Skriptet kjører, med nøkler og regler</td><td>Reglene stopper feil data, og er testet</td></tr>
+<tr><td>Spørringer</td><td>Noen virker</td><td>Alle fire gir riktig svar</td><td>Egne spørsmål som er nyttige for skolen</td></tr>
+<tr><td>Begrunnelse</td><td>Sier hva de gjorde</td><td>Forklarer første normalform med eget eksempel</td><td>Drøfter alternativer, personvern og ytelse</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor er <code>utstyr1</code>, <code>utstyr2</code> og <code>utstyr3</code> en dårlig løsning?</p>
+<ul>
+<li data-rett>Du må endre tabellen når noen låner en fjerde ting</li>
+<li>Kolonnenavn kan ikke ha tall</li>
+<li>Det tar for lang tid å skrive</li>
+<li>SQL kan bare ha to kolonner</li>
+</ul>
+<p class="forklaring">I en egen tabell for utlån er en ting til bare en ny rad.</p>
+</div>
+
+<div class="sporsmal">
+<p>En projektor flyttes til et annet rom. Hvor mange steder bør du måtte endre?</p>
+<ul>
+<li data-rett>Ett</li>
+<li>I hver rad med samme rom</li>
+<li>To, for sikkerhets skyld</li>
+<li>I alle tabeller</li>
+</ul>
+<p class="forklaring">Er samme opplysning lagret flere steder, blir de før eller siden ulike.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

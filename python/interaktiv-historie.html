@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosjekt: interaktiv historie – Python – Greve-IM</title>
+<meta name="description" content="Du skal lage en historie der leseren bestemmer hva som skjer. Her får du brukt input, if, løkker, funksjoner og ordbøker i samme program.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/interaktiv-historie">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Prosjekt: interaktiv historie</h1>
+<p class="ingress">Du skal lage en historie der leseren bestemmer hva som skjer. Her får du brukt <code>input</code>, <code>if</code>, løkker, funksjoner og ordbøker i samme program.</p>
+
+<h2>Tegn historien først</h2>
+
+<p>Hvert sted i historien er et rom med en tekst og noen valg. Tegn det som et kart:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+          skogen
+         /      \
+      hytta    elva
+        |        |
+      kiste    bru ---> hjem
+</script>
+
+<p>Start med fire eller fem steder. Bestem hvor historien kan slutte.</p>
+
+<h2>Versjon 1: bare if</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+print("Du våkner i en mørk skog. Du hører vann til høyre.")
+# Lagre det spilleren skriver
+valg = input("Går du til venstre eller høyre? ")
+
+# Sammenlign svaret med valgene
+if valg == "høyre":
+    print("Du finner en elv og følger den hjem.")
+elif valg == "venstre":
+    print("Du finner ei gammel hytte. Døra er åpen.")
+# Fanger opp alt annet spilleren kan finne på å skrive
+else:
+    print("Du blir stående. Det blir kaldt.")
+</script>
+<script type="text/plain" class="inndata">
+venstre
+</script>
+</div>
+
+<p>Dette virker, men med ti steder blir det mange <code>if</code> inni hverandre. Da trenger vi en bedre løsning.</p>
+
+<h2>Versjon 2: historien i en ordbok</h2>
+
+<p>Nå skiller vi <strong>innholdet</strong> fra <strong>koden</strong>. Skal historien bli lengre, legger du til mer i ordboka. Løkka er den samme.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Hele historien ligger i en ordbok. Hvert sted har en tekst og noen valg
+historie = {
+    "skogen": {
+        "tekst": "Du står i en mørk skog.",
+        # Til venstre står det spilleren skriver, og til høyre stedet hen kommer
+        # til
+        "valg": {"venstre": "hytta", "høyre": "elva"}
+    },
+    "hytta": {
+        "tekst": "Hytta er tom, men det ligger et kart på bordet.",
+        "valg": {"ut": "skogen"}
+    },
+    "elva": {
+        "tekst": "Du følger elva og finner veien hjem. SLUTT",
+        # Ingen valg betyr at historien er slutt
+        "valg": {}
+    }
+}
+
+# Her starter spilleren
+sted = "skogen"
+
+while True:
+    # Finn stedet spilleren er på
+    rom = historie[sted]
+    print()
+    print(rom["tekst"])
+
+    # En tom ordbok regnes som usann
+    if not rom["valg"]:
+        break
+
+    # join setter sammen valgene med komma mellom
+    print("Valg:", ", ".join(rom["valg"]))
+    # Små bokstaver og ingen mellomrom rundt, så svaret er lett å sjekke
+    svar = input("> ").lower().strip()
+
+    if svar in rom["valg"]:
+        # Flytt spilleren til det nye stedet
+        sted = rom["valg"][svar]
+    else:
+        print("Det går ikke. Prøv igjen.")
+</script>
+<script type="text/plain" class="inndata">
+venstre
+ut
+fly
+høyre
+</script>
+</div>
+
+<h2>Versjon 3: husk ting underveis</h2>
+
+<p>Legg det spilleren har funnet i en liste, og sjekk den når du trenger det.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Sekken er en tom liste
+sekk = []
+
+print("Det ligger en nøkkel på bakken.")
+if input("Tar du den? ") == "ja":
+    # append legger noe til på slutten av lista
+    sekk.append("nøkkel")
+
+print("Du kommer til en låst dør.")
+# in sjekker om nøkkelen ligger i sekken
+if "nøkkel" in sekk:
+    print("Nøkkelen passer!")
+else:
+    print("Døra rikker seg ikke.")
+</script>
+<script type="text/plain" class="inndata">
+ja
+</script>
+</div>
+
+<h2>Lag din egen</h2>
+
+<p>Krav til prosjektet:</p>
+
+<ul>
+<li>Minst seks steder og to ulike slutter</li>
+<li>Ugyldige svar skal ikke krasje programmet</li>
+<li>Minst én ting spilleren kan finne, som får betydning senere</li>
+<li>En medelev har testet spillet, og du har rettet minst én ting etterpå</li>
+</ul>
+
+<div class="tips"><p><strong>Vil du lage den som nettside?</strong> Hvert sted kan være en egen HTML-side, og valgene er lenker. Da trenger du bare HTML og CSS. Med JavaScript kan du ha hele historien på én side.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er fordelen med å ha historien i en ordbok?</p>
+<ul>
+<li data-rett>Du kan utvide historien uten å endre koden som styrer spillet</li>
+<li>Programmet bruker mindre strøm</li>
+<li>Da trenger du ikke <code>input</code></li>
+<li>Ordbøker er raskere enn <code>if</code></li>
+</ul>
+<p class="forklaring">Når innhold og kode er skilt, kan én skrive historien mens en annen jobber med spillet.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Legg til stedet <code>"fjellet"</code>. Fra <code>"start"</code> skal man kunne velge <code>"opp"</code> for å komme dit. Fjellet skal ha en tekst og ingen valg, så historien slutter der.</p>
+<script type="text/plain" class="start">
+# To steder er på plass
+historie = {
+    "start": {
+        "tekst": "Du står ved foten av et fjell.",
+        # Spilleren kan foreløpig bare gå hjem
+        "valg": {"hjem": "hjemme"}
+    },
+    "hjemme": {
+        "tekst": "Du går hjem og spiser vafler. SLUTT",
+        "valg": {}
+    }
+}
+</script>
+<script type="text/plain" class="fasit">
+historie = {
+    "start": {
+        "tekst": "Du står ved foten av et fjell.",
+        # Et nytt valg: «opp» fører til stedet «fjellet»
+        "valg": {"hjem": "hjemme", "opp": "fjellet"}
+    },
+    "hjemme": {
+        "tekst": "Du går hjem og spiser vafler. SLUTT",
+        "valg": {}
+    },
+    # Det nye stedet. Navnet må være likt det valget peker på
+    "fjellet": {
+        "tekst": "Du når toppen og ser hele fjorden. SLUTT",
+        "valg": {}
+    }
+}
+</script>
+<script type="text/plain" class="sjekk">
+Valget «opp» fører til fjellet :: historie["start"]["valg"]["opp"] == "fjellet"
+Fjellet har en tekst :: len(historie["fjellet"]["tekst"]) > 0
+Fjellet har ingen valg :: historie["fjellet"]["valg"] == {}
+Det gamle valget virker fortsatt :: historie["start"]["valg"]["hjem"] == "hjemme"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

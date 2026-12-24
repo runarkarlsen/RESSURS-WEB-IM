@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL-injeksjon og personvern – SQL – Greve-IM</title>
+<meta name="description" content="En database inneholder ofte opplysninger om ekte mennesker. Da har du ansvar for at de ikke kommer på avveie.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/sikkerhet">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>SQL-injeksjon og personvern</h1>
+<p class="ingress">En database inneholder ofte opplysninger om ekte mennesker. Da har du ansvar for at de ikke kommer på avveie.</p>
+
+<h2>SQL-injeksjon</h2>
+
+<p>SQL-injeksjon skjer når det brukeren skriver, blir en del av selve SQL-koden. Slik skal du <strong>ikke</strong> gjøre det:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="python">
+# FARLIG: brukerens tekst limes rett inn i spørringen
+sporring = f"SELECT * FROM kunde WHERE navn = '{navn}'"
+</script>
+
+<p>Skriver noen <code>' OR '1'='1</code> i navnefeltet, blir spørringen seende slik ut. Kjør den og se hvem som dukker opp.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Dette er det databasen får når noen skriver SQL i et søkefelt
+SELECT * FROM kunde
+-- '1'='1' er alltid sant, så alle kundene blir vist
+WHERE navn = '' OR '1'='1';
+</script>
+</div>
+
+<p>Betingelsen er alltid sann, så alle kundene lekker ut.</p>
+
+<h2>Løsningen: parametere</h2>
+
+<p>Skriv et spørsmålstegn der verdien skal stå, og send verdien ved siden av. Da behandles den alltid som data, aldri som kode.</p>
+
+<script type="text/plain" class="kode" data-sprak="python">
+# ? holder verdien adskilt fra spørringen, så den aldri blir kjørt som SQL
+db.execute("SELECT * FROM kunde WHERE navn = ?", (navn,))
+</script>
+
+<p>Alle databasebiblioteker har dette. Bruk det hver gang, også når du tror verdien er trygg. Du får prøve i <a href="../python/database.html">Python og database</a>.</p>
+
+<h2>Passord</h2>
+
+<p>Lagre aldri passord som vanlig tekst. Lagre en <strong>hash</strong>: resultatet av en enveisfunksjon som ikke kan regnes tilbake. Når brukeren logger inn, hasher du det som ble skrevet, og sammenligner.</p>
+
+<p>Bruk en ferdig løsning laget for passord, som Argon2, scrypt eller bcrypt. Ikke lag din egen, og ikke bruk MD5 eller SHA-256 alene.</p>
+
+<h2>Innebygd personvern</h2>
+
+<p>Personvern skal være med fra starten av prosjektet. Still disse spørsmålene:</p>
+
+<ul>
+<li><strong>Trenger vi det?</strong> Ikke spør om fødselsnummer eller adresse «i tilfelle».</li>
+<li><strong>Hvor lenge?</strong> Bestem når opplysningene skal slettes.</li>
+<li><strong>Hvem ser det?</strong> Gi tilgang bare til de som må ha den.</li>
+<li><strong>Vet brukeren det?</strong> Forklar hva du lagrer og hvorfor.</li>
+<li><strong>Hva er grunnlaget?</strong> GDPR krever et rettslig grunnlag, for eksempel samtykke eller en avtale.</li>
+</ul>
+
+<div class="tips"><p><strong>Bruk oppdiktede data i skoleprosjekter</strong> Test med oppdiktede navn. Da slipper du å behandle ekte personopplysninger.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er den beste beskyttelsen mot SQL-injeksjon?</p>
+<ul>
+<li data-rett>Parametere i alle spørringer</li>
+<li>Å skjule feilmeldinger</li>
+<li>Å gi tabellene rare navn</li>
+<li>Å begrense feltet til 20 tegn</li>
+</ul>
+<p class="forklaring">Parametere skiller kode fra data. De andre tiltakene stopper ikke angrepet.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er en hash bedre enn et kryptert passord?</p>
+<ul>
+<li data-rett>En hash kan ikke gjøres om til passordet igjen</li>
+<li>En hash er kortere</li>
+<li>En hash er lettere å lese</li>
+<li>Kryptering er ulovlig</li>
+</ul>
+<p class="forklaring">Kryptering kan låses opp av den som har nøkkelen. En hash har ingen nøkkel.</p>
+</div>
+
+<div class="sporsmal">
+<p>En skoleapp for kantinebestilling vil ha fødselsnummer «for sikkerhets skyld». Hva sier du?</p>
+<ul>
+<li data-rett>Nei, det trengs ikke for å bestille mat</li>
+<li>Ja, så lenge databasen har passord</li>
+<li>Ja, hvis det hashes</li>
+<li>Ja, hvis det bare er vg2-elever</li>
+</ul>
+<p class="forklaring">Samle bare inn det du trenger. Prinsippet heter dataminimering.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

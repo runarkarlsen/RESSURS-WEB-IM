@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valg med if – JavaScript – Greve-IM</title>
+<meta name="description" content="Med if kan programmet gjøre forskjellige ting i ulike situasjoner.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/valg">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Valg med if</h1>
+<p class="ingress">Med <code>if</code> kan programmet gjøre forskjellige ting i ulike situasjoner.</p>
+
+<h2>if, else if og else</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Prøv å endre alderen, og se hvilken linje som skrives ut
+const alder = 16;
+
+// Sjekkes først. >= betyr «større enn eller lik»
+if (alder >= 18) {
+    console.log("Du kan ta førerkort for bil.");
+// Sjekkes bare hvis den første ikke stemte
+} else if (alder >= 16) {
+    console.log("Du kan øvelseskjøre, og kjøre moped med førerkort.");
+// Gjelder når ingen av de andre stemte
+} else {
+    console.log("Du må vente litt.");
+}
+</script>
+</div>
+
+<p>Programmet sjekker ovenfra. Så snart noe stemmer, kjøres den blokka, og resten hoppes over. Prøv med 15 og 18.</p>
+
+<h2>Sammenligne</h2>
+
+<table>
+<thead><tr><th>Skriv</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>===</code></td><td>er lik</td></tr>
+<tr><td><code>!==</code></td><td>er ikke lik</td></tr>
+<tr><td><code>&gt;</code> og <code>&lt;</code></td><td>større enn og mindre enn</td></tr>
+<tr><td><code>&gt;=</code> og <code>&lt;=</code></td><td>større enn eller lik, mindre enn eller lik</td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Ett likhetstegn er ikke sammenligning</strong> <code>=</code> gir en variabel en verdi. <code>===</code> spør om to ting er like.</p></div>
+
+<h2>Kombinere</h2>
+
+<ul>
+<li><code>&amp;&amp;</code> betyr <strong>og</strong>: begge må stemme</li>
+<li><code>||</code> betyr <strong>eller</strong>: minst én må stemme</li>
+<li><code>!</code> betyr <strong>ikke</strong>: snur sant og usant</li>
+</ul>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// true og false er sannhetsverdier, og skrives uten anførselstegn
+const erElev = true;
+const penger = 40;
+
+// && betyr OG: begge må være sanne
+if (erElev && penger >= 30) {
+    console.log("Du kan kjøpe elevlunsj.");
+}
+
+const dag = "lørdag";
+// || betyr ELLER: det holder at én er sann. === sjekker om to verdier er like
+if (dag === "lørdag" || dag === "søndag") {
+    console.log("Det er helg!");
+}
+
+// ! betyr IKKE, og snur sant til usant
+if (!erElev) {
+    console.log("Du må betale full pris.");
+}
+</script>
+</div>
+
+<h2>Kort form</h2>
+
+<p>Når du bare skal velge mellom to verdier:</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const temperatur = -3;
+// Kortform av if og else: spørsmål ? svar hvis sant : svar hvis usant
+const melding = temperatur < 0 ? "Glatt på veien" : "Bart og fint";
+console.log(melding);
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p><code>poeng</code> er 50. Hva skjer i <code>if (poeng &gt; 50) { ... } else { ... }</code>?</p>
+<ul>
+<li data-rett><code>else</code>-delen kjøres</li>
+<li><code>if</code>-delen kjøres</li>
+<li>Begge kjøres</li>
+<li>Ingen av dem kjøres</li>
+</ul>
+<p class="forklaring">50 er ikke større enn 50. Med <code>&gt;=</code> hadde <code>if</code>-delen blitt kjørt.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Skriv ut «Gratis» hvis alderen er under 6, «Barnebillett» hvis den er fra 6 til og med 17, og «Voksenbillett» ellers. Programmet skal fungere for alle aldre.</p>
+<script type="text/plain" class="start">
+// let, så du kan prøve med ulike aldre
+let alder = 12;
+</script>
+<script type="text/plain" class="fasit">
+let alder = 12;
+
+// De yngste først
+if (alder < 6) {
+    console.log("Gratis");
+// Hit kommer bare de som er 6 år eller mer, så vi trenger bare å sjekke den øvre
+// grensen
+} else if (alder <= 17) {
+    console.log("Barnebillett");
+// Alle andre er 18 eller eldre
+} else {
+    console.log("Voksenbillett");
+}
+</script>
+<script type="text/plain" class="sjekk">
+Alder 12 gir «Barnebillett» :: (n => { const u = []; const f = new Function("console", KODE.replace(/alder\s*=\s*\d+/, "alder = " + n)); f({ log: x => u.push(x) }); return u.join() === "Barnebillett"; })(12)
+Alder 5 gir «Gratis» :: (n => { const u = []; const f = new Function("console", KODE.replace(/alder\s*=\s*\d+/, "alder = " + n)); f({ log: x => u.push(x) }); return u.join() === "Gratis"; })(5)
+Alder 6 og 17 gir «Barnebillett» :: [6, 17].every(n => { const u = []; const f = new Function("console", KODE.replace(/alder\s*=\s*\d+/, "alder = " + n)); f({ log: x => u.push(x) }); return u.join() === "Barnebillett"; })
+Alder 18 gir «Voksenbillett» :: (n => { const u = []; const f = new Function("console", KODE.replace(/alder\s*=\s*\d+/, "alder = " + n)); f({ log: x => u.push(x) }); return u.join() === "Voksenbillett"; })(18)
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

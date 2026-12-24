@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skjemaer – HTML – Greve-IM</title>
+<meta name="description" content="Skjemaer lar brukeren sende noe til deg: et søk, en innlogging eller en bestilling.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/skjemaer">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Skjemaer</h1>
+<p class="ingress">Skjemaer lar brukeren sende noe til deg: et søk, en innlogging eller en bestilling.</p>
+
+<h2>Et enkelt skjema</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- form samler feltene som skal sendes inn sammen -->
+<form>
+    <!-- for i label må være lik id i input. Da kan du klikke på teksten for
+         å velge feltet -->
+    <label for="navn">Navn</label><br>
+    <!-- name er navnet svaret får når skjemaet sendes -->
+    <input type="text" id="navn" name="navn"><br><br>
+
+    <label for="epost">E-post</label><br>
+    <!-- type="email" krever en e-postadresse, og required betyr at feltet må
+         fylles ut -->
+    <input type="email" id="epost" name="epost" required><br><br>
+
+    <!-- En knapp inne i form sender skjemaet -->
+    <button>Meld deg på</button>
+</form>
+</script>
+</div>
+
+<p>Prøv å sende skjemaet uten e-post. <code>required</code> gjør at nettleseren stopper deg.</p>
+
+<ul>
+<li><code>&lt;label&gt;</code> er ledeteksten. <code>for</code> skal være lik <code>id</code> på feltet, så kan brukeren også klikke på teksten.</li>
+<li><code>name</code> er navnet verdien får når skjemaet sendes.</li>
+<li><code>&lt;button&gt;</code> sender skjemaet.</li>
+</ul>
+
+<div class="obs"><p><strong>Placeholder er ikke en ledetekst</strong> Teksten i <code>placeholder</code> forsvinner når brukeren begynner å skrive. Bruk alltid <code>&lt;label&gt;</code>.</p></div>
+
+<h2>Typer felt</h2>
+
+<table>
+<thead><tr><th>Kode</th><th>Gir deg</th></tr></thead>
+<tbody>
+<tr><td><code>type="text"</code></td><td>Vanlig tekst</td></tr>
+<tr><td><code>type="email"</code></td><td>E-post, med enkel kontroll av formatet</td></tr>
+<tr><td><code>type="password"</code></td><td>Skjuler det som skrives</td></tr>
+<tr><td><code>type="number"</code></td><td>Bare tall. Kan ha <code>min</code> og <code>max</code></td></tr>
+<tr><td><code>type="date"</code></td><td>Datovelger</td></tr>
+<tr><td><code>type="checkbox"</code></td><td>Avkryssing, null eller flere</td></tr>
+<tr><td><code>type="radio"</code></td><td>Ett valg. Alle i gruppa har samme <code>name</code></td></tr>
+</tbody>
+</table>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<form>
+    <p>Hva vil du ha?</p>
+    <!-- Radioknapper med samme name hører sammen, så du kan bare velge én -->
+    <label><input type="radio" name="mat" value="pizza"> Pizza</label><br>
+    <label><input type="radio" name="mat" value="taco"> Taco</label>
+
+    <!-- type="number" gir et tallfelt. min og max setter grensene -->
+    <p><label for="antall">Antall</label>
+    <input type="number" id="antall" name="antall" min="1" max="5" value="1"></p>
+
+    <!-- select er en nedtrekksliste, og hver option er et valg -->
+    <p><label for="sted">Hentested</label>
+    <select id="sted" name="sted">
+        <option>Kantina</option>
+        <option>Biblioteket</option>
+    </select></p>
+
+    <!-- textarea er et felt til lengre tekst. rows er høyden i linjer -->
+    <p><label for="melding">Beskjed</label><br>
+    <textarea id="melding" name="melding" rows="3"></textarea></p>
+
+    <!-- Sender hele bestillingen -->
+    <button>Bestill</button>
+</form>
+</script>
+</div>
+
+<h2>Hvor havner svarene?</h2>
+
+<p>HTML kan ikke lagre noe selv. Du må bruke <a href="../javascript/dom.html">JavaScript</a> for å behandle svarene i nettleseren, eller sende dem til en server. Spør bare om det du faktisk trenger. Navn og e-post er personopplysninger.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor skal et felt ha <code>&lt;label&gt;</code>?</p>
+<ul>
+<li data-rett>Så alle, også de som bruker skjermleser, vet hva de skal fylle inn</li>
+<li>Fordi feltet ellers ikke vises</li>
+<li>Fordi skjemaet ellers ikke kan sendes</li>
+<li>For å gi feltet farge</li>
+</ul>
+<p class="forklaring">Skjermleseren leser opp ledeteksten når brukeren kommer til feltet. Alle får dessuten et større område å klikke på.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Lag et skjema med ledeteksten «Brukernavn» koblet til et tekstfelt, ett passordfelt med egen ledetekst, og en knapp med teksten «Logg inn». Begge feltene må fylles ut.</p>
+<script type="text/plain" class="start">
+<!-- Skjemaet er tomt. Feltene skal ligge mellom <form> og </form> -->
+<form>
+    
+</form>
+</script>
+<script type="text/plain" class="fasit">
+<form>
+    <!-- for og id er like, så teksten hører til feltet -->
+    <label for="bruker">Brukernavn</label>
+    <input type="text" id="bruker" name="bruker" required>
+
+    <!-- type="password" skjuler tegnene mens du skriver -->
+    <label for="passord">Passord</label>
+    <input type="password" id="passord" name="passord" required>
+
+    <!-- Knappen sender skjemaet -->
+    <button>Logg inn</button>
+</form>
+</script>
+<script type="text/plain" class="sjekk">
+Ledeteksten «Brukernavn» er koblet til et felt :: $$("input").some(i => i.type === "text" && [...i.labels].some(l => /Brukernavn/.test(l.textContent)))
+Passordfeltet har type password og egen ledetekst :: $("input[type=password]").labels.length > 0
+Begge feltene er påkrevd :: $$("input").length >= 2 && $$("input").every(i => i.required)
+Knappen heter «Logg inn» :: $("button").textContent.trim() === "Logg inn"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

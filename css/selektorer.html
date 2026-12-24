@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selektorer – CSS – Greve-IM</title>
+<meta name="description" content="Selektoren bestemmer hvilke elementer som får stilen. Klasser er den du kommer til å bruke mest.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/selektorer">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Selektorer</h1>
+<p class="ingress">Selektoren bestemmer hvilke elementer som får stilen. Klasser er den du kommer til å bruke mest.</p>
+
+<h2>De tre vanligste</h2>
+
+<table>
+<thead><tr><th>Selektor</th><th>Velger</th><th>Eksempel i HTML</th></tr></thead>
+<tbody>
+<tr><td><code>p</code></td><td>Alle avsnitt</td><td><code>&lt;p&gt;</code></td></tr>
+<tr><td><code>.viktig</code></td><td>Alle med klassen «viktig»</td><td><code>&lt;p class="viktig"&gt;</code></td></tr>
+<tr><td><code>#meny</code></td><td>Elementet med id «meny»</td><td><code>&lt;nav id="meny"&gt;</code></td></tr>
+</tbody>
+</table>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Punktum betyr klasse. Regelen gjelder alt som har class="viktig" */
+.viktig {
+    /* Farge bak teksten */
+    background: gold;
+    /* Luft mellom teksten og kanten */
+    padding: 8px;
+}
+</script>
+<script type="text/plain" class="html">
+<p>Møt opp i god tid.</p>
+<p class="viktig">Husk legitimasjon!</p>
+<p>Ta med matpakke.</p>
+<p class="viktig">Fristen er torsdag.</p>
+</script>
+</div>
+
+<p>En klasse kan brukes på mange elementer. En <code>id</code> kan bare brukes én gang per side. Bruk klasser til stil, og spar <code>id</code> til lenker og JavaScript.</p>
+
+<h2>Flere klasser på samme element</h2>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Det alle knappene har felles */
+.knapp {
+    /* Først luft over og under, så luft til høyre og venstre */
+    padding: 10px 18px;
+    /* Fjerner kanten nettleseren lager selv */
+    border: none;
+    /* Runder av hjørnene */
+    border-radius: 6px;
+    background: lightgray;
+}
+/* Det som er spesielt for farlige knapper. Den står sist, og vinner over
+   regelen over */
+.fare {
+    background: crimson;
+    color: white;
+}
+</script>
+<script type="text/plain" class="html">
+<button class="knapp">Avbryt</button>
+<button class="knapp fare">Slett</button>
+</script>
+</div>
+
+<h2>Elementer inni andre</h2>
+
+<p>Mellomrom mellom to selektorer betyr «inne i». Regelen under gjelder bare lenker i menyen.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Mellomrom betyr «inni»: bare lenker som ligger inne i nav */
+nav a {
+    color: crimson;
+    /* Fjerner streken under lenken */
+    text-decoration: none;
+}
+</script>
+<script type="text/plain" class="html">
+<nav><a href="index.html">Hjem</a> <a href="om.html">Om oss</a></nav>
+<p>Les mer hos <a href="https://www.nrk.no">NRK</a>.</p>
+</script>
+</div>
+
+<h2>Tilstander</h2>
+
+<p><code>:hover</code> gjelder når musa er over, og <code>:focus-visible</code> når elementet er valgt med tastaturet. Prøv begge.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Slik ser knappen ut til vanlig */
+button {
+    padding: 10px 20px;
+    background: white;
+    /* Tykkelse, type strek og farge */
+    border: 2px solid navy;
+}
+/* :hover gjelder når musepekeren er over knappen */
+button:hover {
+    background: navy;
+    color: white;
+}
+/* :focus-visible gjelder når knappen er valgt med tastaturet */
+button:focus-visible {
+    /* Tydelig ramme, så folk uten mus ser hvor de er */
+    outline: 4px solid orange;
+}
+</script>
+<script type="text/plain" class="html">
+<button>Hold musa over meg</button>
+</script>
+</div>
+
+<h2>Hvem vinner?</h2>
+
+<p>Treffer flere regler samme element, vinner den mest presise: <code>#id</code> slår <code>.klasse</code>, som slår <code>element</code>. Er de like presise, vinner den som står sist.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* En klasse er mer spesifikk enn en tagg, så denne vinner */
+.tilbud { color: green; }
+/* Står sist, men taper likevel mot klassen over */
+p { color: gray; }
+</script>
+<script type="text/plain" class="html">
+<p class="tilbud">Hvilken farge får jeg?</p>
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva betyr <code>.kort h2</code>?</p>
+<ul>
+<li data-rett>Alle <code>&lt;h2&gt;</code> inne i et element med klassen «kort»</li>
+<li>Alle <code>&lt;h2&gt;</code> med klassen «kort»</li>
+<li>Et element med id «kort»</li>
+<li>Alle «kort» og alle <code>&lt;h2&gt;</code></li>
+</ul>
+<p class="forklaring">Mellomrommet betyr «inne i». Uten mellomrom, <code>h2.kort</code>, betyr det <code>&lt;h2&gt;</code> med klassen «kort».</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Gi alle med klassen <code>ferdig</code> grønn tekst (<code>green</code>) og overstrøket tekst (<code>text-decoration: line-through</code>). De andre punktene skal ikke endres.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="html">
+<ul>
+    <li class="ferdig">Lag skisse</li>
+    <li class="ferdig">Skriv HTML</li>
+    <li>Skriv CSS</li>
+</ul>
+</script>
+<script type="text/plain" class="fasit">
+.ferdig {
+    color: green;
+    /* Strek gjennom teksten, som på en huskeliste */
+    text-decoration: line-through;
+}
+</script>
+<script type="text/plain" class="sjekk">
+Ferdige punkter er grønne :: stil(".ferdig", "color") === "rgb(0, 128, 0)"
+Ferdige punkter er strøket over :: stil(".ferdig", "text-decoration-line") === "line-through"
+Det siste punktet er uendret :: stil("li:last-child", "color") === "rgb(0, 0, 0)" && stil("li:last-child", "text-decoration-line") === "none"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

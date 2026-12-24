@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Løkker – JavaScript – Greve-IM</title>
+<meta name="description" content="En løkke gjentar kode. Skal du gjøre noe ti eller ti tusen ganger, skriver du det bare én gang.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/lokker">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Løkker</h1>
+<p class="ingress">En løkke gjentar kode. Skal du gjøre noe ti eller ti tusen ganger, skriver du det bare én gang.</p>
+
+<h2>for: når du vet hvor mange ganger</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Start på 1, fortsett så lenge i er 5 eller mindre, og øk med 1 for hver runde
+for (let i = 1; i <= 5; i++) {
+    // Kjøres én gang per runde, med ny verdi i i
+    console.log(`Runde ${i}`);
+}
+</script>
+</div>
+
+<p>Parentesen har tre deler:</p>
+
+<ol>
+<li><code>let i = 1</code>: start her</li>
+<li><code>i &lt;= 5</code>: fortsett så lenge dette stemmer</li>
+<li><code>i++</code>: øk med én etter hver runde</li>
+</ol>
+
+<h2>for ... of: gå gjennom en liste</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// En liste med tre tekster
+const spill = ["Fjordracer", "Trollmarka", "Nattskift"];
+
+// Ta én og én tittel fra lista
+for (const tittel of spill) {
+    // Kjøres tre ganger, én for hver tittel
+    console.log(tittel);
+}
+</script>
+</div>
+
+<h2>while: så lenge noe stemmer</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Penger på kontoen
+let saldo = 500;
+// Teller hvor mange uker som har gått
+let uke = 0;
+
+// Fortsett så lenge det er råd til en uke til
+while (saldo >= 120) {
+    // Trekk fra 120
+    saldo -= 120;
+    // ++ øker tallet med 1
+    uke++;
+}
+
+// Hit kommer programmet når løkka er ferdig
+console.log(`Pengene varer i ${uke} uker. Du har ${saldo} kr igjen.`);
+</script>
+</div>
+
+<div class="obs"><p><strong>Evige løkker</strong> Hvis betingelsen aldri blir usann, stopper løkka aldri, og nettleseren henger. Sjekk at noe inne i løkka endrer seg. Her på siden blir løkka stoppet automatisk.</p></div>
+
+<h2>Regne ut noe i en løkke</h2>
+
+<p>Lag variabelen før løkka, og oppdater den inne i løkka.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const priser = [49, 120, 35];
+// Start på null, før løkka
+let sum = 0;
+
+for (const pris of priser) {
+    // Legg prisen til det vi har fra før
+    sum += pris;
+}
+
+// Skriv ut etter løkka, så vi bare får svaret én gang
+console.log(sum);
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvor mange ganger kjøres <code>for (let i = 0; i &lt; 4; i++)</code>?</p>
+<ul>
+<li data-rett>4</li>
+<li>3</li>
+<li>5</li>
+<li>Uendelig</li>
+</ul>
+<p class="forklaring"><code>i</code> er 0, 1, 2 og 3. Når <code>i</code> blir 4, stopper løkka.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Skriv ut alle partall fra 2 til og med 20, ett per linje.</p>
+<script type="text/plain" class="start">
+// Teller fra 1 til 20
+for (let i = 1; i <= 20; i++) {
+    
+}
+</script>
+<script type="text/plain" class="fasit">
+for (let i = 1; i <= 20; i++) {
+    // % gir resten når du deler. Er resten 0, er tallet et partall
+    if (i % 2 === 0) {
+        console.log(i);
+    }
+}
+</script>
+<script type="text/plain" class="sjekk">
+Utskriften er 2, 4, 6 … 20 :: LOGG.join() === "2,4,6,8,10,12,14,16,18,20"
+Koden bruker en løkke :: /for|while/.test(KODE)
+</script>
+<p class="hint">Et tall er et partall når resten etter deling på 2 er null: <code>i % 2 === 0</code>.</p>
+</div>
+
+<div class="oppgave" data-sprak="js">
+<p>Temperaturene for ei uke ligger i lista. Tell hvor mange dager det var minusgrader, og lagre svaret i variabelen <code>kaldeDager</code>.</p>
+<script type="text/plain" class="start">
+// Temperaturen hver dag i en uke
+const grader = [3, -1, -4, 0, 2, -2, 5];
+// Telleren starter på null
+let kaldeDager = 0;
+</script>
+<script type="text/plain" class="fasit">
+const grader = [3, -1, -4, 0, 2, -2, 5];
+let kaldeDager = 0;
+
+// Gå gjennom én dag om gangen
+for (const g of grader) {
+    // Er det under null?
+    if (g < 0) {
+        // Da teller vi den med
+        kaldeDager++;
+    }
+}
+// Vis svaret når alle dagene er sjekket
+console.log(kaldeDager);
+</script>
+<script type="text/plain" class="sjekk">
+kaldeDager er 3 :: kaldeDager === 3
+Koden teller med en løkke :: /for\s*\(|while\s*\(|forEach|filter/.test(KODE)
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

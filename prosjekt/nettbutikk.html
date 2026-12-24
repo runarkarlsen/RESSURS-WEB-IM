@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bygg en nettbutikk – Prosjekt – Greve-IM</title>
+<meta name="description" content="Du skal bygge en liten nettbutikk som viser varer, filtrerer dem og regner ut handlekurven. Ingen ekte penger, og ingen ekte kunder.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/nettbutikk">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Bygg en nettbutikk</h1>
+<p class="ingress">Du skal bygge en liten nettbutikk som viser varer, filtrerer dem og regner ut handlekurven. Ingen ekte penger, og ingen ekte kunder.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>8 timer. Del A og B kan gjøres hver for seg</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="../javascript/lister-og-objekter.html">Lister og objekter</a>, <a href="../javascript/dom.html">DOM og hendelser</a>, <a href="prototype.html">Prototype og brukertest</a></dd></div>
+<div><dt>Lever</dt><dd>Plan og skisser, nettbutikk (HTML, CSS og JavaScript) og testplan</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Nettbutikk.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Del A: Planlegg og tegn</h2>
+
+<p>Kunden er en liten butikk som finnes i nærheten, men som du dikter opp. Hva selger de?</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svaret vårt</th></tr></thead>
+<tbody>
+<tr><td>Hvem handler her?</td><td></td></tr>
+<tr><td>Hvilke 6 til 10 varer skal med?</td><td></td></tr>
+<tr><td>Hvilke kategorier trenger vi?</td><td></td></tr>
+<tr><td>Hva må kunden vite før hun kjøper?</td><td></td></tr>
+<tr><td>Hva skjer hvis en vare er utsolgt?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn tre skjermbilder for mobil: vareliste, én vare og handlekurv.</p>
+
+<p>En ekte nettbutikk må blant annet vise hele prisen, hvem som selger, hva frakten koster og at kunden har angrerett. Hvor plasserer dere det?</p>
+
+<h2>Del B: Bygg den</h2>
+
+<h3>Steg 1: Varene er data</h3>
+
+<p>Samle varene i en liste med objekter. Da kan du legge til en vare uten å røre HTML-en.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Alle varene i butikken. Prisen er i kroner, og antall er det vi har på lager
+const varer = [
+    { navn: "Sykkellys", pris: 199, kategori: "sykkel", antall: 4 },
+    { navn: "Bjelle", pris: 79, kategori: "sykkel", antall: 0 },
+    { navn: "Hodelykt", pris: 349, kategori: "tur", antall: 7 },
+];
+
+const liste = document.querySelector("#varer");
+
+// Lag ett punkt i lista for hver vare
+for (const vare of varer) {
+    const punkt = document.createElement("li");
+    // textContent viser teksten som den er. Da kan ingen snike inn HTML
+    punkt.textContent = `${vare.navn}: ${vare.pris} kr`;
+    // Si fra når det er tomt på lager
+    if (vare.antall === 0) {
+        punkt.textContent += " (utsolgt)";
+    }
+    liste.append(punkt);
+}
+</script>
+<script type="text/plain" class="html">
+<h1>Friluftsboden</h1>
+<ul id="varer"></ul>
+</script>
+</div>
+
+<h3>Steg 2: Filtrer</h3>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Lag funksjonen <code>velg(varer, kategori)</code>. Den skal gi en ny liste med bare varene i kategorien. Er kategorien <code>"alle"</code>, skal du få alle varene.</p>
+<script type="text/plain" class="start">
+// Skal gi en ny liste, uten å endre den gamle
+function velg(varer, kategori) {
+    
+}
+
+const varer = [
+    { navn: "Sykkellys", kategori: "sykkel" },
+    { navn: "Hodelykt", kategori: "tur" },
+];
+console.log(velg(varer, "tur"));
+</script>
+<script type="text/plain" class="fasit">
+function velg(varer, kategori) {
+    // «alle» er et spesialtilfelle, så det tar vi først
+    if (kategori === "alle") {
+        return varer;
+    }
+    // filter beholder bare varene der svaret er sant
+    return varer.filter(vare => vare.kategori === kategori);
+}
+
+const varer = [
+    { navn: "Sykkellys", kategori: "sykkel" },
+    { navn: "Hodelykt", kategori: "tur" },
+];
+console.log(velg(varer, "tur"));
+</script>
+<script type="text/plain" class="sjekk">
+velg(varer, "tur") gir én vare :: velg([{ navn: "A", kategori: "sykkel" }, { navn: "B", kategori: "tur" }], "tur").length === 1
+velg(varer, "alle") gir alle :: velg([{ navn: "A", kategori: "sykkel" }, { navn: "B", kategori: "tur" }], "alle").length === 2
+En kategori uten varer gir en tom liste :: velg([{ navn: "A", kategori: "sykkel" }], "mat").length === 0
+</script>
+</div>
+
+<h3>Steg 3: Regn ut handlekurven</h3>
+
+<div class="oppgave" data-sprak="js">
+<p>Lag funksjonen <code>sum(kurv)</code>. Hver linje i kurven har <code>pris</code> og <code>antall</code>. Frakten koster 59 kroner, men er gratis når varene koster 500 kroner eller mer. En tom kurv skal koste 0.</p>
+<script type="text/plain" class="start">
+// Gir det kunden skal betale, med frakt
+function sum(kurv) {
+    
+}
+
+console.log(sum([{ pris: 199, antall: 2 }]));
+</script>
+<script type="text/plain" class="fasit">
+function sum(kurv) {
+    let varer = 0;
+    // Pris ganger antall for hver linje
+    for (const linje of kurv) {
+        varer += linje.pris * linje.antall;
+    }
+    // Tom kurv: ingenting å betale, og ingenting å sende
+    if (varer === 0) {
+        return 0;
+    }
+    // Gratis frakt fra og med 500 kroner
+    const frakt = varer >= 500 ? 0 : 59;
+    return varer + frakt;
+}
+
+console.log(sum([{ pris: 199, antall: 2 }]));
+</script>
+<script type="text/plain" class="sjekk">
+To varer til 199 gir 457 med frakt :: sum([{ pris: 199, antall: 2 }]) === 457
+Akkurat 500 gir gratis frakt :: sum([{ pris: 250, antall: 2 }]) === 500
+Tom kurv koster 0 :: sum([]) === 0
+Flere linjer legges sammen :: sum([{ pris: 100, antall: 1 }, { pris: 450, antall: 1 }]) === 550
+</script>
+<p class="hint">Regn ut summen av varene først. Bestem frakten etterpå.</p>
+</div>
+
+<h3>Steg 4: Sett det sammen</h3>
+
+<p>Her er en liten butikk som virker. Les koden, og finn ut hva hver del gjør før du endrer den.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const varer = [
+    { navn: "Sykkellys", pris: 199 },
+    { navn: "Hodelykt", pris: 349 },
+    { navn: "Termos", pris: 249 },
+];
+
+// Kurven husker hvor mange kunden vil ha av hver vare
+const kurv = {};
+
+const liste = document.querySelector("#varer");
+const visning = document.querySelector("#kurv");
+
+// Regn ut og vis kurven på nytt hver gang noe endres
+function visKurv() {
+    let sum = 0;
+    let antall = 0;
+    for (const vare of varer) {
+        // Har kunden ikke valgt varen, bruker vi 0
+        const valgt = kurv[vare.navn] || 0;
+        sum += valgt * vare.pris;
+        antall += valgt;
+    }
+    visning.textContent = `Handlekurv: ${antall} varer, ${sum} kr`;
+}
+
+for (const vare of varer) {
+    const punkt = document.createElement("li");
+    punkt.textContent = `${vare.navn}, ${vare.pris} kr `;
+
+    const knapp = document.createElement("button");
+    // Navnet er med på knappen, så skjermlesere sier hvilken vare det gjelder
+    knapp.textContent = `Legg ${vare.navn} i kurven`;
+    knapp.addEventListener("click", () => {
+        // Øk antallet med én
+        kurv[vare.navn] = (kurv[vare.navn] || 0) + 1;
+        visKurv();
+    });
+
+    punkt.append(knapp);
+    liste.append(punkt);
+}
+
+visKurv();
+</script>
+<script type="text/plain" class="html">
+<h1>Friluftsboden</h1>
+<!-- role="status" gjør at skjermlesere sier fra når teksten endres -->
+<p id="kurv" role="status"></p>
+<ul id="varer"></ul>
+</script>
+</div>
+
+<p>Bygg den videre i VS Code. Velg minst tre:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Knapp som tar en vare ut av kurven</li>
+<li>Filter på kategori</li>
+<li>Søk</li>
+<li>Utsolgte varer kan ikke legges i kurven</li>
+<li>Kurven blir husket når siden lastes på nytt (se <a href="../javascript/data.html">Lagre og hente data</a>)</li>
+<li>Frakt og gratis frakt</li>
+</ul>
+
+<div class="obs"><p><strong>Ikke spør om kortnummer</strong> Dette er en øvelse. Lag aldri et felt for kortnummer, og bruk oppdiktede navn når dere tester. Ekte butikker overlater betalingen til en godkjent betalingstjeneste.</p></div>
+
+<h3>Steg 5: Test</h3>
+
+<table>
+<thead><tr><th>Test</th><th>Hva skal skje?</th><th>Hva skjedde?</th><th>Rettet?</th></tr></thead>
+<tbody>
+<tr><td>Legg samme vare i kurven tre ganger</td><td></td><td></td><td></td></tr>
+<tr><td>Handle for nøyaktig 500 kroner</td><td></td><td></td><td></td></tr>
+<tr><td>Handle for 499 kroner</td><td></td><td></td><td></td></tr>
+<tr><td>Legg en utsolgt vare i kurven</td><td></td><td></td><td></td></tr>
+<tr><td>Bruk bare tastaturet</td><td></td><td></td><td></td></tr>
+<tr><td>Gjør vinduet 360 piksler bredt</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Kjør siden gjennom et verktøy for universell utforming, for eksempel WAVE eller Lighthouse. Det finner ikke alt, så test med tastatur og på ekte folk også.</p>
+
+<div class="tips"><p><strong>Hvor er koden trygg?</strong> Alt i nettleseren kan endres av den som bruker den. I en ekte butikk må derfor serveren regne ut prisen på nytt før kunden betaler.</p></div>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Plan og design</td><td>Har skisser</td><td>Kunden finner det hun trenger, også på mobil</td><td>Endret etter test på brukere</td></tr>
+<tr><td>Funksjon</td><td>Viser varer</td><td>Kurv og tre utvidelser virker</td><td>Tåler rare tilfeller, som tom kurv og utsolgt</td></tr>
+<tr><td>Kode</td><td>Koden kjører</td><td>Data for seg, funksjoner og kommentarer</td><td>Lett for andre å bygge videre på</td></tr>
+<tr><td>Tilgjengelighet</td><td>Kan leses</td><td>Virker med tastatur, og har god kontrast</td><td>Testet med verktøy og med folk</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor ligger varene i en liste, og ikke rett i HTML-en?</p>
+<ul>
+<li data-rett>Da kan du legge til, filtrere og sortere uten å skrive HTML på nytt</li>
+<li>Da går nettleseren fortere</li>
+<li>HTML kan ikke vise priser</li>
+<li>Da kan ingen se prisene</li>
+</ul>
+<p class="forklaring">Innholdet og visningen er skilt. I en ekte butikk kommer lista fra en database.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor tester du både 499 og 500 kroner?</p>
+<ul>
+<li data-rett>Feil ligger ofte akkurat på grensen</li>
+<li>Fordi det er vanlige priser</li>
+<li>Fordi frakten koster 1 krone</li>
+<li>For å bruke opp varene</li>
+</ul>
+<p class="forklaring">Det er lett å skrive <code>&gt;</code> når du mente <code>&gt;=</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

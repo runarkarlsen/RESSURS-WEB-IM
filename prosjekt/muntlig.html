@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muntlig eksamen i programmering – Prosjekt – Greve-IM</title>
+<meta name="description" content="«Hva er en algoritme?» Alle kan svare noe. Her øver du på å svare så sensor hører at du forstår det, og på å vise fram kode uten å lese den høyt.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/muntlig">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Muntlig eksamen i programmering</h1>
+<p class="ingress">«Hva er en algoritme?» Alle kan svare noe. Her øver du på å svare så sensor hører at du <strong>forstår</strong> det, og på å vise fram kode uten å lese den høyt.</p>
+
+<h2>Definer, vis og utdyp</h2>
+
+<table>
+<thead><tr><th>Steg</th><th>Spør deg selv</th><th>Vanlig feil</th></tr></thead>
+<tbody>
+<tr><td><strong>Definer</strong></td><td>Hvilke ord må jeg forklare?</td><td>Hopper rett på eksemplet</td></tr>
+<tr><td><strong>Vis</strong></td><td>Hvilken kode eller tegning kan jeg peke på?</td><td>Leser koden linje for linje</td></tr>
+<tr><td><strong>Utdyp</strong></td><td>Når virker det ikke? Hva er alternativet?</td><td>Stopper for tidlig</td></tr>
+</tbody>
+</table>
+
+<p>Metoden er den samme i alle fag. Til Brukerstøtte finnes det et eget case i <a href="../bruker/eksamen.html">Forbered deg til eksamen</a>.</p>
+
+<h2>Tema 1: Algoritmer</h2>
+
+<p><strong>Oppgave.</strong> Forklar hva en algoritme er, vis et eksempel, og fortell hvor de brukes. Bruk ti minutter på å forberede deg.</p>
+
+<h3>Noe å vise</h3>
+
+<p>Her er to måter å finne et tall i en sortert liste. Kjør dem, og se på antall steg:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+def rett_fram(liste, tall):
+    # Se på ett element om gangen, fra starten
+    steg = 0
+    for verdi in liste:
+        steg += 1
+        if verdi == tall:
+            return steg
+    return steg
+
+def halver(liste, tall):
+    # Se i midten, og kast halvparten hver gang
+    steg, lav, hoy = 0, 0, len(liste) - 1
+    while lav <= hoy:
+        steg += 1
+        midt = (lav + hoy) // 2
+        if liste[midt] == tall:
+            return steg
+        if liste[midt] < tall:
+            lav = midt + 1      # tallet ligger til høyre
+        else:
+            hoy = midt - 1      # tallet ligger til venstre
+    return steg
+
+for antall in (100, 10_000, 1_000_000):
+    liste = range(antall)
+    siste = antall - 1
+    print(f"{antall} tall: {rett_fram(liste, siste)} steg mot {halver(liste, siste)}")
+</script>
+</div>
+
+<h3>Tre svar på det samme</h3>
+
+<table>
+<thead><tr><th>Svar</th><th>Hva mangler?</th></tr></thead>
+<tbody>
+<tr><td>«En algoritme er en oppskrift.»</td><td>Definert, men ikke vist</td></tr>
+<tr><td>«En algoritme er en oppskrift som gir samme resultat hver gang. Her søker jeg på to måter.»</td><td>Vist, men hvorfor bry seg?</td></tr>
+<tr><td>«… Med en million tall bruker den ene en million steg, og den andre 20. Men den raske krever at lista er sortert, og det koster også tid.»</td><td>Ikke mye</td></tr>
+</tbody>
+</table>
+
+<p>Setningen som starter med <strong>men</strong>, er ofte den som løfter svaret.</p>
+
+<p><strong>Bruksområder:</strong> Velg ett, og gå i dybden. Å si «Netflix, Spotify, Google Maps» er en liste, ikke en forklaring. Prøv heller: Hva går <strong>inn</strong> i algoritmen, hva kommer <strong>ut</strong>, og hvem merker det når den tar feil?</p>
+
+<h2>Tema 2: Relasjonsdatabaser</h2>
+
+<p><strong>Oppgave.</strong> Forklar hva en relasjonsdatabase er, og vis hvordan en kan se ut.</p>
+
+<h3>Finn feilen i svaret</h3>
+
+<p>En elev viser denne løsningen for en skole:</p>
+
+<div class="prov" data-sprak="sql" data-database="tom">
+<script type="text/plain" class="start">
+-- En tabell med elever
+CREATE TABLE elev (elev_id INTEGER PRIMARY KEY, navn TEXT);
+-- En tabell med kurs. Hvert kurs peker på en elev
+CREATE TABLE kurs (kurs_id INTEGER PRIMARY KEY, navn TEXT, elev_id INTEGER);
+
+INSERT INTO elev VALUES (1, 'Sara'), (2, 'Jonas');
+INSERT INTO kurs VALUES (101, 'Matematikk', 1), (102, 'Norsk', 1), (103, 'Engelsk', 2);
+
+-- Hvem tar hvilke kurs?
+SELECT elev.navn AS elev, kurs.navn AS kurs
+FROM elev JOIN kurs ON kurs.elev_id = elev.elev_id;
+</script>
+</div>
+
+<p>Den kjører, og ser riktig ut. Men prøv dette: <strong>Jonas skal også ta matematikk.</strong> Hva må du skrive? Hvor mange kurs heter matematikk etterpå?</p>
+
+<p>Tegn en bedre løsning med <strong>tre</strong> tabeller før du åpner forslaget.</p>
+
+<!-- Kort som åpnes når eleven klikker på det -->
+<details class="kort"><summary>Forslag</summary><p>En elev kan ta mange kurs, og et kurs kan ha mange elever. Det kalles mange til mange, og trenger en egen tabell imellom: <code>paamelding (elev_id, kurs_id)</code>. Hver rad sier at én elev tar ett kurs. Da står matematikk bare ett sted.</p></details>
+
+<p>Kan du forklare <strong>hvorfor</strong> den første løsningen er feil, har du vist mer enn en som bare viser en riktig en.</p>
+
+<h3>Ord du må kunne bruke</h3>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>Primærnøkkel</dt><dd>Skiller hver rad fra alle de andre</dd>
+<dt>Fremmednøkkel</dt><dd>Peker på en rad i en annen tabell</dd>
+<dt>Mange til mange</dt><dd>Trenger en egen tabell imellom</dd>
+<dt>JOIN</dt><dd>Setter sammen rader fra to tabeller i svaret</dd>
+</dl>
+
+<h2>Flere oppgaver</h2>
+
+<p>Trekk én, forbered deg i ti minutter, og svar i fem:</p>
+
+<ol>
+<li>Hva er forskjellen på HTML, CSS og JavaScript? Vis på en side du har laget.</li>
+<li>Hvordan beskytter du brukerne når du lagrer passord? Se <a href="../sql/sikkerhet.html">SQL-injeksjon og personvern</a>.</li>
+<li>Hvordan jobbet dere sammen om koden? Se <a href="git.html">Git og GitHub</a>.</li>
+<li>Vis en feil du fant, og hvordan du fant den. Se <a href="feilsoking.html">Feilsøking og testing</a>.</li>
+<li>Hvordan vet du at brukerne klarer å bruke løsningen? Se <a href="prototype.html">Prototype og brukertest</a>.</li>
+<li>Hva brukte du KI til, og hvordan sjekket du svaret?</li>
+</ol>
+
+<h2>Øv tre sammen</h2>
+
+<table>
+<thead><tr><th>Rolle</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td>Kandidat</td><td>Svarer i fem minutter, og viser noe</td></tr>
+<tr><td>Sensor</td><td>Spør: Hvorfor? Hva hvis? Kan du gi et eksempel?</td></tr>
+<tr><td>Observatør</td><td>Krysser av når hun hører definer, vis og utdyp</td></tr>
+</tbody>
+</table>
+
+<p>Bytt til alle har hatt alle rollene.</p>
+
+<h2>Ta med på dagen</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Tre prosjekter jeg kan forklare uten manus</li>
+<li>Koden åpen, med stor nok skrift</li>
+<li>Skjermbilder i tilfelle nettet er borte</li>
+<li>Én ting jeg ville gjort annerledes i hvert prosjekt</li>
+</ul>
+
+<p>Spør læreren hvilke hjelpemidler som er tillatt, og hvordan eksamen foregår hos dere.</p>
+
+<p>Øv på fagordene i <a href="../begreper.html">Begrepstreneren</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvorfor er setningen «Men den krever at lista er sortert» god?</p>
+<ul>
+<li data-rett>Den viser at du kjenner begrensningen</li>
+<li>Den er kort</li>
+<li>Den bruker et vanskelig ord</li>
+<li>Den gjør svaret lengre</li>
+</ul>
+<p class="forklaring">Alle løsninger har en pris. Kan du si den, kan du også velge.</p>
+</div>
+
+<div class="sporsmal">
+<p>Et bibliotek har lånere og bøker. En låner kan låne mange bøker, og en bok kan lånes av mange over tid. Hva trenger du?</p>
+<ul>
+<li data-rett>En tredje tabell for utlån</li>
+<li>Én stor tabell</li>
+<li>To tabeller uten nøkler</li>
+<li>En kolonne til med komma mellom bøkene</li>
+</ul>
+<p class="forklaring">Utlånet har også egne opplysninger, som dato. Det er et tegn på at det skal ha sin egen tabell.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

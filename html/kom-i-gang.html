@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kom i gang med HTML – HTML – Greve-IM</title>
+<meta name="description" content="HTML er språket som forteller nettleseren hva som er på siden: overskrifter, tekst, bilder og lenker. Alle nettsider du besøker, bruker det.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/kom-i-gang">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kom i gang med HTML</h1>
+<p class="ingress">HTML er språket som forteller nettleseren hva som er på siden: overskrifter, tekst, bilder og lenker. Alle nettsider du besøker, bruker det.</p>
+
+<h2>Din første HTML</h2>
+
+<p>Endre teksten i feltet under. Resultatet oppdateres mens du skriver.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- h1 er den viktigste overskriften på siden. Bruk bare én -->
+<h1>Hei, jeg heter Kim</h1>
+<!-- p betyr «paragraph», altså et vanlig avsnitt -->
+<p>Jeg går på IM og lærer å lage nettsider.</p>
+</script>
+</div>
+
+<h2>Tre språk, tre jobber</h2>
+
+<p>En nettside er som en konsert. Hvert språk har sin jobb:</p>
+
+<table>
+<thead><tr><th>Språk</th><th>Jobben</th><th>På konserten</th></tr></thead>
+<tbody>
+<tr><td>HTML</td><td>Innholdet</td><td>Scenen, bandet og låtene</td></tr>
+<tr><td><a href="../css/kom-i-gang.html">CSS</a></td><td>Utseendet</td><td>Lyset, kostymene og dekoren</td></tr>
+<tr><td><a href="../javascript/kom-i-gang.html">JavaScript</a></td><td>Det som skjer</td><td>Publikum roper, og bandet svarer</td></tr>
+</tbody>
+</table>
+
+<p>Her er alle tre på samme side. Prøv å endre én del om gangen.</p>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- CSS ligger i style og bestemmer utseendet -->
+<style>
+    /* Alle h1-overskrifter får en mørk rødfarge */
+    h1 { color: crimson; }
+</style>
+
+<!-- HTML er selve innholdet: en overskrift, en knapp og et tomt avsnitt -->
+<h1>Kveldens konsert</h1>
+<button>Mer!</button>
+<!-- id gir avsnittet et navn, så JavaScript kan finne det -->
+<p id="svar"></p>
+
+<!-- JavaScript ligger i script og bestemmer hva som skjer -->
+<script>
+    // Finn knappen, og vent på at noen klikker på den
+    document.querySelector("button").addEventListener("click", () => {
+        // Finn avsnittet med id «svar», og fyll det med tekst
+        document.querySelector("#svar").textContent = "Bandet spiller en låt til!";
+    });
+<\/script>
+</script>
+</div>
+
+<h2>Elementer og tagger</h2>
+
+<p>Et <strong>element</strong> er en bit av siden. Det starter med en tagg og slutter med en tagg med skråstrek. Innholdet står mellom.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- <p> starter avsnittet, og </p> med skråstrek avslutter det -->
+<p>Dette er et avsnitt.</p>
+</script>
+
+<ul>
+<li><code>&lt;p&gt;</code> er starttaggen</li>
+<li><code>Dette er et avsnitt.</code> er innholdet</li>
+<li><code>&lt;/p&gt;</code> er sluttaggen</li>
+</ul>
+
+<p>Noen elementer har ikke innhold, og da har de heller ingen sluttagg. <code>&lt;br&gt;</code> (linjeskift) og <code>&lt;img&gt;</code> (bilde) er slike.</p>
+
+<h2>Attributter</h2>
+
+<p>Et <strong>attributt</strong> gir mer informasjon om elementet. Det står alltid i starttaggen, og verdien står i anførselstegn.</p>
+
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- a lager en lenke. href er adressen, og teksten mellom taggene er det du
+     klikker på -->
+<a href="https://www.yr.no">Sjekk været</a>
+</script>
+
+<p>Her er <code>href</code> attributtet, og adressen er verdien.</p>
+
+<h2>Oppsettet av en hel side</h2>
+
+<p>En ferdig HTML-fil har noen faste deler. Startsiden på et nettsted heter alltid <code>index.html</code>.</p>
+
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- Forteller nettleseren at dette er moderne HTML -->
+<!DOCTYPE html>
+<!-- html er rammen rundt alt. lang="nb" sier at språket er bokmål -->
+<html lang="nb">
+<!-- head er informasjon om siden. Den vises ikke i selve vinduet -->
+<head>
+    <!-- Gjør at æ, ø og å vises riktig -->
+    <meta charset="utf-8">
+    <!-- Gjør at siden tilpasser seg bredden på mobilen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Teksten som står på fanen i nettleseren -->
+    <title>Min side</title>
+</head>
+<!-- body er alt du ser på siden -->
+<body>
+    <h1>Velkommen</h1>
+    <p>Alt som vises på siden, står i body.</p>
+</body>
+</html>
+</script>
+
+<table>
+<thead><tr><th>Del</th><th>Hva den gjør</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Sier at fila er moderne HTML</td></tr>
+<tr><td><code>&lt;html lang="nb"&gt;</code></td><td>Rundt hele siden. <code>lang</code> sier at språket er bokmål</td></tr>
+<tr><td><code>&lt;head&gt;</code></td><td>Informasjon om siden. Vises ikke på selve siden</td></tr>
+<tr><td><code>&lt;meta charset="utf-8"&gt;</code></td><td>Gjør at æ, ø og å vises riktig</td></tr>
+<tr><td><code>&lt;title&gt;</code></td><td>Teksten i nettleserfanen</td></tr>
+<tr><td><code>&lt;body&gt;</code></td><td>Alt brukeren ser</td></tr>
+</tbody>
+</table>
+
+<div class="tips"><p><strong>Lag sider på din egen maskin</strong> Installer Visual Studio Code, lag en mappe og en fil som heter <code>index.html</code>. Skriv <code>!</code> og trykk Tab, så lager programmet hele oppsettet for deg. Utvidelsen Live Server viser siden mens du jobber.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvor skriver du det som skal vises på siden?</p>
+<ul>
+<li data-rett>I <code>&lt;body&gt;</code></li>
+<li>I <code>&lt;head&gt;</code></li>
+<li>I <code>&lt;title&gt;</code></li>
+<li>I <code>&lt;!DOCTYPE html&gt;</code></li>
+</ul>
+<p class="forklaring"><code>&lt;head&gt;</code> er informasjon om siden, mens <code>&lt;body&gt;</code> er det brukeren ser.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er <code>href</code> i <code>&lt;a href="https://www.yr.no"&gt;</code>?</p>
+<ul>
+<li data-rett>Et attributt</li>
+<li>Et element</li>
+<li>En sluttagg</li>
+<li>Innholdet</li>
+</ul>
+<p class="forklaring">Attributter står i starttaggen og har formen navn="verdi".</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Lag en overskrift med <code>&lt;h1&gt;</code> og et avsnitt med <code>&lt;p&gt;</code>. Skriv noe om en hobby.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+<!-- Overskriften sier hva siden handler om -->
+<h1>Klatring</h1>
+<!-- Avsnittet forteller mer -->
+<p>Jeg klatrer to ganger i uka.</p>
+</script>
+<script type="text/plain" class="sjekk">
+Siden har en overskrift med tekst (h1) :: $("h1").textContent.trim().length > 0
+Siden har et avsnitt med tekst (p) :: $("p").textContent.trim().length > 0
+</script>
+<p class="hint">Husk sluttaggen: <code>&lt;h1&gt;Tekst&lt;/h1&gt;</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

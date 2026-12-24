@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kom i gang med SQL – SQL – Greve-IM</title>
+<meta name="description" content="SQL er språket du bruker for å snakke med databaser. Nettbutikker, spill og skolens systemer lagrer data i tabeller som ligner på dem du skal jobbe med her.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/kom-i-gang">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Kom i gang med SQL</h1>
+<p class="ingress">SQL er språket du bruker for å snakke med databaser. Nettbutikker, spill og skolens systemer lagrer data i tabeller som ligner på dem du skal jobbe med her.</p>
+
+<h2>Øvingsdatabasen</h2>
+
+<p>Alle SQL-sidene bruker den samme databasen: en liten spillbutikk. Du kan ikke ødelegge noe. Databasen starter på nytt hver gang du trykker Kjør.</p>
+
+<details class="database"><summary>Se tabellene i databasen</summary></details>
+
+<ul>
+<li>En <strong>tabell</strong> samler én type ting, for eksempel spill.</li>
+<li>En <strong>rad</strong> er én ting, for eksempel Trollmarka.</li>
+<li>En <strong>kolonne</strong> er én opplysning, for eksempel pris.</li>
+</ul>
+
+<h2>SELECT: hent data</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- SELECT velger hvilke kolonner du vil se
+SELECT tittel, pris
+-- FROM sier hvilken tabell de ligger i
+FROM spill;
+</script>
+</div>
+
+<p>Les det som en setning: «Velg tittel og pris fra spill.» Stjerne betyr alle kolonner:</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Stjerne betyr alle kolonnene
+SELECT * FROM kunde;
+</script>
+</div>
+
+<p>SQL-ord kan skrives med små bokstaver, men mange bruker store for at de skal skille seg fra navnene på tabeller og kolonner.</p>
+
+<h2>Gi kolonnen et annet navn</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- AS gir kolonnen et nytt navn i svaret. ROUND runder av
+SELECT tittel AS spill, ROUND(pris * 0.8) AS tilbudspris
+FROM spill;
+</script>
+</div>
+
+<h2>Bare ulike verdier</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- DISTINCT fjerner svar som er like, så hver sjanger bare vises én gang
+SELECT DISTINCT sjanger
+FROM spill;
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva er en rad i tabellen <code>kunde</code>?</p>
+<ul>
+<li data-rett>Én kunde</li>
+<li>Navnet på alle kundene</li>
+<li>En type opplysning, som by</li>
+<li>Hele tabellen</li>
+</ul>
+<p class="forklaring">Hver rad er én kunde, og hver kolonne er én opplysning om kunden.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="sql">
+<p>Hent navn og land for alle utviklerne.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+-- To kolonner med komma mellom
+SELECT navn, land FROM utvikler;
+</script>
+</div>
+
+<div class="oppgave" data-sprak="sql">
+<p>Finn ut hvilke byer kundene kommer fra. Hver by skal bare vises én gang.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+-- Hver by vises bare én gang
+SELECT DISTINCT by FROM kunde;
+</script>
+<p class="hint">Bruk <code>DISTINCT</code> rett etter <code>SELECT</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekst og overskrifter – HTML – Greve-IM</title>
+<meta name="description" content="Overskrifter og avsnitt gir teksten struktur. God struktur gjør siden lettere å lese, både for folk, søkemotorer og skjermlesere.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="html/tekst">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Tekst og overskrifter</h1>
+<p class="ingress">Overskrifter og avsnitt gir teksten struktur. God struktur gjør siden lettere å lese, både for folk, søkemotorer og skjermlesere.</p>
+
+<h2>Overskrifter</h2>
+
+<p>Det finnes seks nivåer, fra <code>&lt;h1&gt;</code> til <code>&lt;h6&gt;</code>. Bruk én <code>&lt;h1&gt;</code> per side, og gå ett nivå ned om gangen.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- Nivå 1: hva hele siden handler om -->
+<h1>Guide til Tønsberg</h1>
+<!-- Nivå 2: et hovedtema -->
+<h2>Severdigheter</h2>
+<!-- Nivå 3: hører til under Severdigheter -->
+<h3>Slottsfjellet</h3>
+<p>Et tårn med utsikt over byen.</p>
+<!-- Tilbake på nivå 2: et nytt hovedtema -->
+<h2>Mat</h2>
+<p>Bryggen har mange spisesteder.</p>
+</script>
+</div>
+
+<div class="obs"><p><strong>Ikke velg nivå etter størrelse</strong> Vil du ha mindre skrift på en overskrift, gjør du det med CSS. Nivået skal vise hvordan innholdet henger sammen.</p></div>
+
+<h2>Avsnitt og linjeskift</h2>
+
+<p>Nettleseren bryr seg ikke om linjeskift og ekstra mellomrom i koden. Hvert avsnitt må ha sitt eget <code>&lt;p&gt;</code>.</p>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- Linjeskift i koden blir bare til mellomrom på siden -->
+<p>Denne teksten
+er skrevet på
+tre linjer.</p>
+<!-- br lager et ekte linjeskift, og passer til for eksempel adresser -->
+<p>Storgata 1<br>3110 Tønsberg</p>
+</script>
+</div>
+
+<p>Bruk <code>&lt;br&gt;</code> bare når linjeskiftet er en del av innholdet, som i en adresse.</p>
+
+<h2>Framheve tekst</h2>
+
+<table>
+<thead><tr><th>Element</th><th>Betydning</th><th>Vises vanligvis som</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;strong&gt;</code></td><td>Viktig</td><td>Fet skrift</td></tr>
+<tr><td><code>&lt;em&gt;</code></td><td>Trykk på ordet</td><td>Kursiv</td></tr>
+<tr><td><code>&lt;mark&gt;</code></td><td>Relevant akkurat nå</td><td>Gul bakgrunn</td></tr>
+<tr><td><code>&lt;code&gt;</code></td><td>Datakode</td><td>Skrift med fast bredde</td></tr>
+</tbody>
+</table>
+
+<div class="prov" data-sprak="html">
+<script type="text/plain" class="start">
+<!-- strong betyr at noe er viktig. Nettleseren viser det med fet skrift -->
+<p>Innleveringen er <strong>fredag klokka 12</strong>.</p>
+<!-- em legger trykk på et ord (kursiv), og mark merker det med gult -->
+<p>Du <em>må</em> levere som <mark>PDF</mark>.</p>
+</script>
+</div>
+
+<h2>Kommentarer</h2>
+
+<p>En kommentar er en beskjed til deg selv eller de du jobber med. Den vises ikke på siden, men alle kan lese den i kildekoden. Skriv derfor aldri passord der.</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="html">
+<!-- TODO: bytt ut teksten når kunden har svart -->
+</script>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du vil ha mindre skrift på en overskrift. Hva gjør du?</p>
+<ul>
+<li data-rett>Endrer størrelsen med CSS</li>
+<li>Bytter fra <code>&lt;h2&gt;</code> til <code>&lt;h5&gt;</code></li>
+<li>Bruker <code>&lt;p&gt;</code> med <code>&lt;strong&gt;</code></li>
+<li>Legger til <code>&lt;br&gt;</code></li>
+</ul>
+<p class="forklaring">Nivået beskriver strukturen. Utseendet hører hjemme i CSS.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Teksten under er bare ren tekst. Gjør den om til en ordentlig side: Første linje skal være <code>&lt;h1&gt;</code>, «Dag 1» og «Dag 2» skal være <code>&lt;h2&gt;</code>, og de to setningene skal være avsnitt. Gjør ordet «sovepose» viktig med <code>&lt;strong&gt;</code>.</p>
+<script type="text/plain" class="start">
+<!-- Bare ren tekst. Uten tagger vet ikke nettleseren hva som er overskrift
+     og avsnitt -->
+Klassetur
+Dag 1
+Vi går til hytta. Husk sovepose.
+Dag 2
+Vi padler og drar hjem.
+</script>
+<script type="text/plain" class="fasit">
+<!-- Navnet på hele siden -->
+<h1>Klassetur</h1>
+<!-- Hver dag er et eget tema, så begge får h2 -->
+<h2>Dag 1</h2>
+<!-- strong rundt det som er ekstra viktig å huske -->
+<p>Vi går til hytta. Husk <strong>sovepose</strong>.</p>
+<h2>Dag 2</h2>
+<p>Vi padler og drar hjem.</p>
+</script>
+<script type="text/plain" class="sjekk">
+«Klassetur» er h1 :: $("h1").textContent.trim() === "Klassetur"
+Det er to h2-overskrifter :: $$("h2").length === 2 && $$("h2")[0].textContent.trim() === "Dag 1"
+Det er to avsnitt :: $$("p").length === 2
+«sovepose» er markert med strong :: /sovepose/i.test($("strong").textContent)
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

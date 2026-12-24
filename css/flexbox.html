@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flexbox – CSS – Greve-IM</title>
+<meta name="description" content="Flexbox plasserer elementer på rad eller i kolonne. Det passer til menyer, knapperader og kort ved siden av hverandre.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/flexbox">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Flexbox</h1>
+<p class="ingress">Flexbox plasserer elementer på rad eller i kolonne. Det passer til menyer, knapperader og kort ved siden av hverandre.</p>
+
+<h2>Sett ting på rad</h2>
+
+<p>Skriv <code>display: flex</code> på <strong>forelderen</strong>. Da legger barna seg på rad.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+/* Foreldreelementet styrer hvordan barna plasseres */
+.rad {
+    /* flex legger barna ved siden av hverandre */
+    display: flex;
+    /* Avstanden mellom barna */
+    gap: 12px;
+}
+/* Utseendet på hver boks inne i raden */
+.rad div {
+    background: #1f5fbf;
+    color: white;
+    padding: 16px;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="rad">
+    <div>En</div>
+    <div>To</div>
+    <div>Tre</div>
+</div>
+</script>
+</div>
+
+<p><code>gap</code> er avstanden mellom elementene.</p>
+
+<h2>Fordel plassen</h2>
+
+<p><code>justify-content</code> styrer langs raden, og <code>align-items</code> styrer på tvers. Bytt ut verdiene under og se hva som skjer.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.rad {
+    display: flex;
+    /* Bortover: første boks helt til venstre, siste helt til høyre, og like
+       mye luft mellom */
+    justify-content: space-between;
+    /* Nedover: boksene står midt i høyden */
+    align-items: center;
+    /* Raden må være høyere enn boksene for at du skal se forskjell */
+    height: 150px;
+    background: #e8f0fc;
+}
+.rad div {
+    background: #1f5fbf;
+    color: white;
+    padding: 12px;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="rad">
+    <div>En</div>
+    <div>To<br>med to linjer</div>
+    <div>Tre</div>
+</div>
+</script>
+</div>
+
+<table>
+<thead><tr><th><code>justify-content</code></th><th>Resultat</th></tr></thead>
+<tbody>
+<tr><td><code>flex-start</code></td><td>Samlet til venstre</td></tr>
+<tr><td><code>center</code></td><td>Samlet i midten</td></tr>
+<tr><td><code>flex-end</code></td><td>Samlet til høyre</td></tr>
+<tr><td><code>space-between</code></td><td>Først og sist i kantene, resten jevnt fordelt</td></tr>
+<tr><td><code>space-evenly</code></td><td>Lik luft overalt</td></tr>
+</tbody>
+</table>
+
+<p><code>align-items</code> kan være <code>stretch</code>, <code>flex-start</code>, <code>center</code> eller <code>flex-end</code>.</p>
+
+<h2>Kolonne og linjebryting</h2>
+
+<ul>
+<li><code>flex-direction: column</code> legger barna under hverandre.</li>
+<li><code>flex-wrap: wrap</code> lar dem hoppe til neste linje når det blir trangt.</li>
+<li><code>flex: 1</code> på et barn lar det vokse og fylle ledig plass.</li>
+</ul>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.kortrad {
+    display: flex;
+    /* Hopp ned på neste linje når det ikke er plass */
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.kort {
+    /* Alle kortene deler plassen likt */
+    flex: 1;
+    /* Men ingen blir smalere enn 140 piksler */
+    min-width: 140px;
+    padding: 16px;
+    background: #fff4cf;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="kortrad">
+    <div class="kort">Fjordracer</div>
+    <div class="kort">Trollmarka</div>
+    <div class="kort">Pikselbonden</div>
+    <div class="kort">Nattskift</div>
+</div>
+</script>
+</div>
+
+<h2>Midt i midten</h2>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.scene {
+    display: flex;
+    /* Midt på, bortover */
+    justify-content: center;
+    /* Midt på, nedover */
+    align-items: center;
+    /* Uten høyde er det ikke noe å midtstille i */
+    height: 160px;
+    background: #15233b;
+    color: white;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="scene">Helt i midten</div>
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvor skal <code>display: flex</code> stå?</p>
+<ul>
+<li data-rett>På elementet rundt de du vil flytte</li>
+<li>På hvert element som skal flyttes</li>
+<li>På <code>&lt;body&gt;</code>, alltid</li>
+<li>I HTML-en, som et attributt</li>
+</ul>
+<p class="forklaring">Forelderen styrer hvordan barna plasseres.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Lag en toppmeny: Logoen skal stå til venstre og menyen til høyre, midtstilt loddrett. Lenkene i menyen skal ha 20 piksler avstand.</p>
+<script type="text/plain" class="start">
+/* Toppen har farge og luft, men delene ligger under hverandre */
+header {
+    background: #e8f0fc;
+    padding: 12px;
+}
+
+/* Menyen har ingen stil ennå */
+nav {
+    
+}
+</script>
+<script type="text/plain" class="html">
+<header>
+    <h2>Logo</h2>
+    <nav>
+        <a href="a.html">Hjem</a>
+        <a href="b.html">Butikk</a>
+        <a href="c.html">Kontakt</a>
+    </nav>
+</header>
+</script>
+<script type="text/plain" class="fasit">
+header {
+    background: #e8f0fc;
+    padding: 12px;
+    /* Legger logo og meny ved siden av hverandre */
+    display: flex;
+    /* Skyver dem ut til hver sin side */
+    justify-content: space-between;
+    /* Setter dem på linje i høyden */
+    align-items: center;
+}
+
+nav {
+    /* Lenkene i menyen legges også på rad */
+    display: flex;
+    /* Luft mellom lenkene */
+    gap: 20px;
+}
+</script>
+<script type="text/plain" class="sjekk">
+header bruker flex :: stil("header", "display") === "flex"
+Logo til venstre og meny til høyre :: $("nav").getBoundingClientRect().right > $("header").getBoundingClientRect().right - 40 && $("h2").getBoundingClientRect().left < 60
+Innholdet er midtstilt loddrett :: stil("header", "align-items") === "center"
+Lenkene har 20px avstand :: stil("nav", "display") === "flex" && stil("nav", "column-gap") === "20px"
+</script>
+<p class="hint">Du trenger flex to steder: på <code>header</code> og på <code>nav</code>.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filer og feilhåndtering – Python – Greve-IM</title>
+<meta name="description" content="Variabler forsvinner når programmet slutter. Skal noe huskes, må det lagres i en fil eller database.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="python/filer-og-feil">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Filer og feilhåndtering</h1>
+<p class="ingress">Variabler forsvinner når programmet slutter. Skal noe huskes, må det lagres i en fil eller database.</p>
+
+<h2>Skriv og les en fil</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# "w" betyr skriv. Finnes fila fra før, blir den erstattet
+with open("notat.txt", "w", encoding="utf-8") as fil:
+    # \n er linjeskift
+    fil.write("Husk å levere prosjektet\n")
+    fil.write("Fristen er fredag\n")
+
+# Uten "w" åpnes fila for å leses. with lukker den automatisk etterpå
+with open("notat.txt", encoding="utf-8") as fil:
+    for linje in fil:
+        # strip() fjerner linjeskiftet på slutten
+        print(linje.strip())
+</script>
+</div>
+
+<table>
+<thead><tr><th>Modus</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><code>"r"</code></td><td>Les (standard)</td></tr>
+<tr><td><code>"w"</code></td><td>Skriv. Sletter det som var der</td></tr>
+<tr><td><code>"a"</code></td><td>Legg til på slutten</td></tr>
+</tbody>
+</table>
+
+<p><code>with</code> lukker fila for deg. <code>encoding="utf-8"</code> gjør at æ, ø og å blir riktig.</p>
+
+<h2>Lagre lister og ordbøker som JSON</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# json gjør ordbøker og lister om til tekst, og tilbake igjen
+import json
+
+rekorder = {"Amina": 120, "Jonas": 95}
+
+with open("rekorder.json", "w", encoding="utf-8") as fil:
+    # ensure_ascii=False tar vare på æ, ø og å. indent gjør fila lett å lese
+    json.dump(rekorder, fil, ensure_ascii=False, indent=2)
+
+with open("rekorder.json", encoding="utf-8") as fil:
+    # Les fila, og få en ordbok tilbake
+    lest = json.load(fil)
+
+print(lest["Amina"])
+</script>
+</div>
+
+<h2>Fang feil med try og except</h2>
+
+<p>Uten feilhåndtering stopper programmet når brukeren skriver «tolv» i stedet for 12.</p>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+svar = input("Hvor gammel er du? ")
+
+# try: prøv dette. Går det galt, stopper ikke programmet
+try:
+    # int() feiler hvis svaret ikke er et tall
+    alder = int(svar)
+    print(f"Om ti år er du {alder + 10}.")
+# Hit kommer vi bare når int() feilet
+except ValueError:
+    print("Du må skrive et tall med siffer.")
+</script>
+<script type="text/plain" class="inndata">
+tolv
+</script>
+</div>
+
+<p>Skriv alltid hvilken feil du venter. En tom <code>except:</code> skjuler også feil du burde fått vite om.</p>
+
+<h2>Spør til svaret er gyldig</h2>
+
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# Spør om igjen til svaret er et tall
+while True:
+    try:
+        antall = int(input("Antall billetter: "))
+        # Hit kommer vi bare når int() lyktes. Da er vi ferdige
+        break
+    # Svaret var ikke et tall, så løkka tar en ny runde
+    except ValueError:
+        print("Skriv et heltall.")
+
+print("Du får", antall, "billetter")
+</script>
+<script type="text/plain" class="inndata">
+mange
+3
+</script>
+</div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du åpner en fil med <code>"w"</code>, og den finnes fra før. Hva skjer?</p>
+<ul>
+<li data-rett>Innholdet slettes, og du starter med en tom fil</li>
+<li>Du får en feilmelding</li>
+<li>Teksten legges til på slutten</li>
+<li>Det lages en kopi</li>
+</ul>
+<p class="forklaring">Bruk <code>"a"</code> hvis du vil legge til.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>del_trygt(a, b)</code> som returnerer <code>a / b</code>. Hvis <code>b</code> er 0, skal den returnere teksten <code>"Kan ikke dele på null"</code>.</p>
+<script type="text/plain" class="start">
+def del_trygt(a, b):
+    # Hva skjer her når b er 0?
+    return a / b
+
+# Dette går bra
+print(del_trygt(10, 2))
+# Dette stopper programmet
+print(del_trygt(1, 0))
+</script>
+<script type="text/plain" class="fasit">
+def del_trygt(a, b):
+    # Prøv å dele
+    try:
+        return a / b
+    # Fanger bare feilen vi venter på
+    except ZeroDivisionError:
+        # Gir et svar i stedet for at programmet stopper
+        return "Kan ikke dele på null"
+
+print(del_trygt(10, 2))
+print(del_trygt(1, 0))
+</script>
+<script type="text/plain" class="sjekk">
+del_trygt(10, 2) gir 5 :: del_trygt(10, 2) == 5
+del_trygt(1, 0) gir teksten :: del_trygt(1, 0) == "Kan ikke dele på null"
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

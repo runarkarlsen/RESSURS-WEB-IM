@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOM og hendelser – JavaScript – Greve-IM</title>
+<meta name="description" content="DOM er nettleserens modell av siden. Med JavaScript kan du finne elementer i den, endre dem og reagere på det brukeren gjør.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="javascript/dom">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>DOM og hendelser</h1>
+<p class="ingress">DOM er nettleserens modell av siden. Med JavaScript kan du finne elementer i den, endre dem og reagere på det brukeren gjør.</p>
+
+<h2>Finn et element</h2>
+
+<p><code>querySelector</code> bruker de samme selektorene som CSS.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Finn elementene vi skal endre
+const tittel = document.querySelector("h1");
+// Punktum foran navnet betyr klasse, akkurat som i CSS
+const boks = document.querySelector(".boks");
+
+// Endre teksten
+tittel.textContent = "Ny overskrift";
+// Endre utseendet
+boks.style.background = "gold";
+</script>
+<script type="text/plain" class="html">
+<h1>Gammel overskrift</h1>
+<div class="boks">En boks</div>
+</script>
+</div>
+
+<h2>Reager på klikk</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// # foran navnet betyr id
+const knapp = document.querySelector("#knapp");
+const visning = document.querySelector("#visning");
+// Telleren ligger utenfor, så den ikke starter på nytt for hvert klikk
+let antall = 0;
+
+// «Når noen klikker på knappen, gjør dette»
+knapp.addEventListener("click", () => {
+    // Øk telleren
+    antall++;
+    // Vis det nye tallet på siden
+    visning.textContent = antall;
+});
+</script>
+<script type="text/plain" class="html">
+<button id="knapp">Klikk på meg</button>
+<p>Antall klikk: <strong id="visning">0</strong></p>
+</script>
+</div>
+
+<p>Trykk Kjør, og deretter på knappen i resultatet. <code>addEventListener</code> tar to ting: hva du venter på, og funksjonen som skal kjøres når det skjer.</p>
+
+<table>
+<thead><tr><th>Hendelse</th><th>Når</th></tr></thead>
+<tbody>
+<tr><td><code>click</code></td><td>Brukeren klikker</td></tr>
+<tr><td><code>input</code></td><td>Innholdet i et felt endres</td></tr>
+<tr><td><code>submit</code></td><td>Et skjema sendes</td></tr>
+<tr><td><code>keydown</code></td><td>En tast trykkes ned</td></tr>
+</tbody>
+</table>
+
+<h2>Bytt utseende med klasser</h2>
+
+<p>La CSS bestemme utseendet, og bruk JavaScript til å slå klassen av og på.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const knapp = document.querySelector("button");
+
+knapp.addEventListener("click", () => {
+    // toggle legger til klassen hvis den mangler, og fjerner den hvis den
+    // finnes. Fargene står i CSS
+    document.body.classList.toggle("natt");
+});
+</script>
+<script type="text/plain" class="html">
+<style>
+    .natt { background: #15233b; color: white; }
+</style>
+<button>Nattmodus</button>
+<p>Teksten på siden.</p>
+</script>
+</div>
+
+<h2>Les fra et skjema</h2>
+
+<p><code>preventDefault()</code> stopper siden fra å laste på nytt når skjemaet sendes.</p>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const skjema = document.querySelector("form");
+const felt = document.querySelector("#navn");
+const svar = document.querySelector("#svar");
+
+// submit skjer når skjemaet sendes, både med klikk og med Enter
+skjema.addEventListener("submit", (hendelse) => {
+    // Hindrer at siden lastes på nytt, slik skjemaer ellers gjør
+    hendelse.preventDefault();
+    // value er det brukeren har skrevet i feltet
+    svar.textContent = `Hei, ${felt.value}!`;
+});
+</script>
+<script type="text/plain" class="html">
+<form>
+    <label for="navn">Navn</label>
+    <input id="navn" required>
+    <button>Send</button>
+</form>
+<p id="svar"></p>
+</script>
+</div>
+
+<h2>Lag nye elementer</h2>
+
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+const spill = ["Fjordracer", "Trollmarka", "Nattskift"];
+// Den tomme lista på siden
+const liste = document.querySelector("#liste");
+
+for (const tittel of spill) {
+    // Lag et nytt punkt. Det synes ikke ennå
+    const punkt = document.createElement("li");
+    // Fyll det med tekst
+    punkt.textContent = tittel;
+    // Heng det på lista. Nå vises det
+    liste.append(punkt);
+}
+</script>
+<script type="text/plain" class="html">
+<ul id="liste"></ul>
+</script>
+</div>
+
+<div class="obs"><p><strong>Bruk textContent, ikke innerHTML, på det brukeren skriver</strong> <code>innerHTML</code> tolker teksten som kode. Da kan noen skrive inn et skript som kjøres på siden din. Det kalles XSS.</p></div>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Knappen gjør ingenting, og konsollen sier at noe er <code>null</code>. Hva er sannsynligvis galt?</p>
+<ul>
+<li data-rett><code>querySelector</code> fant ikke elementet</li>
+<li>Knappen har feil farge</li>
+<li>Du mangler <code>console.log</code></li>
+<li>Nettleseren støtter ikke klikk</li>
+</ul>
+<p class="forklaring">Sjekk at navnet stemmer, og at du har med <code>#</code> for id og punktum for klasse.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="js">
+<p>Få de to knappene til å virke: Pluss øker tallet med 1, og minus senker det med 1. Tallet skal aldri bli lavere enn 0.</p>
+<script type="text/plain" class="start">
+// Stedet på siden der tallet vises
+const visning = document.querySelector("#tall");
+// Tallet programmet husker
+let tall = 0;
+</script>
+<script type="text/plain" class="html">
+<button id="minus">−</button>
+<strong id="tall">0</strong>
+<button id="pluss">+</button>
+</script>
+<script type="text/plain" class="fasit">
+const visning = document.querySelector("#tall");
+let tall = 0;
+
+// Plussknappen
+document.querySelector("#pluss").addEventListener("click", () => {
+    tall++;
+    visning.textContent = tall;
+});
+
+// Minusknappen
+document.querySelector("#minus").addEventListener("click", () => {
+    // Ikke gå under null
+    if (tall > 0) {
+        tall--;
+        visning.textContent = tall;
+    }
+});
+</script>
+<script type="text/plain" class="sjekk">
+To klikk på pluss gir 2 :: ($("#pluss").click(), $("#pluss").click(), $("#tall").textContent === "2")
+Ett klikk på minus gir 1 :: ($("#minus").click(), $("#tall").textContent === "1")
+Tallet går ikke under 0 :: ($("#minus").click(), $("#minus").click(), $("#minus").click(), $("#tall").textContent === "0")
+Pluss virker fortsatt etterpå :: ($("#pluss").click(), $("#tall").textContent === "1")
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

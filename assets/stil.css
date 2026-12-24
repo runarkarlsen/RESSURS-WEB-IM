@@ -1,0 +1,464 @@
+/* GREVE-IM
+   Hvert tema har sin egen farge (som i et våpenskjold):
+   --t = fyllfarge, --tt = tekstfarge, --ts = svak bakgrunn.
+
+   Rekkefølgen i fila: skrifter, farger, grunnregler, toppen, fagside, kode, øvelser,
+   forsiden, tilpasning til små skjermer, og til slutt de enkelte øvelsestypene.
+   Størrelser er i rem. 1rem er vanlig tekststørrelse, så alt følger med om eleven øker skriften. */
+
+/* Skriftene ligger på nettstedet selv, så ingenting hentes utenfra. swap viser teksten med en vanlig
+   skrift til de er lastet. */
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonter/schibsted-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Commit Mono"; src: url(fonter/commit-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Commit Mono"; src: url(fonter/commit-mono-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Farger og mål for hele nettstedet. Endrer du en verdi her, endres den overalt. --blekk er tekst, --flate
+   er bakgrunn, --topp er høyden på toppmenyen, og --k- er fargene i koden. */
+:root {
+  color-scheme: light;
+  --blekk: #15233b; --dempet: #51607a; --flate: #fff; --flate2: #f2f5fa; --strek: #d5dce8;
+  --topp: 4rem;
+  --gull: #f2b705; --lenke: #1a56b0; --riktig: #14703f; --riktig-bg: #e2f4ea; --feil: #b01f35; --feil-bg: #fdeaec;
+  --kode-bg: #f5f7fb; --k-tag: #b01f35; --k-attr: #8a4b00; --k-str: #14703f; --k-ord: #5b35a0; --k-tall: #1a56b0; --k-kom: #66738a;
+  --t: #15233b; --tt: #15233b; --ts: #eef1f7;
+  --tekst: "Schibsted Grotesk", system-ui, sans-serif; --kode: "Commit Mono", ui-monospace, Consolas, monospace;
+}
+/* Fargene til hvert tema. nettsted.js setter data-tema på siden. */
+[data-tema="html"] { --t: #c4213a; --tt: #b01f35; --ts: #fdecef; }
+[data-tema="css"] { --t: #1f5fbf; --tt: #1a56b0; --ts: #e8f0fc; }
+[data-tema="javascript"] { --t: #f2b705; --tt: #7c5a00; --ts: #fff4cf; }
+[data-tema="sql"] { --t: #6b3fa0; --tt: #63389a; --ts: #f1eafa; }
+[data-tema="python"] { --t: #1f7a4d; --tt: #14703f; --ts: #e2f4ea; }
+[data-tema="prosjekt"] { --t: #33415c; --tt: #33415c; --ts: #e9edf4; }
+[data-tema="bruker"] { --t: #2456a6; --tt: #1f4b94; --ts: #e6eefb; }
+[data-tema="produksjon"] { --t: #b3256a; --tt: #a01f5e; --ts: #fbe6ef; }
+[data-tema="drift"] { --t: #a63d12; --tt: #97350d; --ts: #fbe9e1; }
+[data-tema="programmering"] { --t: #15233b; --tt: #15233b; --ts: #e9edf4; }
+[data-tema="teknologi"] { --t: #0f7c86; --tt: #0b636b; --ts: #def2f3; }
+
+/* Mørkt utseende: de samme navnene får nye verdier, så resten av fila ikke trenger egne regler. */
+:root[data-modus="mork"] {
+  color-scheme: dark;
+  --blekk: #e8edf6; --dempet: #a5b2c8; --flate: #131b2a; --flate2: #1b2538; --strek: #33415a;
+  --lenke: #8ab8ff; --riktig: #7fd9a6; --riktig-bg: #173526; --feil: #ff9aa8; --feil-bg: #40202a;
+  --kode-bg: #1b2538; --k-tag: #ff9aa8; --k-attr: #f0b870; --k-str: #8fdcae; --k-ord: #c5a8f5; --k-tall: #8ab8ff; --k-kom: #93a1b8;
+  --tt: #e8edf6; --ts: #233049;
+}
+:root[data-modus="mork"] [data-tema="html"] { --tt: #ff9aa8; --ts: #40202a; }
+:root[data-modus="mork"] [data-tema="css"] { --tt: #8ab8ff; --ts: #1c3155; }
+:root[data-modus="mork"] [data-tema="javascript"] { --tt: #f7cf55; --ts: #3b3212; }
+:root[data-modus="mork"] [data-tema="sql"] { --tt: #c5a8f5; --ts: #33264d; }
+:root[data-modus="mork"] [data-tema="python"] { --tt: #7fd9a6; --ts: #173526; }
+:root[data-modus="mork"] [data-tema="programmering"] { --t: #c0cbe0; --tt: #e8edf6; --ts: #28344c; }
+:root[data-modus="mork"] [data-tema="bruker"] { --tt: #a3c4ff; --ts: #1d3157; }
+:root[data-modus="mork"] [data-tema="produksjon"] { --tt: #ff9fc7; --ts: #451c34; }
+:root[data-modus="mork"] [data-tema="drift"] { --tt: #ffab86; --ts: #45261a; }
+:root[data-modus="mork"] [data-tema="teknologi"] { --tt: #7fd6de; --ts: #143b40; }
+:root[data-modus="mork"] [data-tema="prosjekt"] { --tt: #c0cbe0; --ts: #28344c; }
+
+/* Grunnregler. scroll-padding-top gjør at overskrifter ikke havner under toppmenyen når du hopper til dem. */
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--topp) + 1.25rem); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.65 var(--tekst); color: var(--blekk); background: var(--flate); }
+a { color: var(--lenke); text-underline-offset: .18em; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+/* Tydelig ramme for dem som bruker tastatur. Ikke fjern den. */
+:focus-visible { outline: 3px solid var(--lenke); outline-offset: 2px; border-radius: 3px; }
+/* «Hopp til innholdet» er skjult til noen når den med Tab. */
+.hopp { position: absolute; left: -999px; }
+.hopp:focus { left: 1rem; top: .5rem; background: var(--flate); padding: .5rem 1rem; z-index: 50; }
+
+/* ---------- toppen ---------- */
+/* Toppen følger med når du ruller. Utregningen i padding holder den på linje med innholdet på brede
+   skjermer. */
+.topp { position: sticky; top: 0; z-index: 20; background: var(--flate); border-bottom: 1px solid var(--strek); display: flex; align-items: center; gap: 1rem; height: var(--topp); padding: 0 max(1.25rem, calc((100% - 86rem) / 2 + 1.25rem)) 0; }
+.merke { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; color: var(--blekk); text-decoration: none; white-space: nowrap; }
+.merke img { width: 30px; height: 30px; display: block; }
+.faner { display: flex; align-self: stretch; margin: 0 auto 0 1.25rem; }
+.faner a { display: flex; align-items: center; padding: 0 .85rem; color: var(--blekk); text-decoration: none; font-weight: 600; font-size: 1.05rem; border-bottom: 4px solid transparent; border-top: 4px solid transparent; }
+.faner a:hover { border-bottom-color: var(--strek); }
+/* Faget du er i, får en strek i sin egen farge. */
+.faner a[aria-current] { border-bottom-color: var(--t); font-weight: 700; }
+.knapp-ikon { background: none; border: 1px solid var(--strek); border-radius: 6px; height: 2.4rem; min-width: 2.4rem; padding: 0 .6rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
+.knapp-ikon:hover { background: var(--flate2); }
+.knapp-ikon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.menyknapp { display: none; }
+.sok { position: relative; justify-self: end; }
+.sok input { width: 11.5rem; height: 2.4rem; border: 1px solid var(--strek); border-radius: 6px; padding: 0 .75rem; background: var(--flate2); }
+/* Trefflista flyter over siden, rett under søkefeltet. */
+.sok ul { position: absolute; right: 0; top: 2.8rem; width: min(22rem, 90vw); margin: 0; padding: .35rem; list-style: none; background: var(--flate); border: 1px solid var(--strek); border-radius: 8px; box-shadow: 0 12px 30px rgb(10 20 40 / .2); }
+.sok li a { display: block; padding: .45rem .65rem; border-radius: 5px; text-decoration: none; color: var(--blekk); line-height: 1.35; }
+.sok li a:hover, .sok li a:focus { background: var(--flate2); }
+.sok li small { display: block; color: var(--tt); font-weight: 600; }
+.sok li.tomt { padding: .5rem .65rem; color: var(--dempet); }
+
+/* ---------- fagside ---------- */
+/* Tre kolonner: meny, innhold og «på denne siden». Innholdet blir aldri bredere enn det er behagelig å
+   lese. */
+.ramme { display: grid; grid-template-columns: 17rem minmax(0, 47rem) 13rem; gap: 0 3rem; max-width: 86rem; margin: 0 auto; padding: 0 1.25rem; }
+/* Menyen står fast, og kan rulles for seg selv når den er lang. */
+.sidemeny { position: sticky; top: var(--topp); align-self: start; max-height: calc(100vh - var(--topp)); overflow-y: auto; padding: 1.75rem 0 3rem; }
+.sidemeny .hode { display: flex; align-items: center; gap: .7rem; font-weight: 800; font-size: 1.15rem; margin: 0 0 .8rem; }
+.sidemeny .hode svg { width: 34px; height: auto; flex: none; }
+.sidemeny ol { list-style: none; margin: 0; padding: 0; }
+.sidemeny li a { display: flex; gap: .5rem; align-items: baseline; padding: .42rem .7rem; color: var(--blekk); text-decoration: none; border-radius: 5px; line-height: 1.35; font-size: 1rem; }
+.sidemeny li a:hover { background: var(--flate2); }
+.sidemeny li a[aria-current] { background: var(--ts); color: var(--tt); font-weight: 700; }
+.sidemeny .ferdig { margin-left: auto; color: var(--riktig); font-weight: 700; }
+/* Lite merke etter tittelen, for eksempel Vg2. */
+.nivaa { font-size: .78rem; font-weight: 600; border: 1px solid currentColor; border-radius: 4px; padding: 0 .3rem; opacity: .8; white-space: nowrap; }
+.alle-temaer { display: none; }
+main.fag { padding: 2.25rem 0 5rem; min-width: 0; }
+.innhold { padding: 2.6rem 0; font-size: .93rem; position: sticky; top: var(--topp); align-self: start; }
+.innhold p { font-weight: 700; margin: 0 0 .5rem; }
+.innhold ul { list-style: none; padding: 0; margin: 0; }
+.innhold a { display: block; padding: .25rem 0; color: var(--dempet); text-decoration: none; line-height: 1.35; }
+.innhold a:hover { color: var(--blekk); text-decoration: underline; }
+
+/* Overskrifter og tekst. clamp gir en størrelse som følger skjermen, men aldri blir for liten eller for
+   stor. */
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+main.fag h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; margin: 0 0 .8rem; }
+main.fag h2 { font-size: 1.6rem; font-weight: 750; margin: 3rem 0 .7rem; }
+main.fag h3 { font-size: 1.2rem; font-weight: 700; margin: 2rem 0 .4rem; }
+main.fag p, main.fag ul, main.fag ol { margin: 0 0 1.1rem; }
+.ingress { font-size: 1.22rem; line-height: 1.5; color: var(--dempet); }
+main.fag li { margin-bottom: .3rem; }
+code { font-family: var(--kode); font-size: .88em; background: var(--kode-bg); border: 1px solid var(--strek); border-radius: 4px; padding: .06em .32em; overflow-wrap: break-word; }
+/* Brede tabeller ruller sidelengs i sin egen boks. */
+main.fag .rulle { overflow-x: auto; margin: 0 0 1.4rem; }
+main.fag table { border-collapse: collapse; width: 100%; font-size: .98rem; }
+main.fag th, main.fag td { text-align: left; padding: .5rem .9rem .5rem 0; border-bottom: 1px solid var(--strek); vertical-align: top; }
+main.fag th { border-bottom: 2px solid var(--blekk); }
+/* Bokser med tips (temafarge) og advarsler (rødlig). */
+.tips, .obs { padding: .9rem 1.1rem; margin: 0 0 1.4rem; background: var(--ts); border-radius: 6px; }
+.obs { background: var(--feil-bg); }
+.tips > :last-child, .obs > :last-child { margin-bottom: 0 !important; }
+.tips strong:first-child, .obs strong:first-child { display: block; }
+
+/* Forrige og neste side. */
+.blaing { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--strek); }
+.blaing a { text-decoration: none; font-weight: 650; }
+.blaing a:hover { text-decoration: underline; }
+.blaing small { display: block; color: var(--dempet); font-weight: 400; }
+.blaing .neste { margin-left: auto; text-align: right; }
+
+/* ---------- kode ---------- */
+/* Kode som bare skal leses, med Kopier-knapp. */
+.kodeboks { position: relative; margin: 0 0 1.4rem; background: var(--kode-bg); border: 1px solid var(--strek); border-radius: 6px; }
+.kodeboks pre { margin: 0; padding: .95rem 1.1rem; overflow-x: auto; }
+.kodeboks button { position: absolute; top: .4rem; right: .4rem; }
+pre, .felt textarea { font: 400 .92rem/1.6 var(--kode); font-variant-ligatures: none; tab-size: 4; }
+/* Fargene i koden. Klassene settes på av editor.js. */
+.k-tag { color: var(--k-tag); } .k-attr { color: var(--k-attr); } .k-str { color: var(--k-str); } .k-ord { color: var(--k-ord); font-weight: 700; } .k-tall { color: var(--k-tall); } .k-kom { color: var(--k-kom); }
+
+/* Små knapper. .hoved er den viktigste av dem. */
+.liten { background: var(--flate); border: 1px solid var(--strek); border-radius: 5px; padding: .15rem .65rem; font-size: .88rem; font-weight: 550; min-height: 1.9rem; }
+.liten:hover { border-color: var(--blekk); }
+.hoved { background: var(--blekk); color: var(--flate); border-color: var(--blekk); font-weight: 700; }
+.hoved:hover { background: var(--lenke); border-color: var(--lenke); }
+
+/* editor + resultat */
+.editor { border: 1px solid var(--strek); border-radius: 8px; overflow: hidden; margin: 0 0 1.6rem; background: var(--flate); }
+.editor .linje { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .45rem .6rem; background: var(--flate2); border-bottom: 1px solid var(--strek); font-size: .9rem; }
+.editor .linje .hoyre { margin-left: auto; display: flex; flex-wrap: wrap; gap: .45rem; }
+.editor .fil { background: none; border: 0; border-bottom: 3px solid transparent; padding: .1rem .3rem; font-weight: 600; color: var(--dempet); }
+.editor .fil[aria-pressed="true"] { color: var(--blekk); border-color: var(--t); }
+/* Kodefeltet er to lag oppå hverandre: .felt pre viser fargene, og textarea ligger over med usynlig tekst.
+   Begge må ha helt lik skrift og luft, ellers havner markøren feil. */
+.felt { position: relative; background: var(--kode-bg); }
+.felt pre, .felt textarea { margin: 0; padding: .95rem 1.1rem; white-space: pre; overflow: auto; border: 0; width: 100%; }
+.felt pre { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.felt textarea { position: relative; display: block; resize: none; background: transparent; color: transparent; caret-color: var(--blekk); overflow-y: hidden; }
+.felt textarea::selection { background: rgb(90 140 230 / .35); }
+.felt textarea:focus-visible { outline-offset: -3px; }
+.inndata { display: block; padding: .6rem 1.1rem; border-top: 1px solid var(--strek); font-size: .9rem; color: var(--dempet); }
+.inndata textarea { display: block; width: 100%; margin-top: .3rem; font: 400 .92rem/1.5 var(--kode); padding: .35rem .5rem; border: 1px solid var(--strek); border-radius: 4px; background: var(--flate); color: var(--blekk); resize: vertical; }
+/* Resultatet under koden: forhåndsvisning, konsoll eller tabell. */
+.resultat { border-top: 1px solid var(--strek); }
+.resultat .navn { font-size: .85rem; font-weight: 600; color: var(--dempet); padding: .35rem 1.1rem 0; margin: 0 !important; }
+.resultat iframe { display: block; width: 100%; height: 90px; border: 0; background: #fff; color-scheme: light; }
+.resultat iframe + .konsoll { border-top: 1px solid var(--strek); }
+.konsoll pre { margin: 0; padding: .3rem 1.1rem .9rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow-y: auto; }
+.konsoll .feil { color: var(--feil); }
+.konsoll .hjelp { font-family: var(--tekst); display: block; color: var(--blekk); margin-top: .4rem; }
+.konsoll .svak { color: var(--dempet); font-family: var(--tekst); }
+.sqlres { padding: .3rem 1.1rem .9rem; overflow-x: auto; }
+.sqlres table { width: auto !important; margin: .4rem 0 .6rem; font: 400 .9rem/1.4 var(--kode) !important; }
+.sqlres th, .sqlres td { padding: .3rem 1.4rem .3rem 0 !important; white-space: nowrap; }
+.sqlres p { margin: .3rem 0 !important; }
+
+/* ---------- øvelser ---------- */
+.oppgave, .sporsmal { margin: 0 0 1.8rem; padding: 1.2rem 0 0 1.25rem; border-left: 5px solid var(--t); }
+.oppgave > h3, .sporsmal > h3 { margin-top: 0 !important; display: flex; align-items: center; gap: .6rem; }
+/* Merket «Løst» ved siden av overskriften. */
+.lost-merke { font-size: .85rem; font-weight: 700; letter-spacing: 0; color: var(--riktig); background: var(--riktig-bg); border-radius: 4px; padding: .12rem .5rem; }
+.oppgave .editor { margin-bottom: .8rem; }
+/* Svaret når eleven trykker «Sjekk svaret»: grønn linje for riktig, rød for det som mangler. */
+.sjekkliste { list-style: none; padding: 0 !important; margin: 0 0 1rem !important; }
+.sjekkliste li { padding: .4rem .75rem; margin: 0 0 .3rem; border-radius: 5px; }
+.sjekkliste .ok { background: var(--riktig-bg); } .sjekkliste .ikke { background: var(--feil-bg); }
+.sjekkliste b { margin-right: .4rem; } .sjekkliste .ok b { color: var(--riktig); } .sjekkliste .ikke b { color: var(--feil); }
+.hjelpelinje { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.oppgave .hint { background: var(--ts); padding: .7rem 1rem; border-radius: 6px; }
+/* Svarknappene i spørsmål og samtaler. */
+.svar { display: grid; gap: .45rem; }
+.svar button { text-align: left; background: var(--flate); border: 1.5px solid var(--strek); border-radius: 6px; padding: .6rem .9rem; line-height: 1.4; }
+.svar button:hover:not(:disabled) { border-color: var(--blekk); }
+.svar button:disabled { cursor: default; }
+.svar .rett { border-color: var(--riktig); background: var(--riktig-bg); font-weight: 650; }
+.svar .gal { border-color: var(--feil); background: var(--feil-bg); }
+.tilbakemelding { margin: .7rem 0 0 !important; padding-bottom: .4rem; }
+/* Rådataene til øvelsene skjules når JavaScript virker. Uten JavaScript kan de fortsatt leses. */
+.js .oppgave > script, .js .sporsmal > ul, .js .sporsmal > .forklaring { display: none; }
+
+/* databaseoversikt */
+details.database { border: 1px solid var(--strek); border-radius: 6px; margin: 0 0 1.4rem; padding: .7rem 1.1rem; }
+details.database summary { cursor: pointer; font-weight: 650; }
+details.database .tabeller { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0 2rem; }
+details.database .sqlres { padding: .5rem 0; min-width: 0; }
+details.database h4 { margin: .8rem 0 0; font-family: var(--kode); }
+
+/* ---------- forsiden ---------- */
+.forside { max-width: 86rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+/* Toppen av forsiden: tekst til venstre og skjoldet eleven kan endre, til høyre. */
+.apning { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; padding: clamp(2.25rem, 6vw, 4.5rem) 0; }
+.apning h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 850; letter-spacing: -.04em; line-height: 1; margin: 0 0 1.2rem; }
+.apning .ingress { max-width: 34rem; margin: 0 0 1.6rem; }
+.apning .editor { margin: 0; }
+.startknapper { display: flex; gap: .7rem; flex-wrap: wrap; }
+.startknapper a { text-decoration: none; font-weight: 700; padding: .65rem 1.15rem; border-radius: 6px; border: 2px solid var(--blekk); color: var(--blekk); }
+.startknapper a:first-child { background: var(--blekk); color: var(--flate); }
+.startknapper a:hover { text-decoration: underline; }
+.forside h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; margin: 0 0 1.4rem; }
+/* Skjoldene på oversikten over programmeringsspråk. */
+.skjoldrekke { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem 2rem; padding: 0; margin: 0 0 3.5rem; list-style: none; }
+.skjoldrekke a { display: block; color: var(--blekk); text-decoration: none; }
+.skjoldrekke svg { display: block; width: 100%; max-width: 9.5rem; height: auto; margin-bottom: .8rem; }
+.skjoldrekke strong { display: block; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+.skjoldrekke a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--t); }
+.skjoldrekke span { display: block; line-height: 1.4; font-size: .97rem; color: var(--dempet); }
+.skjoldrekke .status { margin-top: .3rem; color: var(--tt); font-weight: 600; }
+/* Stripen med grevekronen, som viser hvor mye som er løst. */
+.kronestripe { display: flex; align-items: center; gap: 1.75rem; border-top: 1px solid var(--strek); border-bottom: 1px solid var(--strek); padding: 1.4rem 0; margin: 2.5rem 0 4rem; }
+.kronestripe svg { width: 10rem; flex: none; }
+.kronestripe p { margin: 0; max-width: 40rem; }
+.fagene { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 4rem; }
+.fagene h3 { font-size: 1.4rem; font-weight: 800; margin: 0; }
+.fagene .trinn { color: var(--dempet); margin: 0 0 .8rem; }
+.fagene ol { padding-left: 1.3rem; } .fagene li { margin-bottom: .5rem; padding-left: .3rem; }
+.kommer { margin-top: 3rem; color: var(--dempet); max-width: 44rem; }
+.bunn { border-top: 1px solid var(--strek); padding: 1.5rem 1.25rem 2.5rem; color: var(--dempet); font-size: .95rem; }
+.bunn div { max-width: 83.5rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.bunn button { background: none; border: 0; padding: 0; text-decoration: underline; color: inherit; }
+
+/* Under 78rem (små PC-er): ikke plass til «på denne siden». */
+@media (max-width: 78rem) {
+  .ramme { grid-template-columns: 15.5rem minmax(0, 1fr); gap: 0 2.5rem; }
+  .innhold { display: none; }
+}
+/* Under 62rem (nettbrett og mobil): menyen skjules bak en knapp, og fyller skjermen når den åpnes. */
+@media (max-width: 62rem) {
+  .faner { display: none; }
+  .menyknapp { display: inline-flex; }
+  :root { --topp: 3.75rem; }
+  .topp { display: flex; gap: .6rem; padding-top: 0; }
+  .sok { margin-left: auto; }
+  .sok input { width: clamp(6rem, 26vw, 11rem); }
+  .ramme { display: block; }
+  .sidemeny { display: none; }
+  body.meny-apen .sidemeny { display: block; position: fixed; inset: var(--topp) 0 0; max-height: none; background: var(--flate); z-index: 19; padding: 1.25rem 1.25rem 4rem; }
+  body.meny-apen { overflow: hidden; }
+  .alle-temaer { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 0 1.2rem; margin: 0 0 1.2rem; border-bottom: 1px solid var(--strek); }
+  .alle-temaer a { padding: .35rem .75rem; border: 1px solid var(--strek); border-radius: 5px; text-decoration: none; color: var(--blekk); font-weight: 600; }
+  .alle-temaer a[aria-current] { background: var(--ts); color: var(--tt); border-color: currentColor; }
+  .apning, .fagene { grid-template-columns: minmax(0, 1fr); }
+  .skjoldrekke { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Under 36rem (mobil): mindre luft og færre kolonner. */
+@media (max-width: 36rem) {
+  .topp { padding: 0 .8rem; }
+  /* Trefflista får hele bredden, ellers blir den klippet på venstre side. */
+  .sok ul { position: fixed; left: .75rem; right: .75rem; top: calc(var(--topp) - .4rem); width: auto; }
+  .merke { font-size: 1.05rem; } .menyknapp span { display: none; }
+  .skjoldrekke { grid-template-columns: 1fr 1fr; }
+  .skjoldrekke svg { max-width: 7rem; }
+  .kronestripe { flex-direction: column; align-items: flex-start; gap: .8rem; }
+  .oppgave, .sporsmal { padding-left: .85rem; border-left-width: 4px; }
+  main.fag { padding-top: 1.5rem; }
+}
+/* Utskrift: bare selve innholdet. */
+@media print { .topp, .sidemeny, .innhold, .bunn, .blaing, .hjelpelinje { display: none; } .ramme { display: block; } }
+.bare-mobil { display: none; }
+details.database .tabeller > :first-child { grid-column: 1 / -1; }
+ol > li::marker { font-variant-numeric: normal; }
+@media (max-width: 62rem) { body.meny-apen .sidemeny { height: calc(100dvh - var(--topp)); } }
+
+/* tomt felt og resultat */
+.felt textarea { min-height: 5.6rem; }
+.felt textarea::placeholder { color: var(--dempet); opacity: 1; }
+.tomside { margin: 0 !important; padding: .3rem 1.1rem 1rem; color: var(--dempet); }
+/* Sørger for at det som er merket med hidden, alltid er skjult, også når andre regler setter display. */
+[hidden] { display: none !important; }
+
+/* koble begrep og forklaring */
+.oppgavekoble { margin: 0 0 1.8rem; padding: 1.2rem 0 .4rem 1.25rem; border-left: 5px solid var(--t); }
+.oppgavekoble > h3 { margin-top: 0 !important; display: flex; align-items: center; gap: .6rem; }
+.oppgavekoble .rad { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .3rem 1rem; align-items: center; padding: .45rem .75rem; margin-bottom: .4rem; border: 1.5px solid var(--strek); border-radius: 6px; font-weight: 650; }
+.oppgavekoble select { width: 100%; min-width: 0; padding: .4rem .5rem; border: 1px solid var(--strek); border-radius: 5px; background: var(--flate); font-weight: 400; }
+.oppgavekoble .rett { border-color: var(--riktig); background: var(--riktig-bg); }
+.oppgavekoble .gal { border-color: var(--feil); background: var(--feil-bg); }
+@media (max-width: 36rem) { .oppgavekoble { padding-left: .85rem; } .oppgavekoble .rad { grid-template-columns: minmax(0, 1fr); } }
+blockquote { margin: 0 0 1.4rem; padding: .2rem 0 .2rem 1.1rem; border-left: 3px solid var(--strek); }
+blockquote p { margin: 0 !important; }
+
+/* øvingsterminal */
+/* Mørk også i lyst utseende, så den ligner en ekte terminal. */
+.terminal { margin: 0 0 1.6rem; border-radius: 8px; background: #10192b; color: #dfe7f5; font: 400 .92rem/1.55 var(--kode); overflow: hidden; }
+.terminal pre { margin: 0; padding: .95rem 1.1rem .3rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow-y: auto; }
+.terminal b { color: #f2b705; font-weight: 400; }
+.terminal label { display: flex; gap: .5rem; padding: .3rem 1.1rem .95rem; color: #f2b705; }
+.terminal input { flex: 1; min-width: 0; background: none; border: 0; border-bottom: 1px solid #44547a; color: #fff; font: inherit; padding: 0 0 .1rem; }
+.terminal input:focus { outline: none; border-bottom-color: #f2b705; }
+.terminal input::placeholder { color: #9fb0ce; opacity: 1; }
+
+/* grupper i sidemenyen */
+.sidemeny .hode a { color: inherit; text-decoration: none; }
+.sidemeny .hode a:hover { text-decoration: underline; }
+.sidemeny details { border-top: 1px solid var(--strek); }
+.sidemeny details:last-child { border-bottom: 1px solid var(--strek); }
+.sidemeny summary { cursor: pointer; padding: .6rem .7rem; font-weight: 700; line-height: 1.35; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.sidemeny summary::-webkit-details-marker { display: none; }
+.sidemeny summary::after { content: ""; flex: none; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.12rem; }
+.sidemeny details[open] summary::after { rotate: 225deg; translate: 0 .12rem; }
+.sidemeny summary:hover { background: var(--flate2); }
+.sidemeny details ol { padding-bottom: .7rem; }
+
+/* språkvelger */
+.sprakvelger { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1.4rem; }
+.sprakvelger a { padding: .22rem .6rem; border: 1px solid var(--strek); border-radius: 5px; text-decoration: none; color: var(--blekk); font-weight: 600; font-size: .95rem; }
+.sprakvelger a:hover { border-color: var(--blekk); }
+.sprakvelger a[aria-current] { background: var(--ts); color: var(--tt); border-color: currentColor; }
+
+/* forsidens tre fag */
+.fagliste { list-style: none; margin: 0; padding: 0; }
+.fagliste > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 2.5rem; align-items: center; padding: 2rem 0; border-top: 1px solid var(--strek); }
+.fagliste .vapen svg { display: block; width: 100%; height: auto; }
+.fagliste h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 .3rem; }
+.fagliste h2 a { color: var(--blekk); text-decoration: none; }
+.fagliste h2 a:hover { text-decoration: underline; text-decoration-color: var(--t); text-decoration-thickness: 4px; }
+.fagliste p { margin: 0 0 .6rem; font-size: 1.12rem; color: var(--dempet); }
+.fagliste .status { color: var(--tt); font-weight: 700; }
+.fagliste ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .5rem 0 0; padding: 0; }
+.fagliste ul a { font-weight: 600; }
+
+/* oversikt over ett fag */
+.fagtopp { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 2.25rem; align-items: center; padding: clamp(2rem, 5vw, 3.5rem) 0 2.5rem; }
+.fagtopp svg { display: block; width: 100%; height: auto; }
+.fagtopp h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 850; letter-spacing: -.035em; margin: 0 0 .5rem; }
+.fagtopp .ingress { margin: 0; max-width: 44rem; }
+.delrekke { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem 3rem; }
+.delrekke h2 { font-size: 1.35rem; margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 4px solid var(--t); }
+.delrekke ol { list-style: none; margin: 0; padding: 0; }
+.delrekke li a { display: flex; gap: .5rem; padding: .4rem 0; line-height: 1.35; }
+.delrekke .ferdig { color: var(--riktig); font-weight: 700; }
+
+/* sjekklister i labene */
+.krysseliste { margin: 0 0 1.8rem; padding: 1.2rem 0 .3rem 1.25rem; border-left: 5px solid var(--t); }
+.krysseliste h3 { margin-top: 0 !important; display: flex; align-items: center; gap: .6rem; }
+.krysseliste ul { list-style: none; padding: 0; margin: 0 !important; }
+.krysseliste label { display: flex; gap: .7rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.krysseliste input { flex: none; width: 1.2rem; height: 1.2rem; margin: .25rem 0 0; accent-color: var(--riktig); }
+@media (max-width: 62rem) { .topp { padding: 0 1.25rem; } }
+@media (max-width: 36rem) {
+  .topp { padding: 0 .8rem; }
+  .fagliste > li { grid-template-columns: 5rem minmax(0, 1fr); gap: 0 1.1rem; align-items: start; }
+  .fagliste h2 { font-size: 1.45rem; }
+  .fagtopp { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .fagtopp #vapen { width: 4.5rem; }
+  .fagtopp h1 { font-size: 2.1rem; }
+}
+
+/* samtaleøvelser */
+.samtale { margin: 0 0 1.8rem; padding: 1.2rem 0 .3rem 1.25rem; border-left: 5px solid var(--t); }
+.samtale h3 { margin-top: 0 !important; display: flex; align-items: center; gap: .6rem; }
+.samtale .logg { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; }
+.samtale .logg p { margin: 0; padding: .65rem .95rem; border-radius: 10px; max-width: 85%; }
+.samtale .replikk { background: var(--flate2); align-self: flex-start; border-bottom-left-radius: 2px !important; }
+.samtale .replikk b { display: block; font-size: .85rem; color: var(--dempet); }
+.samtale .meg { background: var(--t); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px !important; }
+.samtale .hvorfor { align-self: flex-end; padding: 0 .2rem .4rem !important; font-size: .95rem; text-align: right; }
+.samtale .hvorfor.ok b { color: var(--riktig); } .samtale .hvorfor.ikke b { color: var(--feil); }
+.samtale .utfall { background: var(--ts); max-width: 100% !important; }
+.samtale .igjen { justify-self: start; }
+
+main.fag figure { margin: 0 0 1.6rem; }
+main.fag figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+main.fag figcaption { margin-top: .5rem; font-size: .95rem; color: var(--dempet); }
+@media (max-width: 72rem) { .faner { margin-left: .5rem; } .faner a { padding: 0 .55rem; font-size: 1rem; } .sok input { width: 7rem; } }
+@media (max-width: 24rem) { .topp { gap: .45rem; } .sok input { width: 4.8rem; } }
+@media (max-width: 36rem) { .fagtopp h1, main.fag h1 { hyphens: auto; overflow-wrap: break-word; } .fagliste h2 { hyphens: auto; } }
+
+/* oppdrag */
+.fakta { display: grid; gap: .35rem; margin: 0 0 1.8rem; padding: 1rem 1.25rem; background: var(--ts); border-radius: 8px; }
+.fakta div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
+.fakta dt { font-weight: 700; } .fakta dd { margin: 0; }
+.kort { border: 1px solid var(--strek); border-radius: 6px; margin: 0 0 .6rem; padding: .7rem 1.1rem; }
+.kort summary { cursor: pointer; font-weight: 650; }
+.kort p, .kort ul { margin: .6rem 0 0; }
+.kort + :not(.kort) { margin-top: 1.6rem; }
+td:empty { min-width: 6rem; height: 2.6rem; }
+@media (max-width: 36rem) { .fakta div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media print { .kort { break-inside: avoid; } }
+
+/* Film på en side: fyller bredden og beholder formen */
+main video { display: block; width: 100%; height: auto; border-radius: 8px; background: #000; margin: 1rem 0; }
+
+/* Bilder på en side: blir aldri bredere enn teksten */
+main img { max-width: 100%; height: auto; }
+
+/* Lange ord i lenkene forrige og neste skal brytes på smale skjermer */
+.forrige, .neste { min-width: 0; overflow-wrap: anywhere; }
+
+/* Kjerneoppdrag: merket i menyen, og boksen øverst på oversikten */
+.nivaa.kjerne { opacity: 1; }
+.delrekke .nivaa { align-self: center; }
+.kjerneboks { margin: 0 0 2.5rem; padding: 1.4rem 1.6rem 1.5rem; border-left: 6px solid var(--t); background: var(--ts); border-radius: 8px; }
+.kjerneboks h2 { margin: 0 0 .3rem; font-size: 1.35rem; }
+.kjerneboks p { margin: 0 0 .9rem; }
+.kjerneboks ol { margin: 0; padding-left: 1.6rem; columns: 2 18rem; column-gap: 2.5rem; }
+.kjerneboks li { padding: .3rem 0; break-inside: avoid; }
+
+/* Søkefeltet over tabeller som kan filtreres */
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.filter label { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+.filter input { font: inherit; padding: .45rem .7rem; border: 1px solid var(--linje, #8d99b5); border-radius: 6px; background: transparent; color: inherit; width: min(100%, 16rem); }
+
+/* ---------- begrepstreneren ---------- */
+/* Selve trenerens innhold lages av begreper.js. */
+#trener { margin: 1.5rem 0 2.5rem; }
+#trener .valgrad { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; }
+#trener .valgrad label { display: grid; gap: .25rem; font-size: .9rem; font-weight: 600; }
+#trener select { width: 100%; padding: .5rem .6rem; border: 1px solid var(--strek); border-radius: 6px; background: var(--flate); font-weight: 400; }
+#trener .fremdriftsrad { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: 1rem 0; font-size: .92rem; }
+#trener progress { flex: 1 1 10rem; height: .7rem; accent-color: var(--riktig); }
+/* Kortet: stor nok til at siden ikke hopper når svaret kommer fram. */
+#trener .scene { border: 1px solid var(--strek); border-radius: 8px; padding: 1.4rem 1.5rem; min-height: 17rem; }
+#trener .scene p { margin: 0 0 .7rem; }
+#trener .merkelapp, #trener .hjelp { color: var(--dempet); font-size: .9rem; }
+#trener .ord { font-size: 1.7rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+#trener .svaret { border-top: 1px solid var(--strek); margin-top: 1rem; padding-top: 1rem; }
+#trener .knapper { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+#trener .knapper button, #trener .svaret button { padding: .5rem 1.1rem; font-size: 1rem; }
+#trener .valgene { display: grid; gap: .5rem; }
+#trener .valg { text-align: left; background: var(--flate); border: 1.5px solid var(--strek); border-radius: 6px; padding: .6rem .9rem; line-height: 1.4; }
+#trener .valg:hover:not(:disabled) { border-color: var(--blekk); }
+#trener .valg.riktig { border-color: var(--riktig); background: var(--riktig-bg); font-weight: 650; }
+#trener .valg.galt { border-color: var(--feil); background: var(--feil-bg); }
+#trener dl { margin: 0 0 1.2rem; }
+#trener dt { font-weight: 700; margin-top: .6rem; }
+#trener dd { margin: 0; }
+#trener h3:first-child { margin-top: 0; }
+/* På papir skrives bare lista ut, uten menyer og knapper. */
+@media print { #trener .valgrad, #trener .fremdriftsrad { display: none; } #trener .scene { border: 0; padding: 0; } }

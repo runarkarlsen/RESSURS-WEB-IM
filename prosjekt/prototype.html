@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype og brukertest – Prosjekt – Greve-IM</title>
+<meta name="description" content="En prototype er en enkel utgave du kan teste før du bruker tid på å kode. Det er billigere å endre en tegning enn et ferdig program.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/prototype">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Prototype og brukertest</h1>
+<p class="ingress">En prototype er en enkel utgave du kan teste før du bruker tid på å kode. Det er billigere å endre en tegning enn et ferdig program.</p>
+
+<h2>Fra grovt til fint</h2>
+
+<ol>
+<li><strong>Skisse:</strong> papir og blyant. Tegn flere varianter fort.</li>
+<li><strong>Trådskisse (wireframe):</strong> bokser og tekst uten farger. Viser hva som er hvor.</li>
+<li><strong>Klikkbar prototype:</strong> skjermbilder koblet sammen, for eksempel i Figma eller Penpot.</li>
+<li><strong>Kodet prototype:</strong> HTML og CSS med de viktigste delene.</li>
+</ol>
+
+<p>Ikke hopp over papiret. Når noe ser ferdig ut, tør færre å si at det bør endres.</p>
+
+<h3>Tegnene i en trådskisse</h3>
+
+<table>
+<thead><tr><th>Innhold</th><th>Tegn</th></tr></thead>
+<tbody>
+<tr><td>Bilde</td><td>Firkant med kryss</td></tr>
+<tr><td>Video</td><td>Firkant med en trekant i</td></tr>
+<tr><td>Tekst</td><td>Rette streker eller bølger</td></tr>
+<tr><td>Overskrift</td><td>Én tykk strek, eller den ekte teksten</td></tr>
+<tr><td>Knapp</td><td>Avrundet boks med tekst</td></tr>
+<tr><td>Meny</td><td>Tre korte streker</td></tr>
+</tbody>
+</table>
+
+<p>Skriv ekte tekst på knapper og menyer. «Lorem ipsum» på en knapp skjuler at ingen har bestemt hva den gjør.</p>
+
+<h3>Tegn for mobil først</h3>
+
+<ul>
+<li>Får du plass til det viktigste på en liten skjerm, får du det til på en stor.</li>
+<li>Tommelen når lettest den nederste halvdelen. Legg det folk trykker mest på, der.</li>
+<li>Knapper må være store nok, og ha luft rundt seg.</li>
+<li>Brukeren kan være på farten, med én hånd og dårlig dekning.</li>
+</ul>
+
+<h3>App eller nettside?</h3>
+
+<table>
+<thead><tr><th></th><th>Nettside eller nettapp</th><th>App fra butikken</th></tr></thead>
+<tbody>
+<tr><td>Hvordan får du den?</td><td>Åpner en lenke</td><td>Laster ned</td></tr>
+<tr><td>Laget med</td><td>HTML, CSS og JavaScript</td><td>For eksempel Swift, Kotlin eller Flutter</td></tr>
+<tr><td>Fordel</td><td>Virker på alle enheter, og er enkel å oppdatere</td><td>Full tilgang til telefonen, og synlig i butikken</td></tr>
+<tr><td>Ulempe</td><td>Får ikke bruke alt i telefonen</td><td>Dyrere, og må godkjennes</td></tr>
+</tbody>
+</table>
+
+<p>Mange nettapper kan også legges på hjemskjermen og virke uten nett. De kalles <strong>PWA</strong>, progressive webapper.</p>
+
+<h2>Prinsipper for gode grensesnitt</h2>
+
+<ul>
+<li><strong>Vis hva som er viktigst.</strong> Bruk størrelse, plassering og luft.</li>
+<li><strong>Vær konsekvent.</strong> Samme type knapp skal se lik ut overalt.</li>
+<li><strong>Gi svar.</strong> Brukeren må se at noe skjedde etter et klikk.</li>
+<li><strong>Gjør feil lette å rette.</strong> Forklar hva som gikk galt, og hva brukeren kan gjøre.</li>
+<li><strong>Gjør som andre.</strong> Folk forventer at logoen går til forsiden.</li>
+</ul>
+
+<h2>Test på ekte brukere</h2>
+
+<p>Fem personer er nok til å finne de fleste store problemene. Slik gjør dere det:</p>
+
+<ol>
+<li>Skriv to eller tre oppgaver, for eksempel «Lån et kamera til fredag».</li>
+<li>Si at det er løsningen som testes, ikke personen.</li>
+<li>Be personen tenke høyt.</li>
+<li><strong>Ikke hjelp og ikke forklar.</strong> Noter hvor det stopper opp.</li>
+<li>Still åpne spørsmål til slutt: «Hva forventet du at skulle skje her?»</li>
+</ol>
+
+<table>
+<thead><tr><th>Oppgave</th><th>Hva skjedde</th><th>Hvor alvorlig</th><th>Hva vi gjør</th></tr></thead>
+<tbody>
+<tr><td>Lån kamera</td><td>Fant ikke knappen</td><td>Stort</td><td>Flytt den øverst</td></tr>
+<tr><td>Lever tilbake</td><td>Klarte det, men var usikker</td><td>Middels</td><td>Vis en bekreftelse</td></tr>
+</tbody>
+</table>
+
+<p>Rett det viktigste, og test på nytt.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Testpersonen står fast og ser på deg. Hva gjør du?</p>
+<ul>
+<li data-rett>Spør hva personen leter etter, og noterer svaret</li>
+<li>Peker på riktig knapp</li>
+<li>Forklarer hvordan siden virker</li>
+<li>Avslutter testen</li>
+</ul>
+<p class="forklaring">Når du hjelper, mister du det viktigste funnet. I virkeligheten er du ikke der for å hjelpe.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor lager du trådskissen uten farger?</p>
+<ul>
+<li data-rett>Så alle konsentrerer seg om innhold og plassering</li>
+<li>Fordi Figma ikke har farger</li>
+<li>Fordi farger er dyrt</li>
+<li>Fordi kunden ikke skal se den</li>
+</ul>
+<p class="forklaring">Med farger på plass begynner folk å diskutere fargene.</p>
+</div>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
++---------------------------+
+|  Utlån                    |
++---------------------------+
+|  Søk  [______________]    |
+|                           |
+|  * Kamera        [ Lån ]  |
+|  * Mikrofon      [ Lån ]  |
++---------------------------+
+</script>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="html">
+<p>Gjør trådskissen over om til HTML: en topp med tittelen «Utlån», et søkefelt med ledetekst, og en liste med to ting som kan lånes. Hver ting skal ha en knapp med teksten «Lån».</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+<!-- Toppen med navnet på siden -->
+<header>
+    <h1>Utlån</h1>
+</header>
+<main>
+    <!-- Teksten hører til feltet, fordi for og id er like -->
+    <label for="sok">Søk</label>
+    <input type="search" id="sok">
+    <!-- Utstyret som kan lånes. Knappene gjør ingenting ennå -->
+    <ul>
+        <li>Kamera <button>Lån</button></li>
+        <li>Mikrofon <button>Lån</button></li>
+    </ul>
+</main>
+</script>
+<script type="text/plain" class="sjekk">
+Tittelen «Utlån» er en h1 :: $("h1").textContent.trim() === "Utlån"
+Søkefeltet har en ledetekst :: $("input").labels.length > 0
+Lista har minst to ting :: $$("li").length >= 2
+Hver ting har en Lån-knapp :: $$("li").length > 0 && $$("li").every(l => l.querySelector("button").textContent.trim() === "Lån")
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

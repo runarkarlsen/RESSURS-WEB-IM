@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overganger og animasjoner – CSS – Greve-IM</title>
+<meta name="description" content="Bevegelse kan vise brukeren hva som skjer. Brukt med måte gjør den siden bedre, og brukt for mye gjør den slitsom.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="css/animasjoner">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Overganger og animasjoner</h1>
+<p class="ingress">Bevegelse kan vise brukeren hva som skjer. Brukt med måte gjør den siden bedre, og brukt for mye gjør den slitsom.</p>
+
+<h2>Overganger</h2>
+
+<p><code>transition</code> gjør at en endring skjer gradvis. Hold musa over knappen.</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #1f5fbf;
+    color: white;
+    /* Bruk 0,3 sekunder på å endre farge og størrelse, i stedet for å hoppe */
+    transition: background 0.3s, transform 0.3s;
+}
+/* Slik blir knappen når musa er over */
+button:hover {
+    background: #15233b;
+    /* scale(1.1) gjør den 10 prosent større */
+    transform: scale(1.1);
+}
+</script>
+<script type="text/plain" class="html">
+<button>Kjøp billett</button>
+</script>
+</div>
+
+<p>Skriv <code>transition</code> på elementet selv, ikke på <code>:hover</code>. Da virker overgangen begge veier.</p>
+
+<h2>Flytt, roter og skaler</h2>
+
+<table>
+<thead><tr><th>Kode</th><th>Gjør</th></tr></thead>
+<tbody>
+<tr><td><code>transform: translateX(20px)</code></td><td>Flytter bortover</td></tr>
+<tr><td><code>transform: rotate(45deg)</code></td><td>Roterer</td></tr>
+<tr><td><code>transform: scale(1.5)</code></td><td>Gjør større</td></tr>
+</tbody>
+</table>
+
+<p><code>transform</code> påvirker ikke resten av siden. Naboene blir stående der de var.</p>
+
+<h2>Animasjoner med keyframes</h2>
+
+<p>En animasjon går av seg selv. Du beskriver starten og slutten, eller flere punkter underveis.</p>
+
+<div class="prov" data-sprak="css">
+<script type="text/plain" class="start">
+.ball {
+    width: 50px;
+    height: 50px;
+    /* 50 prosent runding gjør en firkant til en sirkel */
+    border-radius: 50%;
+    background: #c4213a;
+    /* Navn, varighet, fart, uendelig mange ganger, fram og tilbake */
+    animation: sprett 0.6s ease-in infinite alternate;
+}
+
+/* Selve bevegelsen, fra start til slutt */
+@keyframes sprett {
+    /* translateY flytter ballen nedover */
+    from { transform: translateY(0); }
+    to   { transform: translateY(100px); }
+}
+</script>
+<script type="text/plain" class="html">
+<div style="height: 160px"><div class="ball"></div></div>
+</script>
+</div>
+
+<ul>
+<li><code>0.6s</code> er varigheten</li>
+<li><code>infinite</code> betyr at den aldri stopper</li>
+<li><code>alternate</code> betyr at den går fram og tilbake</li>
+</ul>
+
+<h2>Ta hensyn</h2>
+
+<p>Noen blir kvalme eller svimle av bevegelse, og har slått den av på maskinen sin. Respekter det:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="css">
+/* Gjelder folk som har bedt maskinen om mindre bevegelse */
+@media (prefers-reduced-motion: reduce) {
+    /* Slå av all animasjon for dem. Noen blir kvalme av den */
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</script>
+
+<p>Ikke lag noe som blinker mer enn tre ganger i sekundet. Det kan utløse epileptiske anfall.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hvor skriver du <code>transition</code> for at en knapp skal gli mykt begge veier?</p>
+<ul>
+<li data-rett>På <code>button</code></li>
+<li>På <code>button:hover</code></li>
+<li>På <code>body</code></li>
+<li>I HTML-en</li>
+</ul>
+<p class="forklaring">Står den bare på <code>:hover</code>, hopper knappen rett tilbake når musa flyttes bort.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="css">
+<p>Få bildet til å bli 20 prosent større når musa er over det, med en myk overgang på et halvt sekund.</p>
+<script type="text/plain" class="start">
+/* Bildene har ingen stil ennå */
+img {
+    
+}
+</script>
+<script type="text/plain" class="html">
+<img src="bilder/katt.svg" alt="Oransje katt" width="120">
+</script>
+<script type="text/plain" class="fasit">
+img {
+    /* Endringer i transform skal ta et halvt sekund */
+    transition: transform 0.5s;
+}
+/* Når musa er over bildet */
+img:hover {
+    /* Gjør det 20 prosent større */
+    transform: scale(1.2);
+}
+</script>
+<script type="text/plain" class="sjekk">
+Overgangen varer i 0,5 sekunder :: stil("img", "transition-duration").includes("0.5s")
+Bildet skaleres til 1.2 ved hover :: /img:hover\s*\{[^}]*scale(\(|:\s*)1\.2/.test(KODE)
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

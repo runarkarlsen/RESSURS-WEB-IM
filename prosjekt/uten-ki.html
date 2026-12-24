@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nettside fra bunnen, uten KI – Prosjekt – Greve-IM</title>
+<meta name="description" content="Lag en nettside på fire sider, helt uten KI. Ikke fordi KI er juks, men fordi du må kunne lese kode for å vite når KI tar feil.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/uten-ki">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Nettside fra bunnen, uten KI</h1>
+<p class="ingress">Lag en nettside på fire sider, helt uten KI. Ikke fordi KI er juks, men fordi du må kunne lese kode for å vite når KI tar feil.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>12 til 15 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, eller tre sammen med hver sin side</dd></div>
+<div><dt>Les først</dt><dd><a href="bygg-nettside.html">Bygg en nettside steg for steg</a>, <a href="../css/responsivt.html">Responsivt design</a>, <a href="../javascript/dom.html">DOM og hendelser</a></dd></div>
+<div><dt>Lever</dt><dd>Mappa som zip, eller lenke til GitHub Pages. I tillegg loggen og en muntlig gjennomgang</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Nettside_uten_KI.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Reglene</h2>
+
+<table>
+<thead><tr><th>Lov</th><th>Ikke lov</th></tr></thead>
+<tbody>
+<tr><td>Dette nettstedet, W3Schools og MDN</td><td>KI som skriver eller retter kode</td></tr>
+<tr><td>Kode du har skrevet før</td><td>Kode du ikke kan forklare</td></tr>
+<tr><td>Spørre en medelev</td><td>At medeleven skriver den for deg</td></tr>
+<tr><td>Søke</td><td>Maler og nettsidebyggere</td></tr>
+</tbody>
+</table>
+
+<p>Skru av KI-forslag i VS Code. Mange søkemotorer viser også KI-svar øverst. Bla forbi dem.</p>
+
+<h2>Steg 1: Velg</h2>
+
+<table>
+<thead><tr><th>Tema</th><th>Det interaktive</th></tr></thead>
+<tbody>
+<tr><td>Hjelpeside for en som er redd for PC-er</td><td>En knapp som viser svaret</td></tr>
+<tr><td>Anmeldelser av spill eller serier</td><td>Et filter på sjanger</td></tr>
+<tr><td>Treningssiden til en oppdiktet trener</td><td>En øktgenerator</td></tr>
+<tr><td>Hittegods på skolen</td><td>Et søk i lista</td></tr>
+<tr><td>Byttebørs for spill</td><td>Vis bare det som er ledig</td></tr>
+<tr><td>Oppskrifter av det du har i kjøleskapet</td><td>Skriv en råvare, få et forslag</td></tr>
+</tbody>
+</table>
+
+<p>Alle merker, personer og bilder er dine egne eller har fri lisens.</p>
+
+<h2>Steg 2: Konseptet</h2>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Navn, og én setning om hva det er</td><td></td></tr>
+<tr><td>Hvem er det for?</td><td></td></tr>
+<tr><td>Hvilket problem løser det?</td><td></td></tr>
+<tr><td>To farger og én skrift, og hvorfor</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn alle sidene for mobil <strong>først</strong>, og så for PC.</p>
+
+<h2>Steg 3: Bygg</h2>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Forside og minst tre undersider, med samme meny</li>
+<li>CSS i egen fil, felles for alle sidene</li>
+<li>JavaScript i egen fil</li>
+<li>Fungerer på 360 piksler bredde</li>
+<li>Alt-tekst på bilder, og god kontrast</li>
+<li>Kan brukes med bare tastaturet</li>
+<li>Kommentarer forklarer <strong>hvorfor</strong>, ikke bare hva</li>
+</ul>
+
+<table>
+<thead><tr><th>Dårlig kommentar</th><th>God kommentar</th></tr></thead>
+<tbody>
+<tr><td><code>// setter i til 0</code></td><td><code>// begynn på første bilde</code></td></tr>
+<tr><td><code>/* flexbox */</code></td><td><code>/* menyen ligger på linje, og brytes på mobil */</code></td></tr>
+</tbody>
+</table>
+
+<p>Her er et eksempel på noe lite og interaktivt. Forklar hver linje før du bruker ideen:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="js">
+<script type="text/plain" class="start">
+// Lista som siden bygger på. Legg til flere når du vil
+const spill = [
+    { navn: "Fjordracer", sjanger: "racing" },
+    { navn: "Trollmarka", sjanger: "eventyr" },
+    { navn: "Bybanen", sjanger: "racing" },
+];
+
+const felt = document.querySelector("#sjanger");
+const liste = document.querySelector("#liste");
+
+function vis() {
+    // Tøm lista først, ellers blir de gamle stående
+    liste.innerHTML = "";
+    for (const s of spill) {
+        // Hopp over dem som ikke passer til valget
+        if (felt.value !== "alle" && s.sjanger !== felt.value) continue;
+        const punkt = document.createElement("li");
+        punkt.textContent = s.navn;
+        liste.append(punkt);
+    }
+}
+
+// Kjør på nytt hver gang noen velger, og én gang når siden åpnes
+felt.addEventListener("change", vis);
+vis();
+</script>
+<script type="text/plain" class="html">
+<label for="sjanger">Sjanger</label>
+<select id="sjanger">
+    <option value="alle">Alle</option>
+    <option value="racing">Racing</option>
+    <option value="eventyr">Eventyr</option>
+</select>
+<ul id="liste"></ul>
+</script>
+</div>
+
+<h2>Steg 4: Før logg</h2>
+
+<p>Minst fem ganger, <strong>når</strong> du står fast:</p>
+
+<table>
+<thead><tr><th>Hva virket ikke?</th><th>Hva trodde jeg?</th><th>Hvor fant jeg svaret?</th><th>Hva var det?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Loggen er beviset ditt. Den viser at du har tenkt, også når løsningen ble enkel.</p>
+
+<h2>Steg 5: Forklar</h2>
+
+<p>Læreren peker på fem linjer i koden din. Du forklarer hva de gjør, og hva som skjer hvis én av dem tas bort. Øv med en medelev først.</p>
+
+<h2>Steg 6: Slipp KI løs</h2>
+
+<p><strong>Etter</strong> at du har levert, limer du inn én av filene dine i verktøyet skolen har godkjent, og ber om forslag. Skriv:</p>
+
+<ol>
+<li>Ett forslag du er enig i</li>
+<li>Ett du er <strong>uenig</strong> i, og hvorfor</li>
+<li>Ville du forstått svaret hvis du ikke hadde laget siden selv?</li>
+</ol>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Side</td><td>Enkel, menyen virker delvis</td><td>Fire sider, virker på mobil</td><td>Gjennomført, og lett å bruke for alle</td></tr>
+<tr><td>Kode</td><td>Virker, men er vanskelig å lese</td><td>Delt i filer, med kommentarer</td><td>Ryddig, uten gjentakelser</td></tr>
+<tr><td>JavaScript</td><td>Kopiert eksempel</td><td>Egen funksjon som virker</td><td>Tåler rare valg og tomme felt</td></tr>
+<tr><td>Forklaring</td><td>Vet hva siden gjør</td><td>Kan forklare fem linjer</td><td>Kan endre koden mens vi ser på</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du finner akkurat det du trenger på W3Schools. Hva er greit?</p>
+<ul>
+<li data-rett>Forstå det, skrive det om til din side og notere kilden</li>
+<li>Lime det inn og håpe</li>
+<li>Lime det inn og fjerne kommentarene</li>
+<li>Si at du skrev det selv</li>
+</ul>
+<p class="forklaring">Alle bruker andres eksempler. Forskjellen er om du kan forklare og endre dem.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

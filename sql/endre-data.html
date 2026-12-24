@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legge inn, endre og slette – SQL – Greve-IM</title>
+<meta name="description" content="INSERT legger inn, UPDATE endrer og DELETE sletter. Sammen med SELECT kalles de fire operasjonene CRUD: create, read, update og delete.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="sql/endre-data">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Legge inn, endre og slette</h1>
+<p class="ingress">INSERT legger inn, UPDATE endrer og DELETE sletter. Sammen med SELECT kalles de fire operasjonene CRUD: create, read, update og delete.</p>
+
+<details class="database"><summary>Se tabellene i databasen</summary></details>
+
+<h2>INSERT</h2>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Hvilken tabell, og hvilke kolonner du fyller ut
+INSERT INTO kunde (navn, by)
+-- Verdiene i samme rekkefølge
+VALUES ('Oskar', 'Færder');
+
+SELECT * FROM kunde;
+</script>
+</div>
+
+<h2>UPDATE</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Hvilken tabell skal endres?
+UPDATE spill
+-- Den nye verdien
+SET pris = 199
+-- Uten WHERE får ALLE spillene denne prisen
+WHERE tittel = 'Fjordracer';
+
+SELECT tittel, pris FROM spill;
+</script>
+</div>
+
+<p>Du kan regne med den gamle verdien: <code>SET pris = pris * 0.9</code>.</p>
+
+<h2>DELETE</h2>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Sletter hele rader
+DELETE FROM salg
+-- Uten WHERE blir ALT slettet
+WHERE dato < '2026-02-01';
+
+SELECT * FROM salg;
+</script>
+</div>
+
+<div class="obs"><p><strong>Glem aldri WHERE</strong> Uten WHERE endrer eller sletter du alle radene i tabellen. Skriv en SELECT med samme WHERE først, så ser du hvilke rader som blir berørt. Prøv å fjerne WHERE i eksempelet over.</p></div>
+
+<h2>Når databasen sier nei</h2>
+
+<p>Kunde 1 har kjøpt spill. Sletter du kunden, vil salgene peke på noe som ikke finnes. Fremmednøkkelen stopper deg.</p>
+
+<div class="prov" data-sprak="sql">
+<script type="text/plain" class="start">
+-- Går dette? Kunden har kjøpt spill, og salgene viser til henne
+DELETE FROM kunde WHERE id = 1;
+</script>
+</div>
+
+<p>Da må du enten slette salgene først, eller beholde kunden og fjerne personopplysningene.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Hva skjer med <code>DELETE FROM kunde;</code>, hvis ingenting stopper den?</p>
+<ul>
+<li data-rett>Alle kundene slettes</li>
+<li>Hele tabellen forsvinner</li>
+<li>Den første kunden slettes</li>
+<li>Du får en feilmelding fordi WHERE mangler</li>
+</ul>
+<p class="forklaring">Radene forsvinner, men tabellen er der fortsatt. <code>DROP TABLE</code> fjerner selve tabellen.</p>
+</div>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="sql">
+<p>Alle simulatorspill skal bli 50 kr billigere.</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+UPDATE spill
+-- Regn ut den nye prisen fra den gamle
+SET pris = pris - 50
+-- Bare simulatorene
+WHERE sjanger = 'Simulator';
+</script>
+<script type="text/plain" class="etter">
+SELECT id, pris FROM spill;
+</script>
+</div>
+
+<div class="oppgave" data-sprak="sql">
+<p>Legg inn spillet «Vikingby» fra 2026 i sjangeren Strategi. Det koster 349 kr og er laget av Nordlys Studio (utvikler 1).</p>
+<script type="text/plain" class="start">
+
+</script>
+<script type="text/plain" class="fasit">
+-- id er ikke med, for den lager databasen selv
+INSERT INTO spill (tittel, sjanger, aar, pris, utvikler_id)
+-- utvikler_id 1 må finnes i tabellen utvikler
+VALUES ('Vikingby', 'Strategi', 2026, 349, 1);
+</script>
+<script type="text/plain" class="etter">
+SELECT tittel, sjanger, aar, pris, utvikler_id FROM spill;
+</script>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
