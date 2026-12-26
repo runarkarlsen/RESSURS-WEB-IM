@@ -104,12 +104,15 @@ for sone, (tekst, enheter) in plan.items():
         continue
     # Trekk fra nettverk, kringkasting og ruteren
     plass = nett.num_addresses - 3
+    # Er det plass til alle enhetene i sonen?
     if plass < enheter:
         print(f"{sone}: plass til {plass}, men trenger {enheter}")
         feil += 1
+    # Ligger nettet inni den store blokken vi fikk utdelt?
     if not nett.subnet_of(blokk):
         print(f"{sone}: ligger utenfor blokken vår")
         feil += 1
+    # Sammenlign med sonene vi har godkjent før
     for annen, annet_nett in godkjent:
         if nett.overlaps(annet_nett):
             print(f"{sone} overlapper med {annen}. Smitten sprer seg!")

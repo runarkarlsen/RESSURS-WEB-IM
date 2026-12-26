@@ -63,12 +63,17 @@ PC2 --- Fa0/3 /
 <p>På ruteren, fanen CLI. Svar <code>no</code> hvis den spør om oppsett. Skriv én linje om gangen:</p>
 
 <script type="text/plain" class="kode" data-sprak="tekst">
+! Få administratorrettigheter, og gå til oppsettet
 enable
 configure terminal
+! Velg porten som kabelen fra svitsjen står i
 interface gigabitEthernet 0/0
+! Gi den adressen PC-ene bruker som gateway
 ip address 192.168.1.1 255.255.255.0
+! Porter på en ruter er avslått til du slår dem på
 no shutdown
 end
+! Lagre, ellers er alt borte etter en omstart
 copy running-config startup-config
 </script>
 
@@ -119,6 +124,8 @@ arp -a
 <p>Hva skjer når det er <strong>flere</strong> rutere, og en kabel ryker? Prøv <a href="../drift/lab-reservevei.html">Lab: Reserveveien</a>.</p>
 
 <p>Klar for mer? Fortsett med <a href="../drift/segmentering.html">VLAN og segmenterte nettverk</a>.</p>
+
+<p>Vil du heller styre lys og dører med Python? Prøv <a href="smarthytte.html">Den smarte hytta</a>.</p>
 
 <h2>Test deg selv</h2>
 

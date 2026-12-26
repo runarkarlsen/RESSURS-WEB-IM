@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Den smarte hytta – Teknologiforståelse – Greve-IM</title>
+<meta name="description" content="Familien Holm har en hytte på fjellet. Lyset skal tenne seg selv, og vannrørene skal ikke fryse. Du bygger det smarte huset i Packet Tracer og styrer det med Python. Så prøver naboen å komme inn.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="teknologi/smarthytte">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Den smarte hytta</h1>
+<p class="ingress">Familien Holm har en hytte på fjellet. Lyset skal tenne seg selv, og vannrørene skal ikke fryse. Du bygger det smarte huset i Packet Tracer og styrer det med Python. Så prøver naboen å komme inn.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="nettverk.html">Datanettverk</a>, <a href="../python/valg.html">Python: valg med if</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer 8 eller nyere</dd></div>
+<div><dt>Lever</dt><dd><code>.pkt</code>-fil, programmet og en presentasjon på tre minutter</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/teknologi/Den_smarte_hytta.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Tre ord du trenger</h2>
+
+<table>
+<thead><tr><th>Ord</th><th>Betyr</th><th>Hos familien Holm</th></tr></thead>
+<tbody>
+<tr><td>Sensor</td><td>Måler noe</td><td>Bevegelse, temperatur</td></tr>
+<tr><td>Aktuator</td><td>Gjør noe</td><td>Lampe, ovn, skjerm</td></tr>
+<tr><td>Mikrokontroller</td><td>Liten datamaskin som leser sensorer og styrer aktuatorer</td><td>Heter <strong>MCU</strong> i Packet Tracer</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 1: Lys når noen kommer</h2>
+
+<ol>
+<li>Finn <strong>MCU Board</strong> under Components og Boards, <strong>Motion Sensor</strong> under Sensors, og en lampe under End Devices, Home.</li>
+<li>Velg kabelen <strong>IoT Custom Cable</strong>. Koble bevegelsessensoren til <strong>D0</strong> på MCU-en, og lampa til <strong>D1</strong>.</li>
+<li>Klikk på MCU-en, og velg <strong>Programming</strong> og <strong>New</strong>. Velg malen <strong>Empty - Python</strong>. Åpne <code>main.py</code>, og skriv:</li>
+</ol>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="python">
+# Hent kode for porter og tid
+from gpio import *
+from time import *
+
+# Gi portene navn, og slipp tall midt i koden
+BEVEGELSE = 0
+LAMPE = 1
+
+def main():
+    # Sensoren sender inn til oss. Lampa tar imot fra oss
+    pinMode(BEVEGELSE, IN)
+    pinMode(LAMPE, OUT)
+    # Programmet skal aldri bli ferdig
+    while True:
+        if digitalRead(BEVEGELSE) == HIGH:
+            # 0 er av, 1 er svakt lys og 2 er fullt lys
+            customWrite(LAMPE, "2")
+            print("Noen er her")
+            # Lyset skal vare i 5000 millisekunder
+            delay(5000)
+        else:
+            customWrite(LAMPE, "0")
+        # En liten pause, ellers jobber MCU-en for fullt hele tiden
+        delay(200)
+
+main()
+</script>
+
+<p>Trykk <strong>Run</strong>. Hold <strong>Alt</strong> nede, og beveg musa over sensoren.</p>
+
+<div class="obs"><p><strong>Python i Packet Tracer er av den gamle typen</strong> f-strenger som <code>f"{temp} grader"</code> virker ikke her. Skriv <code>str(temp) + " grader"</code>. Unngå også æ, ø og å i hele programmet. Derfor er kommentarene her skrevet uten dem.</p></div>
+
+<h2>Steg 2: Bestem reglene før du koder</h2>
+
+<p>Ovnen skal hindre frost, men ikke bruke mer strøm enn nødvendig:</p>
+
+<ul>
+<li>Under 5 grader: ovnen <strong>på</strong></li>
+<li>Over 8 grader: ovnen <strong>av</strong></li>
+<li>Mellom 5 og 8: ovnen fortsetter som før</li>
+</ul>
+
+<p>Hvorfor ikke bare én grense på 5 grader? Tenk på hva som skjer når temperaturen hopper mellom 4,9 og 5,1.</p>
+
+<p>Prøv reglene her først. Det er lettere å finne feil i ti linjer enn i et helt hus:</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>varme(temp, er_paa)</code>. Den svarer <code>True</code> når ovnen skal være på, og <code>False</code> når den skal være av. <code>er_paa</code> forteller hvordan ovnen står nå.</p>
+<script type="text/plain" class="start">
+# frost: temp er antall grader, og er_paa er True eller False
+def varme(temp, er_paa):
+    
+
+print(varme(3, False))
+</script>
+<script type="text/plain" class="fasit">
+def varme(temp, er_paa):
+    # Fare for frost: alltid på
+    if temp < 5:
+        return True
+    # Varmt nok: alltid av
+    if temp > 8:
+        return False
+    # Midt imellom: ikke endre noe
+    return er_paa
+
+print(varme(3, False))
+</script>
+<script type="text/plain" class="sjekk">
+3 grader slår ovnen på :: varme(3, False) == True
+10 grader slår ovnen av :: varme(10, True) == False
+6 grader når den er på: fortsatt på :: varme(6, True) == True
+6 grader når den er av: fortsatt av :: varme(6, False) == False
+Akkurat 5 grader endrer ingenting :: varme(5, False) == False
+Akkurat 8 grader endrer ingenting :: varme(8, True) == True
+</script>
+<p class="hint">Du trenger to if-er. Hva skal funksjonen svare når ingen av dem passer?</p>
+</div>
+
+<h2>Steg 3: Frostvakten</h2>
+
+<p>Du kan ikke fryse ned Packet Tracer på en enkel måte. Derfor bruker du et <strong>potensiometer</strong>, en dreiebryter, og later som den er termometeret. Hent en <strong>ny MCU</strong> til dette, så lyset får være i fred.</p>
+
+<table>
+<thead><tr><th>Del</th><th>Port på MCU-en</th><th>Rolle</th></tr></thead>
+<tbody>
+<tr><td>Potentiometer (Sensors)</td><td>A0</td><td>Temperaturen</td></tr>
+<tr><td>LCD (Actuators)</td><td>D2</td><td>Skjermen</td></tr>
+<tr><td>LED (Actuators)</td><td>D3</td><td>Lyser når ovnen er på</td></tr>
+</tbody>
+</table>
+
+<p>Dreiebryteren gir et tall fra 0 til 1023. Vi vil ha grader fra −20 til 30. Det er 50 grader til sammen:</p>
+
+<script type="text/plain" class="kode" data-sprak="python">
+# Hent kode for porter og tid
+from gpio import *
+from time import *
+
+BRYTER = A0
+SKJERM = 2
+OVN = 3
+
+# Lim inn funksjonen varme(temp, er_paa) fra steg 2 her
+
+def main():
+    pinMode(SKJERM, OUT)
+    pinMode(OVN, OUT)
+    # Ovnen er av i starten
+    er_paa = False
+    while True:
+        # Regn om fra 0-1023 til grader mellom -20 og 30. int fjerner desimalene
+        temp = int(analogRead(BRYTER) * 50.0 / 1023 - 20)
+        # La reglene bestemme over ovnen
+        er_paa = varme(temp, er_paa)
+        if er_paa:
+            digitalWrite(OVN, HIGH)
+            tekst = str(temp) + " C  Ovn: ON"
+        else:
+            digitalWrite(OVN, LOW)
+            tekst = str(temp) + " C  Ovn: OFF"
+        # Vis teksten
+        customWrite(SKJERM, tekst)
+        delay(500)
+
+main()
+</script>
+
+<p>Hold <strong>Alt</strong>, og dra i bryteren. Fyll ut:</p>
+
+<table>
+<thead><tr><th>Du drar til</th><th>Forventet: ovnen er …</th><th>Hva skjedde?</th></tr></thead>
+<tbody>
+<tr><td>−10 grader</td><td></td><td></td></tr>
+<tr><td>Sakte opp til 6</td><td></td><td></td></tr>
+<tr><td>12 grader</td><td></td><td></td></tr>
+<tr><td>Sakte ned til 6 igjen</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>To ganger 6 grader, men ikke samme svar. Forklar hvorfor det er riktig.</p>
+
+<h2>Steg 4: Sett hytta på nett</h2>
+
+<p>Nå skal familien styre hytta med mobilen.</p>
+
+<ol>
+<li>Finn <strong>Home Gateway</strong> under Network Devices, Wireless Devices.</li>
+<li>Hent en dør, et webkamera og en <strong>Motion Detector</strong> under End Devices, Home.</li>
+<li>Klikk på hver ting, og velg <strong>Config</strong>. Under <strong>Settings</strong> og <strong>IoT Server</strong> velger du <strong>Home Gateway</strong>.</li>
+<li>Hent en <strong>Smartphone</strong>. Under Config og Wireless0 bytter du SSID fra <code>Default</code> til <code>HomeGateway</code>.</li>
+<li>Åpne nettleseren på mobilen, og gå til <code>192.168.25.1</code>. Brukernavn og passord er <code>admin</code> og <code>admin</code>.</li>
+</ol>
+
+<p>Ser du tingene i lista? Åpne døra fra mobilen.</p>
+
+<div class="tips"><p><strong>Mangler en ting i lista?</strong> Sjekk at den har fått adresse, <code>192.168.25.</code> og noe. Har den ikke trådløst kort, trykker du Advanced nederst til høyre, og bytter Network Adapter under I/O Config. Du kan også bruke kabel til Home Gateway.</p></div>
+
+<p>Lag to regler under <strong>Conditions</strong>: én som slår på kameraet når noe beveger seg, og én som slår det av igjen.</p>
+
+<h2>Steg 5: Naboen</h2>
+
+<p>Hent en smartphone til, og kall den <code>NABO</code>. Gjør akkurat det samme som du gjorde med din egen.</p>
+
+<ol>
+<li>Kommer naboen inn? Kan han åpne døra?</li>
+<li>Hva måtte han vite? Hvor kunne han funnet det ut?</li>
+</ol>
+
+<p>Steng ham ute. Åpne Home Gateway, og velg Config og Wireless:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Nytt nettnavn som <strong>ikke</strong> røper hvem som bor der</li>
+<li>WPA2-PSK med en lang passfrase dere har funnet på til denne øvelsen</li>
+<li>Alle tingene og familiens mobil er flyttet over til det nye nettet</li>
+<li>Naboen er stengt ute, og dere har et bilde som beviser det</li>
+</ul>
+
+<p>Se også om dere finner et sted å bytte passordet til <code>admin</code>. Hvorfor er det viktig, når nettet allerede har passord?</p>
+
+<h2>Steg 6: Lag din egen</h2>
+
+<p>Velg én bruker, og bygg noe som hjelper:</p>
+
+<ul>
+<li>en bestemor som glemmer å slå av komfyren</li>
+<li>en som er døv, og ikke hører dørklokka</li>
+<li>en skole som glemmer lyset på</li>
+<li>et drivhus som må vannes</li>
+</ul>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svaret vårt</th></tr></thead>
+<tbody>
+<tr><td>Hvem er brukeren, og hva er problemet?</td><td></td></tr>
+<tr><td>Hvilken sensor og hvilken aktuator?</td><td></td></tr>
+<tr><td>Hva er regelen? Skriv den på norsk først</td><td></td></tr>
+<tr><td>Hva skjer når nettet er nede?</td><td></td></tr>
+<tr><td>Hvilke data blir samlet inn, og hvem kan se dem?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Den nest siste raden er viktig. En smart lås som ikke åpner seg uten internett, er ikke smart.</p>
+
+<h2>Steg 7: Vis fram</h2>
+
+<p>Tre minutter: Vis at det virker. Vis så <strong>én</strong> ting som gikk galt, og hvordan dere fant feilen.</p>
+
+<h2>Klarer du mer?</h2>
+
+<p>Sett lampa og ovnen i samme program. Da oppdager du et problem: Hva gjør ovnen de fem sekundene lampa venter? Bruk <code>uptime()</code>, som gir sekunder siden start, i stedet for <code>delay(5000)</code>.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Koden</td><td>Skrevet av</td><td>Endret, og virker</td><td>Egen logikk, delt i funksjoner</td></tr>
+<tr><td>Testing</td><td>Prøver til det virker</td><td>Vet hva som skal skje før testen</td><td>Tester også grensene</td></tr>
+<tr><td>Sikkerhet</td><td>Bruker standardpassord</td><td>Naboen er stengt ute</td><td>Forklarer hva han kunne gjort, og hva som fortsatt er svakt</td></tr>
+<tr><td>Eget konsept</td><td>En ting som blinker</td><td>Løser et ekte problem</td><td>Tenker på når det svikter, og på personvern</td></tr>
+</tbody>
+</table>
+
+<p>Hva kan noen finne ut om deg når alt i huset er på nett? Se på det i <a href="sporet.html">Smart, smartere, sporet</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Ovnen har bare én grense, på 5 grader. Hva skjer når temperaturen ligger rundt 5?</p>
+<ul>
+<li data-rett>Den slår seg av og på hele tiden</li>
+<li>Den blir stående på</li>
+<li>Den blir stående av</li>
+<li>Programmet stopper</li>
+</ul>
+<p class="forklaring">Derfor har termostater to grenser. Det kalles hysterese.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hva er forskjellen på en sensor og en aktuator?</p>
+<ul>
+<li data-rett>Sensoren måler, og aktuatoren gjør noe</li>
+<li>Sensoren er trådløs, og aktuatoren har kabel</li>
+<li>Sensoren er digital, og aktuatoren er analog</li>
+<li>Det er to ord for det samme</li>
+</ul>
+<p class="forklaring">En bevegelsessensor merker at noen kommer. Lampa er aktuatoren som reagerer.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er <code>admin</code> og <code>admin</code> farlig?</p>
+<ul>
+<li data-rett>Alle som har samme utstyr, vet det</li>
+<li>Det er for langt å skrive</li>
+<li>Det virker bare på mobil</li>
+<li>Det går ut på dato</li>
+</ul>
+<p class="forklaring">Standardpassord står i bruksanvisningen, og ligger på nettet.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

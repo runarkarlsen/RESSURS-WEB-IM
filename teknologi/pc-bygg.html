@@ -86,10 +86,12 @@ kasse = {"navn": "Kabinett", "plass": 320, "pris": 900}
 psu   = {"navn": "Strøm", "watt": 550, "pris": 850}
 disk  = {"navn": "1 TB SSD", "pris": 1000}
 
+# != betyr «er ikke lik». Sokkelen må være den samme på begge delene
 if cpu["sokkel"] != kort["sokkel"]:
     print("STOPP: Prosessoren passer ikke i hovedkortet")
 if ram["type"] != kort["minne"]:
     print("STOPP: Feil type minne")
+# Mål i millimeter. Kortet må være kortere enn plassen i kabinettet
 if gpu["lengde"] > kasse["plass"]:
     print("STOPP: Skjermkortet får ikke plass")
 
@@ -98,6 +100,7 @@ trenger = (cpu["watt"] + gpu["watt"] + 75) * 1.25
 if psu["watt"] < trenger:
     print(f"STOPP: Trenger omtrent {trenger:.0f} watt, men har {psu['watt']}")
 
+# Legg sammen prisen på alle delene
 pris = sum(d["pris"] for d in (cpu, kort, ram, gpu, kasse, psu, disk))
 print(f"Pris: {pris} kr. Igjen av 15 000: {15000 - pris} kr")
 </script>
