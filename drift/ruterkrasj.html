@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruteren som døde – Driftsstøtte – Greve-IM</title>
+<meta name="description" content="Klokka ti lørdag kveld dør ruteren på Fyrlykta Kino. Køen står ut døra, og kassa er uten nett. Har du en kopi av oppsettet? Vet noen andre enn deg hvordan den brukes? I dette prosjektet gjør du nettet klart til den dagen, og så kommer den.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="drift/ruterkrasj">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Ruteren som døde</h1>
+<p class="ingress">Klokka ti lørdag kveld dør ruteren på Fyrlykta Kino. Køen står ut døra, og kassa er uten nett. Har du en kopi av oppsettet? Vet noen andre enn deg hvordan den brukes? I dette prosjektet gjør du nettet klart til den dagen, og så kommer den.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>8 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="segmentering.html">VLAN og segmentering</a>, <a href="lab-stopp.html">Lab: Stopp smitten</a>, <a href="beredskap.html">Sikkerhetskopi og beredskap</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer</dd></div>
+<div><dt>Lever</dt><dd><code>.pkt</code>-fil, gjenopprettingsrutinen og en kort rapport til kinosjefen</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/driftsstotte/Ruteren_som_doede.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Dette skal du bygge</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+KASSE      Fa0/1   \
+ADMIN      Fa0/11   [SW1] G0/1 ===trunk=== G0/0 [R1] G0/1 --- BANK
+SRV-DRIFT  Fa0/12  /                               (betalingstjenesten)
+</script>
+
+<table>
+<thead><tr><th>Enhet</th><th>VLAN</th><th>IP-adresse</th><th>Gateway</th></tr></thead>
+<tbody>
+<tr><td>KASSE (PC)</td><td>10 Kontor</td><td>DHCP</td><td>DHCP</td></tr>
+<tr><td>ADMIN (PC)</td><td>99 Drift</td><td><code>192.168.99.10</code></td><td><code>192.168.99.1</code></td></tr>
+<tr><td>SRV-DRIFT (server)</td><td>99 Drift</td><td><code>192.168.99.20</code></td><td><code>192.168.99.1</code></td></tr>
+<tr><td>SW1 (2960)</td><td>99 Drift</td><td><code>192.168.99.2</code></td><td><code>192.168.99.1</code></td></tr>
+<tr><td>BANK (server)</td><td>Ingen</td><td><code>198.51.100.10</code></td><td><code>198.51.100.1</code></td></tr>
+</tbody>
+</table>
+
+<p>R1 er en 2911. Den har <code>.1</code> i alle nettene. Alle maskene er <code>255.255.255.0</code>.</p>
+
+<p>Ta tiden på steg 1 og 2. Du trenger tallet til slutt.</p>
+
+<h2>Steg 1: Switchen</h2>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Få administratorrettigheter, og gå til oppsettet
+enable
+configure terminal
+hostname SW1
+! Ett nett for kontoret, og ett bare for drift
+vlan 10
+ name Kontor
+vlan 99
+ name Drift
+! Port 1 til 10 er for kontoret
+interface range fastEthernet 0/1 - 10
+ switchport mode access
+ switchport access vlan 10
+! Port 11 og 12 er for drift
+interface range fastEthernet 0/11 - 12
+ switchport mode access
+ switchport access vlan 99
+! Porter ingen bruker, skal være av
+interface range fastEthernet 0/13 - 24
+ shutdown
+interface gigabitEthernet 0/2
+ shutdown
+! Kabelen til ruteren bærer begge nettene
+interface gigabitEthernet 0/1
+ switchport mode trunk
+! Switchen får en egen adresse, så vi kan styre den over nettet
+interface vlan 99
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1
+end
+copy running-config startup-config
+</script>
+
+<h2>Steg 2: Ruteren</h2>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Få administratorrettigheter, og gå til oppsettet
+enable
+configure terminal
+hostname R1
+! Slå på selve porten. Adressene ligger på underportene
+interface gigabitEthernet 0/0
+ no shutdown
+! Gateway for kontoret
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+! Gateway for drift
+interface gigabitEthernet 0/0.99
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+! Porten ut mot banken
+interface gigabitEthernet 0/1
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+exit
+! Del ut adresser til kontoret, men hold av de ti første
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp pool KONTOR
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+end
+copy running-config startup-config
+</script>
+
+<p>Kontroller: KASSE får adresse, og når <code>198.51.100.10</code>. ADMIN når både SW1 og R1.</p>
+
+<h2>Steg 3: Styr dem uten å stå der</h2>
+
+<p>Til nå har du klikket på ruteren. I virkeligheten står den i et låst skap. Med <strong>SSH</strong> styrer du den fra ADMIN, og alt er kryptert.</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+configure terminal
+! Navnet på domenet er en del av krypteringsnøkkelen
+ip domain-name kino.lab
+! Lag nøkkelen. Stopp her, for ruteren stiller et spørsmål
+crypto key generate rsa
+</script>
+
+<p>Svar <code>2048</code>, og trykk Enter. Fortsett så med resten:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Bruk den nye utgaven av SSH
+ip ssh version 2
+! Egen bruker, med passord som lagres kryptert. Bytt ut teksten
+username drift secret SkrivDittEgetHer
+! Eget passord for å bli administrator
+enable secret SkrivEtAnnetHer
+! Bare maskiner i Drift får lov til å logge inn
+access-list 10 permit 192.168.99.0 0.0.0.255
+! De fem linjene for fjerninnlogging: egen bruker, bare SSH, bare fra Drift
+line vty 0 4
+ login local
+ transport input ssh
+ access-class 10 in
+end
+copy running-config startup-config
+</script>
+
+<p>Finn på passord til øvelsen. Bruk <strong>aldri</strong> et du har andre steder. Gjør det samme på SW1, men skriv <code>line vty 0 15</code> der. Switchen har 16 slike linjer, og alle skal være låst.</p>
+
+<table>
+<thead><tr><th>Test</th><th>Forventet</th><th>Resultat</th></tr></thead>
+<tbody>
+<tr><td>ADMIN: <code>ssh -l drift 192.168.99.1</code></td><td></td><td></td></tr>
+<tr><td>ADMIN: <code>ssh -l drift 192.168.99.2</code></td><td></td><td></td></tr>
+<tr><td>ADMIN: <code>telnet 192.168.99.1</code></td><td></td><td></td></tr>
+<tr><td>KASSE: <code>ssh -l drift 192.168.10.1</code></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Telnet gjør det samme som SSH, men sender passordet i klartekst. Hvem kunne lest det?</p>
+
+<h2>Steg 4: Riktig klokke, og én loggbok</h2>
+
+<p>Skriv <code>show clock</code> på R1. Hvilket år er det?</p>
+
+<p>En logg med feil klokkeslett er nesten verdiløs. Slå på <strong>NTP</strong> og <strong>Syslog</strong> under Services på SRV-DRIFT. Så på både R1 og SW1:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+configure terminal
+! Hent klokka fra SRV-DRIFT
+ntp server 192.168.99.20
+! Skriv dato og klokkeslett på hver linje i loggen
+service timestamps log datetime msec
+! Send loggen til serveren, så den overlever at ruteren dør
+logging host 192.168.99.20
+logging trap debugging
+end
+copy running-config startup-config
+</script>
+
+<p>Klokka kan bruke noen minutter. Trykk <strong>Fast Forward Time</strong> nede til venstre.</p>
+
+<p>Lag litt bråk: Slå porten til BANK av og på med <code>shutdown</code> og <code>no shutdown</code>. Finn hendelsen i Syslog på serveren.</p>
+
+<table>
+<thead><tr><th>Klokkeslett</th><th>Hvilken enhet?</th><th>Hva skjedde?</th><th>Ville du blitt vekket for dette?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 5: Noen kobler seg til</h2>
+
+<p>En gjest trekker ut kabelen til kassa, og setter inn sin egen PC. La switchen si nei:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+configure terminal
+interface fastEthernet 0/1
+! Slå på portsikkerhet, og godta bare én maskin
+ switchport port-security
+ switchport port-security maximum 1
+! Lær adressen til den som står der nå
+ switchport port-security mac-address sticky
+! Steng porten hvis noen andre prøver
+ switchport port-security violation shutdown
+end
+</script>
+
+<ol>
+<li>Ping fra KASSE, så switchen lærer den å kjenne. Se <code>show port-security interface fastEthernet 0/1</code>.</li>
+<li>Flytt kabelen til en ny PC, <code>GJEST</code>, og ping. Hva skjer med porten? Står det noe i loggen?</li>
+<li>Sett kassa tilbake. Den virker <strong>ikke</strong>. Hva må du gjøre?</li>
+</ol>
+
+<p>MAC-adressen kan forfalskes. Hva hjelper dette mot, og hva hjelper det ikke mot?</p>
+
+<h2>Steg 6: Ta kopien</h2>
+
+<p>Slå på <strong>TFTP</strong> på SRV-DRIFT. Så på R1, i <code>#</code>:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Kopier oppsettet til serveren
+copy running-config tftp:
+</script>
+
+<p>Ruteren spør om to ting. Svar <code>192.168.99.20</code> på adressen, og <code>R1-kopi</code> på navnet.</p>
+
+<p>Gjør det samme på SW1, med navnet <code>SW1-kopi</code>. Se at begge ligger på serveren.</p>
+
+<ul>
+<li><code>copy running-config startup-config</code> har du allerede gjort. Hvorfor er ikke det en sikkerhetskopi?</li>
+<li>TFTP har verken passord eller kryptering. Hva står i fila som ikke alle bør se?</li>
+</ul>
+
+<h2>Steg 7: Skriv rutinen</h2>
+
+<p>Kollegaen din har aldri sett dette nettet. Skriv en rutine hun kan følge klokka ti en lørdag, uten å ringe deg.</p>
+
+<table>
+<thead><tr><th>Steg</th><th>Hva gjør du?</th><th>Hva skal du se når det er riktig?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tenk på dette før du skriver:</p>
+
+<ol>
+<li>Den nye ruteren er <strong>helt tom</strong>. Hva må den ha før den i det hele tatt når serveren med kopien?</li>
+<li>Kopien blir lagt oppå det som er der. Porter er av på en ny ruter. Står det «no shutdown» i kopien?</li>
+<li>Krypteringsnøkkelen til SSH ligger ikke i kopien. Hva betyr det?</li>
+</ol>
+
+<h2>Steg 8: Lørdag klokka ti</h2>
+
+<p>Bytt fil og rutine med et annet par. De <strong>sletter R1</strong>. Så setter de inn en ny 2911, kobler kablene, og følger rutinen deres. Du får ikke si noe. Ta tiden.</p>
+
+<p>Hentingen gjøres slik, når serveren svarer på ping:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Hent kopien, og legg den inn i den nye ruteren
+copy tftp: running-config
+</script>
+
+<p>Svar <code>192.168.99.20</code>, så <code>R1-kopi</code>, og trykk Enter på det siste spørsmålet.</p>
+
+<table>
+<thead><tr><th>Sjekk</th><th>Virker?</th></tr></thead>
+<tbody>
+<tr><td>KASSE får adresse</td><td></td></tr>
+<tr><td>KASSE når BANK</td><td></td></tr>
+<tr><td>ADMIN kommer inn med SSH</td><td></td></tr>
+<tr><td>KASSE kommer <strong>ikke</strong> inn med SSH</td><td></td></tr>
+<tr><td>Hendelser kommer i Syslog</td><td></td></tr>
+<tr><td>Det nye oppsettet er lagret</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Hvor stoppet de? <strong>Det</strong> er feilen i rutinen, ikke hos dem. Rett den, og prøv en gang til.</p>
+
+<h2>Steg 9: Rapport til kinosjefen</h2>
+
+<p>Kinoen selger for 9000 kroner i timen på en lørdag. Regn ut:</p>
+
+<table>
+<thead><tr><th>Hva</th><th>Tid</th><th>Tapt salg</th></tr></thead>
+<tbody>
+<tr><td>Bygge ruteren på nytt fra hukommelsen (steg 2 til 4)</td><td></td><td></td></tr>
+<tr><td>Med kopi, første forsøk</td><td></td><td></td></tr>
+<tr><td>Med kopi og rettet rutine</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Regn også med tiden det tar å skaffe en ny ruter. En ny på lager koster 12 000 kroner. Leverandøren bruker to døgn. Skriv en halv side <strong>uten fagord</strong>: Hva kan skje, hva har dere gjort, og hva anbefaler dere å kjøpe?</p>
+
+<h2>Klarer du mer?</h2>
+
+<ul>
+<li>KASSE når fortsatt SRV-DRIFT, der kopiene ligger. Lag en regel som stopper det. Se <a href="lab-stopp.html">Lab: Stopp smitten</a>.</li>
+<li>Hva skjer hvis SRV-DRIFT dør samtidig? Hvor bør kopi nummer to ligge? Bruk <a href="kopiplan.html">3-2-1-regelen</a>.</li>
+<li>Bygg inn en ruter til, så ingen merker at den første dør. Start med <a href="lab-reservevei.html">Reserveveien</a>.</li>
+</ul>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Nettet</td><td>Deler virker</td><td>Alt virker</td><td>Har også vist det som <strong>ikke</strong> skal virke</td></tr>
+<tr><td>Rutinen</td><td>Bare du kan følge den</td><td>Et annet par klarte det med litt hjelp</td><td>De klarte det alene, og hvert steg har en kontroll</td></tr>
+<tr><td>Sikkerhet</td><td>Passord på plass</td><td>SSH, eget driftsnett og logg</td><td>Peker på det som fortsatt er svakt</td></tr>
+<tr><td>Rapporten</td><td>Forklarer teknikken</td><td>Sier hva det koster</td><td>Sjefen kan ta et valg etter å ha lest den</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du har kjørt <code>copy running-config startup-config</code>. Så brenner ruteren opp. Hva har du?</p>
+<ul>
+<li data-rett>Ingenting, for kopien lå i ruteren</li>
+<li>En kopi på serveren</li>
+<li>En kopi i switchen</li>
+<li>Alt, bortsett fra passordene</li>
+</ul>
+<p class="forklaring">startup-config ligger i samme boks. En sikkerhetskopi må ligge et annet sted.</p>
+</div>
+
+<div class="sporsmal">
+<p>Oppsettet er hentet tilbake, men KASSE når ikke BANK. Hva sjekker du først?</p>
+<ul>
+<li data-rett>Om porten mot BANK er slått på</li>
+<li>Om BANK har byttet navn</li>
+<li>Om switchen er ny nok</li>
+<li>Om klokka stemmer</li>
+</ul>
+<p class="forklaring">Porter er av på en ny ruter, og kopien slår dem ikke på.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor sender vi loggen til en server?</p>
+<ul>
+<li data-rett>Da finnes den fortsatt når ruteren er død eller hacket</li>
+<li>Da går ruteren fortere</li>
+<li>Fordi ruteren ikke kan lage logg selv</li>
+<li>Da slipper vi passord</li>
+</ul>
+<p class="forklaring">Den som bryter seg inn, sletter gjerne loggen på maskinen han er på.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

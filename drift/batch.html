@@ -126,6 +126,7 @@ pause
 @echo off
 :meny
 rem En linje som starter med kolon er et merke vi kan hoppe til
+rem Tøm skjermen, og skriv menyen
 cls
 echo 1. Vis IP-adressen
 echo 2. Test nettet
@@ -139,6 +140,7 @@ if errorlevel 3 goto slutt
 if errorlevel 2 goto nett
 if errorlevel 1 goto ip
 
+rem Hver del slutter med å hoppe tilbake til menyen
 :ip
 ipconfig
 pause
