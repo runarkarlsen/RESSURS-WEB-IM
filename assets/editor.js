@@ -7,7 +7,7 @@
 (() => {
   /* Hjelperne lages i nettsted.js, som må lastes først. */
   const { ROT, side, lag, lager } = window.GREVE;
-  const navn = { html: "HTML", css: "CSS", js: "JavaScript", python: "Python", sql: "SQL", bash: "Terminal", powershell: "PowerShell", bat: "Kommandofil", tekst: "Tekst" };
+  const navn = { html: "HTML", css: "CSS", js: "JavaScript", python: "Python", sql: "SQL", bash: "Terminal", powershell: "PowerShell", bat: "Kommandofil", gdscript: "GDScript", tekst: "Tekst" };
 
   /* ================= fargelegging av kode ================= */
   /* Gjør < og > om til tekst, så koden vises i stedet for å bli kjørt som HTML. */
@@ -19,6 +19,8 @@
     python: [["kom", /#.*/], ["str", /[fFrR]?(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/], ["ord", /\b(?:def|return|if|elif|else|for|while|in|not|and|or|is|import|from|as|class|try|except|finally|raise|with|break|continue|pass|True|False|None|lambda|global)\b/], ["tall", /\b\d+(?:\.\d+)?\b/]],
     sql: [["kom", /--.*/], ["str", /'(?:''|[^'])*'/], ["ord", /\b(?:SELECT|FROM|WHERE|AND|OR|NOT|ORDER|BY|ASC|DESC|LIMIT|GROUP|HAVING|JOIN|LEFT|INNER|ON|AS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|DROP|ALTER|PRIMARY|KEY|FOREIGN|REFERENCES|NULL|UNIQUE|DEFAULT|CHECK|INTEGER|TEXT|REAL|LIKE|IN|BETWEEN|IS|DISTINCT|COUNT|SUM|AVG|MIN|MAX|ROUND)\b/i], ["tall", /\b\d+(?:\.\d+)?\b/]],
     css: [["kom", /\/\*[\s\S]*?\*\//], ["str", /"[^"\n]*"|'[^'\n]*'/], ["ord", /@[\w-]+/], ["attr", /[\w-]+(?=\s*:[^{}]*[;}\n])/], ["tall", /#[0-9a-fA-F]{3,8}\b(?=[^{}]*[;}])|-?\b\d*\.?\d+(?:px|rem|em|%|fr|vh|vw|s|ms|deg|ch)?/], ["tag", /[.#]?[\w-]+(?=[^{};]*\{)/]],
+    // GDScript er språket i spillmotoren Godot. @ og $ er merker og noder
+    gdscript: [["kom", /#.*/], ["str", /"(?:\\.|[^"\\\n])*"/], ["attr", /[@$]\w+/], ["ord", /\b(?:func|var|const|extends|return|if|elif|else|for|while|in|not|and|or|await|pass|true|false|null|void|int|float|bool)\b/], ["tall", /\b\d+(?:\.\d+)?\b/]],
     // Kommandofiler (.bat): rem er kommentar, %navn% er variabel
     bat: [["kom", /\brem\b.*/], ["str", /"[^"\n]*"/], ["attr", /%[\w~]+%?/], ["ord", /\b(?:echo|set|if|else|for|in|do|goto|pause|exit|cls|choice|robocopy|schtasks|ping|ipconfig|errorlevel)\b/], ["tag", /(?:^|\s)\/[A-Za-z]+/], ["tall", /\b\d+\b/]],
     powershell: [["kom", /#.*/], ["str", /"[^"\n]*"|'[^'\n]*'/], ["attr", /\$[\w.]+/], ["ord", /\b[A-Z][a-z]+-[A-Z][A-Za-z0-9]+\b|\b(?:foreach|if|else|function|param)\b/], ["tag", /(?:^|\s)-[A-Za-z]+\b/], ["tall", /\b\d+(?:\.\d+)?(?:GB|MB)?\b/]],

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prøv en fagprøve i utvikling – Prosjekt – Greve-IM</title>
+<meta name="description" content="Du er på siste runde som lærling i IT-utviklerfaget. En kunde har et problem, og du har noen dager på deg. Her prøver du en fagprøve i liten skala, med kode i stedet for servere.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/fagprove-utvikling">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Prøv en fagprøve i utvikling</h1>
+<p class="ingress">Du er på siste runde som lærling i IT-utviklerfaget. En kunde har et problem, og du har noen dager på deg. Her prøver du en fagprøve i liten skala, med kode i stedet for servere.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>12 til 15 timer, gjerne på fire dager</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene. Fagsamtalen tar dere tre sammen</dd></div>
+<div><dt>Les først</dt><dd><a href="planlegging.html">Krav og planlegging</a>, <a href="../sql/sikkerhet.html">Sikkerhet i databaser</a></dd></div>
+<div><dt>Data</dt><dd><a href="../filer/programmering/verkstedliste.csv">Last ned verkstedliste.csv</a></dd></div>
+<div><dt>Lever</dt><dd>Plan, kode i Git, dokumentasjon og egenvurdering</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Proev_en_fagproeve_i_utvikling.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<div class="obs"><p><strong>Dette er en øvelse</strong> Den ekte fagprøven i IT-utviklerfaget går over sju virkedager. Prøvenemnda bestemmer oppgaven, ut fra arbeidet i lærebedriften. Skal du heller drifte enn å utvikle, finnes det en egen: <a href="../drift/fagprove.html">Prøv en fagprøve</a>.</p></div>
+
+<h2>Oppdraget</h2>
+
+<p>Nordvik Sykkelverksted har fire ansatte. Kundene ringer hele dagen: «Er sykkelen ferdig?» Alt står i et regneark som bare Trude forstår. Firmaet og kundene er oppdiktede.</p>
+
+<p>De vil ha:</p>
+
+<ul>
+<li>en side der de ansatte registrerer sykler, og endrer status</li>
+<li>en side der kunden selv ser om sykkelen er klar</li>
+<li>de gamle dataene fra <code>verkstedliste.csv</code> med over</li>
+<li>en oversikt som viser hvor mange sykler som venter, og hvor lenge</li>
+</ul>
+
+<p>Trude skriver: <em>«La kunden søke på etternavnet sitt, så er det lett. Og vi kan vel ha ett felles passord til oss fire?»</em></p>
+
+<h2>Dag 1: Planlegg</h2>
+
+<table>
+<thead><tr><th>Når</th><th>Hva skal jeg lage?</th><th>Hvordan vet jeg at det virker?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Planen skal også ha:</p>
+
+<ol>
+<li><strong>Behov:</strong> Hva ba Trude om? Hva trenger hun uten å ha sagt det?</li>
+<li><strong>Skisse</strong> av de tre viktigste sidene, på mobil og PC.</li>
+<li><strong>Datamodell:</strong> tabeller, nøkler og typer.</li>
+<li><strong>Teknologi:</strong> Hva velger du, og hvilket alternativ valgte du bort? Skriv hvorfor.</li>
+<li><strong>Må, bør og kan:</strong> Hva blir ferdig hvis du mister en hel dag?</li>
+</ol>
+
+<h2>Dag 2: Data og innlogging</h2>
+
+<p>Åpne CSV-fila før du skriver kode. Den er rotete, slik ekte lister er:</p>
+
+<table>
+<thead><tr><th>Hva er rotete?</th><th>Hvor mange rader?</th><th>Hva gjør jeg med det?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>rens_telefon(tekst)</code>. Fjern mellomrom og <code>+47</code> foran. Blir det igjen nøyaktig åtte siffer, returnerer du dem som tekst. Ellers returnerer du <code>None</code>.</p>
+<script type="text/plain" class="start">
+# telefon: «+47 000 00 101» og «00000101» er samme nummer
+def rens_telefon(tekst):
+    
+
+print(rens_telefon("+47 000 00 101"))
+</script>
+<script type="text/plain" class="fasit">
+# telefon: «+47 000 00 101» og «00000101» er samme nummer
+def rens_telefon(tekst):
+    # Ta bort alle mellomrom først, så blir resten enklere
+    siffer = tekst.replace(" ", "")
+    # Fjerner bare +47 når det står helt først
+    siffer = siffer.removeprefix("+47")
+    # isdigit er sant når alt er siffer
+    if len(siffer) == 8 and siffer.isdigit():
+        return siffer
+    # None sier tydelig at vi ikke fikk et gyldig nummer
+    return None
+
+print(rens_telefon("+47 000 00 101"))
+</script>
+<script type="text/plain" class="sjekk">
+Fjerner landkode og mellomrom :: rens_telefon("+47 000 00 101") == "00000101"
+Beholder nullene foran :: rens_telefon("00000102") == "00000102"
+For kort gir None :: rens_telefon("0000010") is None
+Tekst gir None :: rens_telefon("ring kona") is None
+</script>
+<p class="hint">Bruk <code>replace(" ", "")</code>, <code>removeprefix("+47")</code>, <code>len</code> og <code>isdigit</code>. Et telefonnummer er tekst, ikke et tall. Hvorfor?</p>
+</div>
+
+<p>Rader du ikke kan redde, skal i en egen liste til Trude. Ikke slett dem i stillhet, og ikke gjett.</p>
+
+<p><strong>Krav til innloggingen:</strong></p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Hver ansatt har sin egen bruker</li>
+<li>Passordene er hashet med et bibliotek laget for det, som Argon2</li>
+<li>Nøkler og passord ligger <strong>ikke</strong> i Git</li>
+<li>Spørringer mot databasen bruker parametre</li>
+</ul>
+
+<h2>Dag 3: Sidene</h2>
+
+<ul class="avkryss">
+<li>Ny sykkel kan registreres på under ett minutt</li>
+<li>Kunden ser status, og <strong>bare</strong> det kunden trenger</li>
+<li>Alt kan brukes med tastatur</li>
+<li>Feilmeldinger sier hva brukeren skal gjøre</li>
+<li>Oversikten har en tabell eller et diagram som svarer på: Hvem har ventet lengst?</li>
+</ul>
+
+<p>Hvordan finner kunden sykkelen sin? Tenk gjennom Trudes forslag. Hva ser jeg hvis jeg søker på naboen?</p>
+
+<h3>Test det som ikke skal virke</h3>
+
+<table>
+<thead><tr><th>Test</th><th>Forventet</th><th>Resultat</th></tr></thead>
+<tbody>
+<tr><td>Åpne siden for ansatte uten å logge inn</td><td></td><td></td></tr>
+<tr><td>Skriv <code>' OR 1=1 --</code> i et søkefelt</td><td></td><td></td></tr>
+<tr><td>Skriv <code>&lt;b&gt;hei&lt;/b&gt;</code> som navn</td><td></td><td></td></tr>
+<tr><td>Gjett koden til en annen kunde</td><td></td><td></td></tr>
+<tr><td>Lever skjemaet tomt</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Dag 4: Dokumentasjon og veiledning</h2>
+
+<table>
+<thead><tr><th>Dokument</th><th>Leses av</th><th>Innhold</th></tr></thead>
+<tbody>
+<tr><td><code>README</code></td><td>Neste utvikler</td><td>Slik starter du, og slik er koden delt opp</td></tr>
+<tr><td>Veiledning</td><td>De ansatte</td><td>Én side med bilder: ny sykkel, endre status</td></tr>
+<tr><td>Personvern</td><td>Trude</td><td>Hva lagres, hvorfor, og når slettes det?</td></tr>
+<tr><td>Endringslogg</td><td>Nemnda</td><td>Hva ble annerledes enn planen, og hvorfor?</td></tr>
+</tbody>
+</table>
+
+<p><strong>Teknisk gjeld</strong> er snarveier du vet at noen må rydde opp i. Skriv ned dine to største. Å vite om dem er et godt tegn.</p>
+
+<p>Skriv også svaret til Trude om etternavn og felles passord. Høyst seks setninger, vennlig, og med et forslag som er like enkelt.</p>
+
+<h2>Fagsamtalen</h2>
+
+<p>Én kandidat og to i nemnda. Kandidaten viser løsningen på ti minutter. Så spør nemnda:</p>
+
+<ul>
+<li>Vis meg koden du er mest usikker på.</li>
+<li>Hva skjer hvis to ansatte endrer samme sykkel samtidig?</li>
+<li>Databasen blir stjålet i natt. Hva får tyven?</li>
+<li>Hvorfor valgte du akkurat dette rammeverket?</li>
+<li>Hva brukte du KI til, og hvordan vet du at det er riktig?</li>
+<li>Verkstedet får tre avdelinger til. Hva må endres?</li>
+</ul>
+
+<h2>Vurdering</h2>
+
+<p>Prøvenemnda bruker <em>ikke bestått</em>, <em>bestått</em> og <em>bestått meget godt</em>. Områdene her følger kjerneelementene i læreplanen:</p>
+
+<table>
+<thead><tr><th>Område</th><th>Ikke ennå</th><th>Bestått</th><th>Bestått meget godt</th></tr></thead>
+<tbody>
+<tr><td>Kode og metode</td><td>Mye virker ikke</td><td>Virker, og er delt i ryddige deler</td><td>Lett å bygge videre på, med tester</td></tr>
+<tr><td>Sikkerhet og personvern</td><td>Felles passord, eller alt synlig</td><td>Egen innlogging, og kunden ser bare sitt</td><td>Forklarer hva som skjer ved et angrep</td></tr>
+<tr><td>Design og brukere</td><td>Bare utvikleren forstår det</td><td>Virker med tastatur og på mobil</td><td>Er prøvd på noen, og endret etterpå</td></tr>
+<tr><td>Arkitektur</td><td>Tilfeldige valg</td><td>Begrunnet datamodell og teknologi</td><td>Ser grenser og teknisk gjeld</td></tr>
+<tr><td>Etikk og arbeidsmåte</td><td>Planen ble glemt</td><td>Avvik er forklart</td><td>Fant det kunden ikke sa, og ga gode råd</td></tr>
+</tbody>
+</table>
+
+<p>Øv på fagordene i <a href="../begreper.html">Begrepstreneren</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Du er halvveis, og innloggingen tar mye lengre tid enn planlagt. Hva gjør du?</p>
+<ul>
+<li data-rett>Kutter noe fra «kan», og skriver ned hvorfor</li>
+<li>Dropper innloggingen</li>
+<li>Jobber om natta, og sier ingenting</li>
+<li>Lager en ny plan som om dette var meningen</li>
+</ul>
+<p class="forklaring">Sikkerhet er et «må». Nemnda ser etter hvordan du velger når tiden blir knapp.</p>
+</div>
+
+<div class="sporsmal">
+<p>Hvorfor er «søk på etternavn» et dårlig forslag?</p>
+<ul>
+<li data-rett>Hvem som helst kan se hva naboen har levert, og når</li>
+<li>Etternavn er for lange</li>
+<li>Databaser kan ikke søke i tekst</li>
+<li>Det går for sakte</li>
+</ul>
+<p class="forklaring">Gi kunden en tilfeldig kode på kvitteringen. Da er det like enkelt, og bare den som har koden, ser noe.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

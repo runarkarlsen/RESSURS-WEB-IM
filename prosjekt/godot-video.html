@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spill 2: Følg en video – Prosjekt – Greve-IM</title>
+<meta name="description" content="Nesten alle spillutviklere har lært noe av en video. Kunsten er å lære av den, og ikke bare skrive av. Nå lager du et spill ved å følge en, og så gjør du det til noe eget.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/godot-video">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Spill 2: Følg en video</h1>
+<p class="ingress">Nesten alle spillutviklere har lært noe av en video. Kunsten er å lære av den, og ikke bare skrive av. Nå lager du et spill ved å følge en, og så gjør du det til noe eget.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>8 til 10 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, eller to og to</dd></div>
+<div><dt>Les først</dt><dd><a href="godot-pong.html">Spill 1: Pong i Godot</a></dd></div>
+<div><dt>Lever</dt><dd>Spillet, arbeidslogg og en video på to minutter</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Godot_2_Folg_en_video.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Velg riktig video</h2>
+
+<p>En dårlig video koster deg timer. Undersøk tre før du bestemmer deg:</p>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Video 1</th><th>Video 2</th><th>Video 3</th></tr></thead>
+<tbody>
+<tr><td>Hvilken utgave av Godot?</td><td></td><td></td><td></td></tr>
+<tr><td>Når ble den lagt ut?</td><td></td><td></td><td></td></tr>
+<tr><td>Hvor lang er den?</td><td></td><td></td><td></td></tr>
+<tr><td>Får du se det ferdige spillet først?</td><td></td><td></td><td></td></tr>
+<tr><td>Hva sier de nyeste kommentarene?</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Ganger du lengden med <strong>fire</strong>, får du et ærlig anslag på tiden du trenger.</p>
+
+<p><strong>To gode steder å begynne:</strong></p>
+
+<ul>
+<li><a href="https://www.youtube.com/watch?v=LOhfqjmasi0">How to make a Video Game – Godot Beginner Tutorial</a> fra Brackeys. Et plattformspill på en time og et kvarter. Bildene og lydene er <a href="https://github.com/Brackeys/first-game-in-godot">fri til bruk</a>.</li>
+<li><strong>Your first 2D game</strong> i den offisielle dokumentasjonen til Godot. Den er tekst, og alltid oppdatert.</li>
+</ul>
+
+<p>Du kan velge en annen type spill, som romskip, bil eller labyrint.</p>
+
+<h3>Er videoen laget for Godot 3?</h3>
+
+<p>Da virker ikke koden uten endringer. Kjenner du igjen ordene til venstre, finner du en nyere video, eller oversetter:</p>
+
+<table>
+<thead><tr><th>Godot 3</th><th>Godot 4</th></tr></thead>
+<tbody>
+<tr><td><code>KinematicBody2D</code></td><td><code>CharacterBody2D</code></td></tr>
+<tr><td><code>export var fart = 5</code></td><td><code>@export var fart = 5</code></td></tr>
+<tr><td><code>onready var ball = $Ball</code></td><td><code>@onready var ball = $Ball</code></td></tr>
+<tr><td><code>yield(…)</code></td><td><code>await …</code></td></tr>
+<tr><td><code>scene.instance()</code></td><td><code>scene.instantiate()</code></td></tr>
+<tr><td><code>move_and_slide(velocity)</code></td><td><code>move_and_slide()</code>, med farten i <code>velocity</code></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Se, stopp, skriv</h2>
+
+<ol>
+<li><strong>Se</strong> en bolk på to til fem minutter uten å røre tastaturet.</li>
+<li><strong>Stopp</strong>, og si høyt hva som skal skje.</li>
+<li><strong>Skriv</strong> koden uten å se. Spol tilbake når du står fast.</li>
+<li><strong>Kommenter</strong> på norsk hva linja gjør, med dine ord.</li>
+<li><strong>Kjør</strong> spillet, og lagre i Git.</li>
+</ol>
+
+<p>Har skolen GitHub-konto til deg, lager du en commit etter hver bolk. Se <a href="git.html">Git og GitHub</a>.</p>
+
+<table>
+<thead><tr><th>Bolk</th><th>Hva lagde jeg?</th><th>Hva skjønte jeg ikke med en gang?</th><th>Slik fant jeg ut av det</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 3: Stopptesten</h2>
+
+<p>Når spillet er ferdig, åpner du et <strong>tomt</strong> prosjekt. Lag en figur som kan gå og hoppe, uten video. Du har 30 minutter.</p>
+
+<ul>
+<li>Hva klarte du?</li>
+<li>Hvor stoppet det?</li>
+<li>Se på akkurat den delen i videoen en gang til.</li>
+</ul>
+
+<p>Dette er den viktigste delen av oppdraget. Det du får til her, kan du.</p>
+
+<h2>Steg 4: Gjør det til ditt</h2>
+
+<p>Nå er spillet likt alle andres. Lag minst <strong>tre</strong> endringer som ikke er med i videoen:</p>
+
+<table>
+<thead><tr><th>Endring</th><th>Hvorfor blir spillet bedre?</th><th>Hvordan fant jeg ut av det?</th></tr></thead>
+<tbody>
+<tr><td>Noe man <strong>ser</strong></td><td></td><td></td></tr>
+<tr><td>Noe man <strong>hører</strong></td><td></td><td></td></tr>
+<tr><td>En ny <strong>regel</strong></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Den nye regelen teller mest. Eksempler: dobbelthopp, tidsfrist, en fiende som følger etter, eller mynter som åpner en dør.</p>
+
+<p>La en medelev spille i fem minutter mens du er <strong>helt stille</strong>. Skriv ned hvor hen stopper.</p>
+
+<h2>Steg 5: Gi ære</h2>
+
+<p>Legg en <code>KREDITT.txt</code> i prosjektet:</p>
+
+<ul>
+<li>Hvem lagde videoen, hva heter den, og hvor ligger den?</li>
+<li>Hvor kommer bilder, lyder og skrift fra, og hvilken lisens har de?</li>
+<li>Hva er ditt eget?</li>
+</ul>
+
+<p>Å følge en video er helt greit. Å late som om du fant på alt selv, er det ikke.</p>
+
+<h2>Steg 6: Vis det fram</h2>
+
+<p>To minutter video av skjermen: spillet, de tre endringene, og <strong>én</strong> bit kode du forklarer grundig.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Spillet</td><td>Deler av videoen virker</td><td>Alt fra videoen virker</td><td>Endringene passer sammen, og er testet på andre</td></tr>
+<tr><td>Læring</td><td>«Fulgte videoen»</td><td>Loggen viser hva som var vanskelig</td><td>Stopptesten viser at du kan det uten video</td></tr>
+<tr><td>Koden</td><td>Uten egne kommentarer</td><td>Forklart med egne ord</td><td>Har løst noe videoen ikke tok opp</td></tr>
+<tr><td>Kilder</td><td>Mangler</td><td>Video og bilder er oppgitt</td><td>Lisensene er forklart</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Videoen bruker <code>KinematicBody2D</code>. Du finner ikke noden. Hvorfor?</p>
+<ul>
+<li data-rett>Videoen er laget for Godot 3</li>
+<li>Du har feil skjermkort</li>
+<li>Noden koster penger</li>
+<li>Du må starte PC-en på nytt</li>
+</ul>
+<p class="forklaring">I Godot 4 heter den <code>CharacterBody2D</code>. Sjekk alltid utgaven før du begynner.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spill 3: Ditt eget spill – Prosjekt – Greve-IM</title>
+<meta name="description" content="Tomt prosjekt, ingen oppskrift. Du bestemmer alt, og det er vanskeligere enn det høres ut. Trikset er å lage noe lite som blir ferdig.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/godot-eget">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Spill 3: Ditt eget spill</h1>
+<p class="ingress">Tomt prosjekt, ingen oppskrift. Du bestemmer alt, og det er vanskeligere enn det høres ut. Trikset er å lage noe <strong>lite</strong> som blir <strong>ferdig</strong>.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>15 til 20 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to, eller alene</dd></div>
+<div><dt>Les først</dt><dd><a href="godot-pong.html">Spill 1: Pong i Godot</a>, <a href="planlegging.html">Krav og planlegging</a></dd></div>
+<div><dt>Lever</dt><dd>Spillet på nett, planen, testloggen og en lansering</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Godot_3_Ditt_eget_spill.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Idéen på én side</h2>
+
+<table>
+<thead><tr><th>Spørsmål</th><th>Svar</th></tr></thead>
+<tbody>
+<tr><td>Spillet i <strong>én</strong> setning</td><td></td></tr>
+<tr><td>Hva gjør spilleren, om og om igjen?</td><td></td></tr>
+<tr><td>Hvordan vinner du? Hvordan taper du?</td><td></td></tr>
+<tr><td>Hvem er det for?</td><td></td></tr>
+<tr><td>Hvilket spill ligner det på, og hva er annerledes?</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Det spilleren gjør om og om igjen, heter <strong>kjerneløkka</strong>. I Pong er den «se ballen, flytt racketen, treff». Er den ikke morsom alene, hjelper det ikke med flott grafikk.</p>
+
+<h3>Sett grenser</h3>
+
+<p>Trekk ett ord, og la det styre spillet: <em>skygge</em>, <em>bytte</em>, <em>én knapp</em>, <em>tyngdekraft</em>, <em>for sent</em>, <em>vokse</em>. Grenser gjør det lettere å finne på noe.</p>
+
+<div class="obs"><p><strong>Ikke lag drømmespillet</strong> Åpen verden, flerspiller og historie på tolv timer tar hundre mennesker fem år. Klarer dere ikke å beskrive spillet i én setning, er det for stort.</p></div>
+
+<h2>Steg 2: Kutt</h2>
+
+<table>
+<thead><tr><th>Må være med</th><th>Fint å ha</th><th>Ikke denne gangen</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Tegn en strek etter det første. <strong>Det</strong> er spillet. Er det ferdig halvveis i tiden, tar dere av neste kolonne.</p>
+
+<h2>Steg 3: Stygg prototype</h2>
+
+<p>På to timer lager dere kjerneløkka med firkanter. Ingen bilder, ingen lyd, ingen meny.</p>
+
+<p>La tre andre prøve. Still <strong>ett</strong> spørsmål: «Vil du prøve en gang til?»</p>
+
+<table>
+<thead><tr><th>Tester</th><th>Ville hen spille mer?</th><th>Hvor stoppet det?</th><th>Hva endrer vi?</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Er svaret nei tre ganger, bytter dere idé <strong>nå</strong>. Det er derfor den er stygg.</p>
+
+<h2>Steg 4: Bygg i runder</h2>
+
+<p>Etter hver runde skal spillet kunne spilles.</p>
+
+<ol>
+<li><strong>Runde 1:</strong> start, spill, slutt og start på nytt</li>
+<li><strong>Runde 2:</strong> vanskelighetsgrad. Lett å forstå, vanskelig å mestre</li>
+<li><strong>Runde 3:</strong> bilder, lyd og små reaksjoner når noe treffer</li>
+<li><strong>Runde 4:</strong> startskjerm med forklaring på under ti ord</li>
+</ol>
+
+<p>Slik kan spillet huske rekorden til neste gang:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="gdscript">
+# rekord.gd: lagrer det høyeste antallet poeng
+extends Node
+
+# user:// er en egen mappe for spillet, der det alltid får skrive
+const FIL := "user://rekord.save"
+
+func hent() -> int:
+	# Første gang finnes ikke fila
+	if not FileAccess.file_exists(FIL):
+		return 0
+	var fil := FileAccess.open(FIL, FileAccess.READ)
+	return fil.get_32()
+
+func lagre(poeng: int) -> void:
+	# Ikke skriv over en bedre rekord
+	if poeng <= hent():
+		return
+	var fil := FileAccess.open(FIL, FileAccess.WRITE)
+	fil.store_32(poeng)
+</script>
+
+<h2>Steg 5: Spill for alle</h2>
+
+<p>Kryss av, og prøv:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>Det går an å forstå spillet uten lyd</li>
+<li>Farge er ikke eneste forskjell på venn og fiende</li>
+<li>Teksten kan leses på to meters avstand</li>
+<li>Ingen kraftige blink</li>
+<li>Spillet samler ikke inn noe om spilleren</li>
+<li>Alle bilder, lyder og skrifter har lisens som tillater bruken</li>
+</ul>
+
+<h2>Steg 6: Legg det på nett</h2>
+
+<ol>
+<li>Prosjektet må bruke <strong>Compatibility</strong>.</li>
+<li>Velg <strong>Project → Export → Add → Web</strong>. Godot spør om å laste ned eksportmaler første gang.</li>
+<li>La <strong>Thread Support</strong> stå av. Da virker spillet på vanlige nettsteder.</li>
+<li>Eksporter til en tom mappe, og kall fila <code>index.html</code>.</li>
+<li>Legg <strong>alle</strong> filene på GitHub Pages, eller pakk dem i en zip til itch.io.</li>
+</ol>
+
+<p>Dobbeltklikker du på <code>index.html</code>, virker det ikke. Nettleseren krever en webserver. Start en i mappa med <code>python -m http.server</code>.</p>
+
+<p>Skolekontoer og aldersgrenser varierer. Hør med læreren før du lager konto på itch.io.</p>
+
+<h2>Steg 7: Lansering</h2>
+
+<p>Klassen spiller hverandres spill i en halvtime. Lag:</p>
+
+<ul>
+<li>et bilde på 630 x 500 som får noen til å klikke</li>
+<li>to setninger som selger spillet uten å skryte</li>
+<li><code>KREDITT.txt</code></li>
+</ul>
+
+<p><strong>Etterpå:</strong> Hva var vi mest fornøyd med? Hva kuttet vi, og var det riktig? Hva hadde vi gjort med én uke til?</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Idé og kutt</td><td>For stort, eller uklart</td><td>Tydelig kjerneløkke, og ferdig i tide</td><td>Har kuttet klokt, og begrunner det</td></tr>
+<tr><td>Spillet</td><td>Noe virker</td><td>Kan spilles fra start til slutt</td><td>Folk vil prøve en gang til</td></tr>
+<tr><td>Koden</td><td>Én lang fil</td><td>Delt i scener og funksjoner, med kommentarer</td><td>Lett å utvide. En annen forstår den</td></tr>
+<tr><td>Testing</td><td>«Vennen min likte det»</td><td>Tre testere, og endringer etterpå</td><td>Viser hva testene faktisk forandret</td></tr>
+<tr><td>Samarbeid</td><td>Én gjorde det meste</td><td>Tydelige roller og jevn historikk i Git</td><td>Løste uenighet, og forteller hvordan</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Dere har brukt halve tiden, og spillet har flott meny, men ingen fiender. Hva var feil?</p>
+<ul>
+<li data-rett>Dere begynte ikke med kjerneløkka</li>
+<li>Menyen skulle vært blå</li>
+<li>Dere trengte en raskere PC</li>
+<li>Fiender er for vanskelig</li>
+</ul>
+<p class="forklaring">Lag det som gjør spillet morsomt først. En meny til ingenting er bare en meny.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>

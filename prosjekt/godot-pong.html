@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spill 1: Pong i Godot – Prosjekt – Greve-IM</title>
+<meta name="description" content="Ball, to racketer og en vegg. Pong fra 1972 er så enkelt at vi rekker å lage hele spillet, og likevel lærer du det nesten alle spill er bygget av.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="prosjekt/godot-pong">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Spill 1: Pong i Godot</h1>
+<p class="ingress">Ball, to racketer og en vegg. Pong fra 1972 er så enkelt at vi rekker å lage hele spillet, og likevel lærer du det nesten alle spill er bygget av.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>4 til 5 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>Alene, sammen med læreren på tavla</dd></div>
+<div><dt>Trenger</dt><dd><a href="https://godotengine.org/download/windows/">Godot 4</a>, gratis. Velg standardutgaven, ikke .NET</dd></div>
+<div><dt>Lever</dt><dd>Prosjektmappa som zip, og tre svar til slutt</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/programmering/Godot_1_Pong.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<p>Læreren viser ett steg om gangen. Henger du etter, står alt her.</p>
+
+<div class="tips"><p><strong>Slik følger du med på en tavletime</strong> Skriv koden <strong>selv</strong>. Kopierer du, lærer du å kopiere. Kjør scenen du jobber med etter hvert steg med F6, så vet du hvilken linje som ødela noe.</p></div>
+
+<h2>Fire ord du trenger</h2>
+
+<table>
+<thead><tr><th>Ord</th><th>Betyr</th></tr></thead>
+<tbody>
+<tr><td><strong>Node</strong></td><td>Én byggekloss: et bilde, en lyd, en tekst eller en kropp</td></tr>
+<tr><td><strong>Scene</strong></td><td>Noder satt sammen til én ting, for eksempel en racket</td></tr>
+<tr><td><strong>Skript</strong></td><td>Koden som styrer en node. Språket heter GDScript</td></tr>
+<tr><td><strong>Instans</strong></td><td>En kopi av en scene. Én racket-scene gir to spillere</td></tr>
+</tbody>
+</table>
+
+<p>GDScript ligner på Python, med innrykk og kolon:</p>
+
+<table>
+<thead><tr><th>Python</th><th>GDScript</th></tr></thead>
+<tbody>
+<tr><td><code>def hopp():</code></td><td><code>func hopp():</code></td></tr>
+<tr><td><code>fart = 5</code></td><td><code>var fart = 5</code></td></tr>
+<tr><td><code>None</code>, <code>True</code>, <code>False</code></td><td><code>null</code>, <code>true</code>, <code>false</code></td></tr>
+<tr><td><code>print("Hei")</code></td><td><code>print("Hei")</code></td></tr>
+</tbody>
+</table>
+
+<div class="obs"><p><strong>Opp er minus</strong> I Godot starter y på 0 øverst på skjermen, og blir <strong>større</strong> nedover. Vil du oppover, må y bli mindre.</p></div>
+
+<h2>Steg 1: Prosjektet</h2>
+
+<ol>
+<li>Pakk ut Godot, og start programmet. Det skal ikke installeres.</li>
+<li>Velg <strong>Create</strong>, kall prosjektet <code>pong</code>, og velg <strong>Compatibility</strong> som renderer. Da kan spillet også kjøre i en nettleser.</li>
+<li>Lag mappene <code>scener</code> og <code>skript</code> i FileSystem.</li>
+<li>Åpne <strong>Project → Project Settings → Input Map</strong>. Lag fire handlinger, og trykk på plusstegnet for å velge tast:</li>
+</ol>
+
+<table>
+<thead><tr><th>Handling</th><th>Tast</th></tr></thead>
+<tbody>
+<tr><td><code>p1_opp</code></td><td>W</td></tr>
+<tr><td><code>p1_ned</code></td><td>S</td></tr>
+<tr><td><code>p2_opp</code></td><td>Pil opp</td></tr>
+<tr><td><code>p2_ned</code></td><td>Pil ned</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 2: Racketen</h2>
+
+<p>Lag en ny scene med disse nodene, og lagre den som <code>racket.tscn</code>:</p>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+Racket            CharacterBody2D
+├── Farge         ColorRect          størrelse 20 x 100, posisjon -10, -50
+└── Form          CollisionShape2D   RectangleShape2D, 20 x 100
+</script>
+
+<p><code>Farge</code> er det du <strong>ser</strong>. <code>Form</code> er det ballen <strong>treffer</strong>. De må være like store, ellers blir spillet urettferdig.</p>
+
+<p>Høyreklikk <code>Racket</code>, velg <strong>Attach Script</strong>, og skriv:</p>
+
+<script type="text/plain" class="kode" data-sprak="gdscript">
+# racket.gd: flytter en racket opp og ned
+extends CharacterBody2D
+
+# @export gjør at vi kan endre verdien i Inspector, uten å røre koden.
+# Derfor kan begge spillerne bruke det samme skriptet
+@export var opp := "p1_opp"
+@export var ned := "p1_ned"
+@export var fart := 500.0        # piksler i sekundet
+
+# Husk hvor langt ut til siden racketen står når spillet starter
+@onready var start_x := position.x
+
+# Godot kaller denne funksjonen 60 ganger i sekundet
+func _physics_process(delta):
+	# Gir -1 når «opp» holdes nede, 1 for «ned», og 0 for ingen eller begge
+	var retning := Input.get_axis(opp, ned)
+	# x er 0, så racketen bare går opp og ned. Den stopper mot vegger
+	move_and_collide(Vector2(0, retning * fart * delta))
+	# Et hardt treff kan dytte racketen litt til siden. Sett den tilbake
+	position.x = start_x
+</script>
+
+<h3>Hvorfor ganger vi med delta?</h3>
+
+<p><code>delta</code> er tiden siden forrige bilde. Uten den går spillet dobbelt så fort på en skjerm som viser dobbelt så mange bilder:</p>
+
+<!-- Prøvefelt: «start» er koden eleven kan endre. «html» og «inndata» hører til når de finnes -->
+<div class="prov" data-sprak="python">
+<script type="text/plain" class="start">
+# deltatid: samme spill på to maskiner, i ett sekund
+def flytt(bilder_i_sekundet, bruk_delta):
+    x = 0
+    delta = 1 / bilder_i_sekundet
+    for bilde in range(bilder_i_sekundet):
+        if bruk_delta:
+            # 300 piksler i SEKUNDET, delt på bildene
+            x += 300 * delta
+        else:
+            # 5 piksler for hvert BILDE
+            x += 5
+    return round(x)
+
+for bilder in (30, 60, 144):
+    print(f"{bilder:3} bilder: uten delta {flytt(bilder, False):3}, med delta {flytt(bilder, True)}")
+</script>
+</div>
+
+<h2>Steg 3: Ballen</h2>
+
+<p>Ny scene, lagret som <code>ball.tscn</code>:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+Ball              CharacterBody2D
+├── Farge         ColorRect          størrelse 16 x 16, posisjon -8, -8
+└── Form          CollisionShape2D   RectangleShape2D, 16 x 16
+</script>
+
+<script type="text/plain" class="kode" data-sprak="gdscript">
+# ball.gd: beveger ballen, og lar den sprette
+extends CharacterBody2D
+
+@export var startfart := 400.0
+@export var maksfart := 900.0
+
+func _physics_process(delta):
+	# Flytt ballen. Svaret er null når den ikke traff noe
+	var treff = move_and_collide(velocity * delta)
+	if treff:
+		# Normalen er en pil som peker rett ut fra det vi traff.
+		# bounce snur farten slik en ball spretter
+		velocity = velocity.bounce(treff.get_normal())
+		# Litt raskere for hvert treff, men aldri over maksfart
+		velocity = (velocity * 1.05).limit_length(maksfart)
+
+# retning er -1 for venstre og 1 for høyre
+func start_paa_nytt(retning):
+	# Midt på skjermen, og helt stille
+	position = get_viewport_rect().size / 2
+	velocity = Vector2.ZERO
+	# Vent ett sekund, så spillerne rekker å puste
+	await get_tree().create_timer(1.0).timeout
+	# Litt tilfeldig opp eller ned. normalized gir alltid samme fart
+	velocity = Vector2(retning, randf_range(-0.6, 0.6)).normalized() * startfart
+</script>
+
+<h3>Sprett for hånd</h3>
+
+<p>En ball som treffer gulv eller tak, beholder farten bortover, men snur farten opp og ned:</p>
+
+<!-- Øvelse: «start» er det eleven begynner med, «fasit» er løsningsforslaget, og hver linje i «sjekk» er forklaring :: test -->
+<div class="oppgave" data-sprak="python">
+<p>Lag funksjonen <code>sprett(fart, flate)</code>. <code>fart</code> er et par <code>(x, y)</code>. Er <code>flate</code> lik <code>"vegg"</code>, snus x. Ellers, for gulv og tak, snus y.</p>
+<script type="text/plain" class="start">
+# sprett: fart er (x, y)
+def sprett(fart, flate):
+    x, y = fart
+    
+
+print(sprett((300, 200), "gulv"))
+</script>
+<script type="text/plain" class="fasit">
+# sprett: fart er (x, y)
+def sprett(fart, flate):
+    x, y = fart
+    # Å snu en retning er å bytte fortegn
+    if flate == "vegg":
+        return (-x, y)
+    return (x, -y)
+
+print(sprett((300, 200), "gulv"))
+</script>
+<script type="text/plain" class="sjekk">
+Gulvet snur y :: sprett((300, 200), "gulv") == (300, -200)
+En vegg snur x :: sprett((300, 200), "vegg") == (-300, 200)
+To sprett i gulvet gir samme fart som før :: sprett(sprett((5, 7), "gulv"), "gulv") == (5, 7)
+</script>
+<p class="hint">Minus foran et tall bytter fortegn. Returner <code>(-x, y)</code> eller <code>(x, -y)</code>.</p>
+</div>
+
+<h2>Steg 4: Banen</h2>
+
+<p>Ny scene, lagret som <code>spill.tscn</code>. Vinduet er 1152 x 648 når du ikke har endret noe.</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+Spill             Node2D
+├── Tak           StaticBody2D       posisjon 576, -10
+│   └── Form      CollisionShape2D   RectangleShape2D, 1152 x 20
+├── Gulv          StaticBody2D       posisjon 576, 658
+│   └── Form      CollisionShape2D   RectangleShape2D, 1152 x 20
+├── Spiller1      racket.tscn        posisjon 50, 324
+├── Spiller2      racket.tscn        posisjon 1102, 324
+├── Ball          ball.tscn
+├── Poeng1        Label              posisjon 400, 30
+└── Poeng2        Label              posisjon 720, 30
+</script>
+
+<p>Dra <code>racket.tscn</code> inn to ganger. Klikk på <code>Spiller2</code>, og skriv <code>p2_opp</code> og <code>p2_ned</code> i Inspector.</p>
+
+<script type="text/plain" class="kode" data-sprak="gdscript">
+# spill.gd: teller poeng, og starter runder
+extends Node2D
+
+const POENG_FOR_SEIER := 5
+
+var poeng1 := 0
+var poeng2 := 0
+
+# $ henter en node med det navnet. @onready venter til nodene finnes
+@onready var ball = $Ball
+@onready var tekst1 = $Poeng1
+@onready var tekst2 = $Poeng2
+
+# Kjører én gang når spillet starter
+func _ready():
+	vis_poeng()
+	ball.start_paa_nytt(1)
+
+func _process(_delta):
+	# Ut på venstre side: poeng til spiller 2
+	if ball.position.x < 0:
+		poeng2 += 1
+		ny_runde(1)
+	# Ut på høyre side: poeng til spiller 1
+	elif ball.position.x > get_viewport_rect().size.x:
+		poeng1 += 1
+		ny_runde(-1)
+
+func ny_runde(retning):
+	vis_poeng()
+	if poeng1 == POENG_FOR_SEIER or poeng2 == POENG_FOR_SEIER:
+		# Gjem ballen, og slutt å telle
+		ball.velocity = Vector2.ZERO
+		ball.hide()
+		set_process(false)
+		tekst1.text = "Vinner!" if poeng1 > poeng2 else ""
+		tekst2.text = "Vinner!" if poeng2 > poeng1 else ""
+	else:
+		ball.start_paa_nytt(retning)
+
+func vis_poeng():
+	# str gjør tallet om til tekst
+	tekst1.text = str(poeng1)
+	tekst2.text = str(poeng2)
+</script>
+
+<p>Trykk F5, og velg <code>spill.tscn</code> som hovedscene.</p>
+
+<h2>Virker det ikke?</h2>
+
+<table>
+<thead><tr><th>Du ser</th><th>Sjekk</th></tr></thead>
+<tbody>
+<tr><td>Ballen går rett gjennom racketen</td><td>Har begge en <code>CollisionShape2D</code> med en form?</td></tr>
+<tr><td><code>Node not found</code> eller <code>null instance</code></td><td>Navnet etter <code>$</code> må være helt likt navnet på noden</td></tr>
+<tr><td>Begge racketene følger W og S</td><td>Byttet du handlingene i Inspector for <code>Spiller2</code>?</td></tr>
+<tr><td><code>The InputMap action … doesn't exist</code></td><td>Skrivefeil i Input Map eller i skriptet</td></tr>
+<tr><td><code>Used space character for indentation</code></td><td>Bruk bare Tab til innrykk</td></tr>
+</tbody>
+</table>
+
+<h2>Steg 5: Gjør det til ditt</h2>
+
+<p>Velg minst <strong>to</strong>, og la minst én endre hvordan spillet føles:</p>
+
+<!-- Sjekkliste: hvert punkt blir en boks eleven kan krysse av -->
+<ul class="avkryss">
+<li>egne farger og skrift, og en strek midt på banen</li>
+<li>lyd når ballen treffer (<code>AudioStreamPlayer</code>)</li>
+<li>ballen går brattere når den treffer kanten av racketen</li>
+<li>en maskin styrer spiller 2, men ikke så godt at den er umulig å slå</li>
+<li>mellomrom starter spillet på nytt når noen har vunnet</li>
+</ul>
+
+<h2>Lever</h2>
+
+<p>Svar kort på disse:</p>
+
+<ol>
+<li>Hvorfor lagde vi <strong>én</strong> racket-scene, og ikke to?</li>
+<li>Hva skjer hvis <code>Form</code> er mye større enn <code>Farge</code>?</li>
+<li>Hvilken feil brukte du lengst tid på, og hvordan fant du den?</li>
+</ol>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Spillet</td><td>Racketer og ball beveger seg</td><td>Hele spillet virker, med poeng</td><td>Egne endringer gjør det morsommere</td></tr>
+<tr><td>Koden</td><td>Skrevet av fra tavla</td><td>Kan forklare hver del</td><td>Har endret logikk selv, og begrunner valget</td></tr>
+<tr><td>Feilsøking</td><td>Spør med en gang</td><td>Leser feilmeldingen først</td><td>Finner årsaken, og hjelper andre</td></tr>
+</tbody>
+</table>
+
+<h2>Test deg selv</h2>
+
+<!-- Koble sammen: dt er begrepet, og dd rett etter er forklaringen -->
+<dl class="koble">
+<dt>CharacterBody2D</dt><dd>Kropp vi flytter med kode</dd>
+<dt>StaticBody2D</dt><dd>Kropp som står stille, som en vegg</dd>
+<dt>CollisionShape2D</dt><dd>Området som kan treffes</dd>
+<dt>Label</dt><dd>Viser tekst</dd>
+</dl>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>Racketen din går nedover når du trykker W. Hva er mest sannsynlig galt?</p>
+<ul>
+<li data-rett><code>opp</code> og <code>ned</code> har byttet plass</li>
+<li><code>delta</code> er for liten</li>
+<li>Ballen er for rask</li>
+<li>Racketen mangler farge</li>
+</ul>
+<p class="forklaring">Den første handlingen i <code>get_axis</code> gir minus, og minus er oppover.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
