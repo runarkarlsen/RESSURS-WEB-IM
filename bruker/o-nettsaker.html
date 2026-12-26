@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Opplysninger om siden. Tittelen vises på fanen, og beskrivelsen i søkemotorer -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seks saker i nettet – Brukerstøtte – Greve-IM</title>
+<meta name="description" content="Måkeberg Regnskap er et lite, oppdiktet firma med en stresset leder. Du bygger nettet deres, og så er du brukerstøtten når det svikter. Brukerne sier hva de ser. Årsaken må du finne selv.">
+<!-- Ikon, utseende og valget mellom lyst og mørkt. modus.js må stå her, så siden ikke blinker -->
+<link rel="icon" href="../assets/ikon.svg">
+<link rel="stylesheet" href="../assets/stil.css">
+<script src="../assets/modus.js"></script>
+</head>
+<!-- data-side sier hvilken side dette er. Den må være lik mappe og filnavn i assets/innhold.js -->
+<body data-side="bruker/o-nettsaker">
+<!-- Toppmeny, sidemeny og «forrige/neste» legges til av assets/nettsted.js. Her står bare innholdet -->
+<main>
+<h1>Seks saker i nettet</h1>
+<p class="ingress">Måkeberg Regnskap er et lite, oppdiktet firma med en stresset leder. Du bygger nettet deres, og så er du brukerstøtten når det svikter. Brukerne sier hva de ser. Årsaken må du finne selv.</p>
+
+<!-- Kort om oppdraget -->
+<dl class="fakta">
+<div><dt>Tid</dt><dd>6 timer</dd></div>
+<div><dt>Arbeidsform</dt><dd>To og to</dd></div>
+<div><dt>Les først</dt><dd><a href="feilsoking.html">Feilsøkingsmetoden</a>, <a href="saker.html">Saker og prioritering</a>, <a href="../teknologi/lab-nett.html">Lab: Ditt første nettverk</a></dd></div>
+<div><dt>Trenger</dt><dd>Cisco Packet Tracer, og feilkort fra læreren</dd></div>
+<div><dt>Lever</dt><dd><code>.pkt</code>-fil, sakslogg, tre svar til brukere og én artikkel</dd></div>
+<div><dt>Word</dt><dd><a href="../filer/brukerstotte/Seks_saker_i_nettet.docx">Last ned til utfylling</a></dd></div>
+</dl>
+
+<h2>Steg 1: Bygg kontoret</h2>
+
+<!-- Kodeblokk som bare skal leses. editor.js legger på farger og Kopier-knapp -->
+<script type="text/plain" class="kode" data-sprak="tekst">
+LEDER       Fa0/1  \
+RESEPSJON   Fa0/2   \
+LONN        Fa0/3    [SW1] G0/1 --- G0/0 [R1] G0/1 --- UTE
+SKRIVER     Fa0/4   /                        (en nettside på internett)
+SRV1        Fa0/5  /
+AP          Fa0/6 /  ))) MOBIL
+</script>
+
+<table>
+<thead><tr><th>Enhet</th><th>IP-adresse</th><th>Gateway</th><th>DNS</th></tr></thead>
+<tbody>
+<tr><td>R1 (2911), G0/0</td><td><code>192.168.40.1</code></td><td></td><td></td></tr>
+<tr><td>R1, G0/1</td><td><code>198.51.100.1</code></td><td></td><td></td></tr>
+<tr><td>SRV1 (server)</td><td><code>192.168.40.10</code></td><td><code>192.168.40.1</code></td><td><code>192.168.40.10</code></td></tr>
+<tr><td>SKRIVER</td><td><code>192.168.40.20</code></td><td><code>192.168.40.1</code></td><td></td></tr>
+<tr><td>LEDER, RESEPSJON, LONN og MOBIL</td><td>DHCP</td><td>DHCP</td><td>DHCP</td></tr>
+<tr><td>UTE (server)</td><td><code>198.51.100.10</code></td><td><code>198.51.100.1</code></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Alle maskene er <code>255.255.255.0</code>. SW1 er en 2960, og trenger ikke noe oppsett. Mellom R1 og UTE bruker du Copper Cross-Over.</p>
+
+<p>På R1:</p>
+
+<script type="text/plain" class="kode" data-sprak="tekst">
+! Få administratorrettigheter, og gå til oppsettet
+enable
+configure terminal
+hostname R1
+! Porten mot kontoret
+interface gigabitEthernet 0/0
+ ip address 192.168.40.1 255.255.255.0
+ no shutdown
+! Porten mot internett
+interface gigabitEthernet 0/1
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+exit
+! Hold av de første 99 adressene til utstyr med fast adresse
+ip dhcp excluded-address 192.168.40.1 192.168.40.99
+! Del ut adresse, gateway og DNS til resten
+ip dhcp pool KONTOR
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 192.168.40.10
+end
+! Lagre oppsettet
+copy running-config startup-config
+</script>
+
+<p>På <strong>SRV1</strong>, under Services: Slå på DNS, og legg inn tre A-poster.</p>
+
+<table>
+<thead><tr><th>Navn</th><th>Adresse</th></tr></thead>
+<tbody>
+<tr><td><code>intranett.makeberg.lab</code></td><td><code>192.168.40.10</code></td></tr>
+<tr><td><code>skriver.makeberg.lab</code></td><td><code>192.168.40.20</code></td></tr>
+<tr><td><code>ute.lab</code></td><td><code>198.51.100.10</code></td></tr>
+</tbody>
+</table>
+
+<p>På begge serverne: Skriv i <code>index.html</code> hvilken server det er. På <strong>AP</strong> (Port 1): SSID <code>Makeberg</code>, WPA2-PSK og en passfrase dere finner på. Legg inn det samme på MOBIL under Wireless0.</p>
+
+<h2>Steg 2: Vit hvordan det ser ut når det virker</h2>
+
+<p>Uten dette vet du ikke hva som er feil senere. Gjør testene fra LEDER, og skriv ned svarene:</p>
+
+<table>
+<thead><tr><th>Test</th><th>Svar når alt virker</th></tr></thead>
+<tbody>
+<tr><td><code>ipconfig /all</code></td><td></td></tr>
+<tr><td><code>ping 192.168.40.1</code> (ruteren)</td><td></td></tr>
+<tr><td><code>ping 192.168.40.20</code> (skriveren)</td><td></td></tr>
+<tr><td><code>ping 198.51.100.10</code> (ute)</td><td></td></tr>
+<tr><td><code>ping skriver.makeberg.lab</code></td><td></td></tr>
+<tr><td>Nettleser: <code>http://intranett.makeberg.lab</code></td><td></td></tr>
+<tr><td>Nettleser: <code>http://ute.lab</code></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Lagre fila som <code>makeberg-frisk.pkt</code>. Start <strong>alltid</strong> fra en kopi av den.</p>
+
+<h2>Steg 3: Seks saker</h2>
+
+<p>Én er <strong>bruker</strong>, og får et feilkort fra læreren. Den andre er <strong>brukerstøtte</strong>, og ser bort mens feilen legges inn. Bytt roller for hver sak.</p>
+
+<table>
+<thead><tr><th>Sak</th><th>Fra</th><th>Brukeren sier</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Leder</td><td>«Internett er nede! Intranettet går fint, så dere har vel sperret noe igjen.»</td></tr>
+<tr><td>2</td><td>Resepsjon</td><td>«Ingenting virker, og jeg har en kunde foran meg.»</td></tr>
+<tr><td>3</td><td>Lønn</td><td>«Ingen nettsider åpner seg. Det gjelder flere av oss.»</td></tr>
+<tr><td>4</td><td>Leder</td><td>«Mobilen kommer ikke på nettet. Den virket i går.»</td></tr>
+<tr><td>5</td><td>Resepsjon</td><td>«Nå er internett borte hos alle! Kan dere komme med en gang?»</td></tr>
+<tr><td>6</td><td>Lønn</td><td>«Skriveren er borte. Jeg har slått den av og på to ganger.»</td></tr>
+</tbody>
+</table>
+
+<p>Regler for <strong>brukeren</strong>: Svar ærlig, men bare på det du blir spurt om. Du vet ikke hva IP eller DNS er.</p>
+
+<p>Regler for <strong>brukerstøtten</strong>: Still minst tre spørsmål før du rører noe. Endre én ting om gangen.</p>
+
+<h2>Steg 4: Før logg</h2>
+
+<p>Fyll ut <strong>underveis</strong>, en rad for hver sak:</p>
+
+<table>
+<thead><tr><th>Sak</th><th>Hvem er rammet?</th><th>Prioritet</th><th>Hva virker fortsatt?</th><th>Teori</th><th>Test som beviser det</th><th>Årsak</th><th>Løsning</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<p>Kolonnen «Hva virker fortsatt?» sparer mest tid. Virker ping til en adresse, men ikke til et navn, vet du allerede hvor du skal lete.</p>
+
+<div class="tips"><p><strong>Følg veien</strong> Har PC-en adresse? Når den naboen? Når den ruteren? Når den noe ute? Virker navnet? Stopp ved det <strong>første</strong> nei. Der er feilen.</p></div>
+
+<h2>Steg 5: Svar brukeren</h2>
+
+<p>Velg tre saker. Skriv svaret du ville sendt, på høyst fire setninger. Det skal si hva som var galt, at det er løst, og hva brukeren skal gjøre hvis det skjer igjen.</p>
+
+<table>
+<thead><tr><th>Ikke slik</th><th>Hvorfor ikke?</th></tr></thead>
+<tbody>
+<tr><td>«Feil DNS-server i DHCP-poolen. Fikset.»</td><td></td></tr>
+<tr><td>«Prøv igjen nå.»</td><td></td></tr>
+<tr><td>«Du hadde skrevet inn feil gateway.»</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Steg 6: Én artikkel</h2>
+
+<p>Skriv en artikkel til kunnskapsbasen om den vanskeligste saken: symptom, årsak, løsning og hvordan du sjekker at det virker. La et annet par løse saken <strong>bare</strong> med artikkelen din. Klarte de det?</p>
+
+<h2>Steg 7: Samtale med lederen</h2>
+
+<p>Lederen vil vite tre ting: Hvilken sak var viktigst, og hvorfor? Hvilke to kunne vært unngått? Hva foreslår dere, og hva koster det i tid?</p>
+
+<h2>Klarer du mer?</h2>
+
+<p>Lag sak 7 selv. Den skal ha <strong>ett</strong> symptom og <strong>to</strong> årsaker. Skriv feilkortet, og test det på et annet par.</p>
+
+<h2>Vurdering</h2>
+
+<table>
+<thead><tr><th>Område</th><th>På vei</th><th>Godt</th><th>Svært godt</th></tr></thead>
+<tbody>
+<tr><td>Feilsøking</td><td>Prøver litt av hvert</td><td>Følger veien steg for steg</td><td>Teorien kan avsløres av testen</td></tr>
+<tr><td>Prioritering</td><td>Tar sakene i rekkefølge</td><td>Bruker konsekvens og hast</td><td>Forklarer hvorfor den som ropte høyest, måtte vente</td></tr>
+<tr><td>Kommunikasjon</td><td>Bare fagord, eller bare «fikset»</td><td>Brukeren forstår</td><td>Brukeren føler seg ikke dum, og vet hva hun gjør neste gang</td></tr>
+<tr><td>Dokumentasjon</td><td>Skrevet etterpå</td><td>Logget underveis</td><td>Andre løste saken med artikkelen</td></tr>
+</tbody>
+</table>
+
+<p>Vil du ødelegge ekte utstyr også? Prøv <a href="o-odelegg.html">Ødelegg og finn</a>.</p>
+
+<h2>Test deg selv</h2>
+
+<!-- Spørsmål: data-rett merker det riktige svaret. Rekkefølgen stokkes når siden vises -->
+<div class="sporsmal">
+<p>PC-en har adressen <code>169.254.10.7</code>. Hva forteller det?</p>
+<ul>
+<li data-rett>Den fikk ikke svar fra DHCP, og laget en adresse selv</li>
+<li>Den er koblet rett på internett</li>
+<li>Noen har skrevet inn feil DNS</li>
+<li>Alt er i orden</li>
+</ul>
+<p class="forklaring">Se etter hva som stopper den på vei til DHCP: kabel, port, VLAN eller selve tjenesten.</p>
+</div>
+
+<div class="sporsmal">
+<p><code>ping 198.51.100.10</code> virker, men <code>http://ute.lab</code> virker ikke. Hvor leter du?</p>
+<ul>
+<li data-rett>I DNS</li>
+<li>I kabelen</li>
+<li>I gatewayen</li>
+<li>I det trådløse nettet</li>
+</ul>
+<p class="forklaring">Pakkene kommer fram. Det er bare navnet som ikke blir til en adresse.</p>
+</div>
+
+<div class="sporsmal">
+<p>Én PC når ikke internett, men når intranettet. Alle andre når begge. Hva passer best?</p>
+<ul>
+<li data-rett>Feil gateway på den ene PC-en</li>
+<li>Ruteren er slått av</li>
+<li>DNS-serveren er nede</li>
+<li>Switchen er ødelagt</li>
+</ul>
+<p class="forklaring">Gatewayen brukes bare når noe er utenfor eget nett.</p>
+</div>
+</main>
+<!-- Rekkefølgen er viktig: først innholdslista og databasen, så menyen, og til slutt kodefeltene -->
+<script src="../assets/innhold.js"></script>
+<script src="../assets/database.js"></script>
+<script src="../assets/nettsted.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
