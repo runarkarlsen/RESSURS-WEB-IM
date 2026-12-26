@@ -84,7 +84,9 @@ tekster = {
     10: "Sykt bra program",
 }
 
+# Gå gjennom innleggene, ett om gangen
 for nr, tekst in tekster.items():
+    # Små bokstaver, så «Sykt» og «sykt» teller likt
     liten = tekst.lower()
     # Tell hvor mange av ordene som finnes i teksten
     poeng = sum(o in liten for o in pluss) - sum(o in liten for o in minus)

@@ -107,13 +107,18 @@
   animation: sving 1.8s infinite;
 }
 
+/* Prosenten er hvor langt i animasjonen vi er. scale(bredde, høyde) klemmer og strekker */
 @keyframes hopp {
   0%, 100% { transform: translateY(0) scale(1, 1); }
+  /* Boksen klemmes sammen før den hopper */
   20% { transform: translateY(0) scale(1.15, 0.75); }
+  /* Øverst: høyere og smalere */
   45% { transform: translateY(-70px) scale(0.92, 1.1); }
+  /* Den lander, klemmes litt og retter seg opp */
   65% { transform: translateY(0) scale(1.1, 0.85); }
   75% { transform: translateY(0) scale(1, 1); }
 }
+/* Antennen starter senere enn boksen, og svinger fram og tilbake til den roer seg */
 @keyframes sving {
   0%, 30%, 100% { transform: rotate(0); }
   50% { transform: rotate(-22deg); }
